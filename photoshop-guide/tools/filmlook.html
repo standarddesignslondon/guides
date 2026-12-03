@@ -12,14 +12,14 @@
 <header class="chapter">
   <p class="ch-num">09</p>
   <h1>filmlook</h1>
-  <p class="ch-sub">Film emulation from 1920s tinted nitrate to 1980s anamorphic: stocks, gauges, lenses, print wear and 70 film presets.</p>
+  <p class="ch-sub">Film emulation from 1920s tinted nitrate to 1980s anamorphic: stocks, gauges, lenses, print wear, burned-in titles and 80 film presets.</p>
 </header>
 <figure class="shot"><div class="shot-frame"><img src="../images/filmlook.png" alt="FilmLook"></div><figcaption>filmlook</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">09.0</span><h2>about</h2></div>
   <div class="block-body">
-    <p class="lead">A small physical model of photochemical film rather than a stack of grading tricks. Light goes through the lens (halation, diffusion, smoke, anamorphic streaks, vignette, fringing), exposes the negative records of the chosen stock (spectral sensitivity, so orthochromatic stock turns red lips black), is printed through a characteristic curve with grain added in exposure, and lands on print dyes with their real impurities, printer lights, flashing, push processing, silver retention, dye fade, tinting and toning. Grain, softness and halation are sized in millimetres on the film frame, so Super 8 is coarse and 70mm is fine at any image size. Film presets combine those building blocks with settings from sourced research (American Cinematographer, restoration notes, the DPs&#x27; own accounts), then calibrated against about 770 Shotdeck frames of the current transfers (contrast, black and white levels, colour casts by tonal zone, saturation and grain). Each preset carries a note saying what it rests on and whether it is calibrated. The result goes on a new layer; the photo is untouched.</p>
-    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.5.0</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+, RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.filmlook</dd></div><div class="fact"><dt>film presets</dt><dd>75 (48 films), 52 calibrated to frames</dd></div><div class="fact"><dt>folder</dt><dd>FilmLook-Photoshop-Plugin</dd></div></dl>
+    <p class="lead">A small physical model of photochemical film rather than a stack of grading tricks. Light goes through the lens (halation, diffusion, smoke, anamorphic streaks, vignette, fringing), exposes the negative records of the chosen stock (spectral sensitivity, so orthochromatic stock turns red lips black), is printed through a characteristic curve with grain added in exposure, and lands on print dyes with their real impurities, printer lights, flashing, push processing, silver retention, dye fade, tinting and toning. Grain, softness and halation are sized in millimetres on the film frame, so Super 8 is coarse and 70mm is fine at any image size. Film presets combine those building blocks with settings from sourced research (American Cinematographer, restoration notes, the DPs&#x27; own accounts), then calibrated against about 870 Shotdeck frames of the current transfers (contrast, black and white levels, colour casts by tonal zone, saturation and grain). Each preset carries a note saying what it rests on and whether it is calibrated. Type and graphics in a group named Title are printed onto the film with the picture, like burned-in or superimposed credits. The result goes on a new layer; the photo is untouched.</p>
+    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.7.0</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+, RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.filmlook</dd></div><div class="fact"><dt>film presets</dt><dd>80 (53 films), 57 calibrated to frames</dd></div><div class="fact"><dt>folder</dt><dd>FilmLook-Photoshop-Plugin</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
@@ -38,7 +38,9 @@
   <div class="block-body"><h3 class="sub">top of panel</h3>
 <dl class="ctl">
 <div class="ctl-row"><dt>Section switches<span class="rng">tick box on each header</span></dt><dd>Switch a whole stage on or off: Stock &amp; process, Format &amp; gate, Lens &amp; light, Grain, Print condition, Transfer grade, Fringing. With Stock &amp; process off the colours pass through unchanged, so the panel works as a multi-effect (just grain, just a matte, just fringing). Choosing a film switches everything back on; switch states are saved with My presets.</dd></div>
-<div class="ctl-row"><dt>Film<span class="rng">71 presets</span></dt><dd>Year, title and variant. Films that change look between sections have variants: Nosferatu&#x27;s tints, Kansas and Oz, Tarkovsky&#x27;s monochrome and colour, the Long Goodbye flash levels.</dd></div>
+<div class="ctl-row"><dt>Film<span class="rng">80 presets</span></dt><dd>Year, title and variant. Films that change look between sections have variants: Nosferatu&#x27;s tints, Kansas and Oz, Tarkovsky&#x27;s monochrome and colour, the Long Goodbye flash levels.</dd></div>
+<div class="ctl-row"><dt>Reset to film defaults</dt><dd>Puts every setting back to the chosen film&#x27;s own values: fringing off, titles to the default look, all stages on, no shift, strength 100. Source and Frame are kept. Use it when results look odd, since panel settings are remembered between sessions.</dd></div>
+<div class="ctl-row"><dt>Keep my brightness<span class="rng">tick box</span></dt><dd>Sets Exposure, and eases Contrast by up to a third if needed, so the render&#x27;s mid-tones match your original. Useful for images that already have a graded, contrasty look, such as Midjourney stills. Overrides the Exposure and Contrast sliders while on; the status line shows the values it used.</dd></div>
 <div class="ctl-row"><dt>Strength<span class="rng">0 – 100</span></dt><dd>Opacity of the result layer. Also updates the last render live.</dd></div>
 <div class="ctl-row"><dt>Source<span class="rng">Whole image / Selected layer</span></dt><dd>Whole image uses the merged picture (previous FilmLook layers are hidden while it reads). Selected layer puts the result directly above that layer.</dd></div>
 <div class="ctl-row"><dt>Frame<span class="rng">No change / Black matte / Crop canvas</span></dt><dd>Matte blacks out the image outside the format&#x27;s aspect ratio and draws the gate corners and edge. Crop trims the canvas to the aspect ratio after rendering.</dd></div>
@@ -81,8 +83,18 @@
 <div class="ctl-row"><dt>Anamorphic streaks</dt><dd>Horizontal blue flares from bright points.</dd></div>
 <div class="ctl-row"><dt>Vignette / Edge softness / Colour fringing</dt><dd>Lens fall-off.</dd></div>
 </dl>
+<h3 class="sub">titles</h3>
+<p class="lead">Put type and graphics in a layer group whose name starts with Title. Render prints them onto the film with the picture, so grain, halation and the print curve treat them alike. The group stays editable for re-renders; hide it to render without titles.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Layer blend mode<span class="rng">Normal / Screen / Multiply</span></dt><dd>Sets how each layer in the group is printed. Normal: burned in through a matte (any colour, including black type and drop shadows; layer styles count). Screen, Linear Dodge or Lighten: superimposed double exposure that adds light. Multiply, Darken or Linear Burn: adds density. Layer opacity is respected.</dd></div>
+<div class="ctl-row"><dt>Title look<span class="rng">7 presets</span></dt><dd>B&amp;W burned-in white (early 60s), B&amp;W TV-era glow, black on white, colour on colour (50s-60s and 60s-70s), red on colour, white on colour (60s-70s).</dd></div>
+<div class="ctl-row"><dt>Brightness<span class="rng">-2 – +4 stops</span></dt><dd>Exposure of the title through the matte.</dd></div>
+<div class="ctl-row"><dt>Softness / Spread / Glow<span class="rng">widths in µm</span></dt><dd>Optical softness of the printed letters, light spreading into the emulsion around them, and a wider glow.</dd></div>
+<div class="ctl-row"><dt>Density bleed<span class="rng">0 – 0.6</span></dt><dd>Spreads the title&#x27;s density change a little into the picture, giving a dark band round black type.</dd></div>
+<div class="ctl-row"><dt>Weave X / Y<span class="rng">µm</span></dt><dd>Offsets the title against the picture, as from gate weave between the two printing passes.</dd></div>
+</dl>
 <h3 class="sub">fringing (after the look)</h3>
-<p class="lead">Colour errors added after the film look. Characteristic approximations, not measurements of particular lenses. Changing film keeps your fringing settings.</p>
+<p class="lead">Colour errors added after the film look. Characteristic approximations, not measurements of particular lenses. Changing film keeps your fringing settings; Reset to film defaults clears them.</p>
 <dl class="ctl">
 <div class="ctl-row"><dt>Fringing preset<span class="rng">10 presets</span></dt><dd>None, early achromat, studio prime, 1960s-70s zoom, anamorphic, fast lens wide open, home-movie lens, dye-transfer misregistration, two-colour misregistration, everything wrong.</dd></div>
 <div class="ctl-row"><dt>Lateral fringing<span class="rng">0 – 1.5</span></dt><dd>Each colour is magnified slightly differently, so fringes grow toward the corners.</dd></div>
@@ -105,6 +117,7 @@
   <h2>workflow</h2></div>
   <div class="block-body"><h3 class="sub">preview on a selection</h3><p>A 24MP render takes roughly 10 – 20 seconds. Preview a marquee area while dialling in, then Render once.</p>
 <h3 class="sub">pick photos that suit the film</h3><p>Some looks are mostly production design: Red Desert&#x27;s painted sets, Playtime&#x27;s grey world, Blade Runner&#x27;s smoke and neon. The preset supplies stock, format and palette tendency; the subject has to supply the rest.</p>
+<h3 class="sub">film titles</h3><p>Set the type in Photoshop, group it as Title, choose a title look to match the era, then Render. B&amp;W burned-in white suits early-60s black-and-white credits; the colour looks suit 50s-70s colour films.</p>
 <h3 class="sub">restorations differ</h3><p>Presets calibrated to Shotdeck frames match today&#x27;s transfers, which can differ from the original release prints (Vertigo, The Good, the Bad and the Ugly, Playtime, Solaris, Stalker). Where this matters there is a second variant or a note.</p></div>
 </section>
 <section class="block" id="gotchas">
@@ -170,6 +183,11 @@
 <div class="ctl-row"><dt>1962  Ivan&#x27;s Childhood</dt><dd>High-contrast, luminous B&amp;W: glistening wet surfaces, backlit birches, dugout interiors with hard slivers of light, silvery highlights that bloom slightly. HD from a fine-grain master positive. Stock undocumented. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1962  Ivan&#x27;s Childhood<span class="rng">dream sequences</span></dt><dd>The dreams are brighter, sunnier and softer.</dd></div>
 <div class="ctl-row"><dt>1964  Red Desert</dt><dd>Technicolor IB prints. Much of the look is on set: trees, grass and rooms painted, industrial fog and steam, a muted grey-pastel world with isolated saturated accents, long telephoto lenses. A filter can&#x27;t paint your subject; choose images with a strong accent colour. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1963  Billy Liar</dt><dd>Denys Coop, 35mm CinemaScope 2.35:1, black and white throughout including the Ambrosia fantasies. Negative stock and lab are undocumented, so the stock is a generic fine-grain panchromatic. Levels fitted to 32 frames that look like the 2026 Silver Salt 4K restoration from the original negative: crisp, full range, solid blacks. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1963  The Servant</dt><dd>Douglas Slocombe, 35mm flat, 1.66:1 (secondary source). Slocombe described aiming for strong contrasts and a glossy look that turns darker and more selective as the film goes on. Stock undocumented. Fitted to 19 frames from the 2021 4K restoration, whose HDR grade runs dark in some interiors, so blacks are crushed slightly and whites sit below peak. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1964  Before the Revolution</dt><dd>Aldo Scavarda (Vittorio Storaro assistant operator), 35mm 1.85:1 per the BFI disc. Mostly black and white; the four short colour shots are not modelled. Stock and lab undocumented. Fitted to 24 frames: hazy mid-grey location photography with lifted blacks and soft highlights, matching the &#x27;nebulous&#x27; photography critics describe. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1967  Who&#x27;s That Knocking at My Door</dt><dd>Michael Wadleigh and Richard Coll, black and white shot over 1965-68 on a mix of 35mm and 16mm blown up to 35mm, shown at 1.85:1. Stocks and the exact 16mm split are undocumented. Only a standard-definition master exists, so the frames understate grain; grain is set from the fast stock and blow-up, levels are fitted to 23 frames, and light print wear reflects the damage reviewers note. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1969  Kes</dt><dd>Chris Menges, 35mm 1.66:1. Menges: the stock was 100 ASA tungsten Eastman colour negative, the whole negative was pre-flashed so colour would not dominate, and no film lights were used. Flash level and print process are undocumented (flash here is an estimate). Fitted to 14 frames from the 2011 6K restoration approved by Loach and Menges: muted, slightly green overcast Yorkshire palette. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1965  The Sound of Music<span class="rng">2025 restoration</span></dt><dd>Todd-AO 65mm, 2.20. The 2025 restoration (8K from the negative) has lush greens, bright blue skies, fine tight grain and deep blacks. Home-video grades differ a lot; see the 70mm variant. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1965  The Sound of Music<span class="rng">original 70mm impression</span></dt><dd>in70mm.com describes the original 70mm prints as sharp but soft and almost pastel, unlike the oversaturated Blu-ray.</dd></div>
 <div class="ctl-row"><dt>1966  The Good, the Bad and the Ugly</dt><dd>Techniscope (2-perf, enlarged to scope), Technicolor IB prints: medium-strong organic grain, warm dusty ochres, pale blue skies, hard midday sun, some crushed shadows. Grades vary widely by release; see the 2014 variant. <b>Calibrated to reference frames.</b></dd></div>
@@ -280,7 +298,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>adobe</span>
   <span>process guide</span></div>
-  <div class="sf-col"><span>generated 2026-11-23</span>
+  <div class="sf-col"><span>generated 2026-12-03</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

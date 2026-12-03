@@ -82,6 +82,12 @@ const CAL = {
     "taxi-driver-climax": {"contrast": 1.821, "gradeWhite": 0.97, "gradeBlack": 0, "grain": 0.908},
     "the-shining-snow": {"contrast": 1.79, "gradeWhite": 1.143, "gradeBlack": 0, "grain": 0.508},
     "blade-runner-tyrell": {"contrast": 1.913, "gradeWhite": 0.866, "gradeBlack": 0, "grain": 0.495},
+    // 2026-12-03: reference folders 51-55 (whos-that-knocking grain set by hand: SD-only source)
+    "before-the-revolution": {"contrast": 1.433, "gradeWhite": 1.062, "gradeBlack": 0.019, "grain": 0.44},
+    "billy-liar": {"contrast": 1.612, "gradeWhite": 1.052, "gradeBlack": -0.02, "grain": 0.44},
+    "kes": {"contrast": 1.5, "gradeWhite": 1.03, "gradeBlack": -0.06, "saturation": 0.85, "gradeLift": [-0.0256, 0.0011, 0.0245], "gradeGain": [1.0643, 1.0695, 0.8714], "timing": [-1.46, 1.24, 0.22], "grain": 0.802},
+    "the-servant": {"contrast": 1.49, "gradeWhite": 0.93, "gradeBlack": -0.025, "grain": 1.193},
+    "whos-that-knocking": {"contrast": 1.485, "gradeWhite": 1.044, "gradeBlack": -0.012, "grain": 1.2},
 };
 const DERIVED = ["2001-dawn", "a-bout-de-souffle-int", "andrei-rublev-icons", "blade-runner-tyrell", "good-bad-ugly-2014", "ivans-childhood-dream", "jaws-hunt", "long-goodbye-mexico", "long-goodbye-night", "nosferatu-dawn", "nosferatu-day", "nostalghia-sepia", "out-of-the-past-ext", "oz-kansas", "playtime-2014", "rosemarys-baby-dream", "solaris-mono", "sound-of-music-70mm", "taxi-driver-climax", "the-shining-snow", "to-catch-a-thief-night", "vertigo-green"];
 for (const f of P.FILMS) if (CAL[f.id]) f.cal = CAL[f.id];

@@ -1,7 +1,7 @@
 {
     "id": "com.simonmorse.videolook",
     "name": "VideoLook",
-    "version": "1.8.0",
+    "version": "1.9.1",
     "main": "index.html",
     "manifestVersion": 5,
     "host": {
@@ -12,11 +12,28 @@
         {
             "type": "panel",
             "id": "videolook.panel",
-            "label": { "default": "VideoLook" },
-            "minimumSize": { "width": 280, "height": 300 },
-            "maximumSize": { "width": 700, "height": 2400 },
-            "preferredDockedSize": { "width": 330, "height": 900 },
-            "preferredFloatingSize": { "width": 330, "height": 900 }
+            "label": {
+                "default": "VideoLook"
+            },
+            "minimumSize": {
+                "width": 280,
+                "height": 300
+            },
+            "maximumSize": {
+                "width": 700,
+                "height": 2400
+            },
+            "preferredDockedSize": {
+                "width": 330,
+                "height": 900
+            },
+            "preferredFloatingSize": {
+                "width": 330,
+                "height": 900
+            }
         }
-    ]
+    ],
+    "requiredPermissions": {
+        "localFileSystem": "request"
+    }
 }

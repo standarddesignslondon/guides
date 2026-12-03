@@ -210,7 +210,7 @@ function webimg(grid, g, o, rnd) {
     if (o.display8 && o.display8 !== "off") S = toPalette(S, sw, sh, WEB216, o.display8 === "diffusion" ? "diffusion" : "ordered"); // a 256-colour screen [SEC: dithered]
     if (o.loaded !== undefined && o.loaded < 1 && !prog) { const rows = Math.floor(clamp01(o.loaded) * sh / 8) * 8; for (const [c, p] of S.entries()) for (let i = rows * sw; i < n; i++) p[i] = bg[c]; }
   } else { // GIF (and 8-bit PNG): a palette of up to 256 colours
-    const pk = o.palette || "web216", pal = pk === "win16" ? WIN16 : pk === "grey" ? Array.from({ length: Math.max(2, o.colours || 16) }, (_, k, a) => { const v = k / (a.length - 1); return [v, v, v]; }) : pk === "adaptive" ? adaptive(S, n, Math.max(2, Math.min(256, Math.round(o.colours || 32))), rnd) : pk === "mono" ? [[0, 0, 0], [1, 1, 1]] : WEB216;
+    const pk = o.palette || "web216", pal = pk === "win16" ? WIN16 : pk === "grey" ? ((ng) => Array.from({ length: ng }, (_, k) => { const v = k / (ng - 1); return [v, v, v]; }))(Math.max(2, Math.round(o.colours || 16))) : pk === "adaptive" ? adaptive(S, n, Math.max(2, Math.min(256, Math.round(o.colours || 32))), rnd) : pk === "mono" ? [[0, 0, 0], [1, 1, 1]] : WEB216;
     S = toPalette(S, sw, sh, pal, o.dither === undefined ? "diffusion" : o.dither);
     const pass = o.pass || 4; if (pass < 4) { const starts = [[0, 8], [4, 8], [2, 4], [1, 2]].slice(0, pass); const have = new Uint8Array(sh); for (const [s0, st] of starts) for (let y = s0; y < sh; y += st) have[y] = 1;
       for (const p of S) { let last = -1; for (let y = 0; y < sh; y++) { if (have[y]) last = y; else if (last >= 0 && o.replicate !== false) p.copyWithin(y * sw, last * sw, last * sw + sw); else for (let x = 0; x < sw; x++) p[y * sw + x] = NaN; } }

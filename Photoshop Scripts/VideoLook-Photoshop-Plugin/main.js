@@ -637,12 +637,120 @@ function applyLook(id) {
     rebuildOptions("trMethod"); rebuildOptions("subFace"); syncUI(); saveState();
 }
 
+// ------------------------------------------------------------------ randomise (1.9)
+/* Randomise picks a new chain of stages (camera, picture source, recording, stream fault, transfer, printer, tube, view)
+   and then moves the picture controls of the stages it switched on. Shake up keeps the stages and kinds and moves the
+   values only. Wildness sets how many controls move and how far. Text, overlays, the picture shape and anything that
+   needs a second layer or a selection are left alone. Back steps through the settings before each randomise. */
+const SEC_OF = {};
+for (const s of SECTIONS) for (const it of s.items) SEC_OF[it.id] = s.key;
+// controls that choose the stages and kinds: set by Randomise, kept by Shake up
+const STRUCT = { camType: 1, srcKind: 1, std: 1, recFmt: 1, strMode: 1, trType: 1, papKind: 1, tube: 1, vmode: 1, route: 1, scramble: 1 };
+const RAND_SKIP = { aspect: 1, strSel: 1 };
+const RAND_BAN = { coSrc: ["layer"], strOld: ["layer"] };
+// slow when pushed to the top of their range
+const RAND_CAP = { trGens: 4, recGen: 4, synIter: 24, inAngles: 360, strFrames: 30 };
+// how often Randomise switches each optional stage on
+const STAGE_ODDS = { camType: 0.45, srcKind: 0.5, recFmt: 0.4, strMode: 0.22, trType: 0.2, papKind: 0.25, scramble: 0.12 };
+// weights for some kinds, so the lens circle and the specialist tubes don't come up as often as the ordinary ones
+const STRUCT_W = { vmode: { grab: 3, closeup: 3, photo: 2.5, lens: 0.8 }, tube: { mono: 1.2, delta: 2, slot: 2, trinitron: 2, wheel: 0.6, p7: 0.6, panel: 1 } };
+// colour standards twice as likely as the black-and-white ones, so colour survives more often
+STRUCT_W.std = {}; for (const [k] of STD_OPTS) STRUCT_W.std[k] = /^(PAL|NTSC|SECAM|405-CBS|MUSE|COMP|SIF|SD|HD)/.test(k) ? 2 : 1;
+function pickW(id, o) { const wt = STRUCT_W[id]; if (!wt) return pick(o); let t = 0; for (const v of o) t += wt[v] || 1; let r = Math.random() * t; for (const v of o) { r -= wt[v] || 1; if (r <= 0) return v; } return o[o.length - 1]; }
+const randHistory = [];
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+function visibleNow(it) { return !it.kinds || it.kinds.indexOf(it.kindsOf === "paper" ? (st.paper || {}).kind : st.source.kind) >= 0; }
+function randOptions(it) {
+    let o = it.options().map(x => x[0]);
+    if (RAND_BAN[it.id]) o = o.filter(v => RAND_BAN[it.id].indexOf(v) < 0);
+    if (it.id === "vmode" && st.standard !== "30-BAIRD") o = o.filter(v => v !== "televisor");
+    return o;
+}
+function setSelect(it, v) { if (it.num) v = parseFloat(v); if (it.bool) v = v === "true"; setVal(it, v); if (it.onChange) it.onChange(); }
+function moveSlider(it, w) {
+    const hi = RAND_CAP[it.id] !== undefined ? Math.min(it.max, RAND_CAP[it.id]) : it.max;
+    const cur = clamp(+getVal(it) || 0, it.min, hi), target = it.min + Math.random() * (hi - it.min);
+    let v = cur + (target - cur) * (0.4 + 0.6 * w);
+    v = clamp(it.min + Math.round((v - it.min) / it.step) * it.step, it.min, hi);
+    setVal(it, parseFloat(v.toFixed(6)));
+}
+function stageOn(key) {
+    switch (key) {
+        case "camera": return st.camera.type !== "none";
+        case "source": return st.source.kind !== "none";
+        case "stream": return st.stream.mode !== "none";
+        case "recording": return st.recording.format !== "none";
+        case "transfer": return st.transfer.type !== "none";
+        case "paper": return st.paper.kind !== "none";
+        default: return true;
+    }
+}
+function randomise(keepStages) {
+    const w = clamp(parseInt($("wild").value, 10) / 100, 0, 1);
+    randHistory.push({ st: deep(st), enabled: deep(enabled), currentLook, modified });
+    if (randHistory.length > 30) randHistory.shift();
+    if (!keepStages) {
+        const keep = { overlay: st.overlay, aspect: st.aspect };
+        st = deep(BASE); st.overlay = keep.overlay; st.aspect = keep.aspect;
+        const ov = enabled.overlay;
+        enabled = { encoder: true, channel: true, decoder: true, display: true, view: true, overlay: ov };
+    }
+    const pChange = 0.1 + 0.7 * w;
+    for (const sec of SECTIONS) {
+        if (sec.key === "overlay") continue;
+        if (keepStages && enabled[sec.key] === false) continue;
+        for (const it of sec.items) {
+            if (it.kind !== "slider" && it.kind !== "select") continue;
+            if (RAND_SKIP[it.id] || !visibleNow(it)) continue;
+            if (!keepStages && sec.key !== "encoder" && sec.key !== "channel" && !STRUCT[it.id] && !stageOn(sec.key)) continue;
+            if (STRUCT[it.id]) {
+                if (keepStages) continue;
+                const o = randOptions(it), odds = STAGE_ODDS[it.id];
+                if (odds !== undefined) {
+                    const off = o[0];
+                    if (Math.random() < odds) setSelect(it, pick(o.filter(v => v !== off))); else setSelect(it, off);
+                } else setSelect(it, pickW(it.id, o));
+                continue;
+            }
+            if (Math.random() >= pChange) continue;
+            if (it.kind === "slider") moveSlider(it, w);
+            else if (Math.random() < 0.35 + 0.65 * w) setSelect(it, pick(randOptions(it)));
+        }
+    }
+    if (!keepStages) for (const k of ["camera", "source", "stream", "recording", "transfer", "paper"]) enabled[k] = stageOn(k);
+    st.seed = (Math.random() * 1e6) | 0;
+    currentLook = ""; modified = true;
+    rebuildOptions("trMethod"); syncUI(); saveState();
+    setStatus((keepStages ? "Shaken up (wildness " + Math.round(w * 100) + "). " : "Randomised: " + randSummary() + ". ") + "Press Render or Preview selection. Back returns to the settings before.");
+}
+function randSummary() {
+    const name = (id) => { const it = ITEMS[id], v = "" + getPath(st, it.path), o = it.options().find(x => x[0] === v); return o ? o[1] : v; };
+    const out = [];
+    if (enabled.camera) out.push(name("camType"));
+    if (enabled.source) out.push(name("srcKind"));
+    out.push(name("std"));
+    if (st.channel.scramble !== "none") out.push(name("scramble"));
+    if (enabled.recording) out.push(name("recFmt"));
+    if (enabled.stream) out.push(name("strMode"));
+    if (enabled.transfer) out.push(name("trType"));
+    out.push(name("tube"), name("vmode"));
+    if (enabled.paper) out.push(name("papKind"));
+    return out.join(", ");
+}
+function randBack() {
+    const h = randHistory.pop();
+    if (!h) { setStatus("Nothing to go back to."); return; }
+    st = h.st; enabled = h.enabled; currentLook = h.currentLook; modified = h.modified;
+    rebuildOptions("trMethod"); syncUI(); saveState();
+    setStatus("Back to the settings before" + (randHistory.length ? " (" + randHistory.length + " more steps back)." : "."));
+}
+
 // ------------------------------------------------------------------ persistence
 
 function saveState() {
     try { localStorage.setItem("videolook.state", JSON.stringify({ st, enabled, currentLook, modified,
         strength: $("strength").value, source: $("source").value, output: $("output").value, frame: $("frame").value,
-        shiftX: $("shiftX").value, shiftY: $("shiftY").value, motionPx: $("motionPx").value, motionAngle: $("motionAngle").value, motionSel: $("motionSel").checked })); } catch (e) {}
+        wild: $("wild").value, shiftX: $("shiftX").value, shiftY: $("shiftY").value, motionPx: $("motionPx").value, motionAngle: $("motionAngle").value, motionSel: $("motionSel").checked })); } catch (e) {}
 }
 function loadState() {
     try {
@@ -651,6 +759,7 @@ function loadState() {
         st = migrate(mergeDeep(deep(BASE), s.st)); enabled = s.enabled || {}; currentLook = s.currentLook || ""; modified = !!s.modified;
         $("strength").value = s.strength || "100"; $("strengthVal").textContent = $("strength").value;
         $("source").value = s.source || "merged"; $("output").value = s.output || "layer"; $("frame").value = s.frame || "matte";
+        $("wild").value = s.wild || "50"; $("wildVal").textContent = $("wild").value;
         $("shiftX").value = s.shiftX || "0"; $("shiftY").value = s.shiftY || "0";
         $("motionPx").value = s.motionPx || "0"; $("motionAngle").value = s.motionAngle || "0"; $("motionSel").checked = !!s.motionSel;
         return true;
@@ -920,6 +1029,7 @@ const PRESET_FILE = "presets.json";
 let presets = {};
 async function presetFolder() { return await require("uxp").storage.localFileSystem.getDataFolder(); }
 async function loadPresets() {
+    try { const d = await presetFolder(); if (d && d.nativePath) $("presetWhere").textContent = "Saved presets are kept in " + d.nativePath + "/" + PRESET_FILE + ", which an update can clear."; } catch (e) { /* path not available */ }
     try { const f = await (await presetFolder()).getEntry(PRESET_FILE); presets = JSON.parse(await f.read()) || {}; }
     catch (e) { try { presets = JSON.parse(localStorage.getItem("videolook.presets") || "{}"); } catch (e2) { presets = {}; } }
     refreshPresetList();
@@ -951,6 +1061,35 @@ $("presetSaveBtn").addEventListener("click", async () => {
     try { await storePresets(); refreshPresetList(name); setStatus("Saved preset “" + name + "”."); }
     catch (e) { setStatus("Could not save preset: " + (e.message || e), true); }
 });
+// 1.9.1: an update or reinstall can clear the plugin's data folder, so presets can be copied to and from a file of your own.
+$("presetExportBtn").addEventListener("click", async () => {
+    const n = Object.keys(presets).length; if (!n) { setStatus("No saved presets to export yet.", true); return; }
+    try {
+        const f = await require("uxp").storage.localFileSystem.getFileForSaving("VideoLook presets.json");
+        if (!f) return;
+        await f.write(JSON.stringify(presets, null, 1));
+        setStatus("Exported " + n + " preset" + (n === 1 ? "" : "s") + " to " + (f.nativePath || f.name) + ".");
+    } catch (e) { setStatus("Could not export presets: " + (e.message || e), true); }
+});
+$("presetImportBtn").addEventListener("click", async () => {
+    try {
+        let f = await require("uxp").storage.localFileSystem.getFileForOpening();
+        if (Array.isArray(f)) f = f[0];
+        if (!f) return;
+        const data = JSON.parse(await f.read());
+        let added = 0, renamed = 0;
+        for (const name in data) {
+            const p = data[name]; if (!p || typeof p !== "object" || !p.st) continue;
+            let nm = name;
+            if (presets[nm] && JSON.stringify(presets[nm]) !== JSON.stringify(p)) { let k = 2; while (presets[name + " (" + k + ")"]) k++; nm = name + " (" + k + ")"; renamed++; }
+            if (!presets[nm]) added++;
+            presets[nm] = p;
+        }
+        if (!added && !renamed) { setStatus("No new presets found in " + (f.name || "that file") + ".", true); return; }
+        await storePresets(); refreshPresetList();
+        setStatus("Imported " + added + " preset" + (added === 1 ? "" : "s") + (renamed ? " (" + renamed + " renamed because the name was already used)" : "") + ".");
+    } catch (e) { setStatus("Could not import presets: " + (e.message || e), true); }
+});
 $("presetDeleteBtn").addEventListener("click", async () => {
     const name = $("presetSel").value; if (!name) { setStatus("Choose a saved preset to delete.", true); return; }
     delete presets[name];
@@ -967,6 +1106,11 @@ $("previewBtn").addEventListener("click", () => run("preview"));
 $("updateBtn").addEventListener("click", () => run("update"));
 $("seedBtn").addEventListener("click", () => { st.seed = (Math.random() * 1e6) | 0; saveState(); setStatus("New noise and dropout pattern. Press Render or Re-render last."); });
 for (const id of ["source", "output", "frame", "shiftX", "shiftY", "motionPx", "motionAngle", "motionSel"]) $(id).addEventListener("change", () => { markModified(); saveState(); });
+$("randBtn").addEventListener("click", () => randomise(false));
+$("shakeBtn").addEventListener("click", () => randomise(true));
+$("backBtn").addEventListener("click", randBack);
+$("wild").addEventListener("input", () => { $("wildVal").textContent = $("wild").value; });
+$("wild").addEventListener("change", saveState);
 $("strength").addEventListener("input", () => { $("strengthVal").textContent = $("strength").value; });
 $("strength").addEventListener("change", async () => {
     saveState();

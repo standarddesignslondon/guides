@@ -16,9 +16,9 @@ function deep(o) { return JSON.parse(JSON.stringify(o)); }
 // ------------------------------------------------------------------ state
 
 let opts = E.merge({});
-let current = { film: "", process: "", format: "", lens: "", condition: "", tint: "none", tone: "none", fringe: "none" };
+let current = { film: "", process: "", format: "", lens: "", condition: "", tint: "none", tone: "none", fringe: "none", titleLook: "bw60s" };
 let modified = false;
-const ALL_ON = { process: true, format: true, lens: true, grain: true, condition: true, grade: true, fringe: true };
+const ALL_ON = { process: true, format: true, lens: true, grain: true, condition: true, grade: true, fringe: true, titles: true };
 let enabled = Object.assign({}, ALL_ON);   // section on/off switches (multi-effect use)
 let lastResult = null;   // { docID, layerID, region }
 
@@ -98,6 +98,18 @@ const SECTIONS = [
         { kind: "slider", id: "warmth", label: "Warm / cool", get: warmGet, set: (v) => gainSet(v, greenGet()), min: -2, max: 2, step: 0.05 },
         { kind: "slider", id: "green", label: "Green / magenta", get: greenGet, set: (v) => gainSet(warmGet(), v), min: -2, max: 2, step: 0.05 }
     ], hint: "A final video-style grade, for matching how a modern restoration looks (Blade Runner's cooler Final Cut, the 2014 yellow Good, Bad and Ugly)." },
+    { key: "titles", title: "Titles", open: false, items: [
+        { kind: "select", id: "titleLook", label: "Title look", options: () => [["", "(custom)"]].concat(optList(P.TITLE_LOOKS)), block: "titleLook" },
+        { kind: "slider", id: "titleExposure", label: "Brightness (stops)", key: "titleExposure", min: -2, max: 4, step: 0.05 },
+        { kind: "slider", id: "titleSoftMm", label: "Softness (µm)", key: "titleSoftMm", min: 0, max: 0.08, step: 0.001, scale: 1000 },
+        { kind: "slider", id: "titleSpread", label: "Spread", key: "titleSpread", min: 0, max: 0.4, step: 0.005 },
+        { kind: "slider", id: "titleSpreadMm", label: "Spread width (µm)", key: "titleSpreadMm", min: 0.01, max: 0.2, step: 0.005, scale: 1000 },
+        { kind: "slider", id: "titleGlow", label: "Glow", key: "titleGlow", min: 0, max: 0.3, step: 0.005 },
+        { kind: "slider", id: "titleGlowMm", label: "Glow width (µm)", key: "titleGlowMm", min: 0.05, max: 1.5, step: 0.01, scale: 1000 },
+        { kind: "slider", id: "titleBleed", label: "Density bleed", key: "titleBleed", min: 0, max: 0.6, step: 0.01 },
+        { kind: "slider", id: "titleWeaveX", label: "Weave X (µm)", key: "titleWeaveX", min: -0.05, max: 0.05, step: 0.001, scale: 1000 },
+        { kind: "slider", id: "titleWeaveY", label: "Weave Y (µm)", key: "titleWeaveY", min: -0.05, max: 0.05, step: 0.001, scale: 1000 }
+    ], hint: "Put your type and graphics in a layer group named Title (top of the layer stack is fine). Render then prints them onto the film with the picture, so grain, halation and the curve treat them alike. Each layer's blend mode in the group sets how: Normal = burned in through a matte (any colour, including black type and drop shadows; layer styles count); Screen, Linear Dodge or Lighten = superimposed double exposure (adds light); Multiply, Darken or Linear Burn = adds density. Layer opacity is respected. Hide the group to render without titles; it stays editable for re-renders." },
     { key: "fringe", title: "Fringing (after the look)", open: false, items: [
         { kind: "select", id: "fringe", label: "Fringing preset", options: () => optList(P.FRINGES), block: "fringe" },
         { kind: "slider", id: "fringeLat", label: "Lateral fringing", key: "fringeLat", min: 0, max: 1.5, step: 0.01 },
@@ -242,14 +254,38 @@ function applyFilm(id) {
     const keepFringe = {};
     for (const k in P.FRINGES.none.p) keepFringe[k] = opts[k];
     keepFringe.fringeAxialR = opts.fringeAxialR;
+    for (const k in E.DEFAULTS) if (k.indexOf("title") === 0) keepFringe[k] = opts[k];
     opts = E.merge(P.assemble(f));
     opts.frame = keepFrame;
     Object.assign(opts, keepFringe);
     enabled = Object.assign({}, ALL_ON);
     current = { film: f.id, process: f.process, format: f.format, lens: f.lens, condition: f.condition,
-                tint: f.tint || "none", tone: f.tone || "none", fringe: current.fringe || "none" };
+                tint: f.tint || "none", tone: f.tone || "none", fringe: current.fringe || "none", titleLook: current.titleLook || "" };
     modified = false;
     syncUI(); saveState();
+}
+
+// Reset: the chosen film exactly as shipped, with nothing carried over
+// (fringing off, default title look, every stage on, no shift, full strength).
+// Source and Frame are left as they are.
+function resetToFilm() {
+    const id = current.film || P.FILMS[0].id;
+    const seed = opts.seed;
+    current.fringe = "none";
+    current.titleLook = "bw60s";
+    applyFilm(id);
+    Object.assign(opts, deep(P.FRINGES.none.p));
+    opts.fringeAxialR = E.DEFAULTS.fringeAxialR;
+    for (const k in E.DEFAULTS) if (k.indexOf("title") === 0) opts[k] = deep(E.DEFAULTS[k]);
+    Object.assign(opts, deep(P.TITLE_LOOKS.bw60s.p));
+    opts.seed = seed;
+    enabled = Object.assign({}, ALL_ON);
+    $("strength").value = "100"; $("strengthVal").textContent = "100";
+    $("shiftX").value = "0"; $("shiftY").value = "0";
+    modified = false;
+    syncUI(); saveState();
+    const f = P.FILMS.find((x) => x.id === id);
+    setStatus("Reset to " + (f ? f.title + (f.variant ? " (" + f.variant + ")" : "") : "defaults") + ": fringing off, titles to default, all stages on.");
 }
 
 function onSelect(it, value) {
@@ -259,6 +295,7 @@ function onSelect(it, value) {
             if (it.block === "tint") { opts.tint = P.TINTS[value].d.slice(); opts.tintAmount = value === "none" ? 0 : 1; }
             else if (it.block === "tone") { opts.tone = P.TONES[value].v.slice(); opts.toneAmount = value === "none" ? 0 : 1; }
             else if (it.block === "fringe") { Object.assign(opts, deep(P.FRINGES[value].p)); }
+            else if (it.block === "titleLook") { Object.assign(opts, deep(P.TITLE_LOOKS[value].p)); }
             else {
                 const table = { process: P.PROCESSES, format: P.FORMATS, lens: P.LENSES, condition: P.CONDITIONS }[it.block];
                 const p = deep(table[value].p);
@@ -283,7 +320,7 @@ function onSelect(it, value) {
 function saveState() {
     try { localStorage.setItem("filmlook.state", JSON.stringify({ opts, current, modified,
         strength: $("strength").value, source: $("source").value, frame: $("frame").value,
-        shiftX: $("shiftX").value, shiftY: $("shiftY").value, enabled })); } catch (e) {}
+        shiftX: $("shiftX").value, shiftY: $("shiftY").value, enabled, keepBright: $("keepBright").checked })); } catch (e) {}
 }
 function loadState() {
     try {
@@ -291,10 +328,12 @@ function loadState() {
         if (!s) return false;
         opts = E.merge(s.opts); current = s.current; modified = s.modified;
         if (!current.fringe) current.fringe = "none";
+        if (current.titleLook === undefined) current.titleLook = "bw60s";
         enabled = Object.assign({}, ALL_ON, s.enabled || {});
         $("strength").value = s.strength || "100"; $("strengthVal").textContent = $("strength").value;
         $("source").value = s.source || "merged"; $("frame").value = s.frame || "none";
         $("shiftX").value = s.shiftX || "0"; $("shiftY").value = s.shiftY || "0";
+        $("keepBright").checked = !!s.keepBright;
         return true;
     } catch (e) { return false; }
 }
@@ -328,6 +367,73 @@ function allLayers(layers, out) {
 async function setOpacity(docID, layerID, pct) {
     await batchPlay([{ _obj: "set", _target: [{ _ref: "layer", _id: layerID }, { _ref: "document", _id: docID }],
         to: { _obj: "layer", opacity: { _unit: "percentUnit", _value: pct } } }], {});
+}
+
+// ------------------------------------------------------------------ titles
+
+const TITLE_RE = /^titles?\b/i;
+const ADD_MODES = ["screen", "linearDodge", "lighten", "colorDodge", "lighterColor"];
+const MUL_MODES = ["multiply", "darken", "linearBurn", "colorBurn", "darkerColor"];
+function blendName(m) { return String(m && m._value !== undefined ? m._value : m || "normal"); }
+
+// The visible "Title" group (the first one found, any depth), or null.
+function findTitleGroup(doc) {
+    for (const l of allLayers(doc.layers))
+        if (l.kind === constants.LayerKind.GROUP && TITLE_RE.test(l.name)) return l.visible ? l : null;
+    return null;
+}
+
+// Rasterise each visible top-level member of the Title group (styles, masks
+// and text included) to region-sized RGBA, bottom first. Each member is
+// duplicated, set to Normal 100%, grouped and merged, read, then deleted.
+async function readTitles(doc, group, region, bits) {
+    const out = [];
+    const W = region.right - region.left, H = region.bottom - region.top;
+    const MAXV = bits === 16 ? 32768 : 255;
+    const gOp = (group.opacity === undefined ? 100 : group.opacity) / 100;
+    const members = group.layers.slice().reverse();     // bottom of the group first
+    for (const m of members) {
+        if (!m.visible) continue;
+        const bm = blendName(m.blendMode);
+        const mode = ADD_MODES.indexOf(bm) >= 0 ? "add" : (MUL_MODES.indexOf(bm) >= 0 ? "multiply" : "matte");
+        const opacity = (m.opacity === undefined ? 100 : m.opacity) / 100 * gOp;
+        const dup = await m.duplicate();
+        let tmpLayer = dup;
+        try {
+            dup.blendMode = constants.BlendMode.NORMAL;
+            dup.opacity = 100;
+            const g = await doc.groupLayers([dup]);
+            tmpLayer = g;
+            await batchPlay([
+                { _obj: "select", _target: [{ _ref: "layer", _id: g.id }], makeVisible: false },
+                { _obj: "mergeLayersNew" }
+            ], {});
+            tmpLayer = doc.activeLayers[0];
+            let got;
+            try { got = await imaging.getPixels({ documentID: doc.id, layerID: tmpLayer.id, componentSize: bits, colorSpace: "RGB" }); }
+            catch (e) { continue; }            // empty layer: nothing to print
+            const img = got.imageData, b = got.sourceBounds, c = img.components;
+            const d = await img.getData({ chunky: true });
+            const gw = img.width, gh = img.height;
+            img.dispose();
+            const buf = bits === 16 ? new Uint16Array(W * H * 4) : new Uint8Array(W * H * 4);
+            let any = false;
+            for (let y = 0; y < gh; y++) {
+                const ty = b.top + y - region.top; if (ty < 0 || ty >= H) continue;
+                for (let x = 0; x < gw; x++) {
+                    const tx = b.left + x - region.left; if (tx < 0 || tx >= W) continue;
+                    const s = (y * gw + x) * c, t = (ty * W + tx) * 4;
+                    buf[t] = d[s]; buf[t + 1] = d[s + 1]; buf[t + 2] = d[s + 2];
+                    buf[t + 3] = c === 4 ? d[s + 3] : MAXV;
+                    if (buf[t + 3]) any = true;
+                }
+            }
+            if (any) out.push({ rgba: buf, mode, opacity, name: m.name });
+        } finally {
+            try { await tmpLayer.delete(); } catch (e) {}
+        }
+    }
+    return out;
 }
 
 // ------------------------------------------------------------------ render
@@ -368,14 +474,18 @@ async function render(mode) {
             }
 
             const docW = Math.round(doc.width), docH = Math.round(doc.height);   // pixels (docs are px-based in UXP)
+            // titles: read the Title group's members, then keep the group out of the plate
+            const active0 = doc.activeLayers[0];             // reading titles changes the selection
+            const tGroup = o.titleOn ? findTitleGroup(doc) : null;
             let src = null;
             if (source === "layer") {
-                src = doc.activeLayers[0];
+                src = active0;
                 if (!src) throw new Error("Select a layer first, or set Source to Whole image.");
                 if (src.kind === constants.LayerKind.GROUP) throw new Error("Select a pixel layer, not a group.");
             } else {
                 for (const l of allLayers(doc.layers)) if (l.name.indexOf("FilmLook") === 0 && l.visible) { l.visible = false; hidden.push(l); }
             }
+            if (tGroup && tGroup.visible) { tGroup.visible = false; hidden.push(tGroup); }
 
             // image shift: read the area that will land inside the target after moving
             const dx = Math.round(shift.x), dy = Math.round(shift.y);
@@ -417,7 +527,23 @@ async function render(mode) {
                 data = buf;
             }
 
-            const out = E.render(data, W, H, comps, o, { docW, docH, offX: sb.left, offY: sb.top });
+            // titles, read for exactly the area being rendered (group visible again here)
+            let titleLayers = null, titleNote = "";
+            if (tGroup) {
+                const tr = { left: sb.left, top: sb.top, right: sb.left + W, bottom: sb.top + H };
+                titleLayers = { region: tr, list: await readTitles(doc, tGroup, tr, bits) };
+                titleNote = titleLayers.list.length + " title layer" + (titleLayers.list.length === 1 ? "" : "s") + ", ";
+            }
+
+            if ($("keepBright").checked && enabled.process) {
+                setStatus("Matching your brightness…");
+                const mb = E.matchBrightness(data, W, H, comps, o, { docW, docH });
+                o.exposure = mb.exposure; o.contrast = mb.contrast;
+                info += "brightness kept: exposure " + (mb.exposure >= 0 ? "+" : "") + mb.exposure.toFixed(2) + ", contrast " + mb.contrast.toFixed(2) + ", ";
+            }
+            const out = E.render(data, W, H, comps, o, { docW, docH, offX: sb.left, offY: sb.top,
+                titles: titleLayers ? titleLayers.list : null });
+            info += titleNote;
 
             // new layer: above the source layer, or at the very top for merged
             const lname = (region ? "FilmLook preview · " : "FilmLook · ") + filmLabel();
@@ -467,6 +593,7 @@ function applySwitches(o) {
     if (!enabled.grain) o.grain = 0;
     if (!enabled.condition) zero(["generations", "dustWhite", "dustBlack", "scratches", "flicker", "stains"]);
     if (!enabled.grade) { o.gradeSat = 1; o.gradeBlack = 0; o.gradeWhite = 1; o.gradeGain = [1, 1, 1]; o.gradeLift = [0, 0, 0]; }
+    if (!enabled.titles) o.titleOn = false;
     if (!enabled.fringe) zero(["fringeLat", "fringeAxial", "fringeRx", "fringeRy", "fringeBx", "fringeBy"]);
     return o;
 }
@@ -589,6 +716,8 @@ $("updateBtn").addEventListener("click", () => run("update"));
 $("fringeBtn").addEventListener("click", () => run("fringe"));
 $("shiftX").addEventListener("change", saveState);
 $("shiftY").addEventListener("change", saveState);
+$("resetBtn").addEventListener("click", resetToFilm);
+$("keepBright").addEventListener("change", saveState);
 $("seedBtn").addEventListener("click", () => { opts.seed = (Math.random() * 1e6) | 0; saveState(); setStatus("New grain and dust pattern. Press Render or Re-render last."); });
 $("source").addEventListener("change", saveState);
 $("frame").addEventListener("change", saveState);

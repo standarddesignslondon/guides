@@ -244,7 +244,21 @@ function assemble(sel) {
     return out;
 }
 
-const api = { PROCESSES, FORMATS, LENSES, CONDITIONS, TINTS, TONES, FRINGES, FILMS, film, assemble };
+// Title looks: how type and graphics in the document's "Title" group are
+// printed onto the film. Sizes in mm on the frame. bw60s is matched to
+// Billy Liar (1963); the others to Simon's curated cards (edge width
+// 10-90% in um, halo and colour level measured on restored scans, Dec 2026).
+const TITLE_LOOKS = {
+    bw60s:        { label: "B&W burned-in white (early 60s)", p: { titleExposure: 1.0, titleSoftMm: 0.010, titleSpread: 0.03, titleSpreadMm: 0.03, titleGlow: 0.01, titleGlowMm: 0.30, titleBleed: 0 } },
+    bwtv:         { label: "B&W TV-era glow", p: { titleExposure: 0.5, titleSoftMm: 0.030, titleSpread: 0.12, titleSpreadMm: 0.08, titleGlow: 0.06, titleGlowMm: 0.50, titleBleed: 0 } },
+    blackonwhite: { label: "Black on white", p: { titleExposure: 0, titleSoftMm: 0.015, titleSpread: 0.04, titleSpreadMm: 0.03, titleGlow: 0.02, titleGlowMm: 0.30, titleBleed: 0.1 } },
+    colour5060:   { label: "Colour on colour (50s-60s)", p: { titleExposure: 0.6, titleSoftMm: 0.012, titleSpread: 0.03, titleSpreadMm: 0.03, titleGlow: 0.01, titleGlowMm: 0.25, titleBleed: 0 } },
+    colour6070:   { label: "Colour on colour (60s-70s)", p: { titleExposure: 0, titleSoftMm: 0.010, titleSpread: 0.04, titleSpreadMm: 0.03, titleGlow: 0.04, titleGlowMm: 0.30, titleBleed: 0 } },
+    red:          { label: "Red on colour", p: { titleExposure: -0.3, titleSoftMm: 0.010, titleSpread: 0.04, titleSpreadMm: 0.04, titleGlow: 0.06, titleGlowMm: 0.35, titleBleed: 0 } },
+    whitecolour:  { label: "White on colour (60s-70s)", p: { titleExposure: 0.5, titleSoftMm: 0.010, titleSpread: 0.03, titleSpreadMm: 0.03, titleGlow: 0.015, titleGlowMm: 0.30, titleBleed: 0 } }
+};
+
+const api = { PROCESSES, FORMATS, LENSES, CONDITIONS, TINTS, TONES, FRINGES, TITLE_LOOKS, FILMS, film, assemble };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.FilmPresets = api;
 

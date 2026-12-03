@@ -174,6 +174,28 @@ F({ id: "red-desert", year: 1964, title: "Red Desert", variant: "",
     p: { saturation: 0.86, contrast: 1.05, lowcon: 0.3, diffusion: 0.12, gradeBlack: 0.02, grain: 0.7 },
     note: "Technicolor IB prints. Much of the look is on set: trees, grass and rooms painted, industrial fog and steam, a muted grey-pastel world with isolated saturated accents, long telephoto lenses. A filter can't paint your subject; choose images with a strong accent colour." });
 
+// ---- added 2026-12-03 (reference folders 51-55; research in FilmLook-research-notes.md)
+F({ id: "billy-liar", year: 1963, title: "Billy Liar", variant: "",
+    process: "bw_studio_pan", format: "scope", lens: "anamorphic", condition: "finegrain",
+    p: { grain: 0.8 },
+    note: "Denys Coop, 35mm CinemaScope 2.35:1, black and white throughout including the Ambrosia fantasies. Negative stock and lab are undocumented, so the stock is a generic fine-grain panchromatic. Levels fitted to 32 frames that look like the 2026 Silver Salt 4K restoration from the original negative: crisp, full range, solid blacks." });
+F({ id: "the-servant", year: 1963, title: "The Servant", variant: "",
+    process: "bw_studio_pan", format: "flat166", lens: "clean", condition: "finegrain",
+    p: { grain: 0.9 },
+    note: "Douglas Slocombe, 35mm flat, 1.66:1 (secondary source). Slocombe described aiming for strong contrasts and a glossy look that turns darker and more selective as the film goes on. Stock undocumented. Fitted to 19 frames from the 2021 4K restoration, whose HDR grade runs dark in some interiors, so blacks are crushed slightly and whites sit below peak." });
+F({ id: "before-the-revolution", year: 1964, title: "Before the Revolution", variant: "",
+    process: "bw_fast_pan", format: "flat185", lens: "clean", condition: "finegrain",
+    p: { grain: 0.8 },
+    note: "Aldo Scavarda (Vittorio Storaro assistant operator), 35mm 1.85:1 per the BFI disc. Mostly black and white; the four short colour shots are not modelled. Stock and lab undocumented. Fitted to 24 frames: hazy mid-grey location photography with lifted blacks and soft highlights, matching the 'nebulous' photography critics describe." });
+F({ id: "whos-that-knocking", year: 1967, title: "Who's That Knocking at My Door", variant: "",
+    process: "bw_fast_pan", format: "flat185", lens: "clean", condition: "release",
+    p: { grain: 1.2 },
+    note: "Michael Wadleigh and Richard Coll, black and white shot over 1965-68 on a mix of 35mm and 16mm blown up to 35mm, shown at 1.85:1. Stocks and the exact 16mm split are undocumented. Only a standard-definition master exists, so the frames understate grain; grain is set from the fast stock and blow-up, levels are fitted to 23 frames, and light print wear reflects the damage reviewers note." });
+F({ id: "kes", year: 1969, title: "Kes", variant: "",
+    process: "eastman_100t", format: "flat166", lens: "clean", condition: "finegrain",
+    p: { grain: 0.9, flash: 0.1, saturation: 0.85 },
+    note: "Chris Menges, 35mm 1.66:1. Menges: the stock was 100 ASA tungsten Eastman colour negative, the whole negative was pre-flashed so colour would not dominate, and no film lights were used. Flash level and print process are undocumented (flash here is an estimate). Fitted to 14 frames from the 2011 6K restoration approved by Loach and Menges: muted, slightly green overcast Yorkshire palette." });
+
 F({ id: "sound-of-music", year: 1965, title: "The Sound of Music", variant: "2025 restoration",
     process: "eastman_60s", format: "wide70", lens: "clean", condition: "pristine",
     p: { saturation: 1.12, contrast: 1.2, grain: 0.45 },

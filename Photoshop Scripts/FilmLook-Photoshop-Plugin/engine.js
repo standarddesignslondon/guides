@@ -97,6 +97,19 @@ const DEFAULTS = {
     fringeRx: 0, fringeRy: 0,   // red record misregistration, per mille of width (+ = right / down)
     fringeBx: 0, fringeBy: 0,   // blue record misregistration
 
+    // titles: type and graphics from the document's "Title" group, exposed onto
+    // the film with the picture (ctx.titles). Sizes are mm on the frame.
+    titleOn: true,
+    titleExposure: 1.0,     // stops over the layer colour (white at +1 burns to a near-clipped white)
+    titleSoftMm: 0.010,     // optical-printer softness of the title element (gaussian sigma)
+    titleSpread: 0.03,      // near spread (irradiation): fattens light type, thins dark type
+    titleSpreadMm: 0.03,
+    titleGlow: 0.01,        // wide glow / flare around the title
+    titleGlowMm: 0.30,
+    titleBleed: 0,          // density bleed: the title's log-density change spread a little into the picture (dark band round black type)
+    titleWeaveX: 0,         // title element offset against the picture, mm (gate weave between passes)
+    titleWeaveY: 0,
+
     amount: 1,              // mix with the original
     seed: 1
 };
@@ -407,6 +420,13 @@ function render(src, W, H, comps, opts, ctx) {
         doCh(R, 1 - k); doCh(B, 1 + k);
     }
 
+    // ---- titles: the title element is printed into the same negative exposure
+    //      (matte = burn-in that replaces the picture, add = superimposition,
+    //      multiply = density), with its own optical softness and spread, so the
+    //      shared halation, grain and curve treat type and picture alike.
+    const titles = (ctx.titles && o.titleOn) ? ctx.titles.filter((t) => t && t.rgba) : [];
+    if (titles.length) exposeTitles(titles, CH, isBW, bwW, expo, LIN, MAXV, W, H, pxPerMm, o, tmp);
+
     // ---- glows computed on a small grid (halation, diffusion, low-con, streak)
     let small = null;
     const needGlow = o.halation > 0 || o.diffusion > 0 || o.lowcon > 0 || o.streak > 0;
@@ -681,6 +701,74 @@ function render(src, W, H, comps, opts, ctx) {
     return out;
 }
 
+// Composite title elements into the linear exposure channels CH (in place).
+// t.rgba: chunky RGBA (same depth as the source, region-sized); t.mode:
+// "matte" | "add" | "multiply"; t.opacity 0..1. Bottom element first.
+function exposeTitles(titles, CH, isBW, bwW, expo, LIN, MAXV, W, H, pxPerMm, o, tmp) {
+    const N = W * H;
+    const nC = CH.length;
+    const plate = CH.map((f) => Float32Array.from(f));
+    const gainT = Math.pow(2, o.titleExposure) * expo;
+    const sig = Math.max(0, o.titleSoftMm) * pxPerMm;
+    const wx = (o.titleWeaveX || 0) * pxPerMm, wy = (o.titleWeaveY || 0) * pxPerMm;
+    const bw = isBW ? (() => { const s = bwW[0] + bwW[1] + bwW[2]; return [bwW[0] / s, bwW[1] / s, bwW[2] / s]; })() : null;
+    const a = new Float32Array(N);
+    const col = CH.map(() => new Float32Array(N));
+    for (const t of titles) {
+        const d = t.rgba, op = t.opacity === undefined ? 1 : t.opacity;
+        for (let i = 0, j = 0; i < N; i++, j += 4) {
+            const al = d[j + 3] / MAXV * op;
+            a[i] = al;
+            if (al <= 0) { for (let c = 0; c < nC; c++) col[c][i] = 0; continue; }
+            const ri = d[j] | 0, gi = d[j + 1] | 0, bi = d[j + 2] | 0;
+            if (isBW) col[0][i] = (LIN[ri] * bw[0] + LIN[gi] * bw[1] + LIN[bi] * bw[2]) * al;   // premultiplied
+            else { col[0][i] = LIN[ri] * al; col[1][i] = LIN[gi] * al; col[2][i] = LIN[bi] * al; }
+        }
+        if (wx || wy) {
+            const sh = (f) => { tmp.set(f); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) f[y * W + x] = sampleBilinear(tmp, W, H, x - wx, y - wy); };
+            sh(a); for (const f of col) sh(f);
+        }
+        if (sig > 0.3) { blur(a, tmp, W, H, sig, sig, 2.5); for (const f of col) blur(f, tmp, W, H, sig, sig, 2.5); }
+        const mode = t.mode || "matte";
+        for (let c = 0; c < nC; c++) {
+            const f = CH[c], cc = col[c];
+            if (mode === "add") for (let i = 0; i < N; i++) f[i] += cc[i] * gainT;
+            else if (mode === "multiply") for (let i = 0; i < N; i++) f[i] *= (1 - a[i]) + cc[i];
+            else for (let i = 0; i < N; i++) f[i] = f[i] * (1 - a[i]) + cc[i] * gainT;
+        }
+    }
+    // spread: the change the titles made, passed through a heavier-tailed
+    // point-spread (core + near spread + wide glow). Light type fattens and
+    // haloes; dark type thins and its darkness bleeds out slightly.
+    const s1 = clamp(o.titleSpread, 0, 0.6), s2 = clamp(o.titleGlow, 0, 0.6), kb = clamp(o.titleBleed || 0, 0, 1);
+    if (s1 <= 0 && s2 <= 0 && kb <= 0) return;
+    const sg1 = Math.max(0.5, o.titleSpreadMm * pxPerMm), sg2 = Math.max(0.8, o.titleGlowMm * pxPerMm);
+    const d1 = new Float32Array(N), d2 = new Float32Array(N);
+    if (kb > 0) {
+        // density bleed: blur the log change the titles made and apply a part of
+        // it around them (black type darkens its surround, light type lifts it)
+        const EPS = 1e-3;
+        for (let c = 0; c < nC; c++) {
+            const f = CH[c], p = plate[c];
+            for (let i = 0; i < N; i++) d1[i] = Math.log((f[i] + EPS) / (p[i] + EPS));
+            blur(d1, tmp, W, H, sg1, sg1, 2.5);
+            for (let i = 0; i < N; i++) f[i] *= Math.exp(kb * d1[i]);
+        }
+        if (s1 <= 0 && s2 <= 0) return;
+    }
+    for (let c = 0; c < nC; c++) {
+        const f = CH[c], p = plate[c];
+        for (let i = 0; i < N; i++) { const dv = f[i] - p[i]; d1[i] = dv; d2[i] = dv; }
+        if (s1 > 0) blur(d1, tmp, W, H, sg1, sg1, 2.5);
+        if (s2 > 0) blur(d2, tmp, W, H, sg2, sg2, 0);
+        const k0 = 1 - s1 - s2;
+        for (let i = 0; i < N; i++) {
+            const v = p[i] + (f[i] - p[i]) * k0 + d1[i] * s1 + d2[i] * s2;
+            f[i] = v > 0 ? v : 0;
+        }
+    }
+}
+
 function drawDamage(out, W, H, docW, docH, offX, offY, o, rnd, pxPerMm, MAXV) {
     const sc = MAXV / 255;
     const area = docW * docH;
@@ -806,7 +894,66 @@ function fringe(buf, W, H, opts, ctx) {
     return buf;
 }
 
-const api = { DEFAULTS, BW_FILTERS, render, merge, fringe, hasFringe };
+// Keep my brightness: find the Exposure (and, if needed, a lower Contrast)
+// that give the render the same mid-tone level as the source and highlights
+// no brighter than the source's. Works on a small proxy with grain, dirt and
+// the frame off.
+// Returns { exposure, contrast }; contrast is only ever lowered, by up to 35%.
+function matchBrightness(src, W, H, comps, opts, ctx) {
+    ctx = ctx || {};
+    const is16 = src instanceof Uint16Array;
+    const MAXV = is16 ? 32768 : 255;
+    const sc = Math.min(1, 240 / W);
+    const w = Math.max(8, Math.round(W * sc)), h = Math.max(8, Math.round(H * sc));
+    const small = is16 ? new Uint16Array(w * h * comps) : new Uint8Array(w * h * comps);
+    for (let y = 0; y < h; y++) {
+        const y0 = Math.floor(y * H / h), y1 = Math.max(y0 + 1, Math.floor((y + 1) * H / h));
+        for (let x = 0; x < w; x++) {
+            const x0 = Math.floor(x * W / w), x1 = Math.max(x0 + 1, Math.floor((x + 1) * W / w));
+            for (let c = 0; c < comps; c++) {
+                let sum = 0, n = 0;
+                for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { sum += src[(yy * W + xx) * comps + c]; n++; }
+                small[(y * w + x) * comps + c] = Math.round(sum / n);
+            }
+        }
+    }
+    const stats = (buf, cs) => {
+        const N = w * h, L = new Float32Array(N);
+        for (let i = 0, j = 0; i < N; i++, j += cs) L[i] = (0.299 * buf[j] + 0.587 * buf[j + 1] + 0.114 * buf[j + 2]) / MAXV;
+        L.sort();
+        const q = (p) => L[Math.min(N - 1, Math.floor(p * N))];
+        return { m: q(0.5), s: q(0.5) - q(0.2) };
+    };
+    const target = stats(small, comps);
+    const base = merge(opts);
+    Object.assign(base, { grain: 0, dustWhite: 0, dustBlack: 0, scratches: 0, flicker: 0, stains: 0,
+        frame: "none", fringeLat: 0, fringeAxial: 0, fringeRx: 0, fringeRy: 0, fringeBx: 0, fringeBy: 0, amount: 1 });
+    const pctx = { docW: w, docH: h, offX: 0, offY: 0 };
+    const measure = (e, c) => { const o = Object.assign({}, base, { exposure: e, contrast: c }); return stats(render(small, w, h, comps, o, pctx), 4); };
+    const solveE = (c) => {
+        let lo = -3, hi = 3, st = null;
+        for (let k = 0; k < 8; k++) {
+            const mid = (lo + hi) / 2; st = measure(mid, c);
+            if (st.m < target.m) lo = mid; else hi = mid;
+        }
+        const e = (lo + hi) / 2;
+        return { e, st: measure(e, c) };
+    };
+    const c0 = base.contrast;
+    let best = solveE(c0), bestC = c0;
+    if (best.st.s > target.s * 1.05) {
+        let lo = Math.max(0.5, c0 * 0.65), hi = c0;   // ease contrast by at most about a third, so the film keeps its character
+        for (let k = 0; k < 5; k++) {
+            const mid = (lo + hi) / 2, r = solveE(mid);
+            if (r.st.s > target.s) hi = mid; else lo = mid;
+            best = r; bestC = mid;
+        }
+        bestC = (lo + hi) / 2; best = solveE(bestC);
+    }
+    return { exposure: Math.round(best.e * 100) / 100, contrast: Math.round(bestC * 100) / 100 };
+}
+
+const api = { DEFAULTS, BW_FILTERS, render, merge, fringe, hasFringe, matchBrightness };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else root.FilmEngine = api;
 

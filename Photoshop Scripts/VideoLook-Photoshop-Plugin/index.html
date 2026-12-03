@@ -79,6 +79,16 @@
     <div class="row"><label>Look</label></div>
     <select id="look" class="wide"></select>
     <div id="note"></div>
+    <div class="buttons" style="margin-top:6px">
+        <button id="randBtn" title="Pick a new chain of stages and move their picture controls">Randomise</button>
+        <button id="shakeBtn" title="Keep the stages and kinds; move the values only">Shake up</button>
+        <button id="backBtn" title="Go back to the settings before the last Randomise or Shake up">Back</button>
+    </div>
+    <div class="row">
+        <label>Wildness</label>
+        <input type="range" id="wild" min="0" max="100" value="50">
+        <span class="val" id="wildVal">50</span>
+    </div>
 
     <div class="row">
         <label>Strength</label>
@@ -143,7 +153,11 @@
             <button id="presetSaveBtn">Save preset</button>
             <button id="presetDeleteBtn">Delete</button>
         </div>
-        <div class="hint">Saves every setting on the panel. Presets live in the plugin's data folder and survive updates.</div>
+        <div class="buttons" style="margin-top:6px">
+            <button id="presetExportBtn" title="Save all your presets to a file you choose">Export presets…</button>
+            <button id="presetImportBtn" title="Add the presets from an exported file to your list">Import presets…</button>
+        </div>
+        <div class="hint">Saves every setting on the panel. Updating or reinstalling the plugin can clear saved presets, so export a copy to a folder of your own and import it after an update. <span id="presetWhere"></span></div>
     </div>
 
     <script src="main.js"></script>

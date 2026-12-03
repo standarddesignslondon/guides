@@ -82,6 +82,10 @@
         <span class="val" id="strengthVal">100</span>
     </div>
     <div class="row">
+        <label title="Sets Exposure (and eases Contrast by up to a third if needed) so the render's mid-tones match your original. Overrides the Exposure and Contrast sliders while on.">Keep my brightness</label>
+        <input type="checkbox" id="keepBright">
+    </div>
+    <div class="row">
         <label>Source</label>
         <select id="source">
             <option value="merged">Whole image (merged)</option>
@@ -113,10 +117,11 @@
         <button id="seedBtn">New grain &amp; dust</button>
     </div>
     <div class="buttons" style="margin-top:6px">
+        <button id="resetBtn" title="Put every setting back to the chosen film's own values: fringing off, titles to default, all stages on, no shift, strength 100. Source and Frame are kept.">Reset to film defaults</button>
         <button id="fringeBtn">Fringe selected layer</button>
     </div>
     <div id="status"></div>
-    <div class="hint">Tick boxes on the section headers switch whole stages on and off, so the panel also works as a multi-effect (just grain, just a matte, just fringing). Choosing a film switches everything back on. Render puts the look on a new layer at the top; your photo is untouched. Strength is that layer's opacity. Preview selection renders only the marquee area, for fast dialling-in. Re-render last replaces the previous FilmLook layer with the current settings.</div>
+    <div class="hint">Tick boxes on the section headers switch whole stages on and off, so the panel also works as a multi-effect (just grain, just a matte, just fringing). Choosing a film switches everything back on but keeps your fringing and title settings; Reset to film defaults clears those too. Render puts the look on a new layer at the top; your photo is untouched. Strength is that layer's opacity. Keep my brightness matches the render's mid-tones to your original (useful for images that already have a graded, contrasty look, such as Midjourney stills); the status line shows the Exposure and Contrast it used. Preview selection renders only the marquee area, for fast dialling-in. Re-render last replaces the previous FilmLook layer with the current settings.</div>
 
     <div id="sections"></div>
 

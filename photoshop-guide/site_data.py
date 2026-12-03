@@ -1141,6 +1141,11 @@ FILM_GROUPS = [
         ["1962  Ivan's Childhood", "", "High-contrast, luminous B&W: glistening wet surfaces, backlit birches, dugout interiors with hard slivers of light, silvery highlights that bloom slightly. HD from a fine-grain master positive. Stock undocumented. **Calibrated to reference frames.**"],
         ["1962  Ivan's Childhood", "dream sequences", "The dreams are brighter, sunnier and softer."],
         ["1964  Red Desert", "", "Technicolor IB prints. Much of the look is on set: trees, grass and rooms painted, industrial fog and steam, a muted grey-pastel world with isolated saturated accents, long telephoto lenses. A filter can't paint your subject; choose images with a strong accent colour. **Calibrated to reference frames.**"],
+        ["1963  Billy Liar", "", "Denys Coop, 35mm CinemaScope 2.35:1, black and white throughout including the Ambrosia fantasies. Negative stock and lab are undocumented, so the stock is a generic fine-grain panchromatic. Levels fitted to 32 frames that look like the 2026 Silver Salt 4K restoration from the original negative: crisp, full range, solid blacks. **Calibrated to reference frames.**"],
+        ["1963  The Servant", "", "Douglas Slocombe, 35mm flat, 1.66:1 (secondary source). Slocombe described aiming for strong contrasts and a glossy look that turns darker and more selective as the film goes on. Stock undocumented. Fitted to 19 frames from the 2021 4K restoration, whose HDR grade runs dark in some interiors, so blacks are crushed slightly and whites sit below peak. **Calibrated to reference frames.**"],
+        ["1964  Before the Revolution", "", "Aldo Scavarda (Vittorio Storaro assistant operator), 35mm 1.85:1 per the BFI disc. Mostly black and white; the four short colour shots are not modelled. Stock and lab undocumented. Fitted to 24 frames: hazy mid-grey location photography with lifted blacks and soft highlights, matching the 'nebulous' photography critics describe. **Calibrated to reference frames.**"],
+        ["1967  Who's That Knocking at My Door", "", "Michael Wadleigh and Richard Coll, black and white shot over 1965-68 on a mix of 35mm and 16mm blown up to 35mm, shown at 1.85:1. Stocks and the exact 16mm split are undocumented. Only a standard-definition master exists, so the frames understate grain; grain is set from the fast stock and blow-up, levels are fitted to 23 frames, and light print wear reflects the damage reviewers note. **Calibrated to reference frames.**"],
+        ["1969  Kes", "", "Chris Menges, 35mm 1.66:1. Menges: the stock was 100 ASA tungsten Eastman colour negative, the whole negative was pre-flashed so colour would not dominate, and no film lights were used. Flash level and print process are undocumented (flash here is an estimate). Fitted to 14 frames from the 2011 6K restoration approved by Loach and Menges: muted, slightly green overcast Yorkshire palette. **Calibrated to reference frames.**"],
         ["1965  The Sound of Music", "2025 restoration", "Todd-AO 65mm, 2.20. The 2025 restoration (8K from the negative) has lush greens, bright blue skies, fine tight grain and deep blacks. Home-video grades differ a lot; see the 70mm variant. **Calibrated to reference frames.**"],
         ["1965  The Sound of Music", "original 70mm impression", "in70mm.com describes the original 70mm prints as sharp but soft and almost pastel, unlike the oversaturated Blu-ray."],
         ["1966  The Good, the Bad and the Ugly", "", "Techniscope (2-perf, enlarged to scope), Technicolor IB prints: medium-strong organic grain, warm dusty ochres, pale blue skies, hard midday sun, some crushed shadows. Grades vary widely by release; see the 2014 variant. **Calibrated to reference frames.**"],
@@ -1235,7 +1240,7 @@ ITEMS.append({
     "status": "Working",
     "folder": "FilmLook-Photoshop-Plugin",
     "tagline": "Film emulation from 1920s tinted nitrate to 1980s anamorphic: "
-               "stocks, gauges, lenses, print wear and 70 film presets.",
+               "stocks, gauges, lenses, print wear, burned-in titles and 80 film presets.",
     "blurb":
         "A small physical model of photochemical film rather than a stack of "
         "grading tricks. Light goes through the lens (halation, diffusion, "
@@ -1249,15 +1254,17 @@ ITEMS.append({
         "coarse and 70mm is fine at any image size. Film presets combine "
         "those building blocks with settings from sourced research (American "
         "Cinematographer, restoration notes, the DPs' own accounts), then "
-        "calibrated against about 770 Shotdeck frames of the current "
+        "calibrated against about 870 Shotdeck frames of the current "
         "transfers (contrast, black and white levels, colour casts by tonal "
         "zone, saturation and grain). Each preset carries a note saying what "
-        "it rests on and whether it is calibrated. The result goes on a new layer; the photo is untouched.",
+        "it rests on and whether it is calibrated. Type and graphics in a "
+        "group named Title are printed onto the film with the picture, like "
+        "burned-in or superimposed credits. The result goes on a new layer; the photo is untouched.",
     "facts": {
-        "version": "1.5.0",
+        "version": "1.7.0",
         "requires": "Photoshop 24.2+, RGB, 8 or 16-bit",
         "plugin id": "com.simonmorse.filmlook",
-        "film presets": "75 (48 films), 52 calibrated to frames",
+        "film presets": "80 (53 films), 57 calibrated to frames",
     },
     "quickstart": [
         "Open **Plugins › FilmLook** and choose a film. The note under the "
@@ -1280,11 +1287,23 @@ ITEMS.append({
               "the panel works as a multi-effect (just grain, just a matte, "
               "just fringing). Choosing a film switches everything back on; "
               "switch states are saved with My presets."],
-             ["Film", "71 presets",
+             ["Film", "80 presets",
               "Year, title and variant. Films that change look between "
               "sections have variants: Nosferatu's tints, Kansas and Oz, "
               "Tarkovsky's monochrome and colour, the Long Goodbye flash "
               "levels."],
+             ["Reset to film defaults", "",
+              "Puts every setting back to the chosen film's own values: "
+              "fringing off, titles to the default look, all stages on, no "
+              "shift, strength 100. Source and Frame are kept. Use it when "
+              "results look odd, since panel settings are remembered between "
+              "sessions."],
+             ["Keep my brightness", "tick box",
+              "Sets Exposure, and eases Contrast by up to a third if needed, "
+              "so the render's mid-tones match your original. Useful for "
+              "images that already have a graded, contrasty look, such as "
+              "Midjourney stills. Overrides the Exposure and Contrast sliders "
+              "while on; the status line shows the values it used."],
              ["Strength", "0 – 100",
               "Opacity of the result layer. Also updates the last render "
               "live."],
@@ -1369,10 +1388,36 @@ ITEMS.append({
              ["Anamorphic streaks", "", "Horizontal blue flares from bright points."],
              ["Vignette / Edge softness / Colour fringing", "", "Lens fall-off."],
          ]},
+        {"title": "Titles",
+         "intro": "Put type and graphics in a layer group whose name starts "
+                  "with Title. Render prints them onto the film with the "
+                  "picture, so grain, halation and the print curve treat "
+                  "them alike. The group stays editable for re-renders; hide "
+                  "it to render without titles.",
+         "rows": [
+             ["Layer blend mode", "Normal / Screen / Multiply",
+              "Sets how each layer in the group is printed. Normal: burned "
+              "in through a matte (any colour, including black type and "
+              "drop shadows; layer styles count). Screen, Linear Dodge or "
+              "Lighten: superimposed double exposure that adds light. "
+              "Multiply, Darken or Linear Burn: adds density. Layer opacity "
+              "is respected."],
+             ["Title look", "7 presets",
+              "B&W burned-in white (early 60s), B&W TV-era glow, black on "
+              "white, colour on colour (50s-60s and 60s-70s), red on colour, "
+              "white on colour (60s-70s)."],
+             ["Brightness", "-2 – +4 stops", "Exposure of the title through the matte."],
+             ["Softness / Spread / Glow", "widths in µm",
+              "Optical softness of the printed letters, light spreading "
+              "into the emulsion around them, and a wider glow."],
+             ["Density bleed", "0 – 0.6", "Spreads the title's density change a little into the picture, giving a dark band round black type."],
+             ["Weave X / Y", "µm", "Offsets the title against the picture, as from gate weave between the two printing passes."],
+         ]},
         {"title": "Fringing (after the look)",
          "intro": "Colour errors added after the film look. Characteristic "
                   "approximations, not measurements of particular lenses. "
-                  "Changing film keeps your fringing settings.",
+                  "Changing film keeps your fringing settings; Reset to "
+                  "film defaults clears them.",
          "rows": [
              ["Fringing preset", "10 presets",
               "None, early achromat, studio prime, 1960s-70s zoom, "
@@ -1422,6 +1467,11 @@ ITEMS.append({
                  "painted sets, Playtime's grey world, Blade Runner's smoke "
                  "and neon. The preset supplies stock, format and palette "
                  "tendency; the subject has to supply the rest."},
+        {"title": "Film titles",
+         "text": "Set the type in Photoshop, group it as Title, choose a "
+                 "title look to match the era, then Render. B&W burned-in "
+                 "white suits early-60s black-and-white credits; the colour "
+                 "looks suit 50s-70s colour films."},
         {"title": "Restorations differ",
          "text": "Presets calibrated to Shotdeck frames match today's "
                  "transfers, which can differ from the original release "
@@ -1461,9 +1511,9 @@ ITEMS.append({
     "status": "Working",
     "folder": "VideoLook-Photoshop-Plugin",
     "tagline": "Television and video looks from Baird's 30 lines to broken digital streams: 405-line to PAL, NTSC and SECAM, tube cameras, Quad to VHS, teletext and CRT sets, terminals and home computers, CCTV, wired TV, pay-TV scrambling, video synthesisers, LCD, plasma and LED screens, night vision, thermal cameras, videophones and early web video, vector displays, video printers, fax, wirephoto and weather-satellite pictures, lost keyframes and macroblock break-up, and the pictures of other instruments: space-probe cameras, Landsat, radar and sonar screens, ultrasound, CT, MRI, X-ray and gamma cameras, and electron and atomic force microscopes, early digital cameras, scanners and slit-scan, instant film, computer print-out, and pictures sent by cable and radio before television, videotex, slow-scan TV and radiofax, and early web images.",
-    "blurb": "The companion to FilmLook for television. It does not paint a look on: it turns the photo into a real video signal at the standard's own resolution (575 lines of about 922 samples for PAL, sampled at four times the colour subcarrier), passes it through a camera, a transmission channel, a tape machine and any transfer, then decodes it with the chosen receiver, so cross-colour, dot crawl, NTSC hue errors, PAL desaturation, Hanover bars and SECAM streaks come out of the maths as they did in reality. A display stage then rebuilds the picture at document size with scan lines, shadow mask or aperture grille, glow and tube geometry, or as a clean frame-grab, or as a photograph of the screen. The numbers come from the standards themselves (ITU-R BT.470, the UK System I specification, FCC and SMPTE documents) and from BBC engineering sources: the 1964 BBC camera comparisons, the 1967 registration report, BBC training sheets on camera processing, tape and colour-under recording, receivers and the 1967 standards converter. Settings whose defaults are estimates are marked est. on the panel. Version 1.1 adds the receiving set as a stage of its own: a set built for another country's system (French System L comes out as a rolling negative on a UK set), co-channel interference from a second picture, overload, and the set's sync, so pictures tear and roll for real reasons. It also adds Soviet, East German, Japanese, Brazilian and Argentine systems, Hi-Vision, the pre-war systems (Baird 30 and 240 lines, Berlin and NBC 441, Moscow 343), CBS colour-wheel TV, Apollo 11, slow-scan TV, Pixelvision, CCTV, LaserDisc, CED, Canal+ scrambling and teletext. Version 1.2 adds the off-screen photograph as a proper stage: a shutter that catches one field or a whole frame, a black-and-white negative and print, flare, soft dust and the tube surround, together with two faults of older sets that turn dark captions grey (mean-level AGC and no DC restorer). The result goes on a new layer; the photo is untouched. Version 1.3 turns to the sharper, harsher end. A new Picture source stage draws the photo as a terminal, a home computer or a teletext decoder could have drawn it: character pictures on the DEC VT05 and VT100 and the IBM monochrome display, CGA and BBC Micro palettes, teletext mosaics and a Tektronix storage tube, each on its own raster, with monochrome phosphors (P1, P3, P4, P31, P39) whose colours are worked out from their published spectra. High-resolution CCTV gets 570-line cameras on 1000-line monitors, wide-angle lenses and an infrared night mode; Rediffusion's wired television, studio RGB monitors and sets with scan velocity modulation cover the sharp end of home viewing. A Digital stream stage breaks pictures the way MPEG-2 and H.264 decoders do, on real 16 x 16 macroblocks and 8 x 8 DCT blocks: lost keyframes and datamoshing, slice errors that tile, tint and jumble the rows, and H.264 error smear. Version 1.4 widens the field again. Pay-TV scrambling adds Sky's VideoCrypt cut-and-rotate (and what a home-built decoder made of it), the BBC Select line shuffles and Nagravision Syster. The Picture source stage gains the video synthesisers of the early 1970s: a Rutt/Etra-style scan processor that lifts each line by its brightness, Paik/Abe scan modulation and the magnet on the tube, Scanimate and Sandin-style colourisers, and video feedback. A flat-panel display replaces the tube with a Game Boy LCD, pocket LCD televisions, laptop STN screens, orange gas plasma, LED signs or a flip-disc board, and new cameras cover night vision from the wartime infrared converter to Gen 3, and thermal imagers with White Hot, Black Hot, Ironbow, Rainbow, Arctic and Lava palettes. Version 1.5 adds three more areas. The Digital stream stage gains a starved videophone and web codec in the manner of H.261 (1990): QCIF and CIF videophones, the grey QuickCam and CU-SeeMe, RealVideo over a 28.8k modem and 3GP phone clips, with only the most-changed blocks sent so old and new picture break up together. The Picture source stage gains a vector display that traces the picture's contours as beam strokes, in white, colour, oscilloscope green or on a radar tube. A new Screen to paper stage puts the finished picture through a machine that printed it: a dye-sublimation colour video printer, a black-and-white medical video printer, a Group 3 fax with dither and line errors, a 1930s wirephoto, or a NOAA weather satellite's APT line with its sync bars and telemetry wedges. Version 1.6 reaches beyond television to other imaging instruments, all under Picture source: space-probe cameras from TIROS-1 to Voyager (few pixels, few bits, reseau dots, lost telemetry, colour from filtered frames, Mariner 4's picture coloured in crayon on printed numbers) and Lunar Orbiter's film read out in strips; the Landsat multispectral scanner in false colour or single bands, striped in sixes; radar screens with a turning sweep on a P7 tube, weather radar, side-scan sonar and echo sounders; ultrasound, CT (really projected and reconstructed), MRI with its ringing, wrap-around and ghosts, the X-ray image intensifier and the gamma camera; and the scanning electron and atomic force microscopes. In each one the photo stands in for what the instrument saw. Version 1.7 adds the first digital cameras and camera phones (Dycam, QuickTake, QV-10, the Game Boy Camera, Mavica, early camera phones: few pixels, a colour mosaic, JPEG blocks), hand-held and flatbed scanners and slit-scan photo-finish cameras under Picture source; and under Screen to paper, instant film (SX-70, 600, Spectra, peel-apart, Instax, black and white, with manipulation, expiry and roller marks), the line printer and teleprinter (pictures made of overprinted characters), the 9-pin dot-matrix printer, the pen plotter, the thermal receipt printer, and pictures by wire and radio from before television: Bartlane cable pictures, the Fultograph and the Hellschreiber. Version 1.8 adds pictures that came down phone lines and radio: Prestel and Minitel mosaic pages, Telidon and NAPLPS pictures drawn as flat shapes, amateur slow-scan TV (Macdonald's 120 lines, Robot, Martin and Scottie modes, with static, fading, slant and pictures cut short), HF radiofax photos and charts, and the early web: GIFs in the browser-safe 216 colours or their own palettes, interlaced GIFs and progressive JPEGs caught part-way, half-loaded JPEGs, and JPEGs dithered on a 256-colour screen.",
+    "blurb": "The companion to FilmLook for television. It does not paint a look on: it turns the photo into a real video signal at the standard's own resolution (575 lines of about 922 samples for PAL, sampled at four times the colour subcarrier), passes it through a camera, a transmission channel, a tape machine and any transfer, then decodes it with the chosen receiver, so cross-colour, dot crawl, NTSC hue errors, PAL desaturation, Hanover bars and SECAM streaks come out of the maths as they did in reality. A display stage then rebuilds the picture at document size with scan lines, shadow mask or aperture grille, glow and tube geometry, or as a clean frame-grab, or as a photograph of the screen. The numbers come from the standards themselves (ITU-R BT.470, the UK System I specification, FCC and SMPTE documents) and from BBC engineering sources: the 1964 BBC camera comparisons, the 1967 registration report, BBC training sheets on camera processing, tape and colour-under recording, receivers and the 1967 standards converter. Settings whose defaults are estimates are marked est. on the panel. Version 1.1 adds the receiving set as a stage of its own: a set built for another country's system (French System L comes out as a rolling negative on a UK set), co-channel interference from a second picture, overload, and the set's sync, so pictures tear and roll for real reasons. It also adds Soviet, East German, Japanese, Brazilian and Argentine systems, Hi-Vision, the pre-war systems (Baird 30 and 240 lines, Berlin and NBC 441, Moscow 343), CBS colour-wheel TV, Apollo 11, slow-scan TV, Pixelvision, CCTV, LaserDisc, CED, Canal+ scrambling and teletext. Version 1.2 adds the off-screen photograph as a proper stage: a shutter that catches one field or a whole frame, a black-and-white negative and print, flare, soft dust and the tube surround, together with two faults of older sets that turn dark captions grey (mean-level AGC and no DC restorer). The result goes on a new layer; the photo is untouched. Version 1.3 turns to the sharper, harsher end. A new Picture source stage draws the photo as a terminal, a home computer or a teletext decoder could have drawn it: character pictures on the DEC VT05 and VT100 and the IBM monochrome display, CGA and BBC Micro palettes, teletext mosaics and a Tektronix storage tube, each on its own raster, with monochrome phosphors (P1, P3, P4, P31, P39) whose colours are worked out from their published spectra. High-resolution CCTV gets 570-line cameras on 1000-line monitors, wide-angle lenses and an infrared night mode; Rediffusion's wired television, studio RGB monitors and sets with scan velocity modulation cover the sharp end of home viewing. A Digital stream stage breaks pictures the way MPEG-2 and H.264 decoders do, on real 16 x 16 macroblocks and 8 x 8 DCT blocks: lost keyframes and datamoshing, slice errors that tile, tint and jumble the rows, and H.264 error smear. Version 1.4 widens the field again. Pay-TV scrambling adds Sky's VideoCrypt cut-and-rotate (and what a home-built decoder made of it), the BBC Select line shuffles and Nagravision Syster. The Picture source stage gains the video synthesisers of the early 1970s: a Rutt/Etra-style scan processor that lifts each line by its brightness, Paik/Abe scan modulation and the magnet on the tube, Scanimate and Sandin-style colourisers, and video feedback. A flat-panel display replaces the tube with a Game Boy LCD, pocket LCD televisions, laptop STN screens, orange gas plasma, LED signs or a flip-disc board, and new cameras cover night vision from the wartime infrared converter to Gen 3, and thermal imagers with White Hot, Black Hot, Ironbow, Rainbow, Arctic and Lava palettes. Version 1.5 adds three more areas. The Digital stream stage gains a starved videophone and web codec in the manner of H.261 (1990): QCIF and CIF videophones, the grey QuickCam and CU-SeeMe, RealVideo over a 28.8k modem and 3GP phone clips, with only the most-changed blocks sent so old and new picture break up together. The Picture source stage gains a vector display that traces the picture's contours as beam strokes, in white, colour, oscilloscope green or on a radar tube. A new Screen to paper stage puts the finished picture through a machine that printed it: a dye-sublimation colour video printer, a black-and-white medical video printer, a Group 3 fax with dither and line errors, a 1930s wirephoto, or a NOAA weather satellite's APT line with its sync bars and telemetry wedges. Version 1.6 reaches beyond television to other imaging instruments, all under Picture source: space-probe cameras from TIROS-1 to Voyager (few pixels, few bits, reseau dots, lost telemetry, colour from filtered frames, Mariner 4's picture coloured in crayon on printed numbers) and Lunar Orbiter's film read out in strips; the Landsat multispectral scanner in false colour or single bands, striped in sixes; radar screens with a turning sweep on a P7 tube, weather radar, side-scan sonar and echo sounders; ultrasound, CT (really projected and reconstructed), MRI with its ringing, wrap-around and ghosts, the X-ray image intensifier and the gamma camera; and the scanning electron and atomic force microscopes. In each one the photo stands in for what the instrument saw. Version 1.7 adds the first digital cameras and camera phones (Dycam, QuickTake, QV-10, the Game Boy Camera, Mavica, early camera phones: few pixels, a colour mosaic, JPEG blocks), hand-held and flatbed scanners and slit-scan photo-finish cameras under Picture source; and under Screen to paper, instant film (SX-70, 600, Spectra, peel-apart, Instax, black and white, with manipulation, expiry and roller marks), the line printer and teleprinter (pictures made of overprinted characters), the 9-pin dot-matrix printer, the pen plotter, the thermal receipt printer, and pictures by wire and radio from before television: Bartlane cable pictures, the Fultograph and the Hellschreiber. Version 1.8 adds pictures that came down phone lines and radio: Prestel and Minitel mosaic pages, Telidon and NAPLPS pictures drawn as flat shapes, amateur slow-scan TV (Macdonald's 120 lines, Robot, Martin and Scottie modes, with static, fading, slant and pictures cut short), HF radiofax photos and charts, and the early web: GIFs in the browser-safe 216 colours or their own palettes, interlaced GIFs and progressive JPEGs caught part-way, half-loaded JPEGs, and JPEGs dithered on a 256-colour screen. Version 1.9 adds a Randomise button that builds a new chain at random (camera, picture source, standard, scrambling, tape, stream fault, transfer, tube, view and printer) and moves its picture controls, a Shake up button that keeps the chain and moves the values, a Wildness slider, and Back. Version 1.9.1 adds Export and Import for saved presets, because an update can clear them.",
     "facts": {
-        "version": "1.8.0",
+        "version": "1.9.1",
         "requires": "Photoshop 24.2+, RGB, 8 or 16-bit",
         "plugin id": "com.simonmorse.videolook",
         "looks": "370 (43 built from specifications alone)"
@@ -1482,6 +1532,26 @@ ITEMS.append({
                     "Look",
                     "370 looks in 39 groups",
                     "UK broadcast, US broadcast, France, Home video, Archive and transfers, Long-distance reception, USSR and Eastern Europe, Japan, Early television, Space, surveillance and toys, South America, Community TV and video art, Photographed off the screen, Subtitles, Terminals and VDUs, Teletext and home computers, CCTV and security, Piped TV and monitors, Broken digital streams, Pay-TV scrambling, Video synthesisers, Flat and odd displays, Night vision and thermal, Videophones and web video, Vector displays, Screen to paper, Space probes, Earth observation, Radar and sonar, Medical scanners, Microscopes, Early digital cameras, Scanners and slit-scan, Instant film, Computer print-out, Pictures by cable, Videotex, Radio pictures, Early web images. Choosing a look sets every stage and ticks the ones it uses."
+                ],
+                [
+                    "Randomise",
+                    "button",
+                    "Picks a new chain of stages and kinds at random, then moves the picture controls of the stages it switched on. Colour standards come up twice as often as black-and-white ones. Text, overlays, the picture shape and anything that needs a second layer or a selection are left as they are."
+                ],
+                [
+                    "Shake up",
+                    "button",
+                    "Keeps the stages and kinds (a look, or a randomised chain) and moves the values only."
+                ],
+                [
+                    "Wildness",
+                    "0 to 100 (50)",
+                    "How many controls move and how far. At 100 every control moves to a random value; at 0 only a few move a little."
+                ],
+                [
+                    "Back",
+                    "button",
+                    "Returns to the settings before the last Randomise or Shake up (up to 30 steps)."
                 ],
                 [
                     "Strength",
@@ -1517,6 +1587,16 @@ ITEMS.append({
                     "New noise",
                     "",
                     "New random seed for noise, dropouts and grain."
+                ],
+                [
+                    "Export presets",
+                    "button",
+                    "Saves all your presets to a file you choose. Updating or reinstalling the plugin can clear saved presets."
+                ],
+                [
+                    "Import presets",
+                    "button",
+                    "Adds the presets in an exported file to your list."
                 ]
             ]
         },
@@ -2086,6 +2166,10 @@ ITEMS.append({
         {
             "title": "Videotex, radio and web",
             "text": "These looks redraw the photo the way the system carried it, at the system's own small size, so they look the same whatever the document size. Prestel and Minitel look best on their screens (the looks that end in a set or tube); the clean versions suit graphic work. The loading looks (part-drawn pages, first GIF pass, first JPEG scan) are snapshots of a picture still arriving."
+        },
+        {
+            "title": "Randomising",
+            "text": "Press Randomise, then Preview selection to see the result quickly; the status line names the chain it built. When something interesting turns up, Shake up at a low Wildness tries variations of it, Back undoes a step, and Save preset keeps it. Random chains with high-line standards (Hi-Vision, HD) or several stages take longer to render."
         },
         {
             "title": "Evidence",
