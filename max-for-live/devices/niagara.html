@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>niagara — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">43</p>
+  <h1>niagara</h1>
+  <p class="ch-sub">A Memorymoog-style 6-voice synth: three oscillators per voice, mono unison, chord hold and the arpeggiator.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/niagara.png" alt="Niagara"></div><figcaption>niagara</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">43.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from Moog&#x27;s Memorymoog owners manual (1982): the control reference, keyboard modes and examples. There were no schematics, so the circuit values are mine; <code>MEMORYMOOG MANUAL vs NIAGARA.md</code> lists every control and which figures are my own.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Moog Memorymoog (1982)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Niagara Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">43.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Niagara v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Keyboard bank: <b>Mono</b> On with Voices 6 puts all 18 oscillators on one key; <b>Detune</b> (Perform) spreads them.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Try the Sync Sweep preset.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">43.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">osc 1+2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Octave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 PW</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Sync 2&gt;1</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Octave</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">2 Wave</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">2 PW</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">2 Freq</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">osc 3</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">3 Octave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">3 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">3 PW</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">3 Freq</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Low</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">KB Ctrl</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Prog Vol</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Octave</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Emphasis</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Contour</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">KB Track</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">loudness</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Rtn Zero</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Uncond</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">KB Follow</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod Amt</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">To Osc</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">To PW</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">To Filter</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">voice mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 3 Amt</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Cont Amt</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Contoured</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Invert</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Osc 1 Frq</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Osc 2 Frq</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">To PW</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">To Filter</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">keyboard</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mono</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Poly Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mono Mode</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Voices</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Multi Trig</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Glide On</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">perform</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Arp</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Hold</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Detune</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Vel Loud</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vel Filt</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">43.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">hold (chord memory)</h3><p>Hold a chord, then turn <b>Hold</b> On: each key plays that chord, transposed from the last note of the chord.</p>
+<h3 class="sub">arpeggiator</h3><p>Steps on every LFO cycle, so LFO Rate (or LFO Sync) sets its speed. Latched modes keep going after you let go.</p>
+<h3 class="sub">release footswitch</h3><p>CC 64 works as the Release footswitch: once used, pedal down turns the release on and up turns it off.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">43.4</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Moog Memorymoog owners manual (1982).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="junction.html"><span>previous</span>junction</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="conero.html"><span>next</span>conero</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>belaya — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">51</p>
+  <h1>belaya</h1>
+  <p class="ch-sub">A Polivoks-style duophonic synth: two generators, a harsh 2-pole LP/BP filter and repeating envelopes.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/belaya.png" alt="Belaya"></div><figcaption>belaya</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">51.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from Simon&#x27;s scans of the Russian Polivoks manual, the Polivoks schematics (filter board U4, modulator board U7) and Sound On Sound&#x27;s 2010 retro review. The filter is two op-amp integrators, 12 dB/octave LP or BP, and overdrives harshly when the mixer is pushed.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Formanta Polivoks</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Belaya Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">51.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Belaya v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t"><b>Voices</b> 2-Voice: generator I plays the lowest key held, generator II the highest (my reading).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Set an envelope&#x27;s <b>Mode</b> to Repeat and give filter and amp different times for cross-rhythms (Polyrhythm preset).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">51.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">modulator/master</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Voices</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">generators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Range I</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave I</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod I</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Gen II FM</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Range II</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Wave II</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mod II</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Detune</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mixer/filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Gen I</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Gen II</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LP/BP</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Filt Mod</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Filt Env</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter env</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">F Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">F Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Key Track</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amplifier</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">A Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Amp Mod</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Gate On</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">51.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">gate on</h3><p>Makes it sound with no key: generators stay on the last note and the envelopes run, so Repeat keeps pulsing.</p>
+<h3 class="sub">gen ii fm</h3><p>Generator II bends generator I&#x27;s pitch: low for a wobble, high for a clang.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">51.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Manual pages 6 and 12-13 (filter and amp text, panel picture) were missing, so those figures are mine.</li><li><code>panel_lat.webp</code> is Cherry Audio&#x27;s Duovox, not the original panel.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">51.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Polivoks manual scans (Russian), Polivoks schematics, Sound On Sound July 2010 (comparison in <code>POLIVOKS DOCS vs BELAYA.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="recanati.html"><span>previous</span>recanati</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="kachkanar.html"><span>next</span>kachkanar</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

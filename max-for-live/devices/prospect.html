@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prospect — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">60</p>
+  <h1>prospect</h1>
+  <p class="ch-sub">A Lexicon 224-style stereo reverb: ten programs, split bass/mid decay, preechoes and the 224&#x27;s converters.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/prospect.png" alt="Prospect"></div><figcaption>prospect</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">60.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">The controls, signal flow, program behaviour and the 224&#x27;s converters come from the manuals. Lexicon&#x27;s algorithms were ROM software and never published, so the reverb network itself is my own design.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Lexicon 224 reverb</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Prospect Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">60.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Prospect v0.1.amxd</code> on an audio track or a return.</span></li>
+<li><span class="step-n">02</span><span class="step-t">On a return set <b>Mix</b> to 100 %, as the 224 was meant to be used; on a track it starts at 35 %.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Pick a <b>Program</b> and set Bass and Mid decay.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">60.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">reverb</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Program</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bass</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mid</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Crossover</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Treble</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Depth</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pre-Delay</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mix</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">space</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Diffusion</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Definition</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Chorus</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">HF Bandw</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Size</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mode Enh</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">224 Conv</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Width</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">dynamic</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Dyn Decay</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bass Stop</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mid Stop</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Gate</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Infinite</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">In Trim</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">preechoes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Level 1 L&gt;A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Level 2 R&gt;C</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Level 3 R&gt;A</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Level 4 L&gt;C</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Delay 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Delay 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Delay 3</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Delay 4</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">60.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">programs</h3><p>Concert Hall, Bright Hall, Dark Hall, Room, Small Room, Chamber, Rich Chamber, Plate, Small Plate, CD Plate (224X names). On Chamber and Plate programs <b>Depth</b> becomes Attack.</p>
+<h3 class="sub">preechoes</h3><p>Four early reflections, each with a level and a delay (0-188 ms).</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">60.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The reverb algorithm is mine, not Lexicon&#x27;s.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">60.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Lexicon 224 owner&#x27;s manual, 224X/LARC manual, schematics and service manual (comparison in <code>LEXICON 224 MANUALS vs PROSPECT.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="musone.html"><span>previous</span>musone</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="pollen.html"><span>next</span>pollen</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

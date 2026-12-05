@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cherwell — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">47</p>
+  <h1>cherwell</h1>
+  <p class="ch-sub">An OSCar-style mono/duo synth: two digital oscillators, two filters with Separation, repeats, the arpeggiator and additive custom waves.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/cherwell.png" alt="Cherwell"></div><figcaption>cherwell</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">47.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from the OSCar Operating Manual, the 2-page Technical Details and the hand-drawn schematics. <b>Duo</b> gives each oscillator its own key; filter 1 then filter 2, each low or high pass, and <b>Separation</b> with BP and high Q gives the two-peak vocal sounds the manual mentions.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>OSC OSCar</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Cherwell Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">47.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Cherwell v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Trigger + Arp bank: <b>Triggering</b> Single (legato) or Multiple; the repeats Rpt 1 and Rpt 2.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Custom Wave bank: build a wave from harmonics (try Ring Bells: harmonics 5, 6, 7, no fundamental).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">47.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">oscillators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PW</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Octave</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Oct Shift</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Detune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Interval</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Transpose</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mix + glide</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc Bal</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Noise Bal</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Glide Type</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Fine Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Type</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Q</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Separation</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Env Amt</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">1 Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">2 Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">2 Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">2 Rel/Delay</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO Wave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Intro</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pitch Mod</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Filt Amt</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">wheels</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Bend Amt</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod Pitch</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod Filter</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod Wheel</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">trigger + arp</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Triggering</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tempo</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Clock</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Gate Time</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Function</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Arp Dir</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Arp Mode</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">custom wave</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Harm A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Entries</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Harm B</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">B Entries</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Harm C</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">C Entries</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Harm D</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">D Entries</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">47.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">arpeggiator</h3><p>Steps through held keys at the Tempo rate; it changes pitch without restarting envelopes, so use Multiple or a repeat for a new attack each note. Memory mode keeps playing after you let go.</p>
+<h3 class="sub">glide</h3><p>Normal moves at a rate; the Fix types take the same time over any distance; Auto only glides legato; Gliss steps in semitones.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">47.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The sequencer, cassette save, MIDI pages and factory voices are left out.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">47.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>OSCar Operating Manual, Technical Details, schematics (comparison in <code>OSCAR MANUAL vs CHERWELL.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="guadalupe.html"><span>previous</span>guadalupe</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="gesso.html"><span>next</span>gesso</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>topanga — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">49</p>
+  <h1>topanga</h1>
+  <p class="ch-sub">An OB-X-style polysynth: up to 8 voices spread in stereo, sync, X-Mod, polyphonic portamento, Hold and Chord.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/topanga.png" alt="Topanga"></div><figcaption>topanga</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">49.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from the OB-X owner&#x27;s manual (2nd ed., June 1980, full archive.org scan) and the 1979 service manual, whose calibration pages give the LFO and portamento figures. <b>Pan Spread</b> spreads the voices left and right like the OB-X&#x27;s internal pan pots.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Oberheim OB-X</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Topanga Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">49.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Topanga v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play chords; <b>Voices</b> (PW Mod/Control bank) sets how many.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Chord: play or Hold a chord, switch <b>Chord</b> on, and each key plays it transposed from bottom C (MIDI 36).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">49.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">oscillators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc1 Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc2 Freq</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Osc2 Wave</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pulse Wid</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Sync</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">X-Mod</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Detune</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Modulation</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Kbd Track</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Osc 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Osc 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Noise</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">F Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">L Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">L Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">L Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">L Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo/freq mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">FM Depth</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">FM Osc 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">FM Osc 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">FM Filter</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pw mod/control</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">PWM Depth</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">PWM Osc 1</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PWM Osc 2</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Portamento</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Unison</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Hold</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Chord</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Voices</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">levers/output</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod Lever</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc2 Only</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Transpose</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pan Spread</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">49.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">sync and x-mod</h3><p>Sync locks osc 2 to osc 1: turn Osc 1 off in the Filter bank and sweep Osc2 Freq. X-Mod gives bell and ring-mod sounds.</p>
+<h3 class="sub">levers</h3><p>Touch strip = pitch lever; mod wheel or <b>Mod Lever</b> adds vibrato; a sustain pedal sets both releases to their longest, like the OB-X Sustain footswitch.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">49.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Presets leave Hold, Chord, the lever settings, Transpose, Tune, Volume, LFO Sync, Voices and Pan Spread as you set them.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">49.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>OB-X owner&#x27;s manual (archive.org), OB-X service manual 1979 (comparison in <code>OB-X MANUALS vs TOPANGA.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="gesso.html"><span>previous</span>gesso</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="recanati.html"><span>next</span>recanati</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

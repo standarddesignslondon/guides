@@ -1133,6 +1133,7 @@ FILM_GROUPS = [
         ["1958  Vertigo", "", "VistaVision, Eastmancolor negative, Technicolor IB prints: very fine grain, saturated reds and emerald greens. Burks used fog filters on San Francisco locations. The negative is badly faded and the restoration needed heavy colour correction, so modern frames only approximate the IB prints. **Calibrated to reference frames.**"],
         ["1958  Vertigo", "green glow (Judy's transformation)", "Burks' special diffusion filters with green light produced the greenish glow of the transformation scenes (ASC)."],
         ["1959  North by Northwest", "", "VistaVision. The 2024 restoration (13K scan of the negative) was graded to an IB Technicolor print: warm palette, natural skin, compact fine grain, bright clean daylight. Should be close to the original look. **Calibrated to reference frames.**"],
+        ["1958  South Pacific", "", "Leon Shamroy, 65mm Todd-AO at 2.20:1, shot at 24 fps (there is no 30 fps version). Prints by DeLuxe (sources conflict on Technicolor for some 70mm prints); negative stock undocumented. Fitted to 12 frames of the non-musical scenes from the FotoKem 2006 restoration (4K scan of the original negative): rich blues and greens, warm skin, fine grain. The coloured filters of the musical numbers are not modelled; Warm / cool and Green / magenta in Transfer grade get close. **Calibrated to reference frames.**"],
     ]},
     {"title": "1960s", "rows": [
         ["1960  À bout de souffle", "", "Fast Ilford still-camera film (HPS; Wikipedia's 'HP5' is anachronistic) pushed a stop, handheld Cameflex, next to no lighting. Visible lively grain, harder contrast in Paris sun. The 2023 4K is cleaner and darker than 1960 prints; add grain rather than subtract it. **Calibrated to reference frames.**"],
@@ -1162,6 +1163,8 @@ FILM_GROUPS = [
         ["1968  2001: A Space Odyssey", "Dawn of Man", "Front-projected: warm ochre, slightly lower contrast."],
     ]},
     {"title": "1970s", "rows": [
+        ["1974  Phase IV", "", "Dick Bush (main unit), Ken Middleham (insect sequences); 35mm spherical, 1.85:1. Colour is credited to Technicolor, but the negative stock and print process are undocumented, so a period 100-speed Eastman negative is used. Fitted to 11 daylight frames (desert exteriors and lab interiors) from the 2024 Vinegar Syndrome 4K scan of the original negative: cool steel-grey and ochre, heavy grain. The stylised night, sunset and insect shots are not modelled. **Calibrated to reference frames.**"],
+        ["1974  Space Is the Place", "", "Sun Ra and the Arkestra, directed by John Coney, photographed by Seth Hill and others, 1972-73. 16mm at 1.33:1 per ShotDeck's technical listing; surviving prints are 35mm blow-ups. Stock undocumented. Low confidence: fitted entirely to 22 frames of a recent restoration of unknown source. Saturated costumes, deep blacks with a warm bias, pinkish desert highlights, print wear. **Calibrated to reference frames.**"],
         ["1971  Trafic", "", "Low confidence: colour process, stock and gauge are undocumented and aspect-ratio sources conflict (1.37 vs 1.85; the restoration is 1.37). The 2K restoration shows moderately saturated primaries, neutral-warm balance, flat overcast daylight, good blacks. **Calibrated to reference frames.**"],
         ["1971  A Clockwork Orange", "", "1.66, lit mostly by practicals (bare photofloods in fixtures, fluorescent tubes): 'a really cold, stark style' (Alcott). Hard bright white sets, saturated accents, wide-angle distortion (a 9.8mm lens). Stock undocumented. **Calibrated to reference frames.**"],
         ["1972  Solaris", "Earth (colour)", "Kodak colour negative, Sovscope 2.35: lush, green-dominant Earth scenes. The circulating HD is from a low-contrast print, so it is soft and grainy. **Calibrated to reference frames.**"],
@@ -1240,7 +1243,7 @@ ITEMS.append({
     "status": "Working",
     "folder": "FilmLook-Photoshop-Plugin",
     "tagline": "Film emulation from 1920s tinted nitrate to 1980s anamorphic: "
-               "stocks, gauges, lenses, print wear, burned-in titles and 80 film presets.",
+               "stocks, gauges, lenses, print wear, burned-in titles and 83 film presets.",
     "blurb":
         "A small physical model of photochemical film rather than a stack of "
         "grading tricks. Light goes through the lens (halation, diffusion, "
@@ -1254,17 +1257,17 @@ ITEMS.append({
         "coarse and 70mm is fine at any image size. Film presets combine "
         "those building blocks with settings from sourced research (American "
         "Cinematographer, restoration notes, the DPs' own accounts), then "
-        "calibrated against about 870 Shotdeck frames of the current "
+        "calibrated against about 920 Shotdeck frames of the current "
         "transfers (contrast, black and white levels, colour casts by tonal "
         "zone, saturation and grain). Each preset carries a note saying what "
         "it rests on and whether it is calibrated. Type and graphics in a "
         "group named Title are printed onto the film with the picture, like "
         "burned-in or superimposed credits. The result goes on a new layer; the photo is untouched.",
     "facts": {
-        "version": "1.7.0",
+        "version": "1.8.1",
         "requires": "Photoshop 24.2+, RGB, 8 or 16-bit",
         "plugin id": "com.simonmorse.filmlook",
-        "film presets": "80 (53 films), 57 calibrated to frames",
+        "film presets": "83 (56 films), 60 calibrated to frames",
     },
     "quickstart": [
         "Open **Plugins › FilmLook** and choose a film. The note under the "
@@ -1287,7 +1290,7 @@ ITEMS.append({
               "the panel works as a multi-effect (just grain, just a matte, "
               "just fringing). Choosing a film switches everything back on; "
               "switch states are saved with My presets."],
-             ["Film", "80 presets",
+             ["Film", "83 presets",
               "Year, title and variant. Films that change look between "
               "sections have variants: Nosferatu's tints, Kansas and Oz, "
               "Tarkovsky's monochrome and colour, the Long Goodbye flash "

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alloy — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">35</p>
+  <h1>alloy</h1>
+  <p class="ch-sub">An SH-09-style mono synth: one oscillator with a sub, a 24 dB OTA-style low-pass and a delayed LFO.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/alloy.png" alt="Alloy"></div><figcaption>alloy</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">35.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A cousin of the Roland SH-09 for Push standalone. v0.4 follows Roland&#x27;s SH-09 service notes (27 Mar 1980): a triangle-core LFO, a four-stage OTA-style filter that saturates gently and whistles at full Resonance, Key Follow at 100 % by default, audio-taper levels where Roland used log pots, and a 3-way Sub Osc switch (-1 Sq, -2 Sq, -2 Pulse).</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>based on</dt><dd>Roland SH-09 (1979-81)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Alloy Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">35.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Alloy v0.4.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play: mono, highest note wins; Porta slides every note change.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Push the VCF bank&#x27;s Reso up to 100 to hear the filter whistle, even with a low cutoff.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">35.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">vco + mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PW</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">PWM Src</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Sub Osc</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">VCO Lvl</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sub Lvl</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vcf</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Env Mod</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Env Pol</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO Mod</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Key Fol</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Bend VCF</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelope</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Env Trig</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">VCA</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo + pitch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Delay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">VCO Mod</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Porta</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LFO Sync</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">35.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">env trig</h3><p><b>Gate+Trig</b> restarts the envelope on every new key, <b>Gate</b> lets legato keys pass without restarting it, <b>LFO</b> re-fires it on every LFO cycle while a key is held.</p>
+<h3 class="sub">bend vcf</h3><p><b>Bend VCF</b> sets how far Push&#x27;s pitch bend also moves the filter, like the SH-09 bender&#x27;s VCF slider: at 100 % a full bend moves the cutoff 3 octaves.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">35.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The SH-09&#x27;s external input and envelope follower are left out: a Max instrument gets no audio input.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">35.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Roland SH-09 service notes (comparison in <code>SH-09 MANUAL vs ALLOY.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="hornet.html"><span>previous</span>hornet</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="updraft.html"><span>next</span>updraft</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

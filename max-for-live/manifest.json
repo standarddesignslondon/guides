@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-03",
+ "generated": "2026-12-05",
  "items": [
   {
    "num": "01",
@@ -401,6 +401,342 @@
    "tagline": "Push 3's pads as a turntable: scratch a sample round a ring of pads, with a cut fader, pitch, motor, vinyl surface noise and a cheat mode.",
    "url": "devices/platter.html",
    "image": "images/platter.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "34",
+   "slug": "hornet",
+   "name": "Hornet",
+   "tagline": "A Wasp-style mono synth: gritty digital oscillators, a multimode filter that never screams, and envelopes that repeat on their own.",
+   "url": "devices/hornet.html",
+   "image": "images/hornet.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "35",
+   "slug": "alloy",
+   "name": "Alloy",
+   "tagline": "An SH-09-style mono synth: one oscillator with a sub, a 24 dB OTA-style low-pass and a delayed LFO.",
+   "url": "devices/alloy.html",
+   "image": "images/alloy.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "36",
+   "slug": "updraft",
+   "name": "Updraft",
+   "tagline": "A Transcendent 2000-style mono synth: shapeable oscillator, pitch control section, 2-pole LP/BP filter and a repeating envelope.",
+   "url": "devices/updraft.html",
+   "image": "images/updraft.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "37",
+   "slug": "gossamer",
+   "name": "Gossamer",
+   "tagline": "A Solina-style string machine: six voice tabs, Crescendo and Sustain, and the swirling triple ensemble.",
+   "url": "devices/gossamer.html",
+   "image": "images/gossamer.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "38",
+   "slug": "triptych",
+   "name": "Triptych",
+   "tagline": "An Omni-2-style three-section keyboard: Strings, Synth and Bass Voice, all playable at once.",
+   "url": "devices/triptych.html",
+   "image": "images/triptych.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "39",
+   "slug": "snarl",
+   "name": "Snarl",
+   "tagline": "A simplified MS-20: two VCOs, KORG35-style high-pass and low-pass in series, two envelopes and the MG, with the usual patches fixed in place.",
+   "url": "devices/snarl.html",
+   "image": "images/snarl.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "40",
+   "slug": "undertow",
+   "name": "Undertow",
+   "tagline": "A 0-Coast-style west coast mono synth: Overtone, Multiply, Slope, Contour and Balance, with a Source and CV encoder for each patch point.",
+   "url": "devices/undertow.html",
+   "image": "images/undertow.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "41",
+   "slug": "lodestone",
+   "name": "Lodestone",
+   "tagline": "A Minimoog Model D-style synth, mono or up to 8-voice poly, from Moog's own service manual.",
+   "url": "devices/lodestone.html",
+   "image": "images/lodestone.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "42",
+   "slug": "junction",
+   "name": "Junction",
+   "tagline": "An ARP 2600-style semi-modular synth: every module and prewired normal, plus eight patch cords on Push banks.",
+   "url": "devices/junction.html",
+   "image": "images/junction.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "43",
+   "slug": "niagara",
+   "name": "Niagara",
+   "tagline": "A Memorymoog-style 6-voice synth: three oscillators per voice, mono unison, chord hold and the arpeggiator.",
+   "url": "devices/niagara.html",
+   "image": "images/niagara.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "44",
+   "slug": "conero",
+   "name": "Conero",
+   "tagline": "A Synthex-style 8-voice synth: digital oscillators with ring mod and cross-PWM, a multimode filter, two LFOs and the chorus.",
+   "url": "devices/conero.html",
+   "image": "images/conero.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "45",
+   "slug": "tenryu",
+   "name": "Tenryu",
+   "tagline": "A Jupiter-4-style 4-voice synth: key assign modes, Hold, the arpeggio and the Trigger section's S&H.",
+   "url": "devices/tenryu.html",
+   "image": "images/tenryu.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "46",
+   "slug": "guadalupe",
+   "name": "Guadalupe",
+   "tagline": "A Prophet-5-style 5-voice synth: two oscillators with sync, Poly-Mod, Wheel-Mod, unison and glide.",
+   "url": "devices/guadalupe.html",
+   "image": "images/guadalupe.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "47",
+   "slug": "cherwell",
+   "name": "Cherwell",
+   "tagline": "An OSCar-style mono/duo synth: two digital oscillators, two filters with Separation, repeats, the arpeggiator and additive custom waves.",
+   "url": "devices/cherwell.html",
+   "image": "images/cherwell.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "48",
+   "slug": "gesso",
+   "name": "Gesso",
+   "tagline": "A Music Easel-style west coast voice: complex and modulation oscillators, two lopass gates, envelope, pulser, random and the 5-step sequencer.",
+   "url": "devices/gesso.html",
+   "image": "images/gesso.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "49",
+   "slug": "topanga",
+   "name": "Topanga",
+   "tagline": "An OB-X-style polysynth: up to 8 voices spread in stereo, sync, X-Mod, polyphonic portamento, Hold and Chord.",
+   "url": "devices/topanga.html",
+   "image": "images/topanga.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "50",
+   "slug": "recanati",
+   "name": "Recanati",
+   "tagline": "An Ekosynth-style monosynth: one oscillator, a 4-pole filter, two ADSRs and a fast modulating oscillator for vibrato, wah and tremolo.",
+   "url": "devices/recanati.html",
+   "image": "images/recanati.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "51",
+   "slug": "belaya",
+   "name": "Belaya",
+   "tagline": "A Polivoks-style duophonic synth: two generators, a harsh 2-pole LP/BP filter and repeating envelopes.",
+   "url": "devices/belaya.html",
+   "image": "images/belaya.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "52",
+   "slug": "kachkanar",
+   "name": "Kachkanar",
+   "tagline": "An EMS-01-style mono synth plus a divide-down organ and a shared phaser, on one Push keyboard.",
+   "url": "devices/kachkanar.html",
+   "image": "images/kachkanar.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "53",
+   "slug": "haoma",
+   "name": "Haoma",
+   "tagline": "A Lyra-8-style organismic synth: eight voices played by touching pads, tuned freely by eight knobs, with a Scale Guide to cling to.",
+   "url": "devices/haoma.html",
+   "image": "images/haoma.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "54",
+   "slug": "dartford",
+   "name": "Dartford",
+   "tagline": "A 60s British combo organ, Continental-style: six drawbars, vibrato and swell, fully polyphonic.",
+   "url": "devices/dartford.html",
+   "image": "images/dartford.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "55",
+   "slug": "camerano",
+   "name": "Camerano",
+   "tagline": "A late-60s Italian combo organ, Professional 222-style: Flute, Clarinet, Sharp and Percussion tabs, Sustain voices and vibrato.",
+   "url": "devices/camerano.html",
+   "image": "images/camerano.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "56",
+   "slug": "eindhoven",
+   "name": "Eindhoven",
+   "tagline": "A mid-60s Dutch home organ, Philicorda-style: three couplers, five VOX colours, split bass or chord keys, and side-channel reverb.",
+   "url": "devices/eindhoven.html",
+   "image": "images/eindhoven.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "57",
+   "slug": "aspio",
+   "name": "Aspio",
+   "tagline": "A Compact Deluxe-style combo organ: bass manual, voice tabs, Multi-Tone Booster, percussion, vibrato and reverb.",
+   "url": "devices/aspio.html",
+   "image": "images/aspio.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "58",
+   "slug": "meije",
+   "name": "Meije",
+   "tagline": "An Eminent 310-style organ: upper and lower manuals, pedal, sustain voices, strings ensemble and the Orbitone.",
+   "url": "devices/meije.html",
+   "image": "images/meije.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "59",
+   "slug": "musone",
+   "name": "Musone",
+   "tagline": "A Multiman-style string machine: Cello and Violin through an ensemble, filtered Brass, Piano and Clavichord, and a left-hand bass.",
+   "url": "devices/musone.html",
+   "image": "images/musone.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "60",
+   "slug": "prospect",
+   "name": "Prospect",
+   "tagline": "A Lexicon 224-style stereo reverb: ten programs, split bass/mid decay, preechoes and the 224's converters.",
+   "url": "devices/prospect.html",
+   "image": "images/prospect.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "61",
+   "slug": "pollen",
+   "name": "Pollen",
+   "tagline": "A 6-voice granular instrument that loads its sample from a Simpler, so new samples work on Push standalone.",
+   "url": "devices/pollen.html",
+   "image": "images/pollen.png",
    "facets": {
     "kind": "Instrument",
     "author": "Claude"

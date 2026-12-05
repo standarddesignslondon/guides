@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hornet — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">34</p>
+  <h1>hornet</h1>
+  <p class="ch-sub">A Wasp-style mono synth: gritty digital oscillators, a multimode filter that never screams, and envelopes that repeat on their own.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/hornet.png" alt="Hornet"></div><figcaption>hornet</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">34.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A mono synth in the spirit of the 1978 EDP Wasp, built on gen~ so it needs no samples and runs on Push standalone. v0.4 follows the Wasp service manual: a self-cycling <b>Repeat</b> that re-attacks at about a quarter of full level, a linear control (filter) envelope, 1-bit digital noise, uneven CMOS-style drive and an optional <b>Wasp</b> tuning table with the original&#x27;s divider errors.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>based on</dt><dd>EDP Wasp (1978)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Hornet Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">34.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Hornet v0.4.amxd</code> on a <b>fresh</b> MIDI track (Push reads the banks only when a device is added).</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play the pads: highest note wins, and a new note after silence restarts both envelopes.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Try <b>Repeat</b> with Attack 1 ms and Decay 20-50 ms for an audio-rate buzz (preset 17 Repeat Buzz).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">34.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">oscillators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">O1 Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">O1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">O1 Width</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">O2 Range</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">O2 Wave</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">O2 Pitch</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Osc Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Noise</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Env Amt</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO Amt</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Key Trk</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Repeat</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Delay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">C Attack</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">C Decay</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">C Repeat</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo + keys</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Vibrato</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tuning</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">34.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">sustain and repeat</h3><p><b>Sustain</b> is a level: 0 % behaves like the old Decay mode, 100 % like Sustain. <b>Repeat</b> cycles at the speed set by Attack + Decay; <b>C Repeat</b> does the same for the control envelope, which also restarts every time the VCA repeats.</p>
+<h3 class="sub">lfo</h3><p>Six shapes (Sine, Saw Up, Saw Dn, Square, Noise, Random). <b>LFO Amt</b> to the filter goes both ways (-100 to +100). LFO Sync locks it to Live&#x27;s tempo.</p>
+<h3 class="sub">tuning</h3><p><b>Tuning</b> Wasp uses the original divider table, so A# is about 15 cents flat and the other notes a few cents off. Equal is normal tuning.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">34.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Notes played while another is held only change pitch (legato), so Glide slides between them.</li><li>Push shows stale bank names if Hornet replaces another device on a track: use a fresh track.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">34.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>EDP Wasp service manual (comparison in <code>WASP MANUAL vs HORNET.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="platter.html"><span>previous</span>platter</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="alloy.html"><span>next</span>alloy</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

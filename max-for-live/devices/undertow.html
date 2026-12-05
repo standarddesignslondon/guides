@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>undertow — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">40</p>
+  <h1>undertow</h1>
+  <p class="ch-sub">A 0-Coast-style west coast mono synth: Overtone, Multiply, Slope, Contour and Balance, with a Source and CV encoder for each patch point.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/undertow.png" alt="Undertow"></div><figcaption>undertow</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">40.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Patch cords become a <b>Source</b> menu and a <b>CV</b> amount for each patch point, and the 0-Coast&#x27;s normals are already wired in, so it sounds straight away. v0.4 follows the 0-Coast manual: AC-coupled Lin FM, Balance CV that works the original way, clock-synced glide, and the 0-Coast arpeggiator (Order and Latch).</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>based on</dt><dd>Make Noise 0-Coast (2016)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Undertow Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">40.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Undertow v0.4.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play: preset 17 Default Sound is the plain triangle; turn <b>Overtone</b> and <b>Multiply</b> to add harmonics.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Set <b>Cycle</b> on in the Slope bank to make the Slope an LFO.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">40.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">oscillator</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fine</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Overtone</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ovt Src</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ovt CV</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Multiply</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mult Src</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mult CV</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">slope</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rise</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fall</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Response</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Cycle</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Trigger</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Time Src</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Time CV</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sync</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">contour</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Onset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Response</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Gate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Dec Src</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Dec CV</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">balance + dynamics</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Balance</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bal Src</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fund</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Dynamics</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Dyn Src</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">fm + math</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">FM Src</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">FM Index</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Ptch Src</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Pitch CV</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Math 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Math 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Math Lvl</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Clock</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">keys</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Glide Md</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Glide Clk</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Legato</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Aftertch</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vel Floor</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">arp + lfo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Arp</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO Rate</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">40.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">arp + lfo</h3><p>The arpeggiator runs at the <b>Clock</b> rate (FM + Math bank) and gates the Contour for each note. Latch keeps notes playing after you let go; play a note again to remove it. <b>LFO Tri</b> and <b>LFO Sq</b> are extra patch sources at <b>LFO Rate</b>.</p>
+<h3 class="sub">keys</h3><p><b>Glide Md</b> Time or Clock (Glide Clock in 64ths of the Clock). <b>Aftertch</b> bends up to 12 st with pad pressure; <b>Vel Floor</b> sets the lowest velocity.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">40.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Above 80 % FM Index the FM bus overdrives and the pitch stops tracking, as the manual says.</li><li>Choosing a preset turns the Arp off and resets LFO Rate to 1/4.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">40.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Make Noise 0-Coast manual (comparison in <code>0-COAST MANUAL vs UNDERTOW.md</code>); Sound On Sound, October 2016.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="snarl.html"><span>previous</span>snarl</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="lodestone.html"><span>next</span>lodestone</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

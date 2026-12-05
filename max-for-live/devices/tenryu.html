@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tenryu — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">45</p>
+  <h1>tenryu</h1>
+  <p class="ch-sub">A Jupiter-4-style 4-voice synth: key assign modes, Hold, the arpeggio and the Trigger section&#x27;s S&amp;H.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/tenryu.png" alt="Tenryu"></div><figcaption>tenryu</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">45.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built mainly from Roland&#x27;s JP-4 Service Notes (2nd edition), with Dave Crombie&#x27;s <i>Sound International</i> review (Feb 1979) and the 2022 PLUG-OUT manual for the assign modes. As on the original, a fifth key does not sound and nothing is stolen.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Roland Jupiter-4 (1978)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Tenryu Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">45.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Tenryu v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Trigger/Arp bank: <b>Assign</b> Poly 2 (default), Poly 1, Unison 1 or Unison 2.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Arpeggio</b> on and hold a chord; the Trigger clock (or a tempo division) steps it.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">45.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">vco</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PW</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">PW/PWM</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Sub</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">VCO Mod</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vcf</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">HPF</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LPF</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Env Mod</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Key Follow</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Polarity</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">VCF Mod</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">VCA Level</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">F Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">A Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo/delay</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Delay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">LFO Bend</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Bend Rng</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">trigger/arp</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Trig Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Clock</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">S&amp;H VCF</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Arpeggio</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Arp Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Arp Range</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Assign</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Hold</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">bender</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">VCO</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">VCF</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">VCA</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bend Sens</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO Sens</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Portamento</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Port Time</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Transpose</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">output</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Ensemble</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tuning</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">45.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">s&amp;h vcf</h3><p>Moves the filter to a new random point on every Trigger clock, arpeggio or not.</p>
+<h3 class="sub">bender</h3><p>Push&#x27;s touch strip is the lever. VCO, VCF and VCA can each bend or take the LFO; in LFO the mod wheel brings it in by LFO Sens.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">45.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Compu-Memory, the factory presets and the CV/clock jacks are left out; Live&#x27;s tempo stands in for the external clock.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">45.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Roland JP-4 Service Notes, Sound International review Feb 1979 (comparison in <code>JUPITER 4 MANUAL vs TENRYU.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="conero.html"><span>previous</span>conero</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="guadalupe.html"><span>next</span>guadalupe</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

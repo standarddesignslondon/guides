@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>junction — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">42</p>
+  <h1>junction</h1>
+  <p class="ch-sub">An ARP 2600-style semi-modular synth: every module and prewired normal, plus eight patch cords on Push banks.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/junction.png" alt="Junction"></div><figcaption>junction</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">42.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Every module and normalled connection follows the 2600&#x27;s panel, and patch cords break the normals just as a plug does on the real jacks. Out of the box it plays the 2600&#x27;s own prewired patch: VCO-1 square, VCO-2 pulse and VCO-3 saw into the filter, the ADSR on the filter and VCA, then mixer, pan and spring-style reverb.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>ARP 2600</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Junction Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">42.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Junction v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play: mono like the 3604 keyboard, the pitch follows the <b>lowest</b> key held.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Open <b>Cables 1-4</b> and pick a From and a To to patch a cord; try the Lag Melody preset (S/H &gt; Lag &gt; both VCOs).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">42.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">vco 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Freq</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">FM S/H</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">FM ADSR</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">FM VCO2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Porta</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vco 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">2 Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">2 Freq</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">2 Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 PW</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">FM S/H</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">FM ADSR</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">FM VCO1</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">PWM</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vco 3</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">3 Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">3 Freq</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">3 Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">3 PW</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">FM Noise</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">FM ADSR</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">FM VCO2</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Noise Lev</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">VCF Fine</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">CV ADSR</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">CV VCO2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">In Ring</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">In VCO1</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">In VCO2</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sources</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">In VCO3</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">In Noise</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Noise Col</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ring A</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ring B</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Ring Mode</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">S/H Lev</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Clock</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">AR Att</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">AR Rel</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">EG Gate</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Lag</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vca &amp; mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Init Gain</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">In VCF</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">In Ring</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Lin AR</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Exp ADSR</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mix VCF</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix VCA</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pan</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">processors</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Inv1 A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Inv1 B</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Inv2 A</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Rev L</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Rev R</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Retrig</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">cables 1-4</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 From</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 To</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">2 From</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 To</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">3 From</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">3 To</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">4 From</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">4 To</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">cables 5-8</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">5 From</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">5 To</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">6 From</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">6 To</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">7 From</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">7 To</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">8 From</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">8 To</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">42.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">cords</h3><p>Eight cords, each a From and a To encoder. The screen draws them as coloured curves between modules and shows the full names on the cable banks.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">42.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The mic preamp, envelope follower and external input are left out (no audio in on an instrument); Left In and Right In are there as patch points.</li><li>Mono only, like the 2600.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">42.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>ARP 2600 owner&#x27;s manual, Models 2600-2606 service manual, normals chart (comparison in <code>ARP 2600 MANUAL vs JUNCTION.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="lodestone.html"><span>previous</span>lodestone</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="niagara.html"><span>next</span>niagara</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

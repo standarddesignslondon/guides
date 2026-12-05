@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conero — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">44</p>
+  <h1>conero</h1>
+  <p class="ch-sub">A Synthex-style 8-voice synth: digital oscillators with ring mod and cross-PWM, a multimode filter, two LFOs and the chorus.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/conero.png" alt="Conero"></div><figcaption>conero</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">44.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from the Elka Synthex owner&#x27;s manual (29 pp) and service manual (25 pp). Each oscillator plays one wave: Triangle, Sawtooth, Square, Pulse, cross-PWM from the other oscillator at audio rate, or the digital <b>Ring Mod</b>. Volumes work in 16 steps, as the service manual shows.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Elka Synthex</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Conero Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">44.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Conero v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play chords (8 voices).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Glide/Joy bank: the mod wheel (CC 1) is the joystick&#x27;s sideways push into LFO 2.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">44.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">osc 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Octave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Transp</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Wave</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">1 PW</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">1 Volume</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Noise Col</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Glide 1</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">osc 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">2 Octave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">2 Transp</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">2 Wave</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 PW</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Volume</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">De-Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sync</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Glide 2</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Env Amt</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">KB Track</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Env +/-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vel Filt</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Vel Loud</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">F Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">A Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Delay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Depth A</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Pitch</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">A PW</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Depth B</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">B to</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">glide/joy</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Speed</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Amount</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">LFO2 Rate</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO2 Osc</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LFO2 Filt</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LFO Sync</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">perform</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Hold</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Chorus</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Output</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Voices</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Octave</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">44.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">glide and portamento</h3><p><b>Glide</b> starts each note from a fixed interval set by Amount (try -12 or +24); <b>Portamento</b> slides from the last note. Both are polyphonic and per oscillator.</p>
+<h3 class="sub">output</h3><p><b>Output Stereo</b> sends odd voices left and even right, so a single note comes from one side; Mono is the default. The chorus is stereo either way.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">44.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Split/Double, the 4-track sequencer and the cassette interface are left out.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">44.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Elka Synthex owner&#x27;s and service manuals (comparison in <code>SYNTHEX MANUAL vs CONERO.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="niagara.html"><span>previous</span>niagara</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="tenryu.html"><span>next</span>tenryu</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

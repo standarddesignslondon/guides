@@ -88,6 +88,10 @@ const CAL = {
     "kes": {"contrast": 1.5, "gradeWhite": 1.03, "gradeBlack": -0.06, "saturation": 0.85, "gradeLift": [-0.0256, 0.0011, 0.0245], "gradeGain": [1.0643, 1.0695, 0.8714], "timing": [-1.46, 1.24, 0.22], "grain": 0.802},
     "the-servant": {"contrast": 1.49, "gradeWhite": 0.93, "gradeBlack": -0.025, "grain": 1.193},
     "whos-that-knocking": {"contrast": 1.485, "gradeWhite": 1.044, "gradeBlack": -0.012, "grain": 1.2},
+    // 2026-12-03: reference folders 56-58 (phase-iv fitted to daylight frames only)
+    "south-pacific": {"contrast": 1.552, "gradeWhite": 0.928, "gradeBlack": -0.03, "saturation": 0.829, "gradeLift": [-0.0422, -0.0076, 0.0498], "gradeGain": [0.9365, 0.9854, 1.0785], "timing": [2.69, -0.41, -2.28], "grain": 0.33},
+    "phase-iv": {"contrast": 1.438, "gradeWhite": 1.022, "gradeBlack": -0.012, "saturation": 0.94, "gradeLift": [-0.0148, -0.0065, 0.0213], "gradeGain": [0.9118, 1.0613, 1.0291], "timing": [-2.2, -0.24, 2.43], "grain": 0.891},
+    "space-is-the-place": {"contrast": 1.75, "gradeWhite": 1.083, "gradeBlack": -0.06, "saturation": 1.006, "gradeLift": [0.0959, -0.0404, -0.0555], "gradeGain": [0.971, 1.0079, 1.0214], "timing": [0.12, -0.41, 0.29], "grain": 1.069},
 };
 const DERIVED = ["2001-dawn", "a-bout-de-souffle-int", "andrei-rublev-icons", "blade-runner-tyrell", "good-bad-ugly-2014", "ivans-childhood-dream", "jaws-hunt", "long-goodbye-mexico", "long-goodbye-night", "nosferatu-dawn", "nosferatu-day", "nostalghia-sepia", "out-of-the-past-ext", "oz-kansas", "playtime-2014", "rosemarys-baby-dream", "solaris-mono", "sound-of-music-70mm", "taxi-driver-climax", "the-shining-snow", "to-catch-a-thief-night", "vertigo-green"];
 for (const f of P.FILMS) if (CAL[f.id]) f.cal = CAL[f.id];

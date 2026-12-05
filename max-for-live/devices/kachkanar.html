@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kachkanar — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">52</p>
+  <h1>kachkanar</h1>
+  <p class="ch-sub">An EMS-01-style mono synth plus a divide-down organ and a shared phaser, on one Push keyboard.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/kachkanar.png" alt="Kachkanar"></div><figcaption>kachkanar</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">52.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from the 21 Russian EMS-01 schematic sheets, with ranges from the Museum of Soviet Synths text. The synth has a Polivoks-type 2-pole LP/BP filter; the organ is divide-down with six timbres (Harpsichord, Vibraphone, Piano, Organ, Ensemble 1 and 2).</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Formanta EMS-01</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Kachkanar Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">52.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Kachkanar v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Organ bank: <b>Keyboard</b> Synth, Organ, Split (organ below the Split point) or Both.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Phaser: <b>Ph Synth</b> and <b>Ph Organ</b> send each part through the phaser.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">52.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">modulator</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod Wave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod Delay</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Restart</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Portamento</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Porta To</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tune</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">generators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">G1 Feet</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">G1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">G1 FM</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">G1 PWM</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">G2 Feet</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">G2 Wave</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">G2 FM</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">G2 PWM</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">interval/mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">G2 Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Interval</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PWM Src</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ring Src</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Gen 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Gen 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ring</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Noise</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Filt Mod</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Env Amt</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Env Pol</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LP/BP</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Key Track</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Mode</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Release</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">A Mode</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amp/phaser</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Trigger</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Memory</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Amp Mod</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Synth Vol</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ph Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Ph Reso</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ph Synth</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Ph Organ</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">organ</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Keyboard</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Split</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Timbre</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vib Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Vib Depth</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vib Delay</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Organ Vol</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">52.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">trigger = modulator</h3><p>Restarts both envelopes on every modulator cycle while a key is held: use it with the AD modes for sequencer-like pulses (Mod Trigger Seq).</p>
+<h3 class="sub">memory</h3><p>Keeps the synth note sounding after you let go, until the next key.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">52.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li><code>Formanta EMS-01 Info.pdf</code> is the manual for a different Formanta organ (&quot;MANUAL&quot;), so it wasn&#x27;t used.</li><li>Watch CPU with many organ keys held.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">52.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Formanta EMS-01 schematic sheets; Museum of Soviet Synths text (comparison in <code>EMS-01 SCHEMATICS vs KACHKANAR.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="belaya.html"><span>previous</span>belaya</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="haoma.html"><span>next</span>haoma</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

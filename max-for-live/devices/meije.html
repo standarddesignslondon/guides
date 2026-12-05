@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meije — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">58</p>
+  <h1>meije</h1>
+  <p class="ch-sub">An Eminent 310-style organ: upper and lower manuals, pedal, sustain voices, strings ensemble and the Orbitone.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/meije.png" alt="Meije"></div><figcaption>meije</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">58.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Two manuals, a 13-note-style pedal, solo and sustain voices, a strings ensemble and the Orbitone chorus/tremolo, all from one Push keyboard. All gen~, no samples.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Eminent 310 Unique</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Meije Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">58.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Meije v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Lower bank: <b>Keyboard</b> Upper, Split, Split+Ped or Pedal Keys; <b>Split</b> point default C3.</span></li>
+<li><span class="step-n">03</span><span class="step-t">CC 64 holds keys, CC 11 is the swell pedal.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">58.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">upper</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tibia 16</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Diap 16</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Tibia 8</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Princ 8</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Salic 8</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tibia 4</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Octave 4</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">String 4</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">solos</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Trumpet</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Oboe</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fr Horn</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Acc Solo</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Perc</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Perc Len</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vibrato</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Vib Depth</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lower</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">L Tibia 8</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">L Diap 8</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">L Str 8</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">L Tibia 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">L Oct 4</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Balance</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Keyboard</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Split</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pedal</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">P Diap 16</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Subbass</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Bourdon 8</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Gedeckt 8</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ped Sust</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Acc Ped</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ped Vol</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Octave</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sustain</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Vib Harp</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Celesta</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sus Str</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Glock</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Org Harp</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Sus To</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Acc Sus</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sus Len</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">strings</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Str Up 8</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Str Up 4</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Up Sust</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Princ&gt;Ens</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Str Lo 8</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Str Lo 4</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Lo Sust</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Ped&gt;Ens</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">orbitone</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Orbitone</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Orb Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Orb Upper</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Orb Lower</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Orb Tibia</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Orb Sust</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ens Vol</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Timbre</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">output</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Reverb</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Rev Time</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ens Depth</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Swell</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Contacts</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">58.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">pedal</h3><p>Plays the pitch class of the key, C to B, like the 13-note pedalboard; mono, lowest key wins.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">58.4</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Eminent 310 Unique manuals (comparison in <code>EMINENT 310 MANUALS vs MEIJE.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="aspio.html"><span>previous</span>aspio</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="musone.html"><span>next</span>musone</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

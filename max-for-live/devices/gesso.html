@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gesso — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">48</p>
+  <h1>gesso</h1>
+  <p class="ch-sub">A Music Easel-style west coast voice: complex and modulation oscillators, two lopass gates, envelope, pulser, random and the 5-step sequencer.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/gesso.png" alt="Gesso"></div><figcaption>gesso</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">48.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from Allen Strange&#x27;s Easel operating directive. Nearly every input has an <b>offset</b> and a <b>processing</b> slider: Gesso gives each processed input an <b>In</b> menu (the cord) and a <b>Proc</b> slider, and one output can feed any number of inputs, like stackable banana plugs. Figures come from the panel scales printed in the directive.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Buchla Music Easel</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Gesso Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">48.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Gesso v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">The basic voice is the manual&#x27;s own: the envelope on Level 1 with Gate 1 on <b>Combination</b> for the plucked Easel sound.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Patch <b>Key Pitch</b> into Pitch with processing to play it from the pads.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">48.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">complex osc</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fine Tune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Keyboard</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Polarity</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pitch In</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pitch Proc</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Timbre Pot</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Wave</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">timbre + index</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Timbre</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Timbre In</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Timbre Proc</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod Mode</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Index</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Index In</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Index Proc</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Gate 2 Src</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod osc</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fine Tune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Range</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Keyboard</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Waveshape</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Freq In</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Freq Proc</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Inverter In</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lopass gates</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mode 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Level 1</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Level 1 In</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">L1 Proc</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mode 2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Level 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Level 2 In</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">L2 Proc</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelope + porta</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Env Trig</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Env Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Portamento</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Porta In</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Porta Proc</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pulser + random</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pulser Trig</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Pulser Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Once</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Period</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Period In</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Period Proc</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pulser Sync</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Random Trig</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sequencer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Seq 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Seq 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Seq 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Seq 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Seq 5</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Seq Trig</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Stages</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pulses</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">keyboard</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Arp Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Pattern</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Arp Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Add To Main</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Plate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pressure</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets + output</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Preset 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Preset 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Preset 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Chan A</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Chan B</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Reverb</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">48.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">times run backwards</h3><p>Sliders read like the panel: 10 is the shortest time (.002 s) and 0 the longest (10 s).</p>
+<h3 class="sub">envelopes</h3><p><b>Sustained</b> envelopes stay up while a key is held; <b>Transient</b> ones run attack, sustain time and decay whatever you do.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">48.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The preamp and envelope detector are left out (no audio in on an instrument); Gate 2&#x27;s preamp position is silent.</li><li>The Program Card&#x27;s card-only tricks aren&#x27;t there.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">48.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Allen Strange, <i>Programming and Metaprogramming in the Electro-Organism</i> (comparison in <code>MUSIC EASEL MANUAL vs GESSO.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="cherwell.html"><span>previous</span>cherwell</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="topanga.html"><span>next</span>topanga</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

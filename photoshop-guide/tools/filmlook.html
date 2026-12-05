@@ -12,14 +12,14 @@
 <header class="chapter">
   <p class="ch-num">09</p>
   <h1>filmlook</h1>
-  <p class="ch-sub">Film emulation from 1920s tinted nitrate to 1980s anamorphic: stocks, gauges, lenses, print wear, burned-in titles and 80 film presets.</p>
+  <p class="ch-sub">Film emulation from 1920s tinted nitrate to 1980s anamorphic: stocks, gauges, lenses, print wear, burned-in titles and 83 film presets.</p>
 </header>
 <figure class="shot"><div class="shot-frame"><img src="../images/filmlook.png" alt="FilmLook"></div><figcaption>filmlook</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">09.0</span><h2>about</h2></div>
   <div class="block-body">
-    <p class="lead">A small physical model of photochemical film rather than a stack of grading tricks. Light goes through the lens (halation, diffusion, smoke, anamorphic streaks, vignette, fringing), exposes the negative records of the chosen stock (spectral sensitivity, so orthochromatic stock turns red lips black), is printed through a characteristic curve with grain added in exposure, and lands on print dyes with their real impurities, printer lights, flashing, push processing, silver retention, dye fade, tinting and toning. Grain, softness and halation are sized in millimetres on the film frame, so Super 8 is coarse and 70mm is fine at any image size. Film presets combine those building blocks with settings from sourced research (American Cinematographer, restoration notes, the DPs&#x27; own accounts), then calibrated against about 870 Shotdeck frames of the current transfers (contrast, black and white levels, colour casts by tonal zone, saturation and grain). Each preset carries a note saying what it rests on and whether it is calibrated. Type and graphics in a group named Title are printed onto the film with the picture, like burned-in or superimposed credits. The result goes on a new layer; the photo is untouched.</p>
-    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.7.0</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+, RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.filmlook</dd></div><div class="fact"><dt>film presets</dt><dd>80 (53 films), 57 calibrated to frames</dd></div><div class="fact"><dt>folder</dt><dd>FilmLook-Photoshop-Plugin</dd></div></dl>
+    <p class="lead">A small physical model of photochemical film rather than a stack of grading tricks. Light goes through the lens (halation, diffusion, smoke, anamorphic streaks, vignette, fringing), exposes the negative records of the chosen stock (spectral sensitivity, so orthochromatic stock turns red lips black), is printed through a characteristic curve with grain added in exposure, and lands on print dyes with their real impurities, printer lights, flashing, push processing, silver retention, dye fade, tinting and toning. Grain, softness and halation are sized in millimetres on the film frame, so Super 8 is coarse and 70mm is fine at any image size. Film presets combine those building blocks with settings from sourced research (American Cinematographer, restoration notes, the DPs&#x27; own accounts), then calibrated against about 920 Shotdeck frames of the current transfers (contrast, black and white levels, colour casts by tonal zone, saturation and grain). Each preset carries a note saying what it rests on and whether it is calibrated. Type and graphics in a group named Title are printed onto the film with the picture, like burned-in or superimposed credits. The result goes on a new layer; the photo is untouched.</p>
+    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.8.1</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+, RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.filmlook</dd></div><div class="fact"><dt>film presets</dt><dd>83 (56 films), 60 calibrated to frames</dd></div><div class="fact"><dt>folder</dt><dd>FilmLook-Photoshop-Plugin</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
@@ -38,7 +38,7 @@
   <div class="block-body"><h3 class="sub">top of panel</h3>
 <dl class="ctl">
 <div class="ctl-row"><dt>Section switches<span class="rng">tick box on each header</span></dt><dd>Switch a whole stage on or off: Stock &amp; process, Format &amp; gate, Lens &amp; light, Grain, Print condition, Transfer grade, Fringing. With Stock &amp; process off the colours pass through unchanged, so the panel works as a multi-effect (just grain, just a matte, just fringing). Choosing a film switches everything back on; switch states are saved with My presets.</dd></div>
-<div class="ctl-row"><dt>Film<span class="rng">80 presets</span></dt><dd>Year, title and variant. Films that change look between sections have variants: Nosferatu&#x27;s tints, Kansas and Oz, Tarkovsky&#x27;s monochrome and colour, the Long Goodbye flash levels.</dd></div>
+<div class="ctl-row"><dt>Film<span class="rng">83 presets</span></dt><dd>Year, title and variant. Films that change look between sections have variants: Nosferatu&#x27;s tints, Kansas and Oz, Tarkovsky&#x27;s monochrome and colour, the Long Goodbye flash levels.</dd></div>
 <div class="ctl-row"><dt>Reset to film defaults</dt><dd>Puts every setting back to the chosen film&#x27;s own values: fringing off, titles to the default look, all stages on, no shift, strength 100. Source and Frame are kept. Use it when results look odd, since panel settings are remembered between sessions.</dd></div>
 <div class="ctl-row"><dt>Keep my brightness<span class="rng">tick box</span></dt><dd>Sets Exposure, and eases Contrast by up to a third if needed, so the render&#x27;s mid-tones match your original. Useful for images that already have a graded, contrasty look, such as Midjourney stills. Overrides the Exposure and Contrast sliders while on; the status line shows the values it used.</dd></div>
 <div class="ctl-row"><dt>Strength<span class="rng">0 – 100</span></dt><dd>Opacity of the result layer. Also updates the last render live.</dd></div>
@@ -174,6 +174,7 @@
 <div class="ctl-row"><dt>1958  Vertigo</dt><dd>VistaVision, Eastmancolor negative, Technicolor IB prints: very fine grain, saturated reds and emerald greens. Burks used fog filters on San Francisco locations. The negative is badly faded and the restoration needed heavy colour correction, so modern frames only approximate the IB prints. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1958  Vertigo<span class="rng">green glow (Judy&#x27;s transformation)</span></dt><dd>Burks&#x27; special diffusion filters with green light produced the greenish glow of the transformation scenes (ASC).</dd></div>
 <div class="ctl-row"><dt>1959  North by Northwest</dt><dd>VistaVision. The 2024 restoration (13K scan of the negative) was graded to an IB Technicolor print: warm palette, natural skin, compact fine grain, bright clean daylight. Should be close to the original look. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1958  South Pacific</dt><dd>Leon Shamroy, 65mm Todd-AO at 2.20:1, shot at 24 fps (there is no 30 fps version). Prints by DeLuxe (sources conflict on Technicolor for some 70mm prints); negative stock undocumented. Fitted to 12 frames of the non-musical scenes from the FotoKem 2006 restoration (4K scan of the original negative): rich blues and greens, warm skin, fine grain. The coloured filters of the musical numbers are not modelled; Warm / cool and Green / magenta in Transfer grade get close. <b>Calibrated to reference frames.</b></dd></div>
 </dl>
 <h3 class="sub">1960s</h3>
 <dl class="ctl">
@@ -205,6 +206,8 @@
 </dl>
 <h3 class="sub">1970s</h3>
 <dl class="ctl">
+<div class="ctl-row"><dt>1974  Phase IV</dt><dd>Dick Bush (main unit), Ken Middleham (insect sequences); 35mm spherical, 1.85:1. Colour is credited to Technicolor, but the negative stock and print process are undocumented, so a period 100-speed Eastman negative is used. Fitted to 11 daylight frames (desert exteriors and lab interiors) from the 2024 Vinegar Syndrome 4K scan of the original negative: cool steel-grey and ochre, heavy grain. The stylised night, sunset and insect shots are not modelled. <b>Calibrated to reference frames.</b></dd></div>
+<div class="ctl-row"><dt>1974  Space Is the Place</dt><dd>Sun Ra and the Arkestra, directed by John Coney, photographed by Seth Hill and others, 1972-73. 16mm at 1.33:1 per ShotDeck&#x27;s technical listing; surviving prints are 35mm blow-ups. Stock undocumented. Low confidence: fitted entirely to 22 frames of a recent restoration of unknown source. Saturated costumes, deep blacks with a warm bias, pinkish desert highlights, print wear. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1971  Trafic</dt><dd>Low confidence: colour process, stock and gauge are undocumented and aspect-ratio sources conflict (1.37 vs 1.85; the restoration is 1.37). The 2K restoration shows moderately saturated primaries, neutral-warm balance, flat overcast daylight, good blacks. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1971  A Clockwork Orange</dt><dd>1.66, lit mostly by practicals (bare photofloods in fixtures, fluorescent tubes): &#x27;a really cold, stark style&#x27; (Alcott). Hard bright white sets, saturated accents, wide-angle distortion (a 9.8mm lens). Stock undocumented. <b>Calibrated to reference frames.</b></dd></div>
 <div class="ctl-row"><dt>1972  Solaris<span class="rng">Earth (colour)</span></dt><dd>Kodak colour negative, Sovscope 2.35: lush, green-dominant Earth scenes. The circulating HD is from a low-contrast print, so it is soft and grainy. <b>Calibrated to reference frames.</b></dd></div>
@@ -298,7 +301,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>adobe</span>
   <span>process guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-03</span>
+  <div class="sf-col"><span>generated 2026-12-05</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

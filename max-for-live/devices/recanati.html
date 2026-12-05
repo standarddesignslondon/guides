@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recanati — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">50</p>
+  <h1>recanati</h1>
+  <p class="ch-sub">An Ekosynth-style monosynth: one oscillator, a 4-pole filter, two ADSRs and a fast modulating oscillator for vibrato, wah and tremolo.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/recanati.png" alt="Recanati"></div><figcaption>recanati</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">50.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from EKO&#x27;s 1978 schematic (drawing 788, five sheets) and Simon&#x27;s panel photos. With no owner&#x27;s manual, some figures are mine (listed in <code>EKO SCHEMATIC vs RECANATI.md</code>). Single trigger with note memory, so the release sounds at the right pitch.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>EKO Ekosynth (1978)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Recanati Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">50.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Recanati v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn up <b>Amount VCA</b>: at 0 you hear nothing.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Try the Growle preset (fast modulating oscillator).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">50.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">audio osc</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Footage</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Waveform</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Duty</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Port Speed</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Portamento</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Bend</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter/noise</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Keyb Ctrl</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Amount VCF</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Noise Vol</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">White/Pink</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">F Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">A Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod osc/vibrato</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Vib Amount</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vibrato</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Vib Delay</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">wah/trem/out</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Wah Amount</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wah Wah</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Trem Amount</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tremolo</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Amount VCA</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">50.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">modulating oscillator</h3><p>One oscillator, three jobs: <b>Vibrato</b> (pitch), <b>Wah Wah</b> (filter), <b>Tremolo</b> (level), each with its own switch and amount. It runs about 3.5-77 Hz (my reading), so use LFO Sync for slow sweeps. Vibrato Delay fades it in over about a second.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">50.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The web&#x27;s Ekosynth spec pages mostly describe the later P15, a different machine; they weren&#x27;t used.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">50.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>EKO Ekosynth schematic, drawing 788 (1978); Simon&#x27;s panel photos.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="topanga.html"><span>previous</span>topanga</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="belaya.html"><span>next</span>belaya</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

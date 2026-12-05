@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>updraft — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">36</p>
+  <h1>updraft</h1>
+  <p class="ch-sub">A Transcendent 2000-style mono synth: shapeable oscillator, pitch control section, 2-pole LP/BP filter and a repeating envelope.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/updraft.png" alt="Updraft"></div><figcaption>updraft</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">36.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from Tim Orr&#x27;s two 1978 ETI articles, the Transcendent 2000&#x27;s circuit description. One oscillator whose <b>Shape</b> leans a ramp into a triangle or narrows a square into a pulse, noise, a pitch-control section (S&amp;H, ADSR, LFO sine and square), a 2-pole LP/BP filter that whistles at the top of Resonance, a separate VCF AD envelope, and an ADSR with Repeat and Bypass.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>based on</dt><dd>Powertran Transcendent 2000 (1978)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Updraft Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">36.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Updraft v0.4.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play: highest note wins, as on the original keyboard.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Open the <b>KB</b> bank: Pitch NPD (default) re-triggers the envelopes on every pitch change, Norm only from silence.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">36.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">vco + noise</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Shape</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Shp LFO</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">VCO Lvl</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Transp</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pitch control</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">S&amp;H</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Control</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">ADSR</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Sine</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Square</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Speed</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Porta</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter vcf</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Swp</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Control</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">AD Swp</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Shape</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">AD Att</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">AD Dec</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelope</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Repeat</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Bypass</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">AD Mode</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">kb</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Noise Clk</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Pedal VCF</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bend</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">36.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">control kb / osc</h3><p><b>Control</b> works the keyboard sample-and-hold. KB: the pitch follows the keys. Osc: the pitch only moves while the slow oscillator&#x27;s square is high, so new notes wait for the next LFO beat (with Portamento it climbs in steps; preset 17 Step Glide).</p>
+<h3 class="sub">pedal vcf</h3><p>Pad pressure or CC 11 raises the cutoff by up to 2.5 octaves at 100 %. 0 (default) does nothing.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">36.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Ranges follow the circuit: LFO 0.06-20 Hz, Sine Pitch ±3.5 st, Square Pitch ±6.5 st, LFO Sweep ±1 octave.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">36.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Tim Orr, ETI 1978 (comparison in <code>TRANSCENDENT 2000 MANUAL vs UPDRAFT.md</code>); panel photo, matrixsynth.com.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="alloy.html"><span>previous</span>alloy</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="gossamer.html"><span>next</span>gossamer</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

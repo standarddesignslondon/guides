@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pollen — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">61</p>
+  <h1>pollen</h1>
+  <p class="ch-sub">A 6-voice granular instrument that loads its sample from a Simpler, so new samples work on Push standalone.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/pollen.png" alt="Pollen"></div><figcaption>pollen</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">61.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Lives in an Instrument Rack beside a muted Simpler that only holds the sample: swap the Simpler&#x27;s sample on Push and Pollen loads it (WAV or AIFF). Pads play pitch (C3 = original pitch) or 64 start positions, and MPE pressure, slide and bend shape the grains.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1c · confirmed in live and on push 3 standalone (24 nov 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1c</dd></div><div class="fact"><dt>based on</dt><dd>original (granular; Sample Grab method)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Pollen Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">61.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Build the rack on the Mac: chain 1 a muted Simpler, chain 2 Pollen.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Send it to Push inside a Set (Collect All and Save), not as a rack preset.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Browse a sample into the Simpler; press <b>Grab</b> if it doesn&#x27;t load by itself.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">61.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">grains</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Position</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Scan</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Size</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Density</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Spray</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pitch Spr</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Stereo</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Shape</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Grab</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">voice</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Transpose</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Reverse</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Filter</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pads</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Grab</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sample</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Status</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Length</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Start</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">End</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Grab</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">61.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">pads</h3><p><b>Pads</b> Pitch is chromatic; Position makes the 64 pads 64 start points, a granular slicer.</p>
+<h3 class="sub">mpe</h3><p>Pressure swells level and grain size, slide (CC 74) moves position, bend is pitch (Pitch mode) or position (Position mode).</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">61.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>MP3 doesn&#x27;t load into buffer~ on Push standalone: use WAV or AIFF.</li><li>A rack preset (.adg) only links to the .amxd by its Mac path, so send it as a Set.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">61.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Design agreed with Simon 24 Nov 2026.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="prospect.html"><span>previous</span>prospect</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

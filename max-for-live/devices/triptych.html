@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>triptych — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">38</p>
+  <h1>triptych</h1>
+  <p class="ch-sub">An Omni-2-style three-section keyboard: Strings, Synth and Bass Voice, all playable at once.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/triptych.png" alt="Triptych"></div><figcaption>triptych</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">38.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Strings (Violin, Viola, Cello, Bass), a synth with 8&#x27; and 4&#x27; footages, a 24 dB low-pass, ADSR and LFO, and a monophonic Bass Voice below the split. v0.4 follows the Omni-2 service manual: one differentiated-square waveform for everything, a per-key release, Hollow acting on the whole instrument, and a three-line chorus phaser.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4b · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4b</dd></div><div class="fact"><dt>based on</dt><dd>ARP Omni-2 (1977)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Triptych Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">38.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Triptych v0.4b.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play chords: the strings and synth are fully polyphonic.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn on <b>Bass 16&#x27;</b> or <b>Bass 8&#x27;</b> (Bass Voice + Keys bank) for the bass below the <b>Split</b>; it&#x27;s off by default.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">38.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">strings</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Violin</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Viola</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Cello</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bass</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">synth</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">8&#x27;</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">4&#x27;</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Hollow</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Freq</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LFO</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">ADSR</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LFO Spd</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">synth adsr</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Trigger</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Chorus</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">bass voice + keys</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Bass 16&#x27;</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bass 8&#x27;</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Staccato</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bass Vol</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Split</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Width</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">play</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Re-atk</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Pressure</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">38.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">play bank</h3><p><b>Re-atk</b> restarts the string attack on every new key, so held notes swell again. <b>Pressure</b> lets pad pressure open the synth filter by up to 4 octaves.</p>
+<h3 class="sub">mix</h3><p><b>Mix</b> balances synth against strings; <b>Chorus</b> adds the synth to the chorus phaser and slows it down.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">38.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>With a bass footage on, the synth stays silent below the split and those keys don&#x27;t trigger its ADSR.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">38.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>ARP Omni-2 service manual (comparison in <code>OMNI-2 MANUAL vs TRIPTYCH.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="gossamer.html"><span>previous</span>gossamer</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="snarl.html"><span>next</span>snarl</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

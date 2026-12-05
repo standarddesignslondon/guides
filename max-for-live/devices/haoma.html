@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haoma — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">53</p>
+  <h1>haoma</h1>
+  <p class="ch-sub">A Lyra-8-style organismic synth: eight voices played by touching pads, tuned freely by eight knobs, with a Scale Guide to cling to.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/haoma.png" alt="Haoma"></div><figcaption>haoma</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">53.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from SOMA&#x27;s LYRA-8 User Manual v2.0. The pads are the eight sensors; pitch comes only from the <b>Tune</b> knobs, so any chord or cluster is possible. v0.2 adds the <b>Scale Guide</b>: the Tune knobs glow green near a scale note and light fully within 5 cents of it, with the nearest note and cents shown on screen. Nothing snaps. No schematics exist, so every Hz, second and dB range is my own choice.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · working in live and on push (simon, 5 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>based on</dt><dd>SOMA Lyra-8</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Haoma Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">53.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Haoma v0.2.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Set Push&#x27;s layout to <b>Sequential, In Key, C Major</b>: every pad row is sensors 1-8.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Touch pads to open voices; turn <b>Tune 1-8</b> to set each voice&#x27;s pitch.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Guide / Setup bank: <b>Guide</b> Off, Live&#x27;s Scale or Own (then <b>Key</b> and <b>Scale</b>).</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">53.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">tune</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tune 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tune 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Tune 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tune 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Tune 5</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tune 6</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tune 7</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tune 8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">guide / setup</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Guide</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Key</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Scale</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Touch</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pad Map</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Hold Gate</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sharp / mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Sharp 1-2</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sharp 3-4</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sharp 5-6</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Sharp 7-8</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mod 1-2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mod 3-4</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mod 5-6</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mod 7-8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">fast / source</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Fast 1-2</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fast 3-4</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fast 5-6</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Fast 7-8</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Src 1-2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Src 3-4</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Src 5-6</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Src 7-8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">hold / pitch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Hold 1-4</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Hold 5-8</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Pitch 1-4</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Pitch 5-8</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vibrato</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Total FB</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">FM Loop</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo / drive</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Freq A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Freq B</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Or/And</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Link</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Drive Mix</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Noise</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod delay</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Time 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Time 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod 1</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod 2</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Self/LFO</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tri/Sq</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">FB</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mix</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">53.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">touch</h3><p>Velocity is how hard you touch: a light touch opens the envelope only partly and more slowly. Push 3 pressure changes it while held. <b>Touch</b> sets how much velocity matters.</p>
+<h3 class="sub">hold and fast</h3><p><b>Hold</b> brings a group in without touching (about 2 o&#x27;clock to start). <b>Fast</b> switches a pair to the quick envelope.</p>
+<h3 class="sub">modulation</h3><p>FM One Loop runs 12 &gt; 34 &gt; 56 &gt; 78 &gt; 12 (my reading of the manual). The Hyper LFO (Freq A/B, Or/And, Link) and the Mod Delay can modulate voices and the delay.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">53.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Push 3 encoders have no LEDs, so the guide&#x27;s glow is drawn on the Push screen.</li><li>Presets leave Touch, Pad Map, Hold Gate and the guide settings alone.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">53.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>SOMA LYRA-8 User Manual v2.0; 2024 student quick-start report (only where it agrees); Sound On Sound review 2017 (comparison in <code>LYRA-8 MANUAL vs HAOMA.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="kachkanar.html"><span>previous</span>kachkanar</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="dartford.html"><span>next</span>dartford</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

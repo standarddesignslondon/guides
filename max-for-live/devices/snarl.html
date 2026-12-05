@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>snarl — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">39</p>
+  <h1>snarl</h1>
+  <p class="ch-sub">A simplified MS-20: two VCOs, KORG35-style high-pass and low-pass in series, two envelopes and the MG, with the usual patches fixed in place.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/snarl.png" alt="Snarl"></div><figcaption>snarl</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">39.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">The MS-20&#x27;s patch cords are replaced by fixed routings, with one <b>T.EXT</b> switch standing in for the most common patches. v0.4 follows Korg&#x27;s service manual: KORG35-style filters that stay mild up to about 7 then scream into bounded self-oscillation at Peak 10, cutoffs 50 Hz-15 kHz, log-taper amounts, and longer envelopes.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>based on</dt><dd>Korg MS-20 (1978)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Snarl Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">39.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Snarl v0.4.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Sweep <b>LP Cutoff</b> and push <b>LP Peak</b> past 7 to hear the scream.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Use <b>Pitch MG</b> and <b>Pitch EG1</b> in the MG + Pitch bank for vibrato and pitch sweeps.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">39.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">vco</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Wave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 PW</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Scale</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 Wave</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Pitch</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">2 Scale</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">1 Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">2 Level</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filters</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">HP Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">HP Peak</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">HP MG</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">HP EG2</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LP Cutoff</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LP Peak</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LP MG</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LP EG2</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Delay</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Attack</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Release</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 Hold</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">2 Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">2 Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">2 Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mg + pitch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">MG Wave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">MG Freq</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">MG Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">T.EXT</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Pitch MG</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pitch EG1</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Porta</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tune</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">keys</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Trigger</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">39.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">filters</h3><p>6 dB/oct high-pass into 12 dB/oct low-pass. Each has its own MG and EG2 amount. With Peak 10 and cutoff 500 Hz both whistle at 500 Hz, as in the manual&#x27;s calibration check.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">39.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Sets saved with v0.2/v0.3 keep their old knob numbers, so amounts sound weaker under the new taper: re-pick the preset or turn the amounts up.</li><li>Peak wasn&#x27;t converted: presets at 7-8 ring less, 9-10 scream more.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">39.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Korg MS-20 owner&#x27;s and service manuals (comparison in <code>MS-20 MANUALS vs SNARL.md</code>); Sound On Sound, May 2013.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="triptych.html"><span>previous</span>triptych</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="undertow.html"><span>next</span>undertow</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

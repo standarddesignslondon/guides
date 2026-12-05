@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>guadalupe — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">46</p>
+  <h1>guadalupe</h1>
+  <p class="ch-sub">A Prophet-5-style 5-voice synth: two oscillators with sync, Poly-Mod, Wheel-Mod, unison and glide.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/guadalupe.png" alt="Guadalupe"></div><figcaption>guadalupe</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">46.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Built from the Prophet-5 Technical Manual (Revs 3.0-3.2) and Operation Manual Rev 3.3. Voices are taken in order, then the earliest-used voice takes each new note. As on the original, the LFO&#x27;s saw and square only go upwards from zero.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Sequential Prophet-5 (Rev 3)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Guadalupe Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">46.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Guadalupe v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">For sync sweeps: <b>Sync</b> on, Osc A higher than Osc B, and Poly-Mod <b>PM Env</b> to Freq A.</span></li>
+<li><span class="step-n">03</span><span class="step-t"><b>Mod Wheel</b> dial (or CC 1) sets the Wheel-Mod amount.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">46.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">osc a/mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">A Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Saw</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">A Pulse</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">A PW</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Sync</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mix A</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix B</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Noise</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">osc b</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">B Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">B Fine</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">B Saw</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">B Tri</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">B Pulse</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">B PW</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Lo Freq</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">B Kbd</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Env Amt</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Keyboard</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">F Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">F Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">F Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">F Release</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amplifier</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">A Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">A Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">A Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Unison</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Glide</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">poly-mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">PM Env</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">PM Osc B</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">PM Freq A</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">PM PW A</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">PM Filter</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO Saw</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO Tri</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">LFO Sq</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO Sync</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">wheel-mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Source Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">WM Freq A</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">WM Freq B</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">WM PW A</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">WM PW B</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">WM Filter</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mod Wheel</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">output</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Volume</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">46.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">unison and glide</h3><p><b>Unison</b> puts all five voices on the lowest key; <b>Glide</b> only works in Unison, as on the original.</p>
+<h3 class="sub">release</h3><p>Release off cuts releases to a short fade; a sustain pedal brings the programmed release back, like the release footswitch.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">46.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Presets change everything the original programmed; Master Tune, Volume, LFO Sync and the Mod Wheel dial stay as you set them.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">46.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Prophet-5 Technical Manual Rev 3, Operation Manual Rev 3.3 (comparison in <code>PROPHET 5 MANUALS vs GUADALUPE.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="tenryu.html"><span>previous</span>tenryu</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="cherwell.html"><span>next</span>cherwell</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

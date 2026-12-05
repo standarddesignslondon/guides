@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lodestone — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">41</p>
+  <h1>lodestone</h1>
+  <p class="ch-sub">A Minimoog Model D-style synth, mono or up to 8-voice poly, from Moog&#x27;s own service manual.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/lodestone.png" alt="Lodestone"></div><figcaption>lodestone</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">41.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Three oscillators, the mixer with noise and feedback, the ladder-style filter and two contours, laid out in the Model D&#x27;s sections. Every figure comes from Moog&#x27;s 204D service manual (specs, circuit descriptions, calibration, schematics); which are my readings is in <code>MINIMOOG MANUAL vs LODESTONE.md</code>. v0.2 adds <b>Poly</b> with up to 8 voices.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · confirmed on push 3 standalone (4 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>based on</dt><dd>Moog Minimoog Model D</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Lodestone Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">41.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Lodestone v0.2.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Voices bank: <b>Mode</b> Mono or Poly, <b>Voices</b> 1-8 (default 6).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Filter Whistle preset: Emphasis above 8 with KB Ctrl Full plays the filter in tune as a sine.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">41.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">oscillators</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Range</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">2 Range</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">2 Wave</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">2 Freq</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">3 Range</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">3 Wave</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">3 Freq</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mixer</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Feedback</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Noise Col</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">A-440</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Emphasis</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Contour</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">KB Ctrl</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Filt Mod</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">loudness</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Decay Sw</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Trigger</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Vel Loud</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vel Filt</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pressure</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">controllers</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod Mix</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod Amt</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Osc Mod</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Osc3 Ctrl</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Osc3 Sync</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">voices</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Voices</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">41.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">osc 3 as an lfo</h3><p>Turn <b>Osc3 Ctrl</b> off and set its Range to LO; Osc 3 Freq then sweeps ±3 octaves (about +76 % gives a 5 Hz vibrato). Or set <b>Osc3 Sync</b> to a tempo division.</p>
+<h3 class="sub">mixer drive</h3><p>Levels above about 5 on several oscillators drive the filter input harder.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">41.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Mono is lowest-note priority with single trigger, as on the original.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">41.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Moog Minimoog Model 204D service manual (Norlin era), incl. Section 9 schematics.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="undertow.html"><span>previous</span>undertow</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="junction.html"><span>next</span>junction</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

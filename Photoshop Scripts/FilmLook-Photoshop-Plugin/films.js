@@ -195,6 +195,19 @@ F({ id: "kes", year: 1969, title: "Kes", variant: "",
     process: "eastman_100t", format: "flat166", lens: "clean", condition: "finegrain",
     p: { grain: 0.9, flash: 0.1, saturation: 0.85 },
     note: "Chris Menges, 35mm 1.66:1. Menges: the stock was 100 ASA tungsten Eastman colour negative, the whole negative was pre-flashed so colour would not dominate, and no film lights were used. Flash level and print process are undocumented (flash here is an estimate). Fitted to 14 frames from the 2011 6K restoration approved by Loach and Menges: muted, slightly green overcast Yorkshire palette." });
+// ---- added 2026-12-03 (reference folders 56-58)
+F({ id: "south-pacific", year: 1958, title: "South Pacific", variant: "",
+    process: "eastman_50s", format: "wide70", lens: "clean", condition: "finegrain",
+    p: { grain: 0.6 },
+    note: "Leon Shamroy, 65mm Todd-AO at 2.20:1, shot at 24 fps (there is no 30 fps version). Prints by DeLuxe (sources conflict on Technicolor for some 70mm prints); negative stock undocumented. Fitted to 12 frames of the non-musical scenes from the FotoKem 2006 restoration (4K scan of the original negative): rich blues and greens, warm skin, fine grain. The coloured filters of the musical numbers are not modelled; Warm / cool and Green / magenta in Transfer grade get close." });
+F({ id: "phase-iv", year: 1974, title: "Phase IV", variant: "",
+    process: "eastman_100t", format: "flat185", lens: "clean", condition: "finegrain",
+    p: { grain: 1.0 },
+    note: "Dick Bush (main unit), Ken Middleham (insect sequences); 35mm spherical, 1.85:1. Colour is credited to Technicolor, but the negative stock and print process are undocumented, so a period 100-speed Eastman negative is used. Fitted to 11 daylight frames (desert exteriors and lab interiors) from the 2024 Vinegar Syndrome 4K scan of the original negative: cool steel-grey and ochre, heavy grain. The stylised night, sunset and insect shots are not modelled." });
+F({ id: "space-is-the-place", year: 1974, title: "Space Is the Place", variant: "",
+    process: "eastman_100t", format: "s16", lens: "clean", condition: "release",
+    p: { grain: 1.2, aspect: 1.33 },
+    note: "Sun Ra and the Arkestra, directed by John Coney, photographed by Seth Hill and others, 1972-73. 16mm at 1.33:1 per ShotDeck's technical listing; surviving prints are 35mm blow-ups. Stock undocumented. Low confidence: fitted entirely to 22 frames of a recent restoration of unknown source. Saturated costumes, deep blacks with a warm bias, pinkish desert highlights, print wear." });
 
 F({ id: "sound-of-music", year: 1965, title: "The Sound of Music", variant: "2025 restoration",
     process: "eastman_60s", format: "wide70", lens: "clean", condition: "pristine",

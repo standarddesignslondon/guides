@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gossamer — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">37</p>
+  <h1>gossamer</h1>
+  <p class="ch-sub">A Solina-style string machine: six voice tabs, Crescendo and Sustain, and the swirling triple ensemble.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/gossamer.png" alt="Gossamer"></div><figcaption>gossamer</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">37.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A string machine for Push standalone. v0.4 follows the Solina service sheets: the real differentiated-and-clipped waveform, keys that fade on their own, Trumpet and Horn from the formant circuit, a round dark Cello/Contrabass section with its own fixed envelope, and an ensemble modelled on the three TCA350 boards (about 3 ms centre delay).</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4c · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.4c</dd></div><div class="fact"><dt>based on</dt><dd>Solina String Ensemble (1974)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Gossamer Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">37.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Gossamer v0.4c.amxd</code> on a fresh MIDI track.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Hold a chord; turn up Violin, Viola, Trumpet or Horn in the Voices bank.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Keys below the <b>Split</b> play the Cello and Contrabass section.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">37.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">voices</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Violin</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Viola</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Trumpet</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Horn</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Cello</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">C.Bass</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Strings</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bass</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelope + ensemble</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cresc</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Env Mode</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ensemble</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Depth</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Speed</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tone</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">keys</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Split</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Bend</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Suppress</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Express</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">37.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">ensemble</h3><p><b>Ensemble</b> is the chorus that makes the sound. Depth, Speed and Width are extras; Width 0 gives the original&#x27;s mono sound.</p>
+<h3 class="sub">extras</h3><p><b>Suppress</b> lets a new key cut the tails of keys still fading. <b>Express</b> sets how much pad pressure or CC 11 controls the volume (100 %: no pressure = silence). A sustain pedal holds notes.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">37.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The Solina&#x27;s separate Low and High outputs and its gate and trigger outputs can&#x27;t be done.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">37.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Solina service sheets (comparison in <code>SOLINA MANUAL vs GOSSAMER.md</code>); Sound On Sound, May 2007.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="updraft.html"><span>previous</span>updraft</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="triptych.html"><span>next</span>triptych</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-05</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>
