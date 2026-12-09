@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>athanor — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">64</p>
+  <h1>athanor</h1>
+  <p class="ch-sub">A Strega-style alchemy box: its own drones, plus the track&#x27;s audio, worn away in a lo-fi echo.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/athanor.png" alt="Athanor"></div><figcaption>athanor</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">64.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">An audio effect that makes its own tones and also takes in whatever audio the track gives it (the &quot;External Substance&quot;). Everything passes through a lo-fi, 1-bit style echo with a filter in its loop, where the sound slowly wears away. Pads become the Strega&#x27;s touch plates. As the Strega manual says, it is not important to fully understand it. <code>STREGA MANUAL vs ATHANOR.md</code> says what is from the sources and what is my reading.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1b · push screen confirmed by simon (9 dec 2026); sound untested on push</dd></div><div class="fact"><dt>version</dt><dd>0.1b</dd></div><div class="fact"><dt>based on</dt><dd>Make Noise Strega (manual, reviews, PT2399 datasheet)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Athanor Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">64.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Athanor v0.1b.amxd</code> on an empty audio track and turn up <b>Level</b>: it plays on its own.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Sweep <b>Tones</b>, then set <b>Blend</b> full right and bring <b>Time</b> down to about 30 % for the &quot;avalanche&quot;.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Pads</b> on: hold a top-row pad (Bridge) and a third-row pad (Gateway) together to connect them.</span></li>
+<li><span class="step-n">04</span><span class="step-t">As an effect: put it after an instrument or a drum loop and turn up <b>Ext Constant</b>.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">64.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">experiment</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Time<span class="rng">20 ms - 3 s</span></dt><dd>Right = shortest (metallic spaces); ~70 % echo; below ~30 % the memory gets coarse and breaks into noise.</dd></div>
+<div class="ctl-row"><dt>Time Mod<span class="rng">0 - 100 %</span></dt><dd>How much the sub harmonics wobble the time: the kick-like rhythms.</dd></div>
+<div class="ctl-row"><dt>Decay<span class="rng">0 - 100 %</span></dt><dd>A handful of repeats up to endless. <b>Hold</b> makes it endless.</dd></div>
+<div class="ctl-row"><dt>Filter<span class="rng">0 - 100 %</span></dt><dd>Lowpass in the loop.</dd></div>
+<div class="ctl-row"><dt>Absorb<span class="rng">0 - 100 %</span></dt><dd>Low-pass-gate style darkening after the filter.</dd></div>
+<div class="ctl-row"><dt>Blend<span class="rng">0 - 100 %</span></dt><dd>Tones and input (0) to the results (100).</dd></div>
+<div class="ctl-row"><dt>Ext Constant<span class="rng">0 - 100 %</span></dt><dd>How much of the incoming audio goes into the experiment.</dd></div>
+</dl>
+<h3 class="sub">patch</h3>
+<p class="lead">The Strega&#x27;s CV jacks as source menus: Agitation, CV 1 (input level), CV 2 (echo feedback), Sub, Interference, Tones.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Act / Time / Tones<span class="rng">source + amount</span></dt><dd>Each has a source and an amount.</dd></div>
+<div class="ctl-row"><dt>Absorb / Blend Source<span class="rng">source</span></dt><dd>Choosing a source turns that knob into the amount, as on the original.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">64.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">experiment</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Time</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Time Mod</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Filter</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Absorb</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Blend</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ext Constant</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Level</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Hold</span>
+<span class="btn">Gate</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">tones</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tonic</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tonic Fine</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Tones</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tonic Interference</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Act Constant</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Act Interference</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Strength</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sub Level</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Hold</span>
+<span class="btn">Gate</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">agitate</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Speed</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Angle</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Agit Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Begin End</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Filter CV</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Decay Source</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Decay CV</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Touch Depth</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Hold</span>
+<span class="btn">Gate</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">patch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Act Source</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Act CV</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Time Source</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Time CV</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Tones Source</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tones CV</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Absorb Source</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Blend Source</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Hold</span>
+<span class="btn">Gate</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Hold</span>
+<span class="btn">Gate</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">18 presets.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">64.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">pads</h3><p>Top row pads 1-5 = <b>Bridges</b> (Sub, Interference, Agitation, CV 1, CV 2); third row pads 1-6 = <b>Gateways</b> (Activate, Tonic, Tones, Time, Filter, Absorb). Hold one of each to connect them; press harder for more. Bottom four rows = keys in fourths from the Tonic.</p>
+<h3 class="sub">agitation</h3><p>Speed from a minute per cycle to 1 kHz, <b>Angle</b> leans the shape, <b>Agit Sync</b> locks to Live&#x27;s tempo. <b>Begin End</b>: Free cycles, Keys rises while a key is held, Gate Btn uses the <b>Gate</b> button.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">64.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>v0.1 had a blank Push screen (it used Math.tanh, which Max&#x27;s ES5 js lacks); use v0.1b.</li><li>It makes sound with no input: turn Level down if you only want the effect.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">64.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Make Noise Strega manual; Sound On Sound and Engadget reviews.</li><li>PT2399 datasheet (sound-au.com): 44K memory, 342 ms at 2 MHz to 31.3 ms at 22 MHz.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="allele.html"><span>previous</span>allele</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="cyclostyle.html"><span>next</span>cyclostyle</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-09</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

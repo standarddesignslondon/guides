@@ -6690,8 +6690,8 @@ ITEMS.append({'slug': 'prospect',
  'name': 'Prospect',
  'kind': 'Audio Effect',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Lexicon 224 reverb', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.1b · not yet tried in Live or on Push (v0.1b fixes a blank Push screen)',
+ 'facts': {'version': '0.1b', 'based on': 'Lexicon 224 reverb', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Prospect Device',
  'tagline': "A Lexicon 224-style stereo reverb: ten programs, split bass/mid decay, preechoes and the 224's "
             'converters.',
@@ -6788,3 +6788,212 @@ ITEMS.append({'slug': 'pollen',
                'data': ['Design agreed with Simon 24 Nov 2026.',
                         "Original name not used. Figures the sources don't give are my own and are marked in "
                         'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'fx-dice',
+ 'name': 'FX Dice',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.2 · confirmed in use by Simon (9 Dec 2026)',
+ 'facts': {'version': '0.2', 'based on': 'original (random effect switcher)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'FX Dice Device',
+ 'tagline': 'Keeps one effect on at a time, picked at random, in time with the beat or at a rate in Hz.',
+ 'blurb': 'Put it after the effects on a track and it switches exactly one of them on and the rest off, '
+          'every 1/2 note by default (Dry can make "all off" one of the choices). Everything can be set up '
+          'on Push 3 standalone: no Rack, chains or macro mapping needed. Two more modes drive the chains of '
+          'an Audio Effect Rack or the macro variations of a Rack.',
+ 'quickstart': ['On a MIDI track put the instrument, then the effects to choose from (e.g. Reverb, Echo, Redux).',
+                'Add `FX Dice v0.2.amxd` after them. Anything after FX Dice (a Limiter, say) is left alone.',
+                'Press Play: every 1/2 note one effect is on and the others off.',
+                'Want two settings of the same effect? Add that effect twice.'],
+ 'banks': [{'name': 'FX Dice',
+            'encoders': ['On', 'Mode', 'Rate', 'Hz', 'Chance', 'Dry', 'No Repeat', 'Range'],
+            'buttons': ['Roll', 'Sync', 'Screen'],
+            'note': '**Roll** (button 2) picks a new one now, **Sync** (button 3) switches Beat / Hz timing, '
+                    "**Screen** (button 8) switches between the device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'modes',
+               'text': '**Devices**: the audio effects to the left of FX Dice, back to the instrument (or the '
+                       'nearest **Range** 1-16), switched with their on/off buttons. **Chains**: put it after an '
+                       'Audio Effect Rack; every chain is muted except the picked one (build that Rack on the '
+                       'Mac). **Variations**: put it inside a Rack; it recalls a random macro variation '
+                       '(variations can be made on Push: jog wheel > Add Variation).'},
+              {'title': 'timing',
+               'text': '**Rate** in note values: 1/32, 1/16, 1/8, 1/4 (one beat), 1/2, then 1, 2, 4, 8 bars. '
+                       'With **Sync** on Hz, **Hz** sets 0.05-20 changes a second, not locked to the grid. '
+                       'Both only run while the transport plays.'},
+              {'title': 'chance and repeats',
+               'text': '**Chance** is how likely a change is at each step. **No Repeat** never picks the same '
+                       'one twice in a row. **Dry** adds "all off" as a choice.'},
+              {'title': 'push 3 screen',
+               'text': 'A tile per choice (effect, chain or variation), the current one lit in the track colour, '
+                       'and a bar counting down to the next change.'},
+              {'title': 'presets on push',
+               'text': 'Group the instrument, effects and FX Dice into a Rack on Push and save the Rack preset '
+                       '(hold Save + the upper display button).'}],
+ 'gotchas': ['Switching an effect off cuts its tail (a reverb stops dead), the same as switching chains.',
+             "If an effect's on/off switch is mapped to a Macro, FX Dice can't move it and says so on its face.",
+             'Very fast Hz rates make many Live API calls a second; turn Hz down if Push stutters.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Idea and setup from Simon (9 Dec 2026); Live Object Model (Chain mute, Device On, '
+                        'RackDevice variations) from the Cycling 74 LOM reference.',
+                        'v0.1 had Rate 1/16 to 8 bars only; v0.2 adds 1/32, 1/4, 1/2 and the Hz switch.']}]})
+
+# Appended to max-for-live/site_data.py on 9 Dec 2026: Allele, Athanor, Cyclostyle (Make Noise-style set).
+# Banks taken from the built .amxd parameterbanks; text from each device's READ ME.
+
+ITEMS.append({'slug': 'allele',
+ 'name': 'Allele',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.1 · built 9 Dec 2026, tried in Live by Simon; Save Reel on Push untested',
+ 'facts': {'version': '0.1', 'based on': 'Make Noise Morphagene (manual, firmware to MG203)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Allele Device',
+ 'tagline': 'A Morphagene-style tape and microsound recorder: record, cut into splices, play back as genes.',
+ 'blurb': 'An audio effect that records what comes into it (or takes a sample from a Simpler before it), cuts the '
+          'recording into splices, and plays them back as genes: windows that can be tiny, overlapped, pitched, '
+          'reversed, spread across the stereo field and stacked into chords. Reels up to about 2:55, up to 300 '
+          'splices. The name, screen and extras are mine; `MORPHAGENE MANUAL vs ALLELE.md` says what follows the manual.',
+ 'quickstart': ['On a MIDI track add a Simpler, load a WAV or AIFF (not MP3), then add `Allele v0.1.amxd` after it. '
+                'The sample becomes splice 1. Turn the Simpler down.',
+                'Turn up **Gene Size**, move **Vari-Speed** (middle = stopped, ±50 = normal speed, left = backwards), raise **Morph**.',
+                'Press **Splice** a few times while it plays, then turn **Pads** on and tap between splices.',
+                'To record live sound instead: an audio track (Ext. In, monitoring **In**), press **Rec New**, play, press it again.'],
+ 'banks': [{'name': 'Gene', 'encoders': ['Organize', 'Slide', 'Gene Size', 'Vari-Speed', 'Morph', 'S.O.S.', 'Clock', 'Volume'],
+            'buttons': ['Rec', 'Rec New', 'Splice', 'Shift', 'Play', 'Pads', 'Screen']},
+           {'name': 'Modulate', 'encoders': ['Wander Rate', 'Wander Shape', 'Wander > Slide', 'Wander > Gene', 'Wander > Speed',
+                                             'Wander > Morph', 'Wander > Organize', 'Follow > Slide'],
+            'buttons': ['Rec', 'Rec New', 'Splice', 'Shift', 'Play', 'Pads', 'Screen']},
+           {'name': 'Reel', 'encoders': ['Input Gain', 'Play Mode', 'Organize Mode', 'Gene Window', 'Record Source', 'Chord 2', 'Chord 3', 'Chord 4'],
+            'buttons': ['Del Marker', 'Clear Markers', 'Del Audio', 'Clear Reel', 'Save Reel', 'Grab', 'Screen'],
+            'note': 'Clear Markers, Del Audio and Clear Reel need pressing twice.'},
+           {'name': 'Status', 'encoders': ['Source', 'Saved'],
+            'buttons': ['Del Marker', 'Clear Markers', 'Del Audio', 'Clear Reel', 'Save Reel', 'Grab', 'Screen']},
+           {'name': 'Presets', 'encoders': ['Preset'],
+            'buttons': ['Rec', 'Rec New', 'Splice', 'Shift', 'Play', 'Pads', 'Screen'],
+            'note': '18 presets.'}],
+ 'controls': [{'title': 'Gene', 'rows': [
+     ['Organize', 'splices', 'Picks the next splice; the change waits for the current gene to end (Org Mode Now jumps at once).'],
+     ['Slide', '0 - 100 %', 'Moves the gene start through the splice.'],
+     ['Gene Size', '0 - 100 %', '0 = the whole splice; up = shorter genes, down to a few ms. A time, so speed does not change it.'],
+     ['Vari-Speed', 'bipolar', 'Middle stopped, right forward, left backward; ±50 = 1/1; far right +12 st, far left -26 st.'],
+     ['Morph', '0 - 100 %', 'Gaps, then seamless (~12 %), then 2-3 overlapping genes, stereo spread, and above 75 % a 4th gene pitched into a chord.'],
+     ['S.O.S.', '0 - 100 %', 'Live input (0) to reel (100). Recording writes this blend: sound-on-sound.'],
+     ['Clock', 'Off / note values', 'Follows Live\'s tempo. Morph ≤ 40 %: each tick restarts the gene; above: time stretch to one clock period.']]}],
+ 'workflow': [{'title': 'record types',
+               'text': '**Rec** overdubs the current splice while it loops (Time Lag Accumulation). **Rec New** records a new '
+                       'splice at the end of the reel. With Clock on, both start on the next tick.'},
+              {'title': 'pads',
+               'text': 'With **Pads** on the 64 pads are splices (top-left = 1). Green playing, white next, red recording, '
+                       'two blues for the rest. Only while Allele is the device in view.'},
+              {'title': 'saving',
+               'text': '**Save Reel** writes `Allele Reel <date time>.wav` beside the Simpler\'s sample; the Set keeps the path '
+                       'and markers and reloads them. Check Status > Saved (Saved / Failed).'}],
+ 'gotchas': ['MP3 samples do not load on Push standalone; use WAV or AIFF.',
+             'Without Save Reel the recording only lives until the Set is closed.',
+             'Whether Push standalone lets a device write a WAV is untested: check Status > Saved.'],
+ 'sections': [{'label': 'sources', 'type': 'plain',
+               'data': ['Make Noise Morphagene manual (makenoisemusic.com, firmware to MG203).',
+                        'Sample loading from a Simpler: the sample-source kit (confirmed on Push standalone 24 Nov 2026).']}]})
+
+ITEMS.append({'slug': 'athanor',
+ 'name': 'Athanor',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.1b · Push screen confirmed by Simon (9 Dec 2026); sound untested on Push',
+ 'facts': {'version': '0.1b', 'based on': 'Make Noise Strega (manual, reviews, PT2399 datasheet)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Athanor Device',
+ 'tagline': 'A Strega-style alchemy box: its own drones, plus the track\'s audio, worn away in a lo-fi echo.',
+ 'blurb': 'An audio effect that makes its own tones and also takes in whatever audio the track gives it (the "External '
+          'Substance"). Everything passes through a lo-fi, 1-bit style echo with a filter in its loop, where the sound '
+          'slowly wears away. Pads become the Strega\'s touch plates. As the Strega manual says, it is not important to '
+          'fully understand it. `STREGA MANUAL vs ATHANOR.md` says what is from the sources and what is my reading.',
+ 'quickstart': ['Put `Athanor v0.1b.amxd` on an empty audio track and turn up **Level**: it plays on its own.',
+                'Sweep **Tones**, then set **Blend** full right and bring **Time** down to about 30 % for the "avalanche".',
+                'Turn **Pads** on: hold a top-row pad (Bridge) and a third-row pad (Gateway) together to connect them.',
+                'As an effect: put it after an instrument or a drum loop and turn up **Ext Constant**.'],
+ 'banks': [{'name': 'Experiment', 'encoders': ['Time', 'Time Mod', 'Decay', 'Filter', 'Absorb', 'Blend', 'Ext Constant', 'Level'],
+            'buttons': ['Pads', 'Hold', 'Gate', '–', '–', '–', 'Screen']},
+           {'name': 'Tones', 'encoders': ['Tonic', 'Tonic Fine', 'Tones', 'Tonic Interference', 'Act Constant', 'Act Interference', 'Strength', 'Sub Level'],
+            'buttons': ['Pads', 'Hold', 'Gate', '–', '–', '–', 'Screen']},
+           {'name': 'Agitate', 'encoders': ['Speed', 'Angle', 'Agit Sync', 'Begin End', 'Filter CV', 'Decay Source', 'Decay CV', 'Touch Depth'],
+            'buttons': ['Pads', 'Hold', 'Gate', '–', '–', '–', 'Screen']},
+           {'name': 'Patch', 'encoders': ['Act Source', 'Act CV', 'Time Source', 'Time CV', 'Tones Source', 'Tones CV', 'Absorb Source', 'Blend Source'],
+            'buttons': ['Pads', 'Hold', 'Gate', '–', '–', '–', 'Screen']},
+           {'name': 'Presets', 'encoders': ['Preset'], 'buttons': ['Pads', 'Hold', 'Gate', '–', '–', '–', 'Screen'], 'note': '18 presets.'}],
+ 'controls': [{'title': 'Experiment', 'rows': [
+     ['Time', '20 ms - 3 s', 'Right = shortest (metallic spaces); ~70 % echo; below ~30 % the memory gets coarse and breaks into noise.'],
+     ['Time Mod', '0 - 100 %', 'How much the sub harmonics wobble the time: the kick-like rhythms.'],
+     ['Decay', '0 - 100 %', 'A handful of repeats up to endless. **Hold** makes it endless.'],
+     ['Filter', '0 - 100 %', 'Lowpass in the loop.'],
+     ['Absorb', '0 - 100 %', 'Low-pass-gate style darkening after the filter.'],
+     ['Blend', '0 - 100 %', 'Tones and input (0) to the results (100).'],
+     ['Ext Constant', '0 - 100 %', 'How much of the incoming audio goes into the experiment.']]},
+    {'title': 'Patch', 'intro': 'The Strega\'s CV jacks as source menus: Agitation, CV 1 (input level), CV 2 (echo feedback), Sub, Interference, Tones.',
+     'rows': [['Act / Time / Tones', 'source + amount', 'Each has a source and an amount.'],
+              ['Absorb / Blend Source', 'source', 'Choosing a source turns that knob into the amount, as on the original.']]}],
+ 'workflow': [{'title': 'pads',
+               'text': 'Top row pads 1-5 = **Bridges** (Sub, Interference, Agitation, CV 1, CV 2); third row pads 1-6 = '
+                       '**Gateways** (Activate, Tonic, Tones, Time, Filter, Absorb). Hold one of each to connect them; '
+                       'press harder for more. Bottom four rows = keys in fourths from the Tonic.'},
+              {'title': 'agitation',
+               'text': 'Speed from a minute per cycle to 1 kHz, **Angle** leans the shape, **Agit Sync** locks to Live\'s '
+                       'tempo. **Begin End**: Free cycles, Keys rises while a key is held, Gate Btn uses the **Gate** button.'}],
+ 'gotchas': ['v0.1 had a blank Push screen (it used Math.tanh, which Max\'s ES5 js lacks); use v0.1b.',
+             'It makes sound with no input: turn Level down if you only want the effect.'],
+ 'sections': [{'label': 'sources', 'type': 'plain',
+               'data': ['Make Noise Strega manual; Sound On Sound and Engadget reviews.',
+                        'PT2399 datasheet (sound-au.com): 44K memory, 342 ms at 2 MHz to 31.3 ms at 22 MHz.']}]})
+
+ITEMS.append({'slug': 'cyclostyle',
+ 'name': 'Cyclostyle',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.1 · built 9 Dec 2026, untested in Live and on Push',
+ 'facts': {'version': '0.1', 'based on': 'Make Noise Mimeophon (manual, 2019)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Cyclostyle Device',
+ 'tagline': 'A Mimeophon-style stereo repeater: eight nested Zones from Karplus strings to 42-second loops.',
+ 'blurb': 'An audio effect with one 44-second stereo memory, read back as repeats in eight nested Zones (the manual\'s '
+          'own ranges, 1.3 ms to 41.8 s). Color shapes the repeats each time round, Halo smears them in stereo, Hold '
+          'freezes the memory, Flip plays it backwards and the pads pluck it like a string. The name, filters and '
+          'modulator are mine; `MIMEOPHON MANUAL vs CYCLOSTYLE.md` says what follows the manual.',
+ 'quickstart': ['Put `Cyclostyle v0.1.amxd` last on a track and load **Tempo Echo** from the Presets bank.',
+                'Move **Zone** for the size of repeats, **Rate** within it (clockwise = shorter), **Repeats** for how many.',
+                'Turn **Pads** on: top row = Zones, third row = Flip, Hold, Ping Pong, Pluck; bottom rows = keys.',
+                'For a string: Zone 0, the **Karplus String** preset, then play the keys.'],
+ 'banks': [{'name': 'Repeats', 'encoders': ['Zone', 'Rate', 'Repeats', 'Color', 'Halo', 'Mix', 'Skew', 'MicroRate'],
+            'buttons': ['Hold', 'Flip', 'Ping Pong', 'Pads', '–', '–', 'Screen']},
+           {'name': 'Modulate', 'encoders': ['Mod Rate', 'Mod Shape', 'Mod Sync', 'Mod > uRate', 'Mod > Rate', 'Mod > Color', 'Mod > Halo', 'Mod > Zone'],
+            'buttons': ['Hold', 'Flip', 'Ping Pong', 'Pads', '–', '–', 'Screen']},
+           {'name': 'Setup', 'encoders': ['Tempo Sync', 'Input', 'Pluck Level', 'Pluck Tone', 'Key Glide', 'Output'],
+            'buttons': ['Hold', 'Flip', 'Ping Pong', 'Pads', '–', '–', 'Screen']},
+           {'name': 'Presets', 'encoders': ['Preset'], 'buttons': ['Hold', 'Flip', 'Ping Pong', 'Pads', '–', '–', 'Screen'], 'note': '18 presets.'}],
+ 'controls': [{'title': 'Zones', 'rows': [
+     ['Zone 0', '1.3 - 20.4 ms', 'Karplus strings, flange, phasing.'],
+     ['Zone 1', '20.4 - 81.6 ms', 'Chorus, doubling.'],
+     ['Zone 2', '81.6 - 326.5 ms', 'Slapback, echo.'],
+     ['Zone 3', '163.3 - 653.1 ms', 'Echo.'],
+     ['Zone 4', '326.5 ms - 1.306 s', 'Echo.'],
+     ['Zone 5', '653.1 ms - 2.612 s', 'Long echo, phrases.'],
+     ['Zone 6', '1.306 - 5.225 s', 'Phrases.'],
+     ['Zone 7', '2.612 - 41.8 s', 'Loops.']]},
+    {'title': 'Repeats bank', 'rows': [
+     ['Rate', 'within the Zone', 'Glides with doppler. With Tempo Sync: 13 steps, x2 (left) through 1/1 (middle) to /2 (right).'],
+     ['Repeats', '0 - 100 %', 'One repeat to endless; above ~89 % it grows until a soft limiter holds it.'],
+     ['Color', '0 - 100 %', 'Dark and driven, warm, clean at 75 % (unity), then thin, then crushed above 85 %. In the loop, so cumulative.'],
+     ['Halo', '0 - 100 %', 'Stereo smear; near full it goes round the loop too.'],
+     ['Mix', '0 - 100 %', 'Live sound to repeats, equal power.'],
+     ['Skew', '±100 %', 'L and R Rates move opposite ways (±1 octave, or ratio steps with Tempo Sync).'],
+     ['MicroRate', '±100 %', 'Pitch-style in Zone 0 (±3 octaves), ±5 ms elsewhere: chorus and vibrato.']]}],
+ 'workflow': [{'title': 'buttons',
+               'text': '**Hold** freezes the memory and makes **Repeats** choose where the loop starts. **Flip** plays '
+                       'backwards (buzzy "protonic reversal" in Zones 0-1). **Ping Pong** swaps the L/R feedback.'},
+              {'title': 'hold trick',
+               'text': 'From the manual: play in the small Zones for a while, press Hold, go to Zone 6 or 7 and sweep '
+                       'Repeats to explore what built up.'},
+              {'title': 'shared echo',
+               'text': 'A separate audio track with Input Type = the source track, monitoring In, Cyclostyle with Mix 100 %.'}],
+ 'gotchas': ['Presets do not change Hold, Flip or Ping Pong (they are buttons).',
+             'The memory is empty each time the Set opens.',
+             'Repeats needs ~85-90 % for a ringing Karplus string (the Mimeophon\'s curve differs).'],
+ 'sections': [{'label': 'sources', 'type': 'plain',
+               'data': ['Make Noise / soundhack Mimeophon manual (PDF, 2019): Zone table, tempo ratios, Hold, Flip, Patch Corner.']}]})

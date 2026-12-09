@@ -1,0 +1,6790 @@
+# -*- coding: utf-8 -*-
+"""
+Content for the Max for Live device guide.
+
+Everything the site shows lives here. Edit a value, run `python3 build_site.py`,
+refresh the page. Inline markup: **bold**, *italic*, `code`.
+
+SUBJECT configures the site as a whole; ITEMS is one dict per device. The full
+schema is documented in the reference-guide-site skill.
+"""
+
+SUBJECT = {
+    "short": "max for live",
+    "title": "max for live\ndevices",
+    "subtitle": "user guide",
+    "blurb": (
+        "An aide-m\u00e9moire for the devices in the Max for Live folder \u2014 what "
+        "every control does, how the Push 3 encoders are laid out, and the "
+        "handful of things each one needs you to remember."
+    ),
+    "noun": "device",
+    "noun_plural": "devices",
+    "page_dir": "devices",
+    "hub": "../index.html",
+    "hub_label": "guides",
+    "accent": "#ff4f00",
+    "facets": [
+        {"field": "kind", "label": "types", "all": "all types",
+         "fact_label": "type"},
+        {"field": "author", "label": "makers", "all": "everyone",
+         "fact_label": "built by"},
+    ],
+}
+
+ITEMS = []
+
+# --------------------------------------------------------------------------
+# CASCADE
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "cascade",
+    "name": "Cascade",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Complete · v1.1 Push screen awaiting test",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Cascade Device",
+    "extra_images": [{"file": "cascade-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Multi-tap machine — up to 64 echoes spread across a window "
+               "you shape by hand.",
+    "blurb":
+        "An UltraTap-equivalent built from scratch. Rather than one delay time, "
+        "Cascade scatters 1–64 taps across a **Length** window and lets you "
+        "reshape their spacing (Spread), level contour (Taper) and stereo "
+        "placement (Width). Add Feedback, Tone, Slurm and a Chop block in front "
+        "and it runs from tight slapback through rhythmic clouds to full "
+        "soundscape wash. Wet level is energy-normalised, so Taps and Taper "
+        "change *character*, not loudness.",
+    "quickstart": [
+        "Drop `Cascade.amxd` on an audio track — drums or a short vocal phrase "
+        "show it off best.",
+        "Mix ~50, Taps 8, Length ~800 ms gives eight even echoes. That's the "
+        "baseline everything else deforms.",
+        "Sweep **Spread** to hear the taps bunch toward the end (+) or the "
+        "start (−); **Taper** fades them down (+) or swells them up (−).",
+        "For the soundscape: Taps 30+, Length 5 s, Slurm 80, Feedback 70, "
+        "Taper −30, Tone −80.",
+    ],
+    "controls": [
+        {
+            "title": "Tap machine",
+            "rows": [
+                ["Length", "10 ms – 10 s (log)",
+                 "The time over which all the taps are spaced. Dragging it "
+                 "crossfades each tap to its new position (40 ms, equal-power) "
+                 "so there is **no pitch shift and no judder**."],
+                ["Taps", "1 – 64", "How many echoes fill the window."],
+                ["Pre-delay", "0 – 1 s", "Silence before the first tap."],
+                ["Spread", "±100",
+                 "0 = even. Positive groups taps toward the end (speeding up), "
+                 "negative toward the start (slowing down). Past ±50 the "
+                 "spacing goes exponential."],
+                ["Taper", "±100",
+                 "Positive fades the taps down, negative fades them up "
+                 "(reverse-ish). Past ±50 exponential."],
+                ["Width", "±100",
+                 "Alternating equal-power pans; the sign picks which side the "
+                 "first tap lands on. 0 = centred, stereo input preserved."],
+                ["Feedback", "0 – 100 %",
+                 "The whole tap pattern repeats every Length. `tanh` in the "
+                 "loop means it saturates rather than running away, even at 100."],
+                ["Sync", "Free / Sync",
+                 "Sync quantises Length, Pre-delay and the Chop LFO to note "
+                 "values at Live's tempo (1/64 to 8 bars, incl. dotted and "
+                 "triplet). The same dials keep working — values snap to the "
+                 "grid. Swell/Trig envelope times stay free."],
+            ],
+        },
+        {
+            "title": "Signal",
+            "rows": [
+                ["Mix", "0 – 100 %", "100 = all wet. Gentle nonlinear taper."],
+                ["In / Out", "−60 … +12 dB",
+                 "In feeds wet **and** dry, as on the original."],
+                ["Tone", "±100",
+                 "Tilt at 700 Hz: negative darker taps, positive brighter "
+                 "(±10 dB shelves). Wet only — the dry signal is untouched."],
+                ["Slurm", "0 – 100 %",
+                 "Slow multi-voice detune (~8–17 cents at full) plus "
+                 "small-reverb diffusion. Taps lose their attacks and chorus "
+                 "into a wash as it rises. 0 is exactly transparent."],
+            ],
+        },
+        {
+            "title": "Chop (pre-tap, wet input only)",
+            "intro": "Chop happens *before* the tap machine, so feedback tails "
+                     "are not re-chopped.",
+            "rows": [
+                ["Chop", "Off / Tri / Saw / Ramp / Sqr / S+H / Swell / Trig",
+                 "Tri through S+H are tremolo LFOs. **Swell** removes attacks "
+                 "so notes fade up. **Trig** lets each hit through then chokes "
+                 "it; silence re-arms it."],
+                ["Rate", "0 – 100",
+                 "Multi-function: LFO speed 0.1–20 Hz; Swell rise 5 ms–2 s; "
+                 "Trig release 10 ms–2 s. All log."],
+                ["Sens", "0 – 100 %",
+                 "Onset threshold for Swell and Trig — higher is more "
+                 "sensitive. Ignored by the LFO modes."],
+            ],
+        },
+        {
+            "title": "Morph",
+            "rows": [
+                ["Morph", "0 – 100 %",
+                 "Travels 12 sound parameters (everything except In/Out/Chop "
+                 "mode/Sync) from the **current** dial positions toward the "
+                 "stored B snapshot. 0 = dials live and exact; 100 = pinned to "
+                 "B. Automate 0↔100 for the Hotswitch trick."],
+                ["Set B", "button",
+                 "Captures the current dial state as the B snapshot. Persists "
+                 "with the Set."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Machine", "encoders": ["Length", "Taps", "Predelay", "Spread", "Taper", "Width", "Feedbk", "Sync"], "buttons": ["Screen"]},
+        {"name": "Perform", "encoders": ["Morph", "Mix", "Tone", "Slurm", "Chop", "Rate", "Sens"], "buttons": ["Set B", "Screen"], "note": "Set B on Push is momentary — it fires the snapshot capture and resets itself."},
+        {"name": "Levels", "encoders": ["In", "Out"], "buttons": ["Screen"], "note": "**Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Length is a shape control, not a time control",
+         "text": "Because each tap crossfades to its new position rather than "
+                 "the read head travelling, you can drag Length live — even "
+                 "with feedback up — and hear the echo pattern redistribute "
+                 "smoothly. That's the whole point of the machine."},
+        {"title": "The party trick",
+         "text": "Square Chop + Slurm 60 + Feedback 60 + Taps 30 — chopped "
+                 "fragments smear into rhythmic clouds."},
+        {"title": "Morph as a performance move",
+         "text": "Dial a sound, press Set B, twist the dials somewhere else, "
+                 "then ride Morph. The journey survives a Set save/reload."},
+    ],
+    "gotchas": [
+        "**Freeze after every rebuild.** `build_cascade.py` writes an "
+        "*unfrozen* device; without a freeze the js can't be found and Morph "
+        "is dead. Open in Live → Edit (spanner) → snowflake → Cmd+S.",
+        "\"no function cur\" errors *at device load* are benign (messages beat "
+        "the js compile). The same errors *after* load mean the freeze didn't "
+        "happen.",
+        "Never rescue a copy from an old Set — rebuild from the script instead.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**The cascade.** Time runs left to right from the input meter to the last echo. What you play flows along the middle (already Chopped) and lights each tap as it arrives. Each tap is a bar: up is its left-channel share, down its right. Width zig-zags them, Taper shortens them, Spread bunches them, Pre-delay shifts them right, Feedback adds fainter repeats a Length further on, Slurm blurs and wobbles them and Tone colours them from dark blue to warm gold. With Sync on the ruler counts beats. The right panel follows the bank: **Machine** shows the taps from above (stereo position against delay), **Perform** the Morph loom between A (the dials) and B (Set B) with the Chop shape and rate, **Levels** the In and Out meters and the Mix."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 build_cascade_v11.py` builds v1.1 (the Push screen), already frozen with the morph and screen js embedded, so no freeze step. v1.0 is kept as `Cascade v1.0.amxd`. Don't run the old `build_cascade.py` on its own: it would write an unfrozen v1.0 over `Cascade.amxd`.",
+        "`python3 build_cascade.py` builds `Cascade.amxd` + `Cascade.maxpat` "
+        "from nothing and runs the wiring post-checks. Then **freeze**.",
+        "`python3 sim_cascade.py` is an offline mirror of the DSP maths — run "
+        "it after any change to the gen~ code."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# MICROCOSMOS
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "microcosmos",
+    "name": "Microcosmos",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Complete — v1.1 Push screen",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Microcosmos Device",
+    "extra_images": [{"file": "microcosmos-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Replica of the Hologram Microcosm pedal — 11 granular / loop "
+               "effects, 44 variations, and a 30-second phrase looper.",
+    "blurb":
+        "Eleven effects in four families (Micro Loop, Granules, Glitch, "
+        "Multidelay), each with four variations, sitting in front of a post "
+        "section of pitch modulation, four-mode reverb and a master filter. "
+        "**Activity** and **Repeats** are the two macros that reshape whatever "
+        "effect you're in. Tempo follows Live. The signal path is engines → "
+        "pitch mod → reverb (Space) → filter → mix.",
+    "quickstart": [
+        "Drop `Microcosmos.amxd` on an audio track and play something.",
+        "Turn **Effect** and **Variation** — that's most of it.",
+        "**Activity** = more of whatever this effect does. **Repeats** = how "
+        "long it goes on for.",
+        "**Subdiv** sets the musical grid the effect works on (and the Hold "
+        "capture length).",
+    ],
+    "controls": [
+        {
+            "title": "Engine",
+            "rows": [
+                ["Effect",
+                 "Mosaic · Seq · Glide · Haze · Tunnel · Strum · Blocks · "
+                 "Intrpt · Arp · Pattern · Warp",
+                 "Manual order — the four families are Micro Loop (1–3), "
+                 "Granules (4–6), Glitch (7–9), Multidelay (10–11)."],
+                ["Variation", "A / B / C / D", "Four per effect, 44 in total."],
+                ["Subdiv", "1/4 – 8x",
+                 "The effect's musical grid: loop lengths, tap spacing, step "
+                 "sizes, and the Hold capture length."],
+                ["Activity", "0 – 100",
+                 "The \"more of what this effect does\" macro — voices, "
+                 "density, glide rate, manipulation or step count depending on "
+                 "the effect."],
+                ["Repeats", "0 – 100",
+                 "The \"how long it goes on\" macro — feedback, loop decay, or "
+                 "burst frequency in Interrupt."],
+                ["Direction", "Fwd / Rev",
+                 "Reverse playback of the effect engines — backwards grains "
+                 "and loops at true pitch."],
+                ["Shape", "Rise / Flat / Fall / Tri",
+                 "Gain contour across voices/taps; the glide pattern in Glide."],
+                ["Hold", "toggle",
+                 "Freezes the last Subdiv of input and loops it into the "
+                 "engines indefinitely. Dry stays live so you play on top. "
+                 "Cleared when the looper activates."],
+            ],
+        },
+        {
+            "title": "Post section",
+            "rows": [
+                ["Space", "0 – 100", "Wet ↔ reverb blend. 100 % = reverb only."],
+                ["Reverb", "Room / Dark / Hall / Amb",
+                 "Fixed-geometry tank; switchable mid-tail without clicks."],
+                ["Filter / Reso", "0 – 100",
+                 "Master resonant low-pass at the end of the chain. 100 = "
+                 "bypass, 0 kills the wet."],
+                ["Mod Depth / Mod Rate", "0 – 100 · 0.1–8 Hz",
+                 "Pitch modulation: 0 = off and exactly transparent, through "
+                 "chorus, to a ±4.6-semitone wobble."],
+                ["Mix", "0 – 100",
+                 "Dry/wet crossfade. 100 % mutes the dry, so Interrupt truly "
+                 "interrupts — as on the pedal."],
+                ["Eff Vol", "−60 … +12 dB", "Wet master volume."],
+            ],
+        },
+        {
+            "title": "Phrase looper (30 s stereo + overdub layer)",
+            "intro": "The round light beside the PHRASE LOOPER label is the "
+                     "pedal's indicator LED: **red = recording, green = "
+                     "playing, amber = overdub, off = empty or stopped**.",
+            "rows": [
+                ["Looper", "Off / On",
+                 "Master on/off for the looper. Turning it on clears Hold."],
+                ["Rec", "footswitch-style",
+                 "Empty → **Recording** (capturing silently) → press again: "
+                 "loop closes and **Playing** starts → again: **Overdub** → "
+                 "again: back to Playing. From Stopped, Rec resumes playback."],
+                ["Stop / Undo / Erase", "buttons",
+                 "Stop keeps the loop. Undo wipes overdubs, leaving the first "
+                 "phrase. Erase clears everything."],
+                ["Loop Spd", "1/4x – 4x", "Playback speed of the loop."],
+                ["Loop Dir", "Fwd / Rev", "Loop playback direction."],
+                ["Loop Lvl", "0 – 100", "Loop return level."],
+                ["Routing", "Post / Pre",
+                 "**Post** records the wet — layer different effects per pass. "
+                 "**Pre** records dry and replays it through the engines, so "
+                 "tweaking knobs reprocesses the loop."],
+                ["Quantize", "Free / Quant",
+                 "Rounds the loop to Live's beat grid when it closes."],
+                ["Loop Only", "FX / Loop",
+                 "Mutes the engines; the loop passes through the post section "
+                 "alone."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Engine", "encoders": ["Effect", "Var", "Subdiv", "Activity", "Repeats", "Mix", "Shape", "Dir"], "buttons": ["Screen"]},
+        {"name": "Post", "encoders": ["Filter", "Reso", "Space", "Reverb", "MDepth", "MRate", "EffVol"], "buttons": ["Hold", "Screen"]},
+        {"name": "Looper", "encoders": ["LoopSpd", "LoopDir", "LoopLvl", "Routing", "Quant", "LoopOnly"], "buttons": ["Looper", "Rec", "Stop", "Undo", "Erase", "Screen"], "note": "Button rows start at slot 2 — Push 3 reserves the leftmost top-row button for the device name. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "To record a NEW phrase over an old one, Erase first",
+         "text": "Like the pedal, pressing Rec on an existing loop means "
+                 "overdub or resume — never re-record."},
+        {"title": "The two routing modes are different instruments",
+         "text": "Post-routing layers finished sounds pass by pass. "
+                 "Pre-routing keeps the loop dry, so every knob move "
+                 "reprocesses the whole phrase live."},
+        {"title": "The eleven effects, briefly",
+         "text": "**Mosaic** layered octave-stacked loopers · **Seq** 8-step "
+                 "slice sequencer · **Glide** four loopers gliding in pitch · "
+                 "**Haze** grain cloud · **Tunnel** three drone micro-loopers · "
+                 "**Strum** repeats of the last note onset · **Blocks** step "
+                 "glitch rearranger · **Intrpt** clean passthrough interrupted "
+                 "by micro-montage bursts · **Arp** arpeggiates slices of the "
+                 "last 8 onsets · **Pattern** multi-tap in 4 rhythms · **Warp** "
+                 "multi-tap with per-tap treatments."},
+    ],
+    "gotchas": [
+        "The looper is 30 s at 48 kHz and drops proportionally at higher "
+        "sample rates — it's sized to stay under gen~'s per-device memory "
+        "ceiling. Going bigger makes Live silently bypass the device (knobs "
+        "inert, audio dry: that's the tell).",
+        "**Strum** waits for a note onset before it does anything.",
+        "Push banks are baked statically into the device file, so they exist "
+        "before Push scans the device — fresh adds, Set loads and Push "
+        "reconnects all show the same layout.",
+        "Not replicated on purpose: the 16 preset slots (Live's presets cover "
+        "it), expression pedal, MIDI CC map, bypass/trails modes, and the "
+        "Burst looper mode.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows",
+             "text": "An **orrery** of the engine: the effect's category and name with its variation (A to D) and subdivision on the left, the voices orbiting in the middle, and the phrase looper drawn as a **turntable** on the right with its state, length, speed and routing."},
+            {"title": "the screen button",
+             "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs",
+             "text": "Live 13 with Max 9.2 or later, and Push 3, tethered or standalone. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "confirmed on push",
+             "text": "Simon has run this screen on Push 3 (23 Nov 2026). The picture above is the offline render from the Push Screen Kit simulator."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+        "`python3 build_microcosmos_v11.py` builds v1.1: the stage-8 device plus the Push screen (gen~ streams an 80-slot display frame into the screen js). v1.1 is frozen at build because of that js; v1.0 is kept as `Microcosmos v1.0.amxd`. The older build scripts beside it rebuild earlier versions and overwrite `Microcosmos.amxd`, so run this one last.",
+        "`python3 build_microcosmos.py` regenerates the `.amxd` + `.maxpat` "
+        "with full validation. **No freeze is ever needed** — there's no "
+        "external js anywhere.",
+        "`python3 sim_microcosmos.py` runs 15 suites / 102 checks mirroring "
+        "the DSP maths.",
+        "Never rescue a copy from an old Live Set — rebuild instead.",
+    ]}],
+})
+
+# --------------------------------------------------------------------------
+# KURZWELLEN
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "kurzwellen",
+    "name": "Kurzwellen",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Complete · v1.2 crash fix + Push screen, awaiting test",
+    "facts": {"version": "1.2", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Kurzwellen Device",
+    "extra_images": [{"file": "kurzwellen-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Shortwave-radio simulator \u2014 makes anything sound like it is "
+               "being received rather than played.",
+    "blurb":
+        "Not another tape device. Tape degradation is **mechanical**; shortwave "
+        "degradation is **atmospheric**, and the signatures are completely "
+        "different \u2014 multipath comb filtering that sweeps as the ionosphere "
+        "moves, fades that an AGC chases back up, a receiver hissing into its "
+        "own noise floor, and interference arriving in bursts. Nine modules, "
+        "each with a toggle and an amount, all breathing together under one "
+        "shared drift source: the coherence of everything degrading *at the "
+        "same time* is what sells it. Named for Stockhausen's *Kurzwellen* "
+        "(1968), for players with shortwave receivers.",
+    "quickstart": [
+        "Drop `Kurzwellen.amxd` on an audio track. Play something with a voice "
+        "in it.",
+        "That's most of it \u2014 the defaults are the classic \"voice on a "
+        "distant station\".",
+        "**Bandwidth** is how much radio. **Fade** is how much ionosphere.",
+        "**Shape** and **Depth** set how the whole device moves. Depth 0 "
+        "freezes everything and costs nothing in level.",
+    ],
+    "controls": [
+        {
+            "title": "Receiver",
+            "intro": "The chain models propagation then reception: "
+                     "Width \u2192 Tune \u2192 Fade \u2192 Band \u2192 Grit "
+                     "\u2192 AGC \u2192 Events \u2192 +Het \u2192 Mix.",
+            "rows": [
+                ["Bandwidth", "1.0 \u2013 8.0 kHz",
+                 "The IF filter, and the thing that makes it a radio. Fixed "
+                 "90 Hz high-pass plus a 4-pole low-pass, 24 dB/oct \u2014 "
+                 "shortwave sounds *band-limited*, not merely darkened. Always "
+                 "on; there is no bypass."],
+                ["Width", "0 \u2013 100",
+                 "Stereo \u2192 mono collapse. 100 is bit-exact passthrough, 0 "
+                 "is full L+R mono. Defaults to 0 because real shortwave is "
+                 "mono."],
+                ["Mix", "0 \u2013 100",
+                 "Dry/wet. 100 mutes the dry entirely \u2014 this is usually an "
+                 "insert \"make it radio\" effect, so that is the default."],
+            ],
+        },
+        {
+            "title": "Ionosphere",
+            "rows": [
+                ["Fade", "0 \u2013 100 + toggle",
+                 "Multipath. Direct plus two delayed copies (0.7 and 1.9 ms) "
+                 "whose times and gains drift independently, making a slowly "
+                 "sweeping comb \u2014 the hollow, almost-reverby character. "
+                 "Plus a flat fade of up to \u221214 dB on the slowest drift "
+                 "phase. Sets blend only; **Depth** sets how far things move."],
+                ["Tune", "\u2212150 \u2026 +150 Hz + toggle",
+                 "A **frequency** shifter, not a pitch shifter: every partial "
+                 "moves by a fixed number of Hz, so the harmonic series goes "
+                 "inharmonic. That is the queasy metallic sound of a mistuned "
+                 "SSB receiver. Centre-detented \u2014 \u00b12 Hz snaps to "
+                 "zero, and at zero it is exactly zero."],
+            ],
+        },
+        {
+            "title": "Detector and gain",
+            "rows": [
+                ["Grit", "0 \u2013 100 + toggle",
+                 "Detector distortion plus signal-correlated noise. The noise "
+                 "is multiplied by the input envelope, so it makes the *signal* "
+                 "gritty and dies when the input stops \u2014 it will not fight "
+                 "anything layered underneath. Subtle around 20\u201335, proper "
+                 "AM overmodulation crunch at 100."],
+                ["AGC", "0 \u2013 100 + toggle",
+                 "The receiver's gain stage. Boost only, up to +18 dB, slewing "
+                 "down fast and up slowly. That recovery lag is the breathing, "
+                 "and it is what chases Fade's flat fades back up \u2014 "
+                 "blooming slightly loud before it settles."],
+            ],
+        },
+        {
+            "title": "Interference",
+            "rows": [
+                ["Events", "0 \u2013 100 + toggle",
+                 "Density, from roughly one every 20 s at 10 to one every "
+                 "1.5 s at 100. Three types, weighted 4/2/2: **Dropout** "
+                 "(ducks 20\u201340 dB for 60\u2013400 ms, and dips the AGC "
+                 "detector too, so you get a swell afterwards), **Crash** "
+                 "(band-passed noise burst, 80\u2013300 ms decay, louder at "
+                 "higher density) and **Flutter** (200\u2013600 ms of "
+                 "8\u201320 Hz shallow AM, 6 dB deep)."],
+                ["Hetero", "0 \u2013 100 + toggle",
+                 "The adjacent-carrier whistle. One sine wandering 400\u20132800 "
+                 "Hz with a slow amplitude wobble so it never sounds like a "
+                 "test tone. **Defaults off.**"],
+            ],
+        },
+        {
+            "title": "Conditions",
+            "intro": "One generator with eight decorrelated output phases, one "
+                     "per consumer \u2014 not eight LFOs. Everything degrades "
+                     "together, which is the whole illusion.",
+            "rows": [
+                ["Shape", "Sine / Drift / Jump / Iono",
+                 "**Sine** plain LFO, predictable. **Drift** smoothed random "
+                 "walk \u2014 the default, and the one that sounds most like "
+                 "real propagation. **Jump** sample-and-hold steps. **Iono** "
+                 "Drift with sudden lurches every 10\u201330 s, which also "
+                 "double the event rate for about a second afterwards."],
+                ["Rate", "0.02 \u2013 2 Hz",
+                 "Log-scaled. The flat fade deliberately rides the slowest "
+                 "phase, so at the default 0.12 Hz it takes around 25 seconds "
+                 "to come round."],
+                ["Depth", "0 \u2013 100",
+                 "Scales every consumer's modulation span. 0 freezes all drift "
+                 "\u2014 still filtered and gritty, but stationary \u2014 and "
+                 "costs exactly nothing in level."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Signal", "encoders": ["BandW", "Fade", "Tune", "Grit", "AGC", "Events", "Hetero", "Mix"], "buttons": ["Screen"]},
+        {"name": "Conditions", "encoders": ["Shape", "Rate", "Depth", "Width"], "buttons": ["FadeOn", "TuneOn", "GritOn", "AGCOn", "EvtsOn", "HetOn", "Screen"], "note": "Button rows start at slot 2 — Push 3 reserves the leftmost top-row button for the device name. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "It processes only what you feed it",
+         "text": "There is no background static bed \u2014 that was left out on "
+                 "purpose. Layer real atmosphere from the **SW Radio** device "
+                 "underneath if you want it. What Kurzwellen *does* generate is "
+                 "receiver behaviour: correlated detector noise, AGC hiss, "
+                 "static crashes and the heterodyne whistle."},
+        {"title": "Set the weather first, then the radio",
+         "text": "Shape, Rate and Depth decide how the whole device moves; the "
+                 "module amounts decide how much of each symptom you hear. "
+                 "Getting the Conditions right first makes the rest quick."},
+        {"title": "Iono is the one to reach for when it feels too even",
+         "text": "Lurches arrive every 10\u201330 s and drag everything with "
+                 "them, and they double the event rate while they last. Bad "
+                 "conditions cluster; that is what stops long passages sounding "
+                 "like an LFO."},
+        {"title": "The whistle re-tunes itself in Jump and Iono",
+         "text": "It rides the same Conditions phase everything else does, so "
+                 "when that phase steps, the whistle steps with it \u2014 like "
+                 "a neighbouring station being retuned. No separate control for "
+                 "it."},
+    ],
+    "gotchas": [
+        "**AGC only boosts.** On a signal already above its target it correctly "
+        "sits at unity and does nothing \u2014 that is what an AGC does, not a "
+        "fault. It earns its keep on quieter material and on anything Fade is "
+        "already pulling down.",
+        "**With AGC on, silence does not go fully silent.** The receiver turns "
+        "itself up into its own noise floor between phrases: about \u221255 dB "
+        "at the default 45, rising to a \u221230 dB ceiling at 100. Turn AGC "
+        "off if that is a nuisance.",
+        "**Width does not deepen Fade's comb**, despite what you might expect. "
+        "Fade processes left and right with shared control signals, so each "
+        "channel gets an identically-defined comb whatever the source "
+        "correlation \u2014 measured, it is 10.7 dB at Width 0 against 10.8 dB "
+        "at Width 100. Width is a stereo-image utility, nothing more.",
+        "**Tune's wander scales with the dial.** At centre it is exactly 0 Hz. "
+        "That is deliberate: applied at centre the wander was the entire shift, "
+        "and \u00b16.6 Hz is 93 cents on a 120 Hz voice \u2014 nearly a "
+        "semitone of wobble.",
+        "Every module is bit-exact transparent at amount 0 or toggle off. All "
+        "eight of them, verified individually and together.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**The path the signal takes.** Left, a night-time cross-section of the world: the transmitter sends the input up to the ionosphere, which bends it back down to the receiver aerial. The ionosphere is drawn from the real Conditions generator: its height follows the slow flat-fade phase, its ripples move with Rate and grow with Depth, and an Iono lurch sends a shock along it. With Fade on, the two delayed multipath rays bounce higher in the layer the longer their real delay. The events happen in the picture: a dropout breaks the rays up, a static crash is lightning with a sky flash, flutter is aurora above the layer, and Hetero adds a second station on the horizon, whistling at its real frequency. Right, the receiver: a **magic-eye** tube (signal strength, closing on a dropout) with the AGC's real gain, the glass tuning dial with the real frequency shift, the IF passband from Bandwidth with the grit in it and the het whistle as a spike, and a lamp for each module."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 build_kurzwellen_v12.py` builds v1.2: v1.1 plus the static-crash fix (Grit's envelope variable renamed from `ea` to `gea`, which had been overwriting the Events amount, so crashes were about 30 dB quieter than designed). v1.1 is kept as `Kurzwellen v1.1.amxd`. Run it last: the v1.1 script would write the unfixed version over `Kurzwellen.amxd`.",
+            "`python3 build_kurzwellen_v11.py` builds v1.1 from `Kurzwellen v1.0.amxd` with `Push Screen Kit/pushscreen_genfx.py`: 18 report outlets for the screen (the sound is unchanged), frozen.",
+        "`python3 build_kurzwellen.py` regenerates the `.amxd` + `.maxpat` with "
+        "full validation. **No freeze is ever needed** \u2014 there is no "
+        "external js anywhere.",
+        "`python3 sim_kurzwellen.py` runs 11 suites mirroring the DSP maths "
+        "(about 150 s). `--full` adds the 60 s stability soak.",
+        "Rebuilding from the script alone into an empty folder produces "
+        "byte-identical files. Never rescue a copy from an old Live Set."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# PULSOGRAPH
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "pulsograph",
+    "name": "Pulsograph",
+    "kind": "Instrument",
+    "author": "Claude",
+    "status": "Complete · v1.1 Push screen awaiting test",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Pulsograph Device",
+    "extra_images": [{"file": "pulsograph-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Early-electronic rhythm machine — four synthesis lanes on a "
+               "32-step grid that drifts like a real motor.",
+    "blurb":
+        "Four lane voices, each able to be any of four classes (Thud, Tick, "
+        "Burst, Odd), sequenced on a 32-step grid with per-lane length, "
+        "direction and rate. Timing is sample-accurate inside gen~ and derived "
+        "from Live's transport, so loops and relocates resync for free — but "
+        "**Drift** lets the whole thing breathe against the grid like a "
+        "machine with a motor. Add per-lane Grit, slow parameter wander (Var), "
+        "a delay circuit and hum/hiss, and it exports to audio or MIDI.",
+    "quickstart": [
+        "Drop `Pulsograph.amxd` on a MIDI track. The face is cream; the grid "
+        "is top-left.",
+        "Click cells on lane 1 and press play. Click cycles a cell: off → red "
+        "(on) → dark (accent) → off. Drag to paint.",
+        "**Alt-click** (or ctrl-click) a cell to move the red bracket — that's "
+        "the lane's loop length. Set lanes to 16 / 12 / 13 / 8 and a phasing "
+        "polyrhythm develops.",
+        "**Shift-drag vertically** on a cell to pitch that step ±12 semitones "
+        "around the lane's Tune. A tick mark appears in the cell.",
+        "Notes **36–39** (C1–D#1) fire lanes 1–4 from pads, merged with the "
+        "internal sequence.",
+    ],
+    "controls": [
+        {
+            "title": "Per lane (×4)",
+            "intro": "Tune, Tone and Decay are **class-relative** — the same "
+                     "dial means something different per class.",
+            "rows": [
+                ["Class", "Thud / Tick / Burst / Odd",
+                 "The lane's synthesis engine. Changing it while playing may "
+                 "cut or morph a ringing tail — that's fine."],
+                ["Tune", "class-relative",
+                 "Thud: pitch 30–120 Hz · Tick: ping 1.5–8.5 kHz · Burst: band "
+                 "centre 200 Hz–4 kHz · Odd: carrier 80–1280 Hz."],
+                ["Tone", "class-relative",
+                 "Thud: harmonic drive (sine → square-ish) · Tick: sine ping ↔ "
+                 "noise click · Burst: filter resonance · Odd: ring-mod ratio "
+                 "0.5–7, non-integer."],
+                ["Decay", "0 – 1", "Length of the hit."],
+                ["Level", "0 – 1", "Lane level. At 0 the lane is silent "
+                 "whatever Var is doing (the wander is multiplicative)."],
+                ["Grit", "0 – 1",
+                 "Decimation down to ~2 kHz sample-hold, quantisation to ~4 "
+                 "bits, sporadic static crackle and a dusty tail. Exactly "
+                 "transparent at 0."],
+                ["Var", "0 – 1",
+                 "How far Tune, Tone, Decay and Level may slowly wander "
+                 "(5–8 s memory), independently. At 0.15 the lane subtly "
+                 "changes over a minute; at 1 it wanders far from the dials — "
+                 "which themselves don't move."],
+            ],
+        },
+        {
+            "title": "Grid (per lane)",
+            "rows": [
+                ["Length", "1 – 32 steps", "Alt-click a cell to set it."],
+                ["End mode", "`>` loop / `<>` ping-pong",
+                 "Ping-pong bounces; endpoints play once per cycle."],
+                ["Rate", "x2 x1 /2 /3 /4 /6 /8", "Multiplier on 16ths. `/3` "
+                 "against `x1` gives a dotted-8th feel."],
+                ["Step offsets", "±12 semitones",
+                 "Shift-drag a cell. Class-relative, applied at fire time. MIDI "
+                 "pad hits ignore offsets and always play the lane's dialled "
+                 "tune."],
+            ],
+        },
+        {
+            "title": "Delay circuit",
+            "rows": [
+                ["Mode", "Steps / Time",
+                 "**Steps**: delay = n × one 32nd at Live's tempo, on the same "
+                 "grid the sequencer walks. **Time**: dialled directly."],
+                ["Steps", "1 – 32",
+                 "n = 3 against 16ths is the classic dotted echo; 5 or 7 give "
+                 "polyrhythmic echoes."],
+                ["Time", "0.1 – 1000 ms (log)",
+                 "Sub-millisecond turns the circuit into a comb "
+                 "filter/resonator — try high Feedback and Wet with a Tick lane."],
+                ["Feedback", "0 – 0.95",
+                 "One-pole lowpass + `tanh` per pass: repeats get duller and "
+                 "rounder, never louder."],
+                ["Wet / Tone", "0 – 1", "Wet 0 is exactly the dry machine. Tone "
+                 "sets loop darkness."],
+                ["Grit", "0 – 1",
+                 "The same dirt, but **inside** the feedback loop, so it "
+                 "compounds per repeat."],
+            ],
+        },
+        {
+            "title": "Master & export",
+            "rows": [
+                ["Volume", "0 – 1", "Master level."],
+                ["Drift", "0 – 1",
+                 "Sequencer hits land late by a wandering few ms — one slow "
+                 "shared motor curve (~2 s memory) plus tiny per-hit jitter, "
+                 "0–~20 ms. **MIDI hits are never drifted** — you're playing "
+                 "those. 0 = sample-tight."],
+                ["Electricity", "0 – 1",
+                 "Always-present 50 Hz hum + harmonics, hiss bed, faint "
+                 "supply-sag ripple, and extra drive into the master "
+                 "saturation. The hum bed is *not* sent to the delay — it's "
+                 "chassis, not signal."],
+                ["Bars", "1 – 8", "Export length."],
+                ["To MIDI", "button",
+                 "Writes the grid as a MIDI clip in this track's first empty "
+                 "Session slot. Notes 36–39, accents = velocity 127, plain = "
+                 "88. Lengths, modes and rates are flattened over n bars."],
+                ["Bounce", "button",
+                 "Transport must be running. Records the device's actual "
+                 "output — drift, grit, hum, delay — from the next bar for n "
+                 "bars, writes a wav, then creates a new audio track with the "
+                 "clip. Press again mid-bounce to cancel."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Lane1", "encoders": ["Class", "Tune", "Tone", "Decay", "Level", "Grit", "Var"], "buttons": ["Screen"]},
+        {"name": "Lane2", "encoders": ["Class", "Tune", "Tone", "Decay", "Level", "Grit", "Var"], "buttons": ["Screen"]},
+        {"name": "Lane3", "encoders": ["Class", "Tune", "Tone", "Decay", "Level", "Grit", "Var"], "buttons": ["Screen"]},
+        {"name": "Lane4", "encoders": ["Class", "Tune", "Tone", "Decay", "Level", "Grit", "Var"], "buttons": ["Screen"]},
+        {"name": "Delay", "encoders": ["DMode", "DSteps", "DTime", "DFdbk", "DWet", "DTone", "DGrit"], "buttons": ["Screen"]},
+        {"name": "Master", "encoders": ["Volume", "Drift", "Elec", "Bars", "Source"], "buttons": ["To MIDI", "Bounce", "Screen"], "note": "Lanes never straddle banks — one lane per page. Buttons are momentary and self-resetting. Button rows start at slot 2 — Push 3 reserves the leftmost top-row button for the device name. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Polyrhythm comes from lane lengths, not from the grid",
+         "text": "Different lengths per lane phase against each other. Add "
+                 "per-lane Rate dividers on top and complex patterns fall out "
+                 "of very few clicks."},
+        {"title": "Var is what makes it a piece rather than a loop",
+         "text": "Small Var values (~0.15) make a lane drift in character over "
+                 "a minute or two without you touching anything. It's the "
+                 "difference between a pattern and a performance."},
+        {"title": "Bounce captures the imperfections",
+         "text": "To MIDI gives you the notes; Bounce gives you the actual "
+                 "sound including drift, hum and delay. If you play the "
+                 "exported MIDI clip on the same track it will retrigger the "
+                 "lanes — mute them (Level 0) or move the clip elsewhere."},
+    ],
+    "gotchas": [
+        "**Freeze required from stage 2 on** — there's external js. Rebuild → "
+        "Edit in Max → snowflake → Cmd+S. A blank/white grid area means the "
+        "device isn't frozen.",
+        "\"no function beats\" errors at the *top* of the Max console are "
+        "benign — messages arriving before the js engines compile.",
+        "Bounces land in **`~/Music/Pulsograph`** — create that folder once in "
+        "Finder; the device can't make it.",
+        "Don't change tempo mid-bounce.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "A **pen chart recorder**. Dark chart paper scrolls with the song, bar numbers along the bottom, and four pens ink every hit as a little trace of its voice: THUD a slowing swing, TICK a needle, BURST a scribble, ODD a beating pattern. Height is Level and accent, length is Decay, swing rate is Tune, shape is Tone; Grit steps and crackles the trace, Var varies each hit, delay echoes trail behind, Drift nudges hits off the grid lines (drawn twice as large as heard) and Electricity adds hum. Ahead of the pens the coming steps are punched into the paper (filled = accent, a tick = that lane's loop restarting). The right panel follows the bank: a lane's voice as a large specimen trace, the echo train (Delay), or the motor, mains, volume and pattern source (Master). The pens lift when the transport stops."},
+            {"title": "pattern from a clip", "text": "**Source** (Master bank, knob 5; on the face under BOUNCE) chooses **Grid** or **Clip**. Clip reads the MIDI clip playing on Pulsograph's track, so the pattern can be made on Push: notes 36–39 map straight to lanes 1–4, otherwise the clip's pitches, lowest first, become lanes 1–4. Velocity 101 or more is an accent; up to 32 sixteenths (2 bars). No clip playing gives an empty pattern. Entering Clip sets every lane to loop at x1; in Clip mode the grid shows FROM CLIP, can't be clicked, and MIDI notes 36–39 stop triggering lanes so the clip doesn't play twice. The hand-made grid is overwritten by the clip."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 build_pulsograph_v11.py` builds v1.1 (Push screen + pattern from a clip), already frozen with all four js files embedded. v1.0 is kept as `Pulsograph v1.0.amxd`. Don't run the old `build_pulsograph.py` on its own: it would overwrite `Pulsograph.amxd` with an unfrozen v1.0.",
+        "`python3 build_pulsograph.py`, then add to Live and **freeze**.",
+        "Offline checks: `sim_voice.py`, `sim_seq.py`, `sim_drift.py`, "
+        "`sim_delay.py`, `sim_grit.py`, plus `node test_grid_node.js` and "
+        "`node test_export_node.js`."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# ORAM
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "oram",
+    "name": "ORAM",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Stages 1–5 passed · 6a–6d awaiting test · v1.1 Push screen awaiting test",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "ORAM Device",
+    "extra_images": [{"file": "oram-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Drawn sound after Daphne Oram's Oramics — paint film strips "
+               "and the machine performs them.",
+    "blurb":
+        "Four voices read single-cycle waveforms (\"slides\") from a 128-strong "
+        "library; seven painted lanes (\"film strips\") drive pitch, vibrato, "
+        "four voice volumes and a reverb send across a bar-synced loop. It also "
+        "listens: **Capture** turns whatever is playing into a new slide, and "
+        "**To Score** transcribes a phrase you just played straight into the "
+        "strips. Then you vandalise the drawing.",
+    "quickstart": [
+        "Drop `ORAM.amxd` on an audio track — it's an audio effect so it can "
+        "hear the instrument before it.",
+        "Pick slides for the four voices; set **Freq** and the Gains to hear "
+        "the drone.",
+        "**Open Editor** → a floating window with seven painted lanes. Draw "
+        "freehand with the mouse.",
+        "Turn **Scan** on and start the transport: the strips drive the engine, "
+        "looping over **Bars**. Scan off returns to Freq/dial behaviour.",
+        "Play a phrase into the track, then press **To Score** — the editor "
+        "opens with your phrase drawn into Pitch and Vol 1.",
+    ],
+    "controls": [
+        {
+            "title": "Voices",
+            "rows": [
+                ["Slide 1–4", "1 – 256",
+                 "Which single-cycle waveform each voice reads. The library is "
+                 "128 starter slides; captured ones continue from 129."],
+                ["Gain 1–4", "0 – 1", "Per-voice trim. Still active in Scan "
+                 "mode — the volume lanes multiply these."],
+                ["Freq", "20 – 2000 Hz",
+                 "The drone pitch when **Scan** is off."],
+                ["Master", "0 – 1",
+                 "Overall level. Scales dry **and** the chamber send."],
+                ["Scan", "Off / On",
+                 "On = the painted strips drive the engine, bar-synced to "
+                 "Live's transport. Off = Freq and the dials work alone."],
+                ["Bars", "1 / 2 / 4 / 8",
+                 "Strip length. The drawing always spans the whole loop, so "
+                 "dropping from 4 to 1 plays the same drawing four times as "
+                 "fast."],
+            ],
+        },
+        {
+            "title": "The strips (editor window)",
+            "intro": "Seven lanes: **Pitch** (double height, spans MIDI 36–84, "
+                     "mid-line ≈ C4), **Vibrato** (up to ±2 st of 5.5 Hz "
+                     "wobble), **Vol 1–4**, and **Send** (to the chamber).",
+            "rows": [
+                ["Res", "2 – 512",
+                 "Transcription detail — how many values per strip a scoring "
+                 "pass writes. 512 = nimble tracking, 32 = stepped terraces, "
+                 "8 = big gated slabs, 2 = two long tones. Never touches lanes "
+                 "you drew by hand."],
+                ["Mode", "Literal / Portrait",
+                 "How **Capture** builds a slide. Literal finds one stable "
+                 "cycle of the source (degrades on noisy material). Portrait "
+                 "averages the magnitude spectrum and resynthesises from the "
+                 "first ~64 harmonics — robust, and the default."],
+                ["Target", "Score / Pitch / Vol 1–4 / Send",
+                 "Where the next **To Score** pass lands. **Score** = full "
+                 "replace (melody → Pitch, envelope → Vol 1, everything else "
+                 "cleared). The others overdub a single lane and change nothing "
+                 "else."],
+                ["Capture", "button",
+                 "Turns the recent audio into a new slide, written to "
+                 "`slides/` and appended to the library live."],
+                ["To Score", "button",
+                 "Transcribes the last strip-length of audio into the strips "
+                 "via **Target**."],
+            ],
+        },
+        {
+            "title": "Film gate",
+            "intro": "Drop a WAV or AIFF straight in — no sampler, no realtime "
+                     "playing, exact alignment.",
+            "rows": [
+                ["Drop WAV", "drop zone",
+                 "The whole file appears in the waveform, is selected end to "
+                 "end, and is immediately transcribed through the current "
+                 "Target."],
+                ["Gate Start / Gate Length", "nudge encoders",
+                 "Bracket a slice. On screen, drag in the waveform or edit the "
+                 "ms readouts; on Push these are relative spring-back dials."],
+                ["Gate Step", "1 / 10 / 100 / 1000 ms",
+                 "How far one encoder detent moves a bracket."],
+                ["Preview", "toggle", "Auditions the bracketed slice raw "
+                 "through the track, with a playhead."],
+                ["Rescore", "button",
+                 "Re-transcribes the current slice via Target. So: Target = "
+                 "Score for melody + Vol 1, then bracket a different stretch, "
+                 "Target = Vol 2, Rescore — one file scoring several voices."],
+            ],
+        },
+        {
+            "title": "Chamber",
+            "intro": "\"The room down the hall\" — a gen~ comb/allpass network "
+                     "fed by the **Send** lane, exactly the strip the real "
+                     "machine had for its echo-chamber send.",
+            "rows": [
+                ["Chamber", "0 – 1", "Wet return level. 0 = dry device."],
+                ["Decay", "0.2 – 12 s", "RT60. Long decays mean long tails, "
+                 "not louder reverb — comb feedback is compensated."],
+                ["Damp", "0 – 0.95",
+                 "The room eats its highs; also shortens the audible tail."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Perform", "encoders": ["Freq", "Gain 1", "Gain 2", "Gain 3", "Gain 4", "Master", "Chamber", "Scan"], "buttons": ["Screen"]},
+        {"name": "Score", "encoders": ["Target", "Res", "Bars", "Mode", "Slide 1", "Slide 2", "Slide 3", "Slide 4"], "buttons": ["Screen"]},
+        {"name": "Gate", "encoders": ["Start", "Length", "Step", "Decay", "Damp"], "buttons": ["Capture", "To Score", "Rescore", "Preview", "Screen"], "note": "The full loop with hands on Push: play pads → Score page, set Target → Gate page, press To Score. Or: Gate page, nudge the brackets, Preview, Rescore. Button rows start at slot 2 — Push 3 reserves the leftmost top-row button for the device name. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Scoring passes — build the score up in layers",
+         "text": "Play the line with Target = Score, then switch to Vol 2, "
+                 "choose a different slide for voice 2, play the phrase again "
+                 "(only its dynamics are kept), and so on. Four performances "
+                 "breathing inside one drawn melody. One pitch serves all four "
+                 "voices — that's the machine's own monophony."},
+        {"title": "The Send-lane trap",
+         "text": "With **Scan on**, the chamber only sounds where the Send lane "
+                 "is painted — and both the default lanes and To Score leave "
+                 "Send at zero. If the chamber seems dead, turn Scan off first "
+                 "and check the wet meter."},
+        {"title": "The ring remembers 60 seconds",
+         "text": "Capture and To Score rewind through the ring to the most "
+                 "recent audio, so you can press them any time within a minute "
+                 "of playing. A fully quiet ring reports \"too quiet\"."},
+        {"title": "Where the breadcrumbs live",
+         "text": "All capture diagnostics print to the **Max window** prefixed "
+                 "\"ORAM:\". In Live: right-click the device title bar → Open "
+                 "Max Window. They name the failing step instantly."},
+    ],
+    "gotchas": [
+        "**Freezing is required** from stage 3 on — two external js files. "
+        "Delete the old instance, drag `ORAM.amxd` in fresh from the folder "
+        "(*not* from an old Set), Edit in Max, snowflake, Cmd+S. A healthy "
+        "freeze prints \"Adding file oram_strips.js\" and \"Adding file "
+        "oram_capture.js\" with no \"Unable to add\".",
+        "Script builds are **always unfrozen**. If a device opens in Max "
+        "already frozen, it isn't a fresh build — delete it, don't save it. "
+        "Saving a stale frozen instance overwrites the good `ORAM.amxd`.",
+        "Slide files are indexed by their 3-digit filename prefix. **Never "
+        "rename them** — captured slides continue the numbering.",
+        "A flat Pitch line after To Score is usually correct: a single repeated "
+        "pitch transcribes as a level line. Play a phrase with moving notes.",
+        "The slide-library path is baked into the device's readfolder message. "
+        "If the folder moves, re-run `build_oram.py`.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**The film gate.** The seven strips run through the gate right to left past the photocell scan line, the whole loop always in view: PITCH as a melody line, VIB, VOL 1–4 and SEND as filled shapes. Each photocell lights by what it reads, the pitch it reads is tagged beside the line, bar notches run along the top and a bright seam marks where the loop restarts. The right panel follows the bank: **Perform** shows the four glass slides glowing by their level right now, with the summed waveform, note and Hz; **Score** shows what the next transcription will write, the Mode and the slide rack; **Gate** shows the dropped file's waveform with its bracket and preview playhead, and the chamber's tail."},
+            {"title": "standalone push", "text": "The slide library is read from a folder on the Mac, so on Push standalone the slides won't load. The screen is for Push 3 with Live on the Mac."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 build_oram_v11.py` builds v1.1 (the Push screen), already frozen with the strips, capture and screen js embedded. v1.0 is kept as `ORAM v1.0.amxd`. Don't run the old `build_oram.py` on its own: it would write an unfrozen v1.0 over `ORAM.amxd`.",
+        "`python3 build_oram.py` regenerates `ORAM.maxpat` + `ORAM.amxd`. Then "
+        "freeze. `generate_slides.py` rewrites the 128-slide starter library "
+        "(deterministic, seed 1957).",
+        "Parked by choice: scores-on-disk, a FIDELITY/anti-alias switch, and a "
+        "manual."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# THE 1958 MACHINE
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "the-1958-machine",
+    "name": "The 1958 Machine",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "v2.2 · Push screen awaiting test",
+    "facts": {"version": "2.2", "push screen": "Live 13 / Max 9.2"},
+    "folder": "The 1958 Machine",
+    "extra_images": [{"file": "the-1958-machine-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Turns anything into the sound of the early European "
+               "electronic-music studios, c. 1950–65.",
+    "blurb":
+        "A single chain modelled on the Philips NatLab / Room 306 workflow: "
+        "band-limiting, a singing band-pass, ring modulation, bell resonators, "
+        "a tape stage with true varispeed loop capture, a granular splicer, a "
+        "delay wheel, an FDN chamber and tape echo. **Every module bypasses at "
+        "0**, so all dials down passes clean.",
+    "quickstart": [
+        "Drop `The1958Machine.amxd` on an audio track. All dials at 0 = clean "
+        "pass-through.",
+        "Start with **Colour** and **Resonance** — the band-pass is the "
+        "\"noise melody\" tool.",
+        "For the tape workflow: **Capture** on → play material in → Capture "
+        "off (loop length is stamped automatically) → **Play** on. Now "
+        "**Speed** is true varispeed and **Reverse** plays it backwards.",
+        "Try the presets table below as starting points, then save each as an "
+        "`.adv` once you've auditioned it.",
+    ],
+    "controls": [
+        {
+            "title": "The chain (all dials 0–10 unless noted)",
+            "intro": "Signal flow: In → mono sum + DC block → **Era** "
+                     "band-limit → **Colour/Resonance** band-pass → **Metal** "
+                     "ring mod → **Bell** resonators → **Tape** → **Splice** "
+                     "delay wheel → FDN chamber → tape echo → width → limiter.",
+            "rows": [
+                ["Era", "0 – 10",
+                 "Band-limit: HP 40→300 Hz, LP 14k→2.2 kHz. The single "
+                 "\"how old\" control."],
+                ["Colour / Resonance", "0 – 10",
+                 "SVF band-pass, 100 Hz–6 kHz, Q up to ~46. Ride Colour with "
+                 "Resonance at 10 over noise for the classic noise melody."],
+                ["Metal", "0 – 10", "Ring modulator, 60 Hz–1.8 kHz, tracking "
+                 "the dial."],
+                ["Bell", "0 – 10",
+                 "Five tuned comb resonators at 110 Hz plus inharmonic "
+                 "partials."],
+                ["Tape", "0 – 10",
+                 "Wow/flutter, hiss, `tanh` saturation and HF loss. Also "
+                 "carries the hiss/hum/crackle floor."],
+                ["Splice", "0 – 10",
+                 "The granular splicer: six grain voices cut from a rolling "
+                 "tape of the processed signal, each with random position, "
+                 "pitch (±1 octave at full), length, and a 20 % chance of "
+                 "playing reversed. Works on live input or a capture."],
+                ["Grain", "18 – 103 ms", "Base grain length for the splicer."],
+                ["Space / Feedback", "0 – 10",
+                 "The four-line FDN chamber (Householder). Both loops have "
+                 "`tanh` plus a final `limi~`, so Feedback + Space at 10 is a "
+                 "bounded scream, not a runaway."],
+                ["Instability", "0 – 10", "General pitch/time unsteadiness."],
+                ["EchoAmt / EchoTime", "0 – 10 · 30 – 1000 ms",
+                 "Flutter-modulated tape echo with damped repeats."],
+                ["Shift", "±500 Hz",
+                 "Bode-style SSB frequency shifter (IIR Hilbert pair). "
+                 "Sideband follows the dial's sign; 0 = bypassed. Sits after "
+                 "the ring mod — the Varèse metallic-dissonance tool."],
+                ["Width / Mono", "0 – 10 · toggle", "Stereo width stage."],
+            ],
+        },
+        {
+            "title": "Tape loop & failure",
+            "rows": [
+                ["Capture", "toggle",
+                 "Records input into a 10 s mono buffer. Switching it off "
+                 "stamps the loop length (shown in the LOOP s readout)."],
+                ["TapePlay", "toggle",
+                 "The tape stage now plays the captured loop instead of the "
+                 "live stream."],
+                ["Speed", "±12 semitones",
+                 "True varispeed — pitch and time linked."],
+                ["Reverse", "toggle",
+                 "Plays backwards; the crossfade passes through zero speed, "
+                 "like grabbing the reel."],
+                ["HandSync", "0 – 10",
+                 "A second playhead with independent slow drift, mixed with "
+                 "the first. Only audible with a captured loop playing — the "
+                 "two-machine hand-synchronisation wobble."],
+                ["Dropout", "0 – 10",
+                 "**How often** tape-failure events happen — rare single "
+                 "events low, up to ~3/s high. 0 = off, fully clean."],
+                ["Damage", "0 – 10",
+                 "**How bad** each one is: gentle level dips → deeper dips + "
+                 "oxide-shed HF choke → near-mutes, splice thumps and a pitch "
+                 "lurch as the splice passes the head. Every event rolls its "
+                 "own severity, length and direction."],
+                ["IRMix", "0 – 10",
+                 "Blend for the convolved impulse response (**Load IR** or "
+                 "drag onto **Drop IR**). The first ~93 ms is convolved with "
+                 "zero latency, in parallel with the chamber — real "
+                 "chamber/plate/spring *onsets* over the FDN tail."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Performance", "encoders": ["Colour", "Reson", "Metal", "Tape", "Splice", "Space", "Feedbk", "Instab"], "buttons": ["Screen"]},
+        {"name": "Machine", "encoders": ["Era", "Bell", "Speed", "EchTime", "EchAmt", "Width", "Dropout", "Damage"], "buttons": ["Capture", "TapePlay", "Reverse", "Mono", "Screen"]},
+        {"name": "Studio", "encoders": ["Shift", "HdSync", "Grain", "IRMix"], "buttons": ["Capture", "TapePlay", "Reverse", "Mono", "Screen"], "note": "The four buttons appear on both Machine and Studio, as before. Button rows start at slot 2 — Push 3 reserves the leftmost top-row button for the device name. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Presets to dial in (values 0–10)",
+         "text": "**1958 Pure** Era 3, Colour 5, Reson 6, Metal 1, Tape 2, "
+                 "Space 4, Fdbk 2, Instab 1, Echo 1 / 240 ms, Width 2 · "
+                 "**Noise Melody** Era 2, *ride Colour*, Reson 10, Tape 1, "
+                 "Space 3, Fdbk 1, Instab 2 (put noise or vinyl crackle in "
+                 "front) · **Concret PH** Era 4, Colour 4, Reson 3, Tape 4, "
+                 "Splice 8, Space 8, Fdbk 7, Instab 3, Echo 2 / 370 ms, Width 5 "
+                 "— wants a captured loop · **Kid Baltan** Era 1, Colour 7, "
+                 "Reson 4, Tape 3, Space 2, Fdbk 3, Instab 2, Echo 6 / 180 ms, "
+                 "Width 3 · **Kaïn en Abel** Era 3, Colour 4, Reson 3, Metal 6, "
+                 "Bell 8, Tape 2, Space 7, Fdbk 9, Instab 2, Echo 1 / 300 ms, "
+                 "Width 4 · **Poème Spatial** Era 4, Colour 4, Reson 4, Metal "
+                 "3, Bell 2, Tape 4, Splice 4, Space 5, Fdbk 4, Instab 3, Echo "
+                 "3 / 240 ms, Width 8."},
+        {"title": "Tired archive reel vs. genuinely broken tape",
+         "text": "Dropout 3 / Damage 4 on live input reads as a tired reel. "
+                 "Dropout 6 / Damage 8 on a captured loop is properly broken. "
+                 "The damage sits before the delay wheel, so it echoes through "
+                 "the space."},
+    ],
+    "gotchas": [
+        "With **Tape > 0** on the *live* stream there's a ~30 ms wobble-delay "
+        "latency by design — you can't flutter a signal that hasn't happened "
+        "yet.",
+        "The loaded IR is **not** stored in the Live Set. Reload it per session, "
+        "or resave the device with a default.",
+        "If you hear pumping at silly settings, that's the final `limi~ 2` "
+        "doing its job.",
+        "If the `.amxd` ever refuses to load: open `The1958Machine.maxpat` in "
+        "Max, select all, copy, paste into a blank Max Audio Effect, save.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**The Room 306 signal chain as a studio rack**, in the order the sound passes through it: ERA, COLOUR, METAL, SHIFT, BELL, TAPE, SPLICE, WHEEL, CHAMBER, ECHO. A unit lights when its dial is above 0 and stays grey when bypassed; the units the current bank controls get amber titles. Each draws what it is doing from the real gen~ values: the era's band, the band-pass at its real centre (wandering with Instability), the ring modulator's carrier, harmonics moved by the shifter, the bell's five partials ringing. **TAPE** has reels turning at Speed (backwards with Reverse), REC while capturing, then the captured loop itself with the real playhead and the HandSync second machine drifting against it, and a red flash on a dropout. SPLICE shows the grains being cut, WHEEL the five taps glowing with the feedback, CHAMBER the room filling (and a loaded IR when IRMix is up), ECHO the repeats at EchoTime and the Width."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 build_1958machine_v22.py` builds v2.2 from `The1958Machine v2.1.amxd` with `Push Screen Kit/pushscreen_genfx.py`: 13 report outlets for the screen (the sound is unchanged), the banks made static, frozen.",
+        "`python3 build_1958machine.py` regenerates both device files from "
+        "`the1958machine_dsp.genexpr`. The DSP is embedded — no freeze needed."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# SPLICE
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "splice-tape-collage",
+    "image_aliases": ["splice1", "splice"],
+    "name": "Splice (Tape Collage)",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Shipping",
+    "folder": "Splice Tape Collage Device",
+    "tagline": "A 1950s random tape editor — razor-blades your recordings and "
+               "splices them back together, imperfections included.",
+    "blurb":
+        "Load up to eight sources, press Play, and the machine cuts random "
+        "sections, levels and speeds them, and splices them end to end until "
+        "you stop it. Four dials take it from frenetic musique concrète to slow "
+        "ambient drift. Every decision — source, region, length, level, speed, "
+        "effect, joint character — is rolled **once** at each splice boundary "
+        "and held; nothing modulates mid-clip.",
+    "quickstart": [
+        "Drag WAV/AIFF onto the **drop boxes** (not the waveforms). **Main 1–4** "
+        "is your material, **BG 1–2** are atmosphere beds, **IR 1–2** are "
+        "impulse responses for the reverbs.",
+        "Press **Play** — it starts instantly. Stopping lets the current splice "
+        "and its tails finish.",
+        "**Min/Max Length** is *the* composition control. Short and narrow = "
+        "stutter chaos; long and wide = drifting collage.",
+        "When something good happens, sweep **Loop** up: the last N seconds "
+        "repeat and generation pauses. Ride it to re-cut the same moment; back "
+        "to 0 releases it.",
+    ],
+    "controls": [
+        {
+            "title": "Performance",
+            "rows": [
+                ["Play", "on / off",
+                 "Instant start. Stopping lets the current splice and tails "
+                 "finish."],
+                ["Min / Max Length", "30 ms – 8 s",
+                 "The length range each splice is rolled from. Changes land on "
+                 "the *next* splice, never the current one."],
+                ["Balance", "0 – 100 %",
+                 "0 % is all Main material; raise it for backgrounds and period "
+                 "electronics (sine tones, buzzes, mains hum, slow sweeps)."],
+                ["Silence", "0 – 100 %",
+                 "How often the machine leaves real gaps. Languid moods need "
+                 "some."],
+                ["Bad Splice / Severity", "0 – 100 %",
+                 "The engineer's condition — from careful (occasional soft "
+                 "thumps) to drunk (clicks, dead air, double-speak overlaps, "
+                 "transport sag, outright dropouts)."],
+                ["Loop", "0 – 30 s",
+                 "The freeze gesture. The last N seconds repeat and generation "
+                 "pauses."],
+            ],
+        },
+        {
+            "title": "Character",
+            "rows": [
+                ["Level Min / Max", "−36 … 0 dB", "Per-splice level range."],
+                ["Varispeed", "0 – 100 %",
+                 "Chance of half-speed, double-speed and reversed splices."],
+                ["FX Amount", "0 – 100 %",
+                 "How often a splice gets **one** effect: convolution A/B "
+                 "(your IRs), tape echo, age filter, or drive."],
+                ["Echo Char", "0 – 100 %",
+                 "Echo time, feedback and wow, moving together."],
+                ["Age", "0 – 100 %", "How narrow and old effected splices get."],
+                ["Drive / Output", "0 – 100 % · −36…+6 dB",
+                 "Warmth, then master level."],
+            ],
+        },
+        {
+            "title": "Extras",
+            "rows": [
+                ["Tones", "0 – 100 %",
+                 "The electronics' share of the atmosphere."],
+                ["Sync + Loop Div", "on/off · 1/32 – 16 bars",
+                 "Locks Loop lengths to project tempo (a bar = 4 beats). The "
+                 "Loop dial still triggers and releases."],
+                ["Tail Cut", "on / off",
+                 "Reverb tails die at every new splice, as if printed to the "
+                 "tape."],
+                ["Slot toggles", "yellow, per slot",
+                 "Turn individual sources on/off; *clear* empties a slot. "
+                 "Files persist with the Set."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Performance",
+         "encoders": ["Play", "Min Length", "Max Length", "Balance", "Silence",
+                      "Bad Splice", "Severity", "Loop"]},
+        {"name": "Character",
+         "encoders": ["Level Min", "Level Max", "Varispeed", "FX Amount",
+                      "Echo Char", "Age", "Drive", "Output"]},
+        {"name": "Extras",
+         "encoders": ["Tones", "Loop Div", "Sync", "Tail Cut"]},
+    ],
+    "workflow": [
+        {"title": "The rules it lives by",
+         "text": "Every decision is rolled once at each splice boundary and "
+                 "held. Nothing modulates mid-clip. One effect per splice. No "
+                 "colour that couldn't exist in 1958."},
+        {"title": "Drop boxes, not waveforms",
+         "text": "The drop targets are the small boxes, not the waveform "
+                 "displays — a common miss."},
+    ],
+    "gotchas": [
+        "WAV/AIFF only, and it's a **mono** collage by design (reads channel 1).",
+        "Needs the HISSTools IR Toolbox from the Max Package Manager unless the "
+        "`.amxd` is frozen with it bundled — the shipping copy is.",
+        "~2 % CPU.",
+    ],
+    "rebuild": [
+        "`Splice-Manual.pdf` is the printable version of the manual. "
+        "`Splice 1.adv` is a saved preset.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# ONDES MARTENOT
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "ondes-martenot",
+    "image_aliases": ["ondes-martenot-fond-version"],
+    "name": "Ondes Martenot",
+    "kind": "Instrument",
+    "author": "Claude",
+    "status": "Complete (frozen build)",
+    "folder": "Ondes Device",
+    "tagline": "Monophonic MPE Ondes voice for Push 3 pads — pressure is the "
+               "envelope.",
+    "blurb":
+        "Not a museum replica, but built around the three things that make the "
+        "Ondes sound like the Ondes: combinable timbre stops from drifting "
+        "\"tube\" oscillators, the *touche d'intensité* (**pressure is the "
+        "envelope** — there is no fixed one), and the *diffuseurs*, the "
+        "resonating speakers: spring, gong, and sympathetic strings.",
+    "quickstart": [
+        "Drop `Ondes Martenot.amxd` on a MIDI track.",
+        "Play Push 3 pads. **Per-pad pressure = volume** — press harder to "
+        "swell, release to fade. Notes are silent without pressure.",
+        "**Slide up/down on a pad** (CC74) changes brightness.",
+        "Mix the timbre stops like drawbars: Onde (pure), Creux (hollow), "
+        "Gambé (string), Nasal (reedy), Octave.",
+    ],
+    "controls": [
+        {
+            "title": "Timbre stops",
+            "intro": "Mix these like drawbars — they combine rather than "
+                     "switch.",
+            "rows": [
+                ["Onde", "0 – 1", "The pure fundamental."],
+                ["Creux", "0 – 1", "Hollow."],
+                ["Gambé", "0 – 1", "String-like."],
+                ["Nasillard", "0 – 1", "Reedy, nasal."],
+                ["Octaviant", "0 – 1", "The octaviant partial."],
+                ["Souffle", "0 – 1", "Breath noise."],
+                ["Fond", "0 – 1",
+                 "Sub-octave — a clean sine one octave below the note, for body "
+                 "and weight. Defaults to 0."],
+                ["Drift", "0 – 1",
+                 "Tube age: pitch wobble, hum and hiss."],
+                ["Warmth", "0 – 1", "Saturation."],
+            ],
+        },
+        {
+            "title": "Diffuseurs & jeu",
+            "rows": [
+                ["Principal", "0 – 1", "The dry speaker."],
+                ["Résonance", "0 – 1", "The spring diffuseur."],
+                ["Métallique", "0 – 1",
+                 "The gong diffuseur — rings on attacks."],
+                ["Palme", "0 – 1",
+                 "Sympathetic strings; blooms on C3–B3 and their octaves."],
+                ["Glide", "1 – 800 ms", "Portamento time between notes."],
+                ["Touche", "0.25 – 4",
+                 "Pressure response curve: low = touchy, high = needs a firm "
+                 "press."],
+                ["Vibrato", "0 – 1",
+                 "Automatic vibrato. Finger vibrato on the pads is usually "
+                 "better."],
+                ["Volume", "0 – 1", "Master level."],
+                ["Bend range", "1 – 96 st",
+                 "Defaults to 48, the MPE/Push standard. Adjust if pitch glides "
+                 "land wrong."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Timbre stops",
+         "encoders": ["Onde", "Creux", "Gambé", "Nasal", "Octave", "Souffle",
+                      "Drift", "Warmth"],
+         "note": "These banks come from the parameters ordering alphabetically "
+                 "by long name (a1…c2) rather than from named banks."},
+        {"name": "Diffuseurs & jeu",
+         "encoders": ["Princip", "Spring", "Metal", "Palme", "Glide", "Touche",
+                      "Vibrato", "Volume"]},
+        {"name": "Extras",
+         "encoders": ["Bend rg", "Fond"],
+         "note": "Banks 1 and 2 are full at eight encoders each, so Fond lives "
+                 "here rather than with the other timbre stops."},
+    ],
+    "workflow": [
+        {"title": "The ribbon — two ways, and one of them is better",
+         "text": "**Portamento (recommended):** take the Push pads *out* of MPE "
+                 "(Setup → Expression → Mono or Poly Aftertouch). Moving across "
+                 "pads then plays stepped notes on one channel, and turning up "
+                 "**Glide** slurs the mono voice between them — the *au ruban* "
+                 "feel. Keep aftertouch on so the touche still works. **MPE "
+                 "on** gives true per-note bend, but Push's pads only emit "
+                 "continuous bend *within* a pad — sliding across pads "
+                 "retriggers notes. So MPE = per-pad vibrato, not long sweeps."},
+        {"title": "Starting points",
+         "text": "*Messiaen*: Onde 0.9, Octave 0.2, Drift 0.35, Spring 0.3, "
+                 "Palme 0.5, Glide 80 ms, slow pressure swells. "
+                 "*Radiophonic*: Creux 0.7, Nasal 0.3, Drift 0.6, Metal 0.5, "
+                 "Touche 0.7. *Ghost choir*: Souffle 0.4, Onde 0.5, Palme 0.7, "
+                 "Spring 0.5, slide low."},
+    ],
+    "gotchas": [
+        "If pressure or bend seem global rather than per-note, check the track "
+        "is receiving MPE. If you edit the patch in Max, the inspector's Max "
+        "for Live → `is_mpe` flag must stay on.",
+        "The shipped device is **frozen** (`ondes_voice.js` embedded). "
+        "`build_ondes.py` now writes a frozen, self-contained device — there's "
+        "no manual freeze step any more.",
+        "A blank black UI means the background panel was drawn first — in "
+        "patcher JSON the *first* box draws frontmost. The build script appends "
+        "the panel last.",
+    ],
+    "rebuild": [
+        "`python3 build_ondes.py` writes a frozen `.amxd` with the current "
+        "`ondes_voice.js` embedded. Run `python3 sim_test.py` first after any "
+        "DSP change to catch instabilities.",
+        "`Ondes Martenot.amxd.frozen-bak` is a known-good copy.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# SW RADIO
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "sw-radio",
+    "name": "SW Radio",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "SW Radio Device",
+    "facts": {"standalone version": "SW Radio Standalone v0.3c", "standalone folder": "SW Radio Standalone Device", "push screen": "Live 13 / Max 9.2"},
+    "extra_images": [{"file": "sw-radio-push", "caption": "SW Radio Standalone on Push 3, Radio bank: tuned to a station on the On Now list (rendered offline; Push's own font differs slightly)"}, {"file": "sw-radio-push-map", "caption": "Radio bank, touching Receiver: the world map of receivers (rendered offline; Push's own font differs slightly)"}, {"file": "sw-radio-push-browse", "caption": "Browse bank: the On Now station, the 8 memories and the transmitters on air now (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Tunes a KiwiSDR shortwave receiver anywhere in the world from "
+               "inside Live, and now from Push 3 standalone, with a 1950s "
+               "radiogram dial on Push's screen.",
+    "blurb":
+        "A Max for Live device can't carry live audio in from the internet, so "
+        "this is a **controller**: it launches KiwiSDR's `kiwiclientd` in the "
+        "background, which plays the radio audio into the free **BlackHole** "
+        "virtual audio device. Live records that as an input. Frequency and "
+        "mode change live over rigctl — no restart, no gaps. Only changing "
+        "server restarts the stream. **SW Radio Standalone**, a separate device (see below), has no Mac parts at all: it talks to the receiver itself and the radio comes out of the device like an instrument, so it runs on Push 3 standalone, with its own picture on Push's screen.",
+    "quickstart": [
+        "One-time: run `SW Radio - SETUP.command` (installs the Python packages "
+        "and `kiwiclient` into `~/SWRadio`), and install **BlackHole** from "
+        "existential.audio/blackhole.",
+        "In Live: Preferences → Audio → Input Device = `BlackHole 2ch`. On the "
+        "track: Audio From = Ext. In 1/2, Monitor = In, armed.",
+        "Drop `SW Radio.amxd` on that track. Pick a **Receiver** — this fills "
+        "in the server and port for you.",
+        "Pick a **Mode**, set the **Freq**, then flick **Connect** on. The "
+        "status line reads ready → connecting → connected.",
+        "Tune live. Switching receiver while connected re-tunes automatically.",
+    ],
+    "controls": [
+        {
+            "title": "Tuning",
+            "rows": [
+                ["Receiver", "37 curated KiwiSDRs",
+                 "Public receivers around the world — UK, Europe, Africa, "
+                 "Asia, Oceania, the Americas. The list is long for redundancy; "
+                 "if one is silent, pick another."],
+                ["Freq", "0 – 30000 kHz", "The frequency, in kHz."],
+                ["Freq Fine", "relative dial",
+                 "A spring-back fine-tune encoder — rests at centre, never hits "
+                 "an end stop."],
+                ["Mode", "AM / LSB / USB / CW / NBFM", "Demodulation mode."],
+                ["Connect", "off / on",
+                 "Starts and stops the background client."],
+                ["Region", "36 regions",
+                 "Which target region the **what's on now** list is built for "
+                 "— Europe, Africa, Asia, the Americas, Global and their "
+                 "sub-regions."],
+                ["Station", "browse encoder",
+                 "Steps through the broadcasts on the air *right now* beamed at "
+                 "that region, from the EiBi shortwave schedule. Picking one "
+                 "tunes frequency **and** mode. The readout shows e.g. "
+                 "\"West Europe: 41 on now\"."],
+                ["Refresh list", "button",
+                 "Re-downloads the EiBi season file. It's cached in "
+                 "`~/SWRadio/eibi/` and re-downloaded automatically when more "
+                 "than a week old; the on-now filter re-runs every 5 minutes."],
+                ["Favourite", "0 – 32",
+                 "Recall a saved favourite — each stores frequency **and** "
+                 "mode."],
+            ],
+        },
+    ],
+    "banks": [],
+    "workflow": [
+        {"title": "Favourites",
+         "text": "Type an optional name and press **Add** to save the current "
+                 "Freq and Mode (blank auto-names it, e.g. \"9250 kHz AM\"). "
+                 "The **Recall** menu loads one and retunes live if connected; "
+                 "**Del** removes the selected one. They live in "
+                 "`~/SWRadio/favourites.json` — hand-editable to rename or "
+                 "reorder."},
+        {"title": "Editing the receiver list",
+         "text": "The drop-down is built from the `SERVERS` array near the top "
+                 "of `swradio.js`, and the first entry is the default. Because "
+                 "the menu is a Push-controllable Live parameter (a fixed "
+                 "list), changing that array means **re-running "
+                 "`build_patch.py`** — reloading the JS isn't enough."},
+        {"title": "Troubleshooting",
+         "text": "Open the Max window — the device prints `[SWRadio]` and "
+                 "`[kiwi]` lines including the exact command it ran. Status "
+                 "stuck on \"connecting\" = wrong host/port or the receiver is "
+                 "full. No audio = check `kiwiclientd` found the sound device "
+                 "name and that Live's track input matches. \"spawn failed\" = "
+                 "`PYTHON_BIN` / `KIWI_DIR` paths are wrong."},
+    ],
+    "gotchas": [
+        "The folder's README predates the **Region / Station** \"what's on "
+        "now\" browser and still calls the KiwiSDR picker *Station*. On the "
+        "current device face that picker is **Receiver**, and Station is the "
+        "schedule browser.",
+        "Keep `SW Radio.amxd` and `swradio.js` in the **same folder**.",
+        "Config lives at the top of `swradio.js`: `PYTHON_BIN` (`python3`), "
+        "`KIWI_DIR` (`~/SWRadio/kiwiclient`), `SND_DEVICE` (`BlackHole 2ch`), "
+        "`RIGCTL_PORT` (`6400`).",
+        "To use a BlackHole variant (e.g. 16ch), edit `SND_DEVICE` or send the "
+        "device a `device <name>` message.",
+    ],
+    "sections": [{"label": "standalone version", "type": "notes", "data": [{"title": "what it is", "text": "`SW Radio Standalone.amxd` (in `SW Radio Standalone Device/`) is a rebuild for Push 3 standalone. The original needed a Python program and BlackHole on the Mac; this one connects to the KiwiSDR directly from a node.script inside the device, and the radio is the device's own audio output. Put it on an audio track and switch **Power** on. Everything is embedded, nothing sits beside it."}, {"title": "getting it onto push", "text": "Use it in a Set on the Mac and send that Set to Push, or drag the device onto Push in Live's browser. It loads no samples, so the standalone sample-loading limit doesn't apply."}, {"title": "recording it", "text": "The radio is the device's output, so arming its own track won't record it. Record it on a second audio track with **Input Type = the radio track, Post FX** (Push's resampling route)."}, {"title": "status", "text": "Confirmed working on Push 3 standalone (19 Nov 2026), and the screen confirmed on Push (18 Nov)."}]}, {"label": "standalone controls", "type": "reference", "data": [{"title": "Radio bank", "rows": [["Power", "off / on", "Connects and disconnects. Turns itself off if the connection fails after trying other receivers, so check Status."], ["Receiver", "37 KiwiSDRs", "The same receivers as SW Radio, UK Wessex first. Changing it while on reconnects. A full, down or silent receiver hands over to the next in the list by itself (up to 8 tries), and Receiver follows."], ["Freq", "kHz, 1 kHz steps", "Coarse tuning."], ["Fine", "0.01 kHz steps, endless", "Added to Freq. Past 1 kHz either way the whole kHz moves into Freq, so you can keep turning. Use it for SSB and CW."], ["Mode", "AM, AM-N, SAM, LSB, USB, CW, FM", "CW plays the signal as a 500 Hz tone."], ["Band", "LW, MW, 120m - 11m", "Jumps to the start of a broadcast band. `--` does nothing."], ["Volume", "dB", "Output gain (receivers apply their own AGC)."], ["Status", "read-only", "Off, Connecting, On, No network, Busy, No answer, Closed, Time limit."]]}, {"title": "Browse bank", "rows": [["Region / On Now", "EiBi regions / 1, 2, 3 ...", "Pick a region, then turn On Now to step through what's broadcasting there right now, in frequency order, one station per encoder click. Each step retunes. The list refreshes every 5 minutes from eibispace.de."], ["Memory / Store", "8 slots", "Turning Memory tunes to that slot; Store saves what you're tuned to into it. Saved with the Set."], ["Width", "20 - 120 %", "Passband width, relative to the receiver's normal width for the mode."], ["Drift", "kHz", "Slowly wanders the tuning by up to this much, for evolving textures. 0 = off."], ["Latency", "ms (default 400)", "Audio held in reserve. Raise it if the sound drops out on weak Wi-Fi."]]}]}, {"label": "standalone push 3", "type": "slots", "data": [{"name": "Radio", "encoders": ["Power", "Receiver", "Freq", "Fine", "Mode", "Band", "Volume", "Status"], "buttons": ["Power", "Screen"]}, {"name": "Browse", "encoders": ["Region", "On Now", "Memory", "Store", "Width", "Drift", "Latency"], "buttons": ["Store", "Screen"], "note": "Buttons from slot 2: **Screen** is button 3 in both banks and switches between the radiogram picture and Push's normal view."}]}, {"label": "push 3 screen", "type": "notes", "data": [{"title": "radio bank", "text": "A backlit amber **radiogram dial** with three scales (LW/MW, SW 2-10 MHz, SW 10-30 MHz), the broadcast bands, and the names of stations on air now at their place on the scale, each with a tick at its exact frequency. A red needle glides to the frequency. As you tune towards a named station its name, tick and lamp glow brighter, fully lit when you're on it, and the name shows under the big frequency. On the right: frequency, receiver and status, a rolling mode drum, a magic-eye **signal** meter with an S-unit reading (S9 = -73 dBm), and a round scope of the sound, delayed by Latency so it matches what you hear. The glow warms up at switch-on, throbs gently, and flickers while connecting."}, {"title": "touching receiver", "text": "The right panel becomes a world map with the receivers in green and the current one ringed. Receiver positions come from each receiver's own GPS, read weekly and cached; until then they're approximate."}, {"title": "browse bank", "text": "The On Now station large, with its frequency and place in the list; the 8 memories as radiogram keys; and the map with the transmitters of what's on now in amber (positions from EiBi's transmitter-site list)."}, {"title": "what it needs", "text": "Live 13 with Max 9.2 or later. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The radio itself works without the screen."}]}, {"label": "standalone gotchas", "type": "flags", "data": ["The Mac face shows extra readouts (signal, buffer, station name, memory contents); on Push those live in the screen picture instead.", "Receivers limit how long you can listen (Status reads Time limit) and how many people can connect (Busy); the device moves on to another receiver by itself when one is full.", "Rebuilding: `python3 build_swr_standalone.py` in `SW Radio Standalone Device/` (needs the `Push Screen Kit` folder beside it). Receivers, bands, modes, regions and default memories are read from the node script and built into the Push menus, so edit those lists, then rebuild."]}],
+    "rebuild": [
+        "`python3 build_patch.py` rebuilds the device. Required after any "
+        "change to the `SERVERS` array, since the receiver menu is a fixed-list "
+        "Live parameter.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# YT SAMPLER
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "yt-sampler",
+    "image_aliases": ["youtube-sampler", "yt sampler"],
+    "name": "YT Sampler",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "YT Sampler Device",
+    "tagline": "Paste a YouTube link, bracket a phrase, drop it into Session "
+               "view as a clip.",
+    "blurb":
+        "Fetches a video's audio, draws the whole waveform, and lets you "
+        "bracket a section — by dragging, by typing millisecond values, by "
+        "nudging from Push, or by **searching the transcript**. Hit Sample It "
+        "and the selection lands as a wav clip in the first empty slot on the "
+        "track. Personal sampling use only.",
+    "quickstart": [
+        "One-time: `brew install yt-dlp ffmpeg`, and keep the folder together "
+        "(`ytsampler.js`, `ytclip.js`, `package.json` beside the `.amxd`).",
+        "Drag **YT Sampler.amxd** onto an **audio track** — it's an audio "
+        "effect and passes the track through.",
+        "Paste a link into the URL box, hit **Fetch**. The full audio is drawn "
+        "in the waveform strip.",
+        "Drag in the waveform to set the brackets. **Preview** auditions; "
+        "**Sample It** renders and adds the clip.",
+        "To sample the whole video, just don't drag — the brackets default to "
+        "full length after a fetch.",
+    ],
+    "controls": [
+        {
+            "title": "On the face",
+            "rows": [
+                ["URL + Fetch", "text",
+                 "Paste a share link and hit Fetch (or press Enter). Status "
+                 "shows progress."],
+                ["Waveform brackets", "drag",
+                 "Start/end in ms show in the two readouts. Those readouts are "
+                 "live: click and type, drag vertically, or use arrow keys. "
+                 "Coarse vs fine drag is by digit — drag the integer part for "
+                 "coarse, the decimal for fine."],
+                ["find + Find", "text",
+                 "Searches the auto-generated English captions (word-level "
+                 "timings). The brackets jump to that phrase and the view zooms "
+                 "in; hit Find again to cycle matches (\"2/7: …\"). Matching "
+                 "ignores punctuation and case."],
+                ["Full", "button",
+                 "Resets view and brackets to the whole file."],
+                ["Preview / Stop", "buttons",
+                 "Plays the selection through the track."],
+                ["Sample It", "button",
+                 "Renders the selection to wav and adds it as a Session clip. "
+                 "If every slot is full, a new scene is created."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Encoders",
+         "encoders": ["Start", "Length", "Play", "Grab", "Step"],
+         "note": "**Start** and **Length** are relative nudge dials — each "
+                 "detent moves by the **Step** size (1/10/100/1000 ms, default "
+                 "100). They're clamped so they can't invert the brackets. "
+                 "**Play** twists right to preview, left to stop. **Grab** "
+                 "fires Sample It when twisted to \"Go\", then resets itself."},
+    ],
+    "workflow": [
+        {"title": "The full Push workflow",
+         "text": "Rough the brackets on the laptop (or with transcript search), "
+                 "then nudge Start/Length from Push, audition with Play, and "
+                 "drop the clip with Grab — no trackpad needed."},
+        {"title": "Where the files live",
+         "text": "Everything goes in `~/YTSampler/` — paths kept space-free on "
+                 "purpose. `downloads/<videoid>.wav` is the cached full audio "
+                 "(re-fetching the same video is instant; safe to clear). "
+                 "`samples/<title>_<start>-<end>.wav` are the rendered samples "
+                 "— **Live clips reference these**, so don't delete ones you're "
+                 "still using, or use *File → Collect All and Save*."},
+    ],
+    "gotchas": [
+        "**Freeze the device once after building.** `[js]` won't reliably find "
+        "`ytclip.js` on the search path; freezing embeds the js/node files "
+        "inside the `.amxd`. Re-do it after any `build_yt_sampler.py` re-run.",
+        "If a fetch fails, first fix is always `brew upgrade yt-dlp` — YouTube "
+        "changes things regularly. Other causes: age-restricted or "
+        "region-locked videos, or a non-video link.",
+        "Auto-caption timings are good but not sample-accurate — nudge the "
+        "brackets to taste. If a video has no captions the status line says so.",
+    ],
+    "rebuild": [
+        "`python3 build_yt_sampler.py` authors the patcher JSON and assembles "
+        "the `.amxd` from scratch, then **freeze**. The circular-arrows button "
+        "in the device title bar reloads the `.amxd` from disk.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# PRESET SCROLL
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "preset-scroll",
+    "name": "Preset Scroll",
+    "kind": "MIDI Effect",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "Preset Scroll Device",
+    "tagline": "Scroll an Arturia plugin's preset browser from a Push encoder.",
+    "blurb":
+        "Arturia plugins don't expose their preset library to the host, and "
+        "MIDI Program Change only addresses a 128-slot playlist — useless for a "
+        "~2000-patch filtered list. But the **Next/Previous Preset arrows in "
+        "the plugin GUI are MIDI-learnable**, and each trigger steps one preset "
+        "through whatever list is currently showing. This device drives those.",
+    "quickstart": [
+        "Drag `Preset Scroll.amxd` onto a **MIDI track**. It must sit "
+        "**before the instrument** in the chain.",
+        "Use the **AU or VST2** version of the Arturia plugin — Live does not "
+        "pass MIDI to VST3 instruments.",
+        "In the plugin, MIDI-learn **Next Preset** to **CC 29** and **Previous "
+        "Preset** to **CC 28**, both on channel 1. (Analog Lab uses 28/29 by "
+        "default, so you may not need to.)",
+        "Map the **Preset** dial to a Push encoder — it's the first parameter. "
+        "Right = next, left = previous.",
+    ],
+    "controls": [
+        {
+            "title": "Controls",
+            "rows": [
+                ["Preset", "spring-back dial",
+                 "Rests at centre (127) and never hits an end stop, so you can "
+                 "keep scrolling indefinitely. Spin fast to skip several; nudge "
+                 "slowly to audition one at a time."],
+                ["Next CC / Prev CC", "0 – 127",
+                 "Retarget the controllers for other plugins. Channel is fixed "
+                 "to 1 in this version."],
+            ],
+        },
+    ],
+    "banks": [],
+    "workflow": [
+        {"title": "How it works",
+         "text": "`midiin → midiout` passes all incoming MIDI through. The "
+                 "Preset dial outputs on turn; the patch takes the delta from "
+                 "127, fires that many momentary CC pulses (value 127 then 0) "
+                 "on the Next or Prev controller, then sends `set 127` to "
+                 "recentre the dial without retriggering. The same spring-back "
+                 "pattern as the SW Radio fine-tune dial."},
+    ],
+    "gotchas": [
+        "**VST3 will not work** — Live doesn't pass MIDI to VST3 instruments. "
+        "Use AU or VST2.",
+        "The device must be **before** the instrument in the chain.",
+    ],
+    "rebuild": [
+        "`python3 build_preset_scroll.py` — pure Python, no dependencies. It "
+        "hand-authors the patcher JSON and assembles the `.amxd` chunk format "
+        "with the `mmmm` (MIDI effect) type code. Live's title-bar reload "
+        "button picks up a rebuild without re-adding the device.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# MANUAL TAPE
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "manual-tape",
+    "name": "Manual Tape",
+    "kind": "Instrument",
+    "author": "ChatGPT",
+    "status": "v0.2.1",
+    "folder": "manual-tape",
+    "tagline": "Hand-controlled sample playback — a tape reel you push forwards "
+               "and backwards by hand.",
+    "blurb":
+        "Load an audio file and drive it with a speed dial that stops at the "
+        "centre, reverses below it and runs forward above it. The selected "
+        "Start–End region loops continuously; you can either let pitch rise and "
+        "fall naturally with speed, or lock it and timestretch instead.",
+    "quickstart": [
+        "Drag `device/Manual Tape v0.2.1.amxd` onto a **MIDI track**.",
+        "Click **Load Tape** and choose a file, or drop audio onto **Drop Audio "
+        "Here**.",
+        "Drag the **orange** line for Start, the **amber** line for End, and "
+        "click or drag the **white** line for Playhead.",
+        "Turn **Tape Speed** off centre to move. Use **Engage Head** to set a "
+        "speed silently first, then start.",
+    ],
+    "controls": [
+        {
+            "title": "Controls",
+            "rows": [
+                ["Tape File", "drop / Load Tape",
+                 "The loaded sample. Drop audio on **Drop Audio Here** or use "
+                 "the **Load Tape** button. The main tape window shows the "
+                 "whole waveform with the Start–End region and playhead drawn "
+                 "over it."],
+                ["Start / End", "0 – 1",
+                 "The looping region. Drag the orange (start) and amber (end) "
+                 "lines in the waveform."],
+                ["Playhead", "0 – 1",
+                 "The white line — click or drag it to move the head."],
+                ["Tape Speed", "−127 … +127",
+                 "Zero stops; negative reverses; positive runs forward. At zero "
+                 "the output fades to silence so the held sample doesn't become "
+                 "DC."],
+                ["Max Range", "±2x / 4x / 8x / 16x / 32x",
+                 "What the ends of the Tape Speed dial mean. Default ±8x. "
+                 "(Labelled **Max Range** on the device face, **Max Speed** in "
+                 "Live's parameter list and on Push.)"],
+                ["Engaged", "Off / On",
+                 "Lets you prepare a speed silently, then engage playback."],
+                ["Gate Mode", "Manual / MIDI",
+                 "**Manual**: Engage Head controls playback. **MIDI**: any "
+                 "note-on engages the tape and the final held note-off stops "
+                 "it. Note pitch and channel don't affect the tape."],
+                ["Pitch Lock", "Off / On",
+                 "On = timestretched playback at the sample's original pitch. "
+                 "Off = pitch rises and falls naturally with speed."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Tape",
+         "encoders": ["Start", "End", "Playhead", "Tape Speed", "Max Speed",
+                      "Engaged", "Pitch Lock", "Gate Mode"],
+         "note": "Engaged and Pitch Lock are toggle parameters, so Push can "
+                 "switch them straight from their parameter slots."},
+    ],
+    "workflow": [
+        {"title": "The file is referenced, not embedded",
+         "text": "The path is stored with the Live Set and the sample reloads "
+                 "automatically when the Set reopens — but keep the source "
+                 "audio in place, or use **Collect All and Save** when moving "
+                 "the project. The display reads **Missing** if the stored file "
+                 "can't be reopened; dropping or loading it again repairs the "
+                 "reference."},
+    ],
+    "gotchas": [
+        "The older `Manual Tape v0.1.amxd` audio-effect build is still in the "
+        "folder for compatibility, but it has **no MIDI gating and no automatic "
+        "sample recall**.",
+    ],
+    "rebuild": [
+        "`node scripts/build_manual_tape.js`, then `node tests/test_structure.js` "
+        "and `node tests/test_engine.js`. No external js, patcher or media "
+        "dependencies.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# SCENE PLACER
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "scene-placer",
+    "name": "Scene Placer",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "v0.1",
+    "folder": "scene-placer",
+    "tagline": "Places a voice or source inside a loaded environment recording.",
+    "blurb":
+        "Combines a looped stereo ambience bed, distance filtering, "
+        "sample-responsive brightness, sparse outdoor-style early reflections, "
+        "stereo-width control and voice-keyed ducking. This is **perceptual "
+        "scene construction, not measured convolution** — an ordinary field "
+        "recording isn't an impulse response, so it doesn't claim to reproduce "
+        "the exact acoustics of the place.",
+    "quickstart": [
+        "Drag `device/Scene Placer v0.1.amxd` onto the voice or source track.",
+        "Leave **Source** on **Sample**, then drag a garden, room or field "
+        "recording from Live's browser or the Finder onto the Environment area.",
+        "Set **Place** high enough to enter the scene, then establish "
+        "perspective with **Distance** and **Space**.",
+        "Balance the audible recording with **Ambience**, then raise **Match** "
+        "to let its changing upper-frequency energy animate the voice's air.",
+    ],
+    "controls": [
+        {
+            "title": "Controls",
+            "rows": [
+                ["Place", "0 – 1",
+                 "Equal-power transition from the original track to the "
+                 "constructed scene."],
+                ["Distance", "0 – 1",
+                 "Reduces direct level and high-frequency air."],
+                ["Space", "0 – 1",
+                 "Adds short ground and boundary reflections — not an indoor "
+                 "reverb tail."],
+                ["Ambience", "0 – 1", "Level of the loaded recording."],
+                ["Match", "0 – 1",
+                 "How much slow brightness movement derived from the recording "
+                 "is applied to the placed source."],
+                ["Width", "0 – 1",
+                 "Stereo width of the environment bed. The direct source keeps "
+                 "its original position."],
+                ["Duck", "0 – 1",
+                 "Gently lowers the ambience during foreground audio, for "
+                 "intelligibility."],
+                ["Output", "±12 dB", "Final trim."],
+                ["Source", "Sample / Live",
+                 "**Sample** uses the dropped recording. **Live** takes the "
+                 "environment from another track via the Environment Sender."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Placement",
+         "encoders": ["Place", "Distance", "Space", "Ambience", "Match",
+                      "Width", "Duck", "Output"]},
+        {"name": "Source",
+         "encoders": ["Source"],
+         "note": "The less frequently changed Source selector sits on its own "
+                 "bank."},
+    ],
+    "workflow": [
+        {"title": "Using a live environment from another track",
+         "text": "Put `Scene Placer Environment Sender v0.1.amxd` on the "
+                 "environment track and choose **Live** in the main device. The "
+                 "sender is transparent — it passes that track through "
+                 "unchanged. **Use only one sender at a time in a Set.**"},
+    ],
+    "gotchas": [
+        "The sample path is remembered by `live.drop`. Keep the source file "
+        "available, or use **Collect All and Save** when moving the Set.",
+    ],
+    "rebuild": [
+        "`node scripts/build_scene_placer.js`, then "
+        "`node tests/test_structure.js`.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# FALSE MEMORY
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "false-memory",
+    "name": "False Memory",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "Working",
+    "folder": "false-memory",
+    "tagline": "Degradation effect — parallel analog and digital damage paths "
+               "under one intensity macro.",
+    "blurb":
+        "A clean-room build from the published False Memory documentation. "
+        "**Memory** is the master destruction intensity; **Character** "
+        "crossfades between parallel analog and digital paths, and Drift, "
+        "oxide dropout, Fog and Ghosts follow that stage. At Memory 0 the "
+        "output is guaranteed clean even if Mix is fully wet.",
+    "quickstart": [
+        "Drag `device/False Memory.amxd` onto an audio or MIDI track.",
+        "Raise **Memory** — that's the master intensity for everything else.",
+        "Move **Character** to crossfade between the analog and digital paths, "
+        "then pick the Type for each.",
+        "**Randomize** for a new starting point — it leaves Mix, Hiss and "
+        "Crackle alone.",
+    ],
+    "controls": [
+        {
+            "title": "Performance",
+            "rows": [
+                ["Memory", "0 – 1",
+                 "Master destruction intensity. **At zero the output is clean**, "
+                 "whatever Mix is doing."],
+                ["Character", "0 – 1",
+                 "Crossfades the parallel analog and digital paths."],
+                ["Damage", "0 – 1", "Severity of the degradation."],
+                ["Drift", "0 – 1", "Pitch/time instability."],
+                ["Fog", "0 – 1", "Smearing haze over the signal."],
+                ["Ghosts", "0 – 1", "Displaced repeats and imprints."],
+                ["Mix", "0 – 1", "Dry/wet."],
+                ["Randomize", "button",
+                 "Rerolls the controls — but leaves Mix, Hiss and Crackle "
+                 "unchanged, matching the documented exception."],
+            ],
+        },
+        {
+            "title": "Modes & texture",
+            "rows": [
+                ["Analog Type", "Cassette / Reel / VHS",
+                 "Analog modes emphasise bandwidth loss, saturation, wow/flutter "
+                 "and texture."],
+                ["Digital Type", "Lo-fi / Circuit / Data-mosh",
+                 "Digital modes emphasise sample-rate and bit-depth reduction, "
+                 "and buffer repeats."],
+                ["Fog Type", "Tonal / Inharmonic / Evolving", "Flavour of the fog."],
+                ["Ghost Type", "Echoes / Imprints / Granular",
+                 "Flavour of the ghosts."],
+                ["Hiss / Crackle", "0 – 1", "Noise floor and surface noise."],
+                ["Evolve", "Off / On",
+                 "Pushes Memory, Damage, Fog and Ghosts toward maximum over "
+                 "**Evolve Time**. Those four controls **resist manual changes** "
+                 "until Evolve is switched off."],
+                ["Evolve Time", "1 – 64 min", "How long the journey takes."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Performance",
+         "encoders": ["Memory", "Character", "Damage", "Drift", "Fog",
+                      "Ghosts", "Mix", "Randomize"],
+         "note": "Arranged for live playing — macro intensity and the six most "
+                 "audible gestures under one hand, Randomize at the far right."},
+        {"name": "Modes",
+         "encoders": ["Analog Type", "Digital Type", "Fog Type", "Ghost Type",
+                      "Hiss", "Crackle", "Evolve Time", "Evolve"],
+         "note": "The choices you change less often."},
+    ],
+    "workflow": [
+        {"title": "Memory is the safety valve",
+         "text": "Because zero Memory guarantees a clean output regardless of "
+                 "Mix, you can automate Memory alone to bring the whole effect "
+                 "in and out without touching anything else."},
+    ],
+    "gotchas": [
+        "While **Evolve** is on, Memory, Damage, Fog and Ghosts won't respond "
+        "to manual changes — switch it off first.",
+    ],
+    "rebuild": [
+        "`node scripts/build_false_memory.js`, then "
+        "`node tests/test_structure.js`. The editable `.maxpat` and the "
+        "packaged `.amxd` are generated together; no external abstractions, "
+        "samples or js at runtime.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# TAPE ERROR
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "tape-error",
+    "image_aliases": [],
+    "extra_images": [{"file": "tape-error-trigger",
+                      "caption": "Tape Error Trigger (MIDI track)"}],
+    "name": "Tape Error",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "Working",
+    "folder": "Tape Error",
+    "tagline": "Fire a tape fault on an audio track from a note on a MIDI "
+               "track — velocity is severity.",
+    "blurb":
+        "**Two devices**, communicating via a shared channel number (1–16), so "
+        "you can run several independent pairs in one Set. Audio is written "
+        "continuously to a 12-second tape buffer with a read head chasing the "
+        "write head; a trigger sags the motor speed, so pitch drops, the head "
+        "falls behind, and the dropout smears in earlier programme material "
+        "before over-speeding to wind the tape back in.",
+    "quickstart": [
+        "Put **Tape Error** on the audio track to be glitched, and **Tape Error "
+        "Trigger** on the MIDI track that will fire it.",
+        "Set both devices' **Chan** to the same number.",
+        "Any note-on on the MIDI track fires one tape error. **Velocity = "
+        "severity**, scaled by the Severity dial — so the dial sets the ceiling.",
+        "The **Glitch** button on the audio device fires a test event "
+        "(equivalent to velocity 100).",
+    ],
+    "controls": [
+        {
+            "title": "Audio device",
+            "rows": [
+                ["Chan", "1 – 16",
+                 "Must match the trigger device. Lets several pairs coexist."],
+                ["Severity", "0 – 1",
+                 "Depth of slowdown, dropout and crackle — the ceiling that "
+                 "incoming velocity scales against."],
+                ["Length", "0.05 – 2 s",
+                 "Nominal event duration. Actual duration is randomised around "
+                 "this."],
+                ["Muffle", "0 – 1",
+                 "How dull the sound gets during slowdown and recovery."],
+                ["Vary", "0 – 1",
+                 "How much every parameter is re-randomised per event. 0 = "
+                 "repeatable, 1 = wild. (Appears as `Variation` in Live's "
+                 "parameter list.)"],
+                ["Dry/Wet", "0 – 1",
+                 "Usually leave at 100 % — the device is transparent when idle."],
+                ["Glitch", "button", "Fires a test event."],
+            ],
+        },
+        {
+            "title": "Trigger device (MIDI track)",
+            "rows": [
+                ["Chan", "1 – 16", "Must match the audio device."],
+            ],
+        },
+    ],
+    "banks": [],
+    "workflow": [
+        {"title": "Tuning it by ear",
+         "text": "All DSP is one gen~ codebox. Values worth adjusting after "
+                 "listening: slowdown depth range (`rdepth`), motor inertia "
+                 "(`0.0012` — smaller is more sluggish and tapey), catch-up "
+                 "speed (`0.045`), crackle density (`0.9975` threshold), and "
+                 "the muffle floor (`650` Hz)."},
+    ],
+    "gotchas": [
+        "**These are `.maxpat` files, not draggable devices** in the original "
+        "workflow: paste them into blank M4L shells. Drop a blank Max Audio "
+        "Effect, click Edit, Select All + delete, then open `TapeError.maxpat` "
+        "in Max, Select All, Copy, and Paste into the device patcher. Cmd+S. "
+        "Same procedure with a blank Max **MIDI** Effect for "
+        "`TapeErrorTrigger.maxpat`. (Built `.amxd` copies are in the folder.)",
+    ],
+    "rebuild": [
+        "The patches are the source: `TapeError.maxpat` and "
+        "`TapeErrorTrigger.maxpat`.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# STRIP SILENCE
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "strip-silence",
+    "image_aliases": ["stripsilence"],
+    "name": "Strip Silence",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "v2",
+    "folder": "StripSilence",
+    "tagline": "Removes the silence from arrangement recordings — non-"
+               "destructive clip trimming, one undo step.",
+    "blurb":
+        "Drop it on an audio track, set a threshold, press **Strip** — every "
+        "unwarped arrangement clip on that track is rebuilt with its silent "
+        "sections removed, muted, or split out, exactly as if you'd cut and "
+        "trimmed by hand. No new audio files are created, and one Cmd+Z undoes "
+        "the whole run. Every operation is verified by reading back what Live "
+        "actually did; on any mismatch the original clip is restored "
+        "automatically.",
+    "quickstart": [
+        "Drop `StripSilence.amxd` onto the **audio track** containing the "
+        "recording. It must sit directly on the track, not inside a rack.",
+        "Set **Thresh** (start ~−48 dB), **MinSil**, **Pad** and **MinAud**.",
+        "Choose a **Mode** and press **Strip**. The status line reports "
+        "progress and the result.",
+        "Optionally press **Close Gaps** afterwards to ripple everything "
+        "together.",
+        "Not happy? **Cmd+Z once** — each button press is a single undo step.",
+    ],
+    "controls": [
+        {
+            "title": "Controls",
+            "rows": [
+                ["Thresh", "−80 … −12 dB",
+                 "Anything quieter counts as silence. Start around −48 dB; "
+                 "raise toward −36 for noisy recordings."],
+                ["MinSil", "20 – 2000 ms",
+                 "Silences shorter than this are left alone — stops it chopping "
+                 "between words. Default 250 ms."],
+                ["Pad", "0 – 500 ms",
+                 "Audio kept either side of each region so attacks and tails "
+                 "aren't clipped. Default 40 ms."],
+                ["MinAud", "20 – 1000 ms",
+                 "Audio blips shorter than this are treated as silence — "
+                 "removes clicks. Default 80 ms."],
+                ["Mode", "Delete / Mute / Split",
+                 "**Delete** removes silence and leaves gaps. **Mute** makes "
+                 "silent parts separate muted clips. **Split** just cuts at the "
+                 "boundaries."],
+                ["Strip", "button", "Runs the pass."],
+                ["Close Gaps", "button",
+                 "Ripples everything together: the first clip stays put, every "
+                 "following clip shifts left to sit back-to-back. Works on any "
+                 "clips (no analysis involved); contiguous or overlapping clips "
+                 "are left alone."],
+            ],
+        },
+    ],
+    "banks": [],
+    "workflow": [
+        {"title": "Close Gaps changes musical timing",
+         "text": "Rippling clips together moves them relative to the grid and "
+                 "to other tracks. It's meant for spoken word and sound-design "
+                 "edits, not beat-aligned material."},
+        {"title": "If something fails",
+         "text": "The status line says so, and full diagnostics print to the "
+                 "Max window — open the device in the Max editor to see them. "
+                 "Trim support is probed on a backup copy *before* your "
+                 "original is touched."},
+    ],
+    "gotchas": [
+        "**Unwarped clips only.** Warped clips are skipped. Arrangement "
+        "recordings are unwarped by default; to process a warped clip, switch "
+        "Warp off first.",
+        "**Live 12.1 or later** — it needs the Max 9 engine, because the JS is "
+        "embedded via `v8`. On Live 12.0, edit the device and replace the `v8` "
+        "object with `js strip_silence.js`, keeping the .js beside the .amxd.",
+        "Constant tempo assumed — tempo automation across the clip will "
+        "misplace regions.",
+        "Use **one instance at a time**: instances share the analysis buffer "
+        "name.",
+        "Clip fades aren't recreated on the new boundaries; add them after "
+        "stripping.",
+        "Each file is loaded fully into RAM during analysis. As with anything "
+        "that edits your arrangement — test on a copy of the Set first.",
+    ],
+    "rebuild": [
+        "`python3 build_device.py` rebuilds the `.amxd` and `.maxpat` from "
+        "`strip_silence.js`, giving a code-only edit → rebuild → drop-into-Live "
+        "workflow.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# DISINTEGRATION
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "disintegration",
+    "name": "Disintegration",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "Prototype 0.3.1",
+    "folder": "Disintegration",
+    "tagline": "Cumulative tape-oxide loss — one reel, deterministic damage, "
+               "256 passes.",
+    "blurb":
+        "Models a reel wearing out. The damage pattern is **deterministic for "
+        "one reel**: increasing Passes adds damage without moving or healing "
+        "any of the earlier dropouts. High-frequency material fails faster than "
+        "the low-frequency body, so early wear is heard as lost sheen before it "
+        "becomes silence. Fixed \"relic\" islands guarantee that pass 256 "
+        "leaves a few filtered fragments rather than mathematical silence.",
+    "quickstart": [
+        "Drag `Disintegration.amxd` onto an audio track.",
+        "Move **Passes** by hand to audition any state from 0 (clean) to 256.",
+        "For automatic ageing, turn **Run** on: Passes increments by one at "
+        "each loop boundary while the transport runs.",
+        "**Follow = Clip** uses a looped Session clip on the device's track for "
+        "its loop length. **Manual** uses the **Cycle** setting instead.",
+        "**New Reel** generates a different permanent damage map.",
+    ],
+    "controls": [
+        {
+            "title": "Controls",
+            "rows": [
+                ["Passes", "0 – 256",
+                 "0 = clean, 256 = near-total loss with a few surviving "
+                 "fragments."],
+                ["Run", "Off / On",
+                 "Increments Passes by one at each playing-clip loop boundary "
+                 "(or manual Cycle boundary) while Live's transport runs."],
+                ["Follow", "Manual / Clip",
+                 "**Clip** uses a looped Session clip playing on the device's "
+                 "track for its exact loop length and boundary events. "
+                 "**Manual** uses Cycle."],
+                ["Cycle", "1 / 2 / 4 / 8 / 16 bars",
+                 "Bar length follows Live's current time-signature numerator. "
+                 "Used whenever Clip follow is off or no looped Session clip is "
+                 "playing."],
+                ["New Reel", "button",
+                 "Generates a different permanent damage map, then returns to "
+                 "Ready."],
+                ["Reel Seed", "1 – 999999",
+                 "The reel's identity — the number behind the damage map."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Bank 1",
+         "encoders": ["Passes", "Run", "Follow", "Cycle", "New Reel"],
+         "note": "The remaining three encoders are intentionally empty. The "
+                 "buttons above the display toggle Run and Follow, advance "
+                 "Cycle and trigger New Reel. On the Push display Follow reads "
+                 "Manual or Clip; New Reel reads Ready and briefly shows New."},
+    ],
+    "workflow": [
+        {"title": "The damage model",
+         "text": "Four fixed scales combine: broad holes that emerge late and "
+                 "expand slowly; medium oxide-loss regions; short pits and "
+                 "frayed edges; and dust-scale losses that break the final "
+                 "passes into fragments. Sustained material falls away first, "
+                 "while strong attacks can briefly print through resilient "
+                 "regions. A restrained nonlinear stage adds compression as the "
+                 "reel ages."},
+        {"title": "It's source-dependent on purpose",
+         "text": "Pads, drums, speech and full mixes expose different remnants "
+                 "at the same Passes value. Judge the voicing by ear against "
+                 "your own material. The horizontal meter shows how much "
+                 "material is surviving."},
+    ],
+    "gotchas": [
+        "Automatic following currently targets **looped Session View clips**. "
+        "Arrangement playback, stopped tracks and non-looped clips fall back to "
+        "the manual Cycle value.",
+        "Developed and tested for the Push 3 controller; Standalone hasn't been "
+        "tested.",
+    ],
+    "rebuild": [
+        "`source/Disintegration.maxpat` is the readable patch; the `.amxd` is "
+        "built by `scripts/build_device.mjs`. Earlier builds and their notes "
+        "are in `releases/`.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# MAGNABELT
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "magnabelt",
+    "name": "Magnabelt",
+    "kind": "Instrument",
+    "author": "ChatGPT",
+    "status": "v1.0",
+    "folder": "magnabelt",
+    "tagline": "Spiral-belt sampler after Holger Czukay's IBM dictaphone — "
+               "one wandering head, adjacent passes, imperfect erasure.",
+    "blurb":
+        "Inspired by the IBM Executary 213 dictation machines Czukay played "
+        "on David Sylvian's *Brilliant Trees*. A loaded sample becomes a "
+        "circular magnetic belt with a three-layer memory: the **current "
+        "pass** (the head, inside Start/End), **adjacent passes** one Turn "
+        "Time either side (Tracking), and **old residue** seven turns back "
+        "(Ghost — imperfect erasure, not a delay tap). Machine wear, rare "
+        "slips and a deliberately grubby internal ambience sit on top. Not a "
+        "circuit model — an interpretation of the technique.",
+    "quickstart": [
+        "Drop `Magnabelt v1.0.amxd` on a **MIDI track**. Drop audio on "
+        "**DROP AUDIO HERE** or press **LOAD BELT**.",
+        "Gate Mode **Manual** = self-running; **MIDI** = notes or Push pads "
+        "open the playback key like an instrument.",
+        "Drag the orange **Start**, amber **End** and white **Head** lines on "
+        "the belt display. Move **Speed** away from zero — negative reverses.",
+        "Raise **Tracking**, then **Ghost**, then moderate **Instability**.",
+        "A good first setting: Manual, Speed +0.45x, Turn 6 s, Tracking 35, "
+        "Ghost 20, Instability 30, Wander 35, Flutter 20, Slip 8, Send 30, "
+        "Decay 55, Dark 65, Wear 25 — then move only Head, Speed and Send "
+        "for a minute.",
+    ],
+    "controls": [
+        {
+            "title": "Belt / key",
+            "rows": [
+                ["Start / End", "0 – 100 %",
+                 "The active circular region. Every adjacent pass and ghost "
+                 "wraps inside these boundaries."],
+                ["Head Position", "0 – 100 %",
+                 "Moves the reader **immediately** — drag the white line, "
+                 "automate it, or play it from Push for abrupt fragments."],
+                ["Tape Speed", "−2x … +2x",
+                 "True varispeed: pitch and duration together. Zero stops "
+                 "audible playback; negative reverses the belt."],
+                ["Turn Time", "1 – 12 s",
+                 "Source-time spacing between neighbouring spiral passes. "
+                 "Sets what Tracking and Ghost reach, and how far one "
+                 "Backstep jumps. It does **not** resize the loop or set an "
+                 "echo tempo."],
+                ["Key / Gate Mode", "toggle · Manual / MIDI",
+                 "The IBM-style playback key. Manual latches it; MIDI follows "
+                 "held notes."],
+                ["Backstep", "button",
+                 "Jumps exactly one Turn Time backwards from the position "
+                 "currently playing."],
+            ],
+        },
+        {
+            "title": "Machine",
+            "rows": [
+                ["Tracking", "0 – 100 %",
+                 "Blends the neighbouring pass before or after the head — "
+                 "the head hearing sideways into nearby memory."],
+                ["Ghost", "0 – 100 %",
+                 "Faint material **seven turns behind** — incompletely "
+                 "erased residue. Long loops and big Turn values make it "
+                 "feel most remote."],
+                ["Instability", "0 – 100 %",
+                 "Master depth for wander, flutter and tracking drift; also "
+                 "raises the probability of rare faults."],
+                ["Wander / Flutter", "0 – 100 %",
+                 "Wander is slow, non-repeating speed drift (seasick, not "
+                 "vibrato); Flutter is faster pitch tremor from two "
+                 "mismatched cycles."],
+                ["Slip", "0 – 100 %",
+                 "Likelihood and severity of occasional slowdowns, dropouts "
+                 "or temporary jumps to a neighbouring pass. Intentionally "
+                 "rare — it never becomes metronomic."],
+                ["Bandwidth / Drive", "0 – 100 %",
+                 "Bandwidth opens from veiled dictation tone to a clearer "
+                 "path; Drive saturates."],
+                ["Hiss / Hum / Output", "0 – 100 % · dB",
+                 "Hiss is high-frequency grain; Hum is 50/100 Hz mains "
+                 "residue; Output is the final trim — leave headroom when "
+                 "Drive, Tracking and Space are high."],
+            ],
+        },
+        {
+            "title": "Studio space",
+            "intro": "A worn internal ambience **after** the playback key — "
+                     "close the key and the room finishes the phrase. Short "
+                     "recirculating delays and diffusion, not a pristine hall.",
+            "rows": [
+                ["Send", "0 – 100 %", "How much machine output enters the room."],
+                ["Decay", "0 – 100 %",
+                 "Feedback and tail length. High settings can accumulate."],
+                ["Dark", "0 – 100 %",
+                 "Lowers the return bandwidth for a distant, enclosed room."],
+                ["Wear", "0 – 100 %",
+                 "Saturation and slow level movement inside the return."],
+                ["Space Type", "Room / Plate / Chamber",
+                 "Room is compact, Plate balanced, Chamber largest."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Perform",
+         "encoders": ["Head", "Speed", "Key", "Backstep", "Tracking", "Ghost",
+                      "Instability", "Space"],
+         "note": "Deliberately performance-led — motion, memory, keying and "
+                 "ambience under one hand."},
+        {"name": "Belt",
+         "encoders": ["Start", "End", "Head", "Speed", "Turn", "Gate", "Key",
+                      "Backstep"]},
+        {"name": "Machine",
+         "encoders": ["Instability", "Wander", "Flutter", "Slip", "Tracking",
+                      "Ghost", "Bandwidth", "Drive"]},
+        {"name": "Texture Space",
+         "encoders": ["Hiss", "Hum", "Space", "Decay", "Dark", "Wear", "Mode",
+                      "Output"]},
+    ],
+    "workflow": [
+        {"title": "Three performance gestures",
+         "text": "**Pad and reveal** — MIDI gate, hold a pad, move Head, "
+                 "release; the belt keeps travelling silently so the next "
+                 "note reveals a different moment. **Turn and answer** — "
+                 "press Backstep, then raise Tracking: the new turn and its "
+                 "damaged neighbour at once. **Send the absence** — raise "
+                 "Space Send, then close the Key; the source disappears "
+                 "while the worn room finishes the phrase."},
+        {"title": "Recipes",
+         "text": "**Haunted room** Manual, Speed −0.35, Turn 6, Track 55, "
+                 "Ghost 45, Instability 35, Send 55, Dark 75, Wear 30 · "
+                 "**Cut-up instrument** MIDI, Speed +1.0 or −0.7, Turn 2, "
+                 "Track 30, Ghost 12, Instability 20, Slip 5, Send 22 · "
+                 "**Unstable archive** Manual, Speed +0.25, Turn 9, Track "
+                 "72, Ghost 65, Instability 70, Slip 25, Send 65, Chamber."},
+        {"title": "The animated reels",
+         "text": "The belt display — draggable Start/End/Head lines and the "
+                 "two spinning reels whose speed follows Tape Speed — is a "
+                 "single **v8ui** object with its drawing code embedded in "
+                 "the patch (mgraphics vector drawing, a `metro 50` driving "
+                 "a `tick` that advances the reel angle by the current rate). "
+                 "No external js file, so **no freeze is needed** — the "
+                 "technique to steal for future devices."},
+    ],
+    "gotchas": [
+        "The **Turn readout is mislabelled 'ms'** in v1.0 — read it as "
+        "seconds: 3.25 means 3.25 s between passes. The engine is correct; "
+        "only the unit label is wrong.",
+        "**Head movement crackles by design** — the reader jumps without a "
+        "crossfade, so continuous dial ramps become rough scrubbing. "
+        "Automate sparse jumps rather than drawing ramps.",
+        "The Live Set stores the sample **path**, not the audio. If the "
+        "file moves, drop it in again — and use Collect All and Save for "
+        "portability.",
+        "No sound? Check: belt loaded, Speed not zero, Key open, Start "
+        "before End, Output up.",
+    ],
+    "rebuild": [
+        "`node scripts/build_magnabelt.js` generates `Magnabelt.maxpat`, "
+        "`Magnabelt.amxd` and `Magnabelt v1.0.amxd` from nothing. All code "
+        "is embedded (v8ui + v8.codebox) — **no freeze needed**.",
+        "Tests live in `tests/` — packaging, banks, head/backstep, MIDI "
+        "gating and pass gains — plus a Max host test patch.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# EVENING STAR
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "evening-star",
+    "name": "Evening Star",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "v0.3",
+    "facts": {"version": "0.3", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Evening Star Device",
+    "extra_images": [{"file": "evening-star-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Frippertronics twin tape-loop system — two machine pairs "
+               "that build slow soundscapes, darken with every pass and ebb "
+               "away on command.",
+    "blurb":
+        "The two-Revox tape-delay feedback rig Eno set up for Fripp in 1972 "
+        "(*No Pussyfooting*, *Evening Star*, the *Gone to Earth* loops), "
+        "twice over. Each of the two loops is a circular tape whose length "
+        "**is** the delay time: what you play recirculates, and every pass "
+        "is a new tape generation — high end fades, saturation creeps in, "
+        "and at higher **Wear** settings dropouts get printed permanently "
+        "onto the tape. Separate Record and Listen switches per loop let "
+        "you build on one machine, freeze it, work on the other, then bring "
+        "both back and overdub over the lot. Named after the 1975 Fripp & "
+        "Eno album.",
+    "quickstart": [
+        "Drop `EveningStar.amxd` (v0.3) on an **audio track**, in front of "
+        "guitar or any input. Loop 1 starts armed (REC and EAR on).",
+        "Play a phrase; it returns after **Time 1** and stacks up at the "
+        "**Feedback 1** rate. Keep playing into the wash.",
+        "Switch loop 1's **REC** off (its tape keeps playing), switch loop "
+        "2's **REC** and **EAR** on, and build something different at a "
+        "different Time.",
+        "Bring loop 1's REC back and overdub over everything.",
+        "Press **Ebb** and let the whole thing fade over **Ebb Time**; "
+        "press again mid-fade to catch it and hold.",
+        "For Basinski-style disintegration: build a loop, REC off, "
+        "Feedback 100 %, Wear above 70 %, walk away.",
+    ],
+    "controls": [
+        {
+            "title": "Per machine pair",
+            "rows": [
+                ["Time 1 / Time 2", "0.5 - 30 s",
+                 "The loop length — the distance between the two tape "
+                 "machines. The right-hand reel in the display moves with "
+                 "it. Changes glide over about a second, like dragging a "
+                 "machine across the floor, rather than jumping cleanly."],
+                ["Feedback 1 / 2", "0 - 105 %",
+                 "Per-pass survival. 100 % sustains (Wear still dulls it — "
+                 "that's the tape); above 100 % swells; below, the loop "
+                 "ebbs at its own rate."],
+                ["Record (REC)", "toggle",
+                 "Feeds the input onto that loop's tape. Red dot in the "
+                 "display — clickable there too."],
+                ["Listen (EAR)", "toggle",
+                 "Makes the loop audible. **Both off = full freeze**: the "
+                 "tape holds its contents exactly, silently, indefinitely. "
+                 "Record on with Listen off = silent overdub. Listen on "
+                 "with Record off = playback, still decaying per pass."],
+                ["Speed 1 / 2", "Reverse / Rev Half / Half / Normal",
+                 "Normal locks the read head to the write head — a true "
+                 "tape pair. Half plays an octave down; Reverse and Rev "
+                 "Half let the head drift round the loop against the "
+                 "writing, endlessly recombining the material."],
+                ["Level 1 / 2", "0 - 100 %", "That loop's output volume."],
+            ],
+        },
+        {
+            "title": "Tape",
+            "rows": [
+                ["Wear", "0 - 100 %",
+                 "Generation loss, on a power curve. Below ~30 % it is "
+                 "gentle dulling; at full, each pass is filtered down "
+                 "toward ~440 Hz, saturated hard, and random segments are "
+                 "dipped — and because the damage is written back onto the "
+                 "tape, it accumulates pass after pass."],
+                ["Wow", "0 - 100 %",
+                 "Slow twin-sine pitch drift on both loops' read heads."],
+                ["Hiss", "0 - 100 %",
+                 "Tape-noise floor added on every pass while a loop "
+                 "circulates — an idling loop slowly drowns in it. "
+                 "Wear-scaled crackle rides on top."],
+                ["Sync", "Free / Half / Same / Double",
+                 "Locks Loop 2's time to a ratio of Loop 1's. In Free, "
+                 "Time 2 is its own dial. Mismatched times are where the "
+                 "deep tidal washes live — two loops that never realign."],
+                ["Ebb / Ebb Time", "button - 5 - 300 s",
+                 "One press starts a slow fade of both loops over Ebb "
+                 "Time; a second press catches the fade and holds at that "
+                 "level. The amber bar in the display tracks it. After a "
+                 "full fade the tapes are wiped and feedback restores "
+                 "itself."],
+            ],
+        },
+        {
+            "title": "Mix",
+            "rows": [
+                ["Dry", "0 - 100 %", "The untreated input, always live."],
+                ["Loops", "0 - 100 %", "Both loops' combined return."],
+                ["Output", "-18 - +6 dB", "Final trim before the safety clip."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Perform", "encoders": ["Feedbk 1", "Feedbk 2", "Time 1", "Time 2", "Dry", "Loops", "Ebb Time", "Output"], "buttons": ["Rec 1", "Ear 1", "Rec 2", "Ear 2", "Ebb", "Screen"], "note": "The playing surface: both feedbacks and times under one hand, transport on the button row."},
+        {"name": "Machines", "encoders": ["Time 1", "Speed 1", "Feedbk 1", "Level 1", "Time 2", "Speed 2", "Feedbk 2", "Level 2"], "buttons": ["Rec 1", "Ear 1", "Rec 2", "Ear 2", "Screen"]},
+        {"name": "Tape", "encoders": ["Wear", "Wow", "Hiss", "Sync", "Ebb Time", "Dry", "Loops", "Output"], "buttons": ["Ebb", "Screen"], "note": "**Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "the display",
+         "text": "Each row is one machine pair: reel spacing follows that "
+                 "loop's Time, the spokes rotate at its speed and direction, "
+                 "and the tape line between the reels darkens as the loop "
+                 "fills. The REC and EAR dots are clickable."},
+        {"title": "driving it like Fripp",
+         "text": "It rewards restraint: long gaps between phrases, one loop "
+                 "carrying a drone while the other takes melody, and "
+                 "Feedback ridden like a fader rather than set and left. "
+                 "Half speed on a loop of sustained playing is the classic "
+                 "shimmering undertow."},
+    ],
+    "gotchas": [
+        "Both switches off is a **freeze**, not a mute — the loop keeps its "
+        "contents and stops decaying. If a loop seems to have vanished, "
+        "check its EAR dot before assuming it's gone.",
+        "Hiss builds on every circulating pass, not just while recording — "
+        "at high settings an idling loop will eventually become pure tape "
+        "noise. That's a feature, but mind it in quiet mixes.",
+        "Wear dropouts above ~40 % are printed permanently onto the tape. "
+        "There is no undo — reduce Wear **before** the pass you want to "
+        "keep, not after.",
+        "Loop buffers hold 30 s at 48 kHz; at 88.2/96 kHz the maximum Time "
+        "shrinks proportionally.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows",
+             "text": "Two **Revox-style tape rows**, one per loop. The gap between the reels is that loop's Time, the strand between them shows what's on the tape, and each row reads its length, direction and speed (for example `REV HALF`). On the right, a dusk sky with an evening star that brightens as the loops fill."},
+            {"title": "the screen button",
+             "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs",
+             "text": "Live 13 with Max 9.2 or later, and Push 3, tethered or standalone. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "confirmed on push",
+             "text": "Simon has run this screen on Push 3 (23 Nov 2026). The picture above is the offline render from the Push Screen Kit simulator."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+        "`python3 build_eveningstar_v03.py` builds v0.3 on top of the v0.2 Node build: it adds each loop's read position from gen~, the screen js and the Screen button, then writes a frozen `Evening Star v0.3.amxd` and `EveningStar.amxd`. The loop engine is unchanged. If you change the loop engine, run `node build_eveningstar.js` first (it writes the v0.2 `EveningStar.maxpat` this script reads), then this one.",
+        "`node build_eveningstar.js` in `Evening Star Device/` regenerates "
+        "the `.maxpat` and both `.amxd` files from scratch.",
+        "`node tests/sim_eveningstar.js` runs the 53-check suite: a JS port "
+        "of the gen~ loop engine (recirculation, decay, freeze/overdub "
+        "semantics, head motion, ebb, NaN safety) plus structural checks.",
+        "Everything is embedded — gen~ codebox, inline v8ui and v8.codebox "
+        "— **no freeze needed**, ever.",
+    ]}],
+})
+
+# --------------------------------------------------------------------------
+# MOOD
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "mood",
+    "name": "Mood",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Awaiting test · v1.1 Push screen",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Mood Device",
+    "extra_images": [{"file": "mood-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Micro-looper into reverb, delay or slip sampler after the "
+               "Chase Bliss MOOD MKII — with a shared sample-rate clock.",
+    "blurb":
+        "Two channels, exactly like the pedal: a **micro-looper** (Env / Tape "
+        "/ Stretch) that is always listening and loops the last LENGTH of "
+        "audio when you flip it to play, feeding a **wet channel** (Reverb / "
+        "Delay / Slip) with Freeze. One CLOCK sets the sample rate of both, "
+        "stepping through harmonized ratios so loops change length and pitch "
+        "together with the delay times. The whole DSP is one gen~ codebox; "
+        "four Push 3 banks cover the panel, the switches, the hidden options "
+        "and the dips.",
+    "quickstart": [
+        "Drop `Mood.amxd` on an audio track.",
+        "Play something, then flip **Loop** to play: the last **Length** of "
+        "audio loops. **L.Modify** sets Tape speed in octaves.",
+        "Set **Wet Mode** and **Routing** to Loop to send the loop through "
+        "Reverb, Delay or Slip; **Freeze** holds it.",
+        "Turn **Clock** down for longer, lower, crunchier loops and delays.",
+    ],
+    "controls": [
+        {"title": "Mood", "rows": [
+            ["Mix", "0 - 100%",
+             "Equal-power balance between input and both channels. With both "
+             "channels off the dry passes at unity regardless."],
+            ["Clock", "0 - 100%",
+             "Shared sample rate in harmonized steps (1, 4/3, 3/2, 2, 3, 4, "
+             "6, 8); loop length/pitch and delay times follow. Changing it "
+             "while a loop plays re-pitches the loop, like the pedal."],
+            ["Time", "0 - 100%",
+             "Reverb decay/size, delay time, slip refresh rate."],
+            ["Modify", "0 - 100%",
+             "Reverb smear, delay feedback, slip speed and direction (left "
+             "half reverse, 75% = normal, 100% = double)."],
+            ["Length", "0 - 100%",
+             "Loop length (Tape) or slice size (Env, Stretch) — 21 ms to "
+             "2.7 s at full clock, up to 22 s at clock 0."],
+            ["L.Modify", "0 - 100%",
+             "Env sensitivity; Tape speed in octave steps −4× to 4×, reverse "
+             "on the left (70% = 1×); Stretch amount and direction (50% = "
+             "frozen)."],
+            ["Wet Mode", "Reverb / Delay / Slip", "Wet channel algorithm."],
+            ["Loop Mode", "Env / Tape / Stretch", "Micro-looper algorithm."]]},
+        {"title": "Switches", "rows": [
+            ["Loop", "listen / play",
+             "Always recording while listening (the wet channel's output "
+             "when it is on); play loops what it just heard."],
+            ["Overdub", "off / on",
+             "Records the clean input on top of the playing loop (never the "
+             "wet channel)."],
+            ["Wet On", "off / on", "Wet channel footswitch."],
+            ["Freeze", "off / on",
+             "Infinitely repeats the current wet sound. Reverb/Delay: "
+             "feedback to 1, input muted. Slip: the sampler stops "
+             "refreshing."],
+            ["Routing", "Input / In+Loop / Loop",
+             "What the wet channel processes when both channels are on."],
+            ["Spread", "off / on",
+             "Stereo processing, per mode: offset read heads, separate L/R "
+             "comb sets, right delay at 2/3 time."],
+            ["MISO", "off / on", "Mono in, stereo out."],
+            ["Dry Kill", "off / on", "Removes the dry signal."]]},
+        {"title": "Hidden", "rows": [
+            ["Tone", "0 - 100%",
+             "Hi-cut on the wet channel — 0 open, 100% down to 1 kHz."],
+            ["Width", "0 - 100%", "Wet stereo width when Spread is on."],
+            ["Direct", "0 - 100%",
+             "Clean micro-loop blend when routed through the wet channel."],
+            ["Fade", "0 - 100%", "How fast loops fade while overdubbing."],
+            ["Balance", "0 - 100%",
+             "Relative level of the two channels; 50% = both unity."],
+            ["Sync", "off / on",
+             "Delay time / slip refresh follow the loop length."],
+            ["Trails", "off / on",
+             "Wet tail keeps fading after Wet On goes off."],
+            ["No Dub", "off / on", "Overdub replaces instead of adds."]]},
+        {"title": "Dips", "rows": [
+            ["Half", "full / half", "Loop length half."],
+            ["Smooth", "off / on",
+             "Continuous Clock instead of harmonized steps."],
+            ["Spr Solo", "Both / Looper / Wet",
+             "Which channel Spread affects."]]},
+    ],
+    "banks": [
+        {"name": "Mood", "encoders": ["Mix", "Clock", "Time", "Modify", "Length", "L.Modify", "Wet Mode", "Loop Mode"], "buttons": ["Screen"]},
+        {"name": "Switches", "encoders": ["Loop", "Overdub", "Wet On", "Freeze", "Routing", "Spread", "MISO", "Dry Kill"], "buttons": ["Screen"]},
+        {"name": "Hidden", "encoders": ["Tone", "Width", "Direct", "Fade", "Balance", "Sync", "Trails", "No Dub"], "buttons": ["Screen"]},
+        {"name": "Dips", "encoders": ["Half", "Smooth", "Spr Solo"], "buttons": ["Screen"], "note": "**Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "gotchas": [
+        "The looper only records while **Loop** is on *listen*; flipping to "
+        "*play* freezes the buffer. Nothing plays if you flip it before any "
+        "audio has gone in.",
+        "With **Routing** on Loop and **Wet On**, the loop is 100% wet — use "
+        "**Direct** to hear it clean as well.",
+        "**Mix** at 100% with both channels off still passes the dry at "
+        "unity (pedal-style bypass).",
+        "Hold functions (Overdub, Freeze) are toggles: map them to pads for "
+        "momentary use.",
+        "At Tape speeds other than 1×, overdubs do not land exactly where "
+        "you hear the playback — the write follows the loop's own clock "
+        "position.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**The flow, as in the manual: input, micro-looper, wet channel.** The Loop LED shows listening (red) or playing (green). While listening the looper strip rolls in the last Length of what the looper hears; flip Loop to play and it freezes into the loop with the real playhead (Tape: speed and direction; Env: the stuttered slice lights; Stretch: the grain crawling through). Overdub paints new layers on and Fade dims the old ones; the routing lines light when they carry sound. The wet channel is drawn per mode: Reverb a drifting cloud that lives as long as the real decay, Delay one ripple per repeat, Slip chunks thrown forwards or backwards; Freeze turns it to ice. Everything is tinted by the **mood ring**, which follows the Clock from calm violet-blue at full rate through green and amber to a stressed near-black. The right panel follows the bank (Mood, Switches, Hidden, Dips)."},
+            {"title": "short loops", "text": "The loop picture is drawn from level readings 30 times a second, so loops shorter than about half a second show as a flat band."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 \"Mood source/build_mood_v11.py\"` builds v1.1 from `Mood v1.0.amxd` with `Push Screen Kit/pushscreen_genfx.py`. The gen~ code only gains report outlets for the screen, so the sound is unchanged.",
+        "`python3 build.py` in `Mood Device/Mood source/` regenerates the "
+        "`.amxd` from `dsp.genexpr`; `python3 proto.py` runs the offline DSP "
+        "checks (about 3 minutes)."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# BAD MOOD
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "bad-mood",
+    "name": "Bad Mood",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Awaiting test · v1.1 Push screen",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Bad Mood Device",
+    "extra_images": [{"file": "bad-mood-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Clocked micro-looper into a synthetic wet channel, after the "
+               "Chase Bliss BAD MOOD — Burst/Radio/Mask loops, "
+               "Soup/Relay/Flip, Cross and Glue.",
+    "blurb":
+        "A stereo audio effect that follows the pedal's signal flow: "
+        "**Micro-looper channel → Wet channel → Glue → Output**. The looper "
+        "is always listening; switch **Loop** on to play the last "
+        "loop-length back as a step sequence (Burst), a five-station "
+        "shortwave radio (Radio) or a threshold-masked loop (Mask). The wet "
+        "channel is a modulated feedback reverb with shimmer (Soup), an "
+        "equal-volume repeater with 1–8 repeats (Relay) or time-spread pitch "
+        "harmonies (Flip). **Clock** sets the sample rate of both channels "
+        "in harmonized steps. The whole DSP is one gen~ codebox, so the "
+        "device has no dependencies. Four Push 3 banks mirror the front "
+        "panel, the footswitches and dips, the character options and setup.",
+    "quickstart": [
+        "Drop `Bad Mood.amxd` on an audio track; map **Loop**, **Overdub**, "
+        "**Wet On** and **Freeze** to pads.",
+        "Play a phrase, switch **Loop** on: the last 0.68 s (Clock at 0) "
+        "plays back. Pick a **Loop Mode**.",
+        "Set **Wet Mode** to Soup and raise **Time**; **Modify** pushes it "
+        "synthetic/metallic.",
+        "Turn **Clock** to change sample rate, loop length and pitch in "
+        "harmonized steps.",
+    ],
+    "controls": [
+        {"title": "Bad Mood", "rows": [
+            ["Mix", "0 - 100%", "Input vs BAD MOOD, both channels."],
+            ["Clock", "8 steps",
+             "Sample rate: loop length/resolution and wet quality/time. "
+             "Steps 1, 4/3, 3/2, 2, 3, 4, 6, 8 unless **Smooth**."],
+            ["Time", "0 - 100%",
+             "Soup decay / Relay delay time / Flip lag between notes."],
+            ["Modify", "0 - 100%",
+             "Soup character / Relay repeats (1-8) / Flip harmony (8 sets)."],
+            ["Length", "0 - 100%",
+             "Burst step speed / Radio per-station parameter / Mask "
+             "character."],
+            ["L.Modify", "0 - 100%",
+             "Burst sensitivity / Radio station scan / Mask threshold."],
+            ["Wet Mode", "Soup / Relay / Flip",
+             "Synthetic reverb, abstract repeater, chordcaster."],
+            ["Loop Mode", "Burst / Radio / Mask",
+             "Loop sequencer, shortwave looper, loop disguiser."]]},
+        {"title": "Switches", "rows": [
+            ["Loop", "listen / play",
+             "Record (always listening) or play the micro-loop."],
+            ["Overdub", "off / on",
+             "Layer clean input onto the playing loop."],
+            ["Wet On", "off / on", "Wet channel footswitch."],
+            ["Freeze", "off / on", "Infinitely repeat the current sound."],
+            ["Routing", "Input / In+Loop / Looper",
+             "What feeds the wet channel when both are on."],
+            ["Spread", "off / on",
+             "Stereo spread: different L/R modulation, ping-pong repeats, "
+             "detuned harmonies, offset loop read."],
+            ["MISO", "off / on", "Mono in, stereo out."],
+            ["Dry Kill", "off / on", "Remove the dry signal."]]},
+        {"title": "Character", "rows": [
+            ["Cross", "0 - 100%",
+             "Pitch + loudness modulation from the other channel. Off by "
+             "default."],
+            ["Input Mod", "off / on", "Cross source becomes the input."],
+            ["Glue", "0 - 100%",
+             "End-of-chain saturator / destroyer — warming to bit-crushed "
+             "above 50%."],
+            ["Dry Glue", "off / on", "Glue on the dry signal too."],
+            ["EQ", "0 - 100%",
+             "Tilt: cw removes lows, ccw removes highs, noon = no effect."],
+            ["Balance", "0 - 100%", "Looper vs wet loudness."],
+            ["Blend", "0 - 100%",
+             "Clean loop when routed through the wet channel."],
+            ["Fade", "0 - 100%", "Old layers fade while overdubbing."]]},
+        {"title": "Setup", "rows": [
+            ["Sync", "off / on",
+             "Wet times lock to loop-length divisions (÷1–8 set by Time)."],
+            ["Trails", "off / on",
+             "Wet tails continue after Wet On goes off."],
+            ["Half", "off / on", "Loop length halved."],
+            ["Smooth", "off / on", "Continuous Clock."],
+            ["Spread Solo", "off / on", "Spread on the wet channel only."]]},
+    ],
+    "banks": [
+        {"name": "Bad Mood", "encoders": ["Mix", "Clock", "Time", "Modify", "Length", "L.Modify", "Wet Mode", "Loop Mode"], "buttons": ["Screen"]},
+        {"name": "Switches", "encoders": ["Loop", "Overdub", "Wet On", "Freeze", "Routing", "Spread", "MISO", "Dry Kill"], "buttons": ["Screen"]},
+        {"name": "Character", "encoders": ["Cross", "Input Mod", "Glue", "Dry Glue", "EQ", "Balance", "Blend", "Fade"], "buttons": ["Screen"]},
+        {"name": "Setup", "encoders": ["Sync", "Trails", "Half", "Smooth", "Spread Solo"], "buttons": ["Screen"], "note": "**Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "the radio dial",
+         "text": "In Radio mode, **L.Modify** scans five stations with "
+                 "filtered static between them: Tape (Length = speed and "
+                 "direction, ccw reverses), Ambient (slowdown, pitch kept), "
+                 "Orchestral (octave and fifth voices drift in and out), "
+                 "Shoegaze (frozen grains) and Dance (normal → half → "
+                 "double speed)."},
+    ],
+    "gotchas": [
+        "Soup is a modulated feedback network with shimmer, not a true "
+        "spectral resynthesis (no FFT in gen~); high **Modify** shortens "
+        "its tail a little.",
+        "The loop is the last 0.68 s × Clock ratio (at 48 kHz) of what the "
+        "looper heard — there is no separate record button.",
+        "**Loop**, **Overdub**, **Wet On** and **Freeze** are toggles, not "
+        "momentary switches: map them to pads.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**Loop, loop mode, wet, glue.** The micro-loop is wrapped into a ring with the real read heads; while listening it fills from what you play. **Burst** shows the eight steps as wedges starting where your onsets were caught, the playing step lit and a flash on each fill. **Radio** is a shortwave dial with the five stations, static filling the gaps from the real tuning amount. **Mask** marks the loud parts of the loop that get masked. The wet box draws **Soup** as four delay lines churning, **Relay** as its equal repeats (ping-pong with Spread) and **Flip** as the harmony voices on a stave. The output meter gets redder and coarser with Glue. Everything is coloured by the **bad mood ring**: a sulky violet at full clock rate, bruising through crimson to a furious near-black red as the clock drops, and the stone cracks. The right panel follows the bank (Bad Mood, Switches, Character, Setup)."},
+            {"title": "short loops", "text": "The loop picture is drawn from level readings 30 times a second, so very short loops show as a flat band."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 \"Bad Mood source/build_badmood_v11.py\"` builds v1.1 from `Bad Mood v1.0.amxd` with `Push Screen Kit/pushscreen_genfx.py`. The gen~ code only gains report outlets for the screen, so the sound is unchanged.",
+        "`python3 build.py` in `Bad Mood Device/Bad Mood source/` "
+        "regenerates the `.amxd` from `dsp.genexpr`; `python3 proto.py` "
+        "runs the Python prototype checks."
+        ]},
+    ],
+})
+
+# --------------------------------------------------------------------------
+# GEN LOSS
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "gen-loss",
+    "name": "Gen Loss",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Awaiting test · v1.1 Push screen",
+    "facts": {"version": "1.1", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Generation Loss Device",
+    "extra_images": [{"file": "gen-loss-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Tape degradation after the Chase Bliss Generation Loss MKII "
+               "— wow, flutter, saturation, eleven tape models and a "
+               "Failure knob.",
+    "blurb":
+        "A stereo audio effect that follows the pedal's signal flow: "
+        "**Saturate → Model → Drops → Wow/Flutter → Dry blend**. The whole "
+        "DSP is one gen~ codebox, so the device has no dependencies. Three "
+        "Push 3 banks mirror the pedal's knobs, its toggles and dip "
+        "switches, and its hidden options.",
+    "quickstart": [
+        "Drop `Gen Loss.amxd` on an audio track.",
+        "Pick a **Model** (CPR-3300 G3 or Dictatron IN for the heaviest "
+        "degradation).",
+        "Raise **Wow** and **Flutter** to taste; add **Failure** for drops, "
+        "snags and crackle.",
+        "Set **Aux** to Stop and map **Aux On** to a pad for tape-stops.",
+    ],
+    "controls": [
+        {"title": "Pedal", "rows": [
+            ["Wow", "0 - 100%",
+             "Slow random pitch drift. Sweet spot around 30–40%."],
+            ["Flutter", "0 - 100%",
+             "Fast random pitch and level modulation."],
+            ["Saturate", "0 - 100%",
+             "Tape saturation with a hysteresis \"memory\" term, so the "
+             "shape depends on what came before."],
+            ["Failure", "0 - 100%", "Drops, snags, crinkles and pops."],
+            ["Model", "Off + 11",
+             "Tape machine EQ profiles, VHS to reel-to-reel: CPR-3300 "
+             "G1/G2/G3 (VHS, each generation worse), Portamax RT/HT "
+             "(cassette), CAM-8, Dictatron EX/IN, Fishy 60, MS-Walker, "
+             "AMU-2."],
+            ["Volume", "0 - 2", "Wet level; 1 is unity, 2 is +6 dB."],
+            ["Dry", "0 - 100%", "Clean blend; 50% is unity."],
+            ["Noise", "off / on", "Hiss and mechanical noise."]]},
+        {"title": "Aux & stereo", "rows": [
+            ["Aux", "Stop / Filter / Fail",
+             "What Aux On does: tape-stop to a halt, bypass the Model EQ, "
+             "or max Failure."],
+            ["Aux On", "off / on", "The footswitch."],
+            ["Onset", "10 ms - 4 s", "Arrival time of the Aux effect."],
+            ["Spread", "0 - 100%",
+             "L/R wow offset; independent drops above 50%."],
+            ["MISO", "off / on", "Mono in, stereo out."],
+            ["Dry Type", "clean / tape",
+             "With tape, the dry also passes Saturate, Model and Drops — "
+             "just not Wow/Flutter."],
+            ["Drop Byp / Snag Byp", "off / on",
+             "Remove that component of Failure."]]},
+        {"title": "Hidden", "rows": [
+            ["Hiss", "0 - 100%", "Hiss level for the Noise toggle."],
+            ["Hum", "0 - 100%", "Mechanical noise level."],
+            ["Hum Type", "hum / VCR",
+             "50 Hz buzz or 15.7 kHz whine + rumble."],
+            ["Crinkle", "0 - 100%", "Audible crinkle/pop level."],
+            ["Hum Byp", "off / on", "Remove mechanical noise."],
+            ["In Gain", "0 - 100%", "Drive into the saturation."]]},
+    ],
+    "banks": [
+        {"name": "Pedal", "encoders": ["Wow", "Flutter", "Saturate", "Failure", "Model", "Volume", "Dry", "Noise"], "buttons": ["Screen"]},
+        {"name": "Aux & Stereo", "encoders": ["Aux", "Aux On", "Onset", "Spread", "MISO", "Dry Type", "Drop Byp", "Snag Byp"], "buttons": ["Screen"]},
+        {"name": "Hidden", "encoders": ["Hiss", "Hum", "Hum Type", "Crinkle", "Hum Byp", "In Gain"], "buttons": ["Screen"], "note": "**Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "gotchas": [
+        "The wet path has a fixed 10 ms delay, so a high **Dry** setting "
+        "combs against it — that is the chorus effect the manual describes, "
+        "not a fault.",
+        "**Aux On** is a parameter, not a momentary switch: map it to a pad "
+        "for footswitch behaviour.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows", "text": "**A VHS monitor.** The output is drawn as a scan-line picture of the last ten seconds, newest on the right, and the gen~ code's real faults happen to it: Wow bends the top of the picture, Flutter jitters the lines, drops leave white streaks and dark gaps, snags tear a band sideways, crinkle pops are white flecks, and Noise adds snow plus a rolling hum bar (or the VCR head-switching tear with Hum Type VCR). A strip underneath marks every drop, snag and pop. Model sets the colour smear. Aux Stop slows the picture at the real tape speed, freezes it and shows the blue STOP screen; Aux Fail fills a TRACKING meter; the counter runs at tape speed. The right panel follows the bank: the machine with its EQ curve and a wow-and-flutter meter (Pedal), the footswitch, onset curve and the two tape heads (Aux & Stereo), the drive curve and noise floor (Hidden)."},
+            {"title": "the screen button", "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs", "text": "Live 13 with Max 9.2 or later, and Push 3. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "not yet tried on push", "text": "Built and checked in the offline Push Screen Kit simulator on 23 Nov 2026 (the picture above is its render); not yet run in Live or on Push. The old version is kept beside the new one."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+            "`python3 \"Gen Loss source/build_genloss_v11.py\"` builds v1.1, starting from `Gen Loss v1.0.amxd` (the older `dsp.genexpr` in the source folder predates the working device's fix). The gen~ code only gains eight report outlets for the screen, so the sound is unchanged.",
+        "`python3 build_amxd.py` in `Generation Loss Device/Gen Loss "
+        "source/` regenerates the `.amxd` from `dsp.genexpr`; `proto.py` is "
+        "the offline Python port of the DSP."
+        ]},
+    ],
+})
+
+ITEMS.append({
+    "slug": "composite",
+    "name": "Composite",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "Composite Device",
+    "tagline": "Photoshop blend modes for two sample layers — Darken, "
+               "Multiply, Difference and the rest, applied per frequency "
+               "instead of per pixel.",
+    "blurb":
+        "Two sample players — **layer A on top, layer B beneath** — meet in "
+        "an FFT where each frequency bin's energy is treated as a pixel's "
+        "brightness, and all nine blend modes from the layers panel do what "
+        "they do in Photoshop: Darken keeps only what both layers share, "
+        "Multiply makes A mask B like a vocoder, Difference cancels the "
+        "common material and leaves a ghost. Layers warp to Live's grid or "
+        "free-run and drift; loudness self-calibrates to the material via an "
+        "adaptive white point. Fully self-contained, performs from Push 3 in "
+        "Session view.",
+    "quickstart": [
+        "Drop `Composite.amxd` on an audio track and drop a sample on each "
+        "slot.",
+        "Pick a **Mode** — start with Darken on two different loops, or "
+        "Multiply with drums on A and a pad on B.",
+        "**Opacity** is the layers-panel opacity: 100% = the blend, 0% = "
+        "layer B alone.",
+        "Turn **SYNC** off on one layer so the loops drift — the mask "
+        "evolves instead of repeating.",
+        "**Freeze** a sustained layer (FRZ) and play material through it: "
+        "the held spectrum becomes a fixed stencil.",
+    ],
+    "controls": [
+        {"title": "Blend", "rows": [
+            ["Mode", "9 modes",
+             "Normal, Darken (knockout), Multiply (cross-synthesis), "
+             "Lighten (union), Screen, Overlay, Difference, Exclusion, "
+             "Hard Mix."],
+            ["Opacity", "0 - 100%",
+             "Layers-panel opacity: blend down to layer B alone."],
+            ["Phase", "A - B",
+             "Whose phases the composite uses — same mask, different "
+             "fabric."],
+            ["Contrast", "0 - 100%",
+             "S-curve on the brightnesses before the mode math; higher is "
+             "more decisive, and drives how brutal Hard Mix is."],
+            ["Resolution", "2048 - 32 bands",
+             "Spectral pixelation: fine and vocal down to chunky "
+             "vocoder-ish blocks."],
+            ["Swap", "off / on",
+             "Flips which layer is on top — Overlay and Normal change "
+             "completely."],
+            ["Dry", "0 - 100%", "Track input passthrough (default 0)."],
+            ["Output", "-18 - +6 dB", "Device level."]]},
+        {"title": "Per layer (A and B)", "rows": [
+            ["Play", "off / on", "Layer gate. A stopped layer is "
+             "*transparent* to the blend, not silent black."],
+            ["Sync", "off / on",
+             "On: loop locks to whole bars of the transport, pitch-neutral, "
+             "Speed snaps to 0.25/0.5/1/2/4. Off: free-runs and drifts."],
+            ["Reverse", "off / on", "Read direction."],
+            ["Freeze", "off / on",
+             "Holds the playback position as a static texture; unfreeze in "
+             "Sync snaps back onto the grid."],
+            ["Gain", "0 - 100%", "Layer level into the blend."],
+            ["Pitch", "-12 - +12 st", "Independent of speed."],
+            ["Speed", "0.25 - 4x", "Independent of pitch."],
+            ["Start / Length", "% of file", "Loop brackets."]]},
+    ],
+    "banks": [
+        {"name": "Blend",
+         "encoders": ["Mode", "Opacity", "Phase", "Contrast", "Resolution",
+                      "Dry", "Output", None],
+         "buttons": ["Play A", "Play B", "Freeze A", "Freeze B", "Swap",
+                     "Sync A", "Sync B"]},
+        {"name": "Layer A",
+         "encoders": ["Gain A", "Pitch A", "Speed A", "Start A", "Length A",
+                      "Opacity", "Mode", None],
+         "buttons": ["Play A", "Sync A", "Reverse A", "Freeze A"]},
+        {"name": "Layer B",
+         "encoders": ["Gain B", "Pitch B", "Speed B", "Start B", "Length B",
+                      "Opacity", "Mode", None],
+         "buttons": ["Play B", "Sync B", "Reverse B", "Freeze B"]},
+    ],
+    "workflow": [
+        {"title": "the frozen stencil",
+         "text": "Freeze a pad mid-chord, switch to Darken, and run a busy "
+                 "loop on the other layer — only the frequencies of the "
+                 "held chord pass through. Multiply does the same but "
+                 "shaped by the moving layer's dynamics."},
+        {"title": "drifting knockouts",
+         "text": "Two loops of different lengths with SYNC off phase "
+                 "against each other, so Darken's overlap — and the mask — "
+                 "never repeats. Resolution down and Contrast up makes the "
+                 "movement bold."},
+        {"title": "difference as a lens",
+         "text": "Two takes or two mixes of the *same* material in "
+                 "Difference: everything they share cancels and you hear "
+                 "only what changed."},
+    ],
+    "gotchas": [
+        "The spectral chain adds **85 ms of latency**. Synced layers "
+        "pre-read by exactly that and land on the grid; knob changes and "
+        "free-running layers arrive 85 ms late — normal for FFT devices.",
+        "Bar maths assume **4/4**; odd meters lock to the beat count only.",
+        "Multiply is the geometric mean sqrt(a·b), not the raw "
+        "product — the true Photoshop product doubles the darkness in dB "
+        "and buries the output. Raise **Contrast** for the darker "
+        "character.",
+        "Loop Length has a floor of about 50 ms.",
+    ],
+    "rebuild": [
+        "`node build_composite.js` in `Composite Device/` regenerates the "
+        "patcher and `.amxd` from scratch; `node tests/sim_composite.js` "
+        "runs the 546-check suite (structural asserts plus a real-FFT port "
+        "of the whole spectral chain). No external js — never needs "
+        "freezing.",
+    ],
+})
+
+ITEMS.append({
+    "slug": "regatta",
+    "name": "Regatta",
+    "kind": "MIDI Effect",
+    "author": "Claude",
+    "status": "v1.2c",
+    "facts": {"version": "1.2c", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Regatta Device",
+    "extra_images": [{"file": "regatta-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "A drum sequencer where the grid is a seed, not the score — "
+               "a restless Copeland-style drummer performs your beat in an "
+               "endless, never-repeating MIDI stream.",
+    "blurb":
+        "You program a small base beat; Regatta plays it the way a "
+        "restless, easily-bored drummer would. A **gesture engine** — "
+        "coherent musical units, never per-step dice — adds ghosts, drags, "
+        "doublings, drops and hat flourishes, all role-aware and anchored "
+        "to your seed; **fills** build into phrase ends and land on the "
+        "one; the **pattern itself modulates** for a phrase or two (hats "
+        "go offbeat or onto the ride, accents migrate, kicks push late) "
+        "before coming home; lanes occasionally **slip off-grid and get "
+        "pulled back in**; and a slow ~30-bar contour breathes the whole "
+        "performance between near-straight and busy. Sits before a Drum "
+        "Rack, generates for ever, and **PRINT** nets the last N bars — "
+        "exactly as played — into a Session clip. Since v1.2 the seed can also come from a **MIDI clip** on the same track, so Regatta can be programmed and played entirely from Push 3, standalone included.",
+    "quickstart": [
+        "Drop `Regatta.amxd` on a MIDI track **before a Drum Rack**. Regatta only sends MIDI, so it needs an instrument after it to make any sound.",
+        "**Seed** (Drummer bank, encoder 6) starts on **Clip**. Make a MIDI clip on the same track, step-sequence a beat in it on Push, and launch it.",
+        "Regatta takes the pads your clip uses as its lanes, sets each lane's Note and guesses its Role, then plays the beat with the drummer's feel. Your clip's own notes are not doubled.",
+        "Raise **Restless** and **Depth** until the drummer feels right. Add **Loose** for human timing.",
+        "Rather draw on the face? Set **Seed** to Grid: click cells (off → ON → ACCENT), drag to paint, alt-click sets a lane's length (lanes loop at their own length, so polymetre is free). A starter kick/snare/hat beat ships in.",
+        "Heard a keeper? **PRINT** drops the last N bars into this track's first empty Session slot, unquantised, as played.",
+    ],
+    "controls": [
+        {"title": "Per lane (grid rows 1-8)", "rows": [
+            ["Note", "0 - 127",
+             "MIDI note the lane fires; defaults 36-43, the Drum Rack's "
+             "bottom two rows. In Clip mode it is set for you from the pads "
+             "the clip uses."],
+            ["Role", "Kick / Snare / Hat / Ride / Tom / Perc",
+             "What kind of drum this lane is. Steers every gesture, fill "
+             "and modulation — set it honestly. In Clip mode it is guessed "
+             "from the General MIDI drum map (36 kick, 38 snare, 42 hat ...) "
+             "whenever a lane gets a new pad; change it if your kit differs."],
+            ["Feel", "-100 - +100 ms",
+             "Push/drag against the grid: negative plays ahead (eager "
+             "hats), positive behind (lazy backbeat)."],
+            ["Level", "0 - 1",
+             "Velocity trim. 0 is silent (since v1.2c; earlier versions "
+             "floored velocity at 1)."]]},
+        {"title": "Seed", "rows": [["Seed", "Grid / Clip", "Where the beat comes from. **Clip** (the default): the MIDI clip *playing* on this track. Its pads become lanes 1-8, lowest note first; velocity 101 and up is an ACCENT; the clip's loop length sets every lane's length (up to 4 bars); muted notes are ignored. The face grid mirrors the clip and can't be clicked. Stop or delete the clip and Regatta goes quiet. **Grid**: the face grid, as in v1.1. Switching back to Grid keeps the clip's beat as a starting point."]]},
+        {"title": "Gestures", "rows": [
+            ["Restless", "0 - 1",
+             "How often the drummer intervenes. 0 = plays the seed dead "
+             "straight; past ~0.55 a second ornament stream opens; 1 is "
+             "properly busy."],
+            ["Depth", "0 - 1",
+             "How far interventions go: ghosts and doublings at low "
+             "settings, then drags and drops, then flourishes with 64th "
+             "flavours. Also scales gesture velocities and fill length."],
+            ["Phrase", "Off / 2 / 4 / 8 / 16 bars",
+             "Where fills land. **Off = no fills at all**; phrase "
+             "weighting and pattern modulation carry on regardless."],
+            ["Loose", "0 - 1",
+             "Timing master: human jitter on every hit (±6 ms at full, "
+             "one sample per lane-step so a hand moves as a unit) and the "
+             "licence for phase excursions. 0 = machine-tight."],
+            ["Print Bars + PRINT", "1 - 32",
+             "Captures the last N complete bars of the performance into "
+             "a fresh Session clip on this track (new scene if the "
+             "column's full). Refuses politely when stopped."]]},
+    ],
+    "banks": [
+        {"name": "Lanes12", "encoders": ["Note 1", "Role 1", "Feel 1", "Level 1", "Note 2", "Role 2", "Feel 2", "Level 2"], "buttons": ["Screen"], "note": "lanes never straddle banks — two lanes per bank, in order, through Lanes34, Lanes56 and Lanes78"},
+        {"name": "Drummer", "encoders": ["Restless", "Depth", "Phrase", "Loose", "Bars", "Seed"], "buttons": ["Print", "Screen"], "note": "Print is momentary — fires a print and resets itself **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "programming it on push 3", "text": "Put Regatta and a Drum Rack on a track, leave Seed on Clip, and step-sequence a simple beat into a clip with Push's sequencer. Launch it: Regatta plays it with the drummer on top. Edits to the clip are picked up as it plays, so you can build the beat while listening. Use the lane banks to adjust each Role, Feel and Level, and the Drummer bank for Restless, Depth, Phrase and Loose. This works the same standalone and on the Mac."},
+        {"title": "the long take",
+         "text": "Restless ~0.4, Depth ~0.5, Loose ~0.3, Phrase 4 bars — "
+                 "then record 8+ minutes into Arrangement, or just play. "
+                 "The contour gives near-straight stretches and busy "
+                 "patches on its own; harvest the best bars with PRINT "
+                 "afterwards."},
+        {"title": "the drummer, not the machine",
+         "text": "Keep the seed simple — kick, backbeat, 8th hats. The "
+                 "interest comes from what Regatta does to it, and simple "
+                 "seeds give the gestures the most room to read the beat."},
+        {"title": "printing keepers",
+         "text": "Leave it running while you work on other tracks. When "
+                 "a fill or a modulated stretch grabs you, PRINT 8 bars, "
+                 "mute the device and keep the clip — it is exactly what "
+                 "you heard, off-grid timing included. Live's Capture "
+                 "MIDI works too."},
+    ],
+    "gotchas": [
+        "In Clip mode Regatta follows only the clip that is **playing**. If nothing sounds, check the clip is running; stopping or deleting it silences Regatta on purpose.",
+        "Clip mode uses the clip's first eight pads (lowest first). A ninth pad passes through untouched, played straight by the Drum Rack.",
+        "In Clip mode, notes on the lane pads are held back (Regatta plays them) and other notes pass through, but the clip's CC, pitch bend and pressure are dropped. Switch to Grid if you need those.",
+        "Restless 0 really is off: no gestures, fills, modulations or "
+        "excursions. If the device seems inert, look there first.",
+        "PRINT needs the transport running and at least one complete "
+        "bar played; it prints *complete* bars only.",
+        "Mute the device (or the clip) after printing if both would "
+        "play — otherwise everything doubles.",
+        "The drop gate means a hat lane can go quiet during fills and "
+        "thin-8s episodes by design — that's the drummer making room, "
+        "not a bug.",
+        "MIDI timing is vector-quantised like every M4L MIDI device "
+        "(~1.5 ms at a 64-sample buffer).",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows",
+             "text": "A **scrolling score** of what the drummer actually played against your seed: seed hits, extra ghosts and flourishes, drops (crossed boxes), fills and pattern changes bracketed and named along the top, and lanes slipping off the grid. On the right, a small **sailing race** over the phrase: the boat reaches the flag where the fill lands, and the waves rise with Restless."},
+            {"title": "the screen button",
+             "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs",
+             "text": "Live 13 with Max 9.2 or later, and Push 3, tethered or standalone. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "confirmed on push",
+             "text": "Simon has run Regatta's screen on Push 3 (23 Nov 2026)."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+        "`python3 build_regatta_v12.py` builds the current version (v1.2c): the clip seed and the Push screen, frozen with five js files (grid, brain, clip reader `regatta_clipseed.js`, print, screen). `node test_clipseed_node.js` tests the clip reader against a stubbed Live API; `node tests/preview_screen.js` renders the screen offline. v1.0, v1.1 and v1.2 are kept beside it. The older build scripts beside it rebuild earlier versions and overwrite `Regatta.amxd`, so run this one last.",
+        "`python3 build_regatta.py` in `Regatta Device/` regenerates the "
+        "`.amxd` (with full wiring validation) — **frozen at build**, all "
+        "three js files embedded and byte-verified, so there is no Max "
+        "freeze step. Offline suites: `sim_engine.py`, `sim_sched.py` "
+        "(clock + scheduler maths) and `test_grid_node.js`, "
+        "`test_brain_node.js`, `test_print_node.js` (the REAL js under "
+        "node, LiveAPI stubbed).",
+        "All taste numbers — gesture rates, fill shapes, episode "
+        "probabilities — live in `regatta_brain.js`.",
+    ]}],
+})
+
+ITEMS.append({
+    "slug": "remainder",
+    "name": "Remainder",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "v1.2",
+    "facts": {"version": "1.2", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Remainder Device",
+    "extra_images": [{"file": "remainder-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"}],
+    "tagline": "Gives any sound a disintegrating tail: captures the moment "
+               "before it dies, then plays it back stretched, grainy and "
+               "rotting — by tape, by bits, by fragmentation, by spectral "
+               "erosion, by rust — until nothing is left.",
+    "blurb": "A rolling buffer records everything. When the input falls "
+             "below **Thresh** (or you press **Fire**) the last **Cap** "
+             "window before the crossing is latched, normalised, and played "
+             "back as a granular tail for **Len**. A progress value runs "
+             "0 → 1 over the tail and every destruction process reads it, so "
+             "they all arrive at silence together. Five processes mix by "
+             "amount — **Tape**, **Bits**, **Shatter**, **Erode**, **Rust** — "
+             "and **Chaos** rerolls their balance on every trigger. The dry "
+             "signal passes untouched (optionally ducked); the tail is added "
+             "on top. Cut on retrigger; **Freeze** suspends a tail mid-rot.",
+    "quickstart": [
+        "Drop `Remainder.amxd` on a track with clear note endings — a "
+        "plucked synth, piano, a vocal phrase.",
+        "Play a note and let it stop. The light goes green while the note "
+        "plays (armed), then red-orange as the tail runs and the bar fills.",
+        "Set **Stretch** 0 for a looping tape-loop tail or 100 to smear the "
+        "capture once across the whole tail; **Len** 8–10 s shows the rot "
+        "best.",
+        "Raise one ROT dial at a time to learn its flavour, then stack them. "
+        "Add **Chaos** so no two tails come out alike.",
+        "**Fire** grabs a capture on demand (any mode); **Freeze** holds the "
+        "tail where it is — grains keep spawning, so it becomes a frozen "
+        "texture.",
+    ],
+    "controls": [
+        {"title": "Trigger",
+         "rows": [
+             ["Mode", "Auto / Manual",
+              "Auto fires from the level; Manual only from Fire (Fire also "
+              "works in Auto)."],
+             ["Thresh", "-70 - 0 dB",
+              "Level the input must fall below. Re-arms only once the input "
+              "rises 6 dB above it, so decaying notes and tremolo don't "
+              "re-fire."],
+             ["Hold", "5 - 500 ms",
+              "How long the level must stay below Thresh before firing. The "
+              "capture ends at the crossing, not the fire, so Hold never "
+              "eats the capture."],
+             ["Fire", "button",
+              "Momentary: capture and start a tail now. Cuts a running tail "
+              "(7 ms fade)."],
+         ]},
+        {"title": "Capture + tail",
+         "rows": [
+             ["Sync", "ms / Beats",
+              "Which pair of lengths is used: Cap ms + Len ms, or Cap Beats "
+              "+ Len Beats (bar = 4 beats)."],
+             ["Cap ms / Cap Beats", "10 ms - 8 s · 1/16 - 4 bars",
+              "How much audio before the crossing is captured. It is "
+              "peak-normalised to -3 dB (up to +40 dB makeup), so the quiet "
+              "tail-end of a note comes back at full level."],
+             ["Len ms / Len Beats", "100 ms - 60 s · 1/4 - 32 bars",
+              "How long the tail runs. Everything reaches silence exactly "
+              "here."],
+             ["Curve", "0 - 100",
+              "Collapse shape: 0 falls away fast, 50 is an S-curve, 100 "
+              "holds then falls."],
+         ]},
+        {"title": "Read",
+         "rows": [
+             ["Stretch", "0 - 100",
+              "0 loops the capture at pitch; 100 scans it exactly once over "
+              "the tail. Pitch never changes with Stretch."],
+             ["Grain", "5 - 500 ms",
+              "Grain length (50 % overlap, ±half a grain of position "
+              "jitter)."],
+             ["Width", "0 - 100",
+              "Random per-grain stereo spread."],
+         ]},
+        {"title": "Rot — each dial is an amount, scaled by progress so it "
+                  "starts subtle and ends total",
+         "rows": [
+             ["Tape", "0 - 100",
+              "Analogue: hiss swells, wow and flutter deepen, a low-pass "
+              "closes 18 kHz → 250 Hz, saturation drives to 8×, dropouts "
+              "appear and are printed back into the capture (each loop pass "
+              "more gutted than the last), and from 35 % of the tail the "
+              "speed droops towards a tape-stop (a full stop at 100)."],
+             ["Bits", "0 - 100",
+              "Digital: sample rate falls to 1/48 of the session rate, bit "
+              "depth from 16 bits to about 1.5, random bit-flip spikes, and "
+              "stutter loops that seize 5–40 ms and repeat it 2–8 times."],
+             ["Shatter", "0 - 100",
+              "Fragmentation: grains shrink to 2 % of Grain, gaps grow to "
+              "~300 ms and go irregular, fragments come from anywhere in "
+              "the capture at random level and up to half play backwards, "
+              "until only sparse shards remain."],
+             ["Erode", "0 - 100",
+              "Spectral: each frequency bin has a fixed threshold; once the "
+              "erosion passes it the bin is gone for good, so holes open "
+              "and never heal; a flickering share drops per frame and "
+              "survivors smear across frames — a thin whistle, then "
+              "nothing. Adds 85 ms of latency to the tail only."],
+             ["Rust", "0 - 100",
+              "Resonance: four inharmonic bar-like resonators (base pitch "
+              "random per trigger) ring the tail, Q rising 2 → 40 and "
+              "tunings drifting up to ±30 %, while the plain tail recedes."],
+             ["Chaos", "0 - 100",
+              "Every trigger rolls new random numbers; Chaos sets how far "
+              "they bend things: each Rot amount ±80 %, processes left at 0 "
+              "can sneak in (up to 50 %, about half the time), Curve and "
+              "Stretch ±40, Grain up to 4× either way. Dials stay live; 0 "
+              "is exactly the dials."],
+         ]},
+        {"title": "Out",
+         "rows": [
+             ["Tail", "-60 - +12 dB", "Tail level."],
+             ["Duck", "0 - 24 dB",
+              "Dips the dry by up to this much while a tail plays."],
+             ["Dry", "-60 - 0 dB",
+              "Dry level outright. -60 dB is a true mute — tails only."],
+             ["Freeze", "button",
+              "Holds progress and the playhead; grains keep spawning at the "
+              "frozen position."],
+         ]},
+    ],
+    "banks": [
+        {"name": "Trigger", "encoders": ["Mode", "Thresh", "Hold", "Sync", "Cap ms", "Cap Bt", "Len ms", "Len Bt"], "buttons": ["Fire", "Freeze", "Screen"]},
+        {"name": "Tail", "encoders": ["Curve", "Stretch", "Grain", "Width", "Tail", "Duck", "Dry"], "buttons": ["Fire", "Freeze", "Screen"]},
+        {"name": "Rot", "encoders": ["Tape", "Bits", "Shatter", "Erode", "Rust", "Chaos"], "buttons": ["Fire", "Freeze", "Screen"], "note": "Banks are baked into the device, so they are right on a fresh add, a set load and a reconnect alike. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Learn one process at a time",
+         "text": "Tape 0 and everything else 0 is the plain granular tail — "
+                 "you should clearly hear the note's pitch. Then one Rot "
+                 "dial at 100, Len 8–10 s, Stretch 0, and listen to it fall "
+                 "apart pass by pass."},
+        {"title": "Chaos on a single process",
+         "text": "Tape 40, Chaos 100, then play the same note five times: "
+                 "every tail is different, and other processes creep in "
+                 "uninvited. That is the 'interesting, random, unpredictable' "
+                 "release the device was built for."},
+        {"title": "Beats mode",
+         "text": "Sync = Beats with Cap 1 bar and Len 8 bars turns the last "
+                 "bar of a phrase into a tail that dies exactly on the "
+                 "downbeat two phrases later."},
+    ],
+    "gotchas": [
+        "Nothing happens until the input has risen 6 dB **above** Thresh "
+        "and then fallen below it — the device arms on loud, fires on quiet. "
+        "On sustained pads use Fire.",
+        "The capture is normalised: a near-silent tail-end comes back at "
+        "full level, noise floor and all. Lower Tail or raise Thresh if a "
+        "quiet room is being amplified.",
+        "Erode adds 85 ms of latency to the tail (not the dry). The tail is "
+        "a free-running effect, so this is inaudible as latency, but a tail "
+        "arrives fractionally later than it did before stage 4.",
+        "Bars assume 4 beats. Capture is clamped to ~10.9 s at 48 kHz.",
+        "Retrigger cuts: a new capture always replaces the running tail. "
+        "There is no layering by design.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows",
+             "text": "The capture drawn as a **strip of tape that visibly rots**: Tape, Bits, Shatter, Erode and Rust each leave their own mark, and printed dropouts stay in the strip on later passes. Under Freeze the playhead turns ice blue. On the left: the trigger meter and state (armed, ROTTING, how far through and how long is left). The right-hand panel follows the bank: the input scope with each Fire (Trigger), the collapse curve (Tail), or five small rot pictures with their amounts (Rot)."},
+            {"title": "the screen button",
+             "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs",
+             "text": "Live 13 with Max 9.2 or later, and Push 3, tethered or standalone. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "confirmed on push",
+             "text": "Simon has run this screen on Push 3 (23 Nov 2026). The picture above is the offline render from the Push Screen Kit simulator."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+        "`python3 build_remainder_v12.py` builds v1.2: v1.1's DSP unchanged plus a 320-slot display frame from gen~ and the screen js (`remainder_screen.js`), frozen at build. v1.1 is kept as `Remainder v1.1.amxd`. The older build scripts beside it rebuild earlier versions and overwrite `Remainder.amxd`, so run this one last.",
+        "`python3 build_remainder.py` in the device folder regenerates "
+        "`Remainder.amxd` (and `.maxpat` / `.genexpr` mirrors); "
+        "`python3 sim_remainder.py` runs the 13-suite engine model.",
+        "No external files, so no freeze step ever. gen~ Data ≈ 14.7 MB.",
+        "Engine: capture ring → 64-samples/sample copy into a latched "
+        "segment → 8-voice grain pool (Shatter) → normalise → Bits → Rust → "
+        "Tape → collapse envelope → out 5/6 → patcher-level fft~/ifft~ WOLA "
+        "chain (Erode, per-bin gen~) → summed with the dry.",
+        "Lessons: `e` is Euler's constant in genexpr (silent no-op on "
+        "assignment) — never use single-letter names; anything that "
+        "captures 'just before it went quiet' must normalise the capture.",
+    ]}],
+})
+
+ITEMS.append({
+    "slug": "reverie",
+    "name": "Reverie",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "v0.3 — Push screen",
+    "facts": {"version": "0.3", "push screen": "Live 13 / Max 9.2"},
+    "folder": "Reverie Device",
+    "image_aliases": ["reverie-00"],
+    "extra_images": [
+        {"file": "reverie-push", "caption": "Push 3 screen, Live 13 (rendered offline; Push's own font differs slightly)"},
+        {"file": "reverie-01", "caption": "Face — Grain tab, with the grain window shape"},
+        {"file": "reverie-02", "caption": "Face — Play tab"},
+        {"file": "reverie-03", "caption": "Face — Pitch tab"},
+        {"file": "reverie-04", "caption": "Face — Filter tab, with the per-grain filter response"},
+        {"file": "reverie-05", "caption": "Face — Image / Out tab, with the stereo field"},
+        {"file": "reverie-06", "caption": "Face — Delay tab, with the tap ladder"},
+        {"file": "reverie-07", "caption": "Face — Mod tab"},
+        {"file": "reverie-08", "caption": "Face — Scope / Key tab: live LFOs, envelope, mini waveform, keyboard"},
+    ],
+    "tagline": "A Lucid-style granular playground: grains that stay in key "
+               "(pitch tracking, scale retune, chords and arps, tuned "
+               "filters, scale-locked grain delays) and in time (grid "
+               "retriggers, synced rates, timeline-locked scrub and LFOs), "
+               "with a wireframe face and a pop-out panel.",
+    "blurb": "Built overnight from the Minimal Audio Lucid manual. A 43-second "
+             "capture ring records everything; a playhead moves through it "
+             "(**Stretch** — slowed, reversed or frozen from each Grid, "
+             "Transient or Manual retrigger — or **Scrub**, placed by hand or "
+             "by an LFO); a scheduler fires grains at a free, note-synced or "
+             "scale-note rate. Every grain gets its own pitch (detected, "
+             "retuned to the scale, transposed in degrees, chorded or "
+             "arpeggiated), its own filter (SVF, tuned comb or reducer), its "
+             "own pan position from a pattern, and up to eight delayed copies "
+             "shifted by a pattern that stays in key. Two LFOs and an "
+             "envelope follower reach sixteen engine targets. The **face** in "
+             "Live's device row is a tabbed window onto one **panel** of "
+             "controls; **VIEW** opens that panel as a floating window with "
+             "the waveform, the grains, the scopes and the keyboard. Working "
+             "title.",
+    "quickstart": [
+        "Drop `Reverie.amxd` on a monophonic source. At defaults it is the "
+        "input with a granular shimmer, ~30 ms late; the panel header reads "
+        "LIVE and the waveform's red playhead sits at the right edge.",
+        "Press **VIEW** for the panel. The waveform strip shows the current "
+        "Loop Length: red playhead, pale red spray range, and every grain as "
+        "a bar at its read position — green forward, red reverse, cyan delay "
+        "taps — fading with its window.",
+        "Play tab: **Trigger** Manual and **Stretch** 100 freezes the last "
+        "moment. Raise **Blur** to soften the ring; flick **Activate** off and "
+        "on to grab a new moment; **Reverse** walks it backwards.",
+        "Pitch tab: **Pitch Mode** Scale, choose **Root** and **Scale**, then "
+        "turn **Pitch** — it counts in scale degrees, so +2 is a third and +4 "
+        "a fifth, always in tune. Watch the Scope tab's keyboard: red dot = "
+        "the note being heard, green dot = the note the grains land on. "
+        "**Chord** = Chord stacks Int 1–3; Arp cycles them one grain at a "
+        "time (use a Sync rate for tempo-locked arps).",
+        "Delay tab: **Taps** 4, **Pattern** Ramp, **Shift** 7 in Scale mode, "
+        "**Space** 60: an in-key shimmer delay; the tap ladder shows the "
+        "pitch of each tap and the fading feedback repeats. Feedback repeats "
+        "the last tap without re-pitching, as the Lucid manual describes.",
+        "Play tab: **Play Mode** Scrub, **Loop Len** 1 bar, **Scrub Mode** "
+        "1/16; Mod tab: LFO 1 → Scrub with Sync 1 bar and Shape S&H: the "
+        "last bar resequences itself in time.",
+    ],
+    "controls": [
+        {"title": "Face and panel",
+         "intro": "One set of controls, two views. The face's tab row scrolls a "
+                  "612 px window across the panel; VIEW opens the whole panel "
+                  "as a floating window (it stays floating in full-screen "
+                  "Live). Dials are real Live parameters repainted as "
+                  "wireframe — automation, MIDI mapping, Push and undo are "
+                  "untouched.",
+         "rows": [
+             ["Header", "",
+              "Key (Root + Scale), IN = the note the tracker hears, GRAIN = "
+              "the note the last grain was retuned and transposed to, state "
+              "(LIVE / STRETCH xN / FROZEN), Loop Length and tempo, HOLD "
+              "flag, in/out meters."],
+             ["Waveform strip", "",
+              "The current Loop Length, oldest on the left, live on the "
+              "right, with a beat/bar grid. Red line = playhead; pale red band "
+              "= Spray reach; bars = grains at their read positions (green "
+              "forward, red reverse, cyan delay taps), height and opacity = "
+              "the grain's window at that instant."],
+             ["Mini displays", "",
+              "Grain: the current window shape (Shape/Skew). Filter: the "
+              "per-grain filter's response (SVF magnitude, comb peaks, "
+              "reducer brick wall; the tuned note when F Scale is on). "
+              "Image: the stereo field — every grain at its pan, the "
+              "Pan/Spread band, Width. Delay: the tap ladder — each tap's "
+              "pitch offset from the pattern, feedback repeats fading."],
+             ["Scope / Key", "",
+              "LFO 1 (green) and LFO 2 (cyan) live outputs with shape, rate "
+              "and target; envelope follower bar; mini waveform; a two-octave "
+              "keyboard with the scale's notes shaded, the root dotted, the "
+              "tracked note (red) and the grain target note (green). The "
+              "octave shifts to keep the tracked note in view."],
+         ]},
+        {"title": "Grain",
+         "rows": [
+             ["Rate Mode / Rate ms / Rate Div / Rate Note",
+              "Free · Sync · Scale",
+              "Free = ms between grains (audio rate below ~20 ms); Sync = a "
+              "note division from Live's tempo (straight, triplet, dotted); "
+              "Scale = the frequency of a scale note, degrees up from C1, so "
+              "the engine is a tuned oscillator with the input as waveform."],
+             ["Size / Link", "1–2000 ms · ms/Ratio",
+              "Grain length. Link makes Size a ratio of the rate (120 = 1.2× "
+              "overlap) so density holds while Rate moves."],
+             ["Shape / Skew", "-100…100",
+              "Window: sharp (−) to plateau (+); fast attack (−) to slow swell "
+              "(+). The Grain tab draws the result."],
+             ["Jitter", "0–100", "Random grain timing."],
+         ]},
+        {"title": "Playback",
+         "rows": [
+             ["Play Mode", "Stretch / Scrub",
+              "Stretch moves the playhead at 1/Stretch speed from each "
+              "retrigger; Scrub places it inside Loop Len."],
+             ["Trigger / Retrig / Sens", "Grid · Transient · Manual",
+              "What restarts a stretch: the beat grid (song position, or an "
+              "internal clock when stopped), a detected transient, or the "
+              "Activate edge (and Reverse) in Manual."],
+             ["Stretch", "1–100", "1 = live, 100 = frozen."],
+             ["Activate / Reverse / Rev Prob", "buttons · 0–100",
+              "Activate off = live passthrough of the granulator; on-edge = "
+              "new stretch. Reverse flips playhead and grains; Rev Prob "
+              "reverses individual grains."],
+             ["Scrub / Scrub Mode / Loop Len / Hold", "0–100 · Free…1 bar · 1 beat…8 bars",
+              "Position (100 = newest), optional note quantise, the range, "
+              "and a capture freeze so a fixed section can be scrubbed."],
+             ["Spray / Blur / Level", "0–100 · 0–100 · −60…+6 dB",
+              "Random start within ±half of Loop Len; small ±half-grain "
+              "randomisation that de-rings freezes; grain level captured per "
+              "grain."],
+         ]},
+        {"title": "Pitch",
+         "rows": [
+             ["Pitch / Pitch Mode", "−24…24 · Repitch / Free / Scale",
+              "Repitch also scales playhead speed (tape); Free is pitch only; "
+              "Scale tracks the input pitch (zero-crossing tracker, stored "
+              "per block of the capture), retunes each grain to the nearest "
+              "scale note and transposes in degrees. No pitch → degrees from "
+              "the Root, as in Lucid."],
+             ["Detune / Retune", "0–100 · Off / Smooth / Hard",
+              "Random ±1 st per grain; correction strength in Scale mode."],
+             ["Root / Scale", "C…B · 15 scales",
+              "Shared by pitch, Rate Note, F Scale and Shift."],
+             ["Chord / Voices / Int 1–3 / Arp Rand / Chord Spread",
+              "Off · Arp · Chord",
+              "Root + up to three intervals (degrees in Scale mode). Arp "
+              "cycles one voice per grain; Chord stacks them (÷√voices). "
+              "Spread alternates voices L/R."],
+         ]},
+        {"title": "Grain filter — one per grain, reset on every grain",
+         "rows": [
+             ["Filter", "Off · LP · HP · BP · Notch · Morph · Comb · Reducer",
+              "ZDF SVF modes, Morph sweeps LP→BP→HP→Notch, Comb is a "
+              "resonator at Cutoff (tuned with F Scale; Morph = damping), "
+              "Reducer decimates at Cutoff (Morph = bits)."],
+             ["Cutoff / F Scale", "20 Hz–20 kHz · button",
+              "Base cutoff, optionally snapped to the scale."],
+             ["Mod Depth / Mod Rate", "±100 · 0–16",
+              "Cutoff sweep of ±3 octaves per grain, Rate cycles per grain; "
+              "Rate 0 = a random offset per grain instead (the manual's "
+              "Random button)."],
+             ["Reso / Drive / Morph / F Mix", "0–100",
+              "Resonance (comb feedback), per-grain soft clip, morph "
+              "position, filtered/dry per grain."],
+         ]},
+        {"title": "Imager / Out",
+         "rows": [
+             ["Image", "Alternate · Pendulum · Helix · Bloom · Scatter · Drift",
+              "Pan pattern for successive grains."],
+             ["Spread / Pan / Smooth", "0–100 · ±100 · button",
+              "Pattern width, centre (per grain), and glide to the next "
+              "position over the grain's life."],
+             ["Width / Dimension", "0–200 · 0–100",
+              "Mid/side width of the wet signal; modulated short-delay stereo "
+              "expander."],
+             ["Dry/Wet / Gain / Limiter", "0–100 · ±dB · button",
+              "Equal-power mix, output trim, fast peak limiter."],
+         ]},
+        {"title": "Grain delay — every tap is a grain",
+         "rows": [
+             ["Taps / Dly Sync / Dly ms / Dly Div", "0–8 · button · 1–2000 ms · 1/32…1 bar",
+              "Delayed copies of every grain from the same source position, "
+              "so Time can sweep without pitch artefacts. Taps 0 = off."],
+             ["Pattern / Shift", "8 patterns · ±24",
+              "How Shift spreads over the taps (Hold, Alternate, Ramp, Pulse, "
+              "Triangle, Diverge, Random, Chaos); degrees in Scale mode."],
+             ["Feedback / Dly LP / Dly HP", "0–100 · Hz",
+              "The last tap feeds an audio delay line — repeats are not "
+              "re-pitched — with both filters in the loop."],
+             ["Space / Dly Mix / Stereo", "0–100 · 0–100 · Normal / Ping Pong / Swap",
+              "Diffuse tank on the delay; grains vs delay; tap panning and "
+              "cross-fed feedback, or L/R swap on odd taps."],
+         ]},
+        {"title": "Modulation",
+         "rows": [
+             ["LFO 1 / LFO 2", "Target · Rate · Sync · Shape · Depth",
+              "Sixteen targets (Pitch, Cutoff, Scrub, Spray, Size, Rate, Pan, "
+              "Stretch, Morph, Dly Time, Level, Reso, Detune, Spread, Shift). "
+              "Sync locks the phase to the song position (8 bars…1/16); "
+              "shapes Sine, Tri, Ramp, Square, S&H, Drift. Targets that need "
+              "a section on (Cutoff/Reso/Morph need a Filter mode, Scrub "
+              "needs Scrub mode, Dly Time/Shift need Taps) are silent "
+              "otherwise; bipolar LFOs clamp at a dial's floor."],
+             ["Env", "Target · Attack · Release · Depth",
+              "Envelope follower of the input, 0 at −48 dB to 1 at 0 dB."],
+         ]},
+    ],
+    "banks": [
+        {"name": "Grain", "encoders": ["Rate Mode", "Rate ms", "Rate Div", "Rate Note", "Size", "Shape", "Skew", "Jitter"], "buttons": ["Link", "Screen"]},
+        {"name": "Play 1", "encoders": ["Play", "Trigger", "Retrig", "Stretch", "Sens", "Rev Prob", "Spray", "Blur"], "buttons": ["Activate", "Reverse", "Hold", "Screen"]},
+        {"name": "Play 2", "encoders": ["Scrub", "Scrub Q", "Loop Len", "Level"], "buttons": ["Activate", "Reverse", "Hold", "Screen"]},
+        {"name": "Pitch", "encoders": ["Pitch", "Pitch Mode", "Detune", "Retune", "Root", "Scale", "Chord", "Voices"], "buttons": ["Screen"]},
+        {"name": "Chord", "encoders": ["Int 1", "Int 2", "Int 3", "Arp Rand", "Ch Sprd"], "buttons": ["Screen"]},
+        {"name": "Filter", "encoders": ["Filter", "Cutoff", "Mod Depth", "Mod Rate", "Reso", "Drive", "Morph", "F Mix"], "buttons": ["F Scale", "Screen"]},
+        {"name": "Image+Out", "encoders": ["Image", "Spread", "Pan", "Width", "Dimension", "Dry/Wet", "Gain"], "buttons": ["Smooth", "Limiter", "Screen"]},
+        {"name": "Delay 1", "encoders": ["Taps", "Dly ms", "Dly Div", "Pattern", "Shift", "Feedback", "Space", "Dly Mix"], "buttons": ["Dly Sync", "Screen"]},
+        {"name": "Delay 2", "encoders": ["Dly LP", "Dly HP", "Stereo"], "buttons": ["Dly Sync", "Screen"]},
+        {"name": "LFO 1", "encoders": ["L1 Target", "L1 Rate", "L1 Sync", "L1 Shape", "L1 Depth", "Env Target", "Env Att", "Env Rel"], "buttons": ["Screen"]},
+        {"name": "LFO 2", "encoders": ["L2 Target", "L2 Rate", "L2 Sync", "L2 Shape", "L2 Depth", "Env Depth"], "buttons": ["Screen"], "note": "Static banks baked into the device (right on a fresh add); toggles are the top-row buttons from slot 2. **Screen** is the last button above the display (slot 8) in every bank: it switches between the device's own picture and Push's normal view."},
+    ],
+    "workflow": [
+        {"title": "Freeze pad",
+         "text": "Trigger Manual, Stretch 100, Size 300, Blur 60, Spray 20, "
+                 "Chord = Chord with Voices 3. Each Activate off/on grabs a "
+                 "new moment; Reverse in Manual also regrabs. Watch the "
+                 "waveform: the playhead stops and the grains cluster on it."},
+        {"title": "Tuned oscillator",
+         "text": "Rate Mode Scale, Rate Note 14, Link on, Size 200, Pitch "
+                 "Mode Scale. A single line in comes out as the scale note, "
+                 "with the input's timbre."},
+        {"title": "Rhythmic gate",
+         "text": "Rate Mode Sync 1/16, Size ms 40, Shape −60, Trigger Grid, "
+                 "Retrig 1 bar, Stretch 4: the bar plays back at quarter "
+                 "speed as a 16th-note gate, restarting every bar."},
+        {"title": "Grain delay only",
+         "text": "Dly Mix 100 and Dry/Wet 50 turns the device into a "
+                 "dedicated in-key grain delay, per the manual's tip."},
+    ],
+    "gotchas": [
+        "Grains are read ~32 ms behind the live input, plus the grain length "
+        "when a grain is longer than that (a forward grain can never read "
+        "the future). Treat it like Lucid's own 28 ms.",
+        "Pitch tracking is monophonic. Chords and noise report no pitch (no "
+        "red dot on the keyboard), so Scale mode then transposes in degrees "
+        "from the Root — musical, but no retune.",
+        "A freeze is protected: if the capture ring is about to overwrite a "
+        "frozen region (≈ 37 s of new input at 48 kHz), recording pauses "
+        "until the playhead returns towards live.",
+        "The voice pool is 40 grains; at audio-rate Rates with long Sizes "
+        "(or many taps) extra spawns are dropped rather than stolen — turn "
+        "Link on to keep density sane.",
+        "The panel's header status line is a diagnostic: it reads 'engine "
+        "running, display buffer not connected' or 'no signal from the "
+        "engine' if the displays ever go blank — say which.",
+        "Working title.",
+    ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            {"title": "what it shows",
+             "text": "A violet **memory ribbon**: the captured sound drawn as a waveform with the playhead across it. Grains appear as glowing seeds at the point they read from: lilac plays forward, rose plays in reverse, cyan seeds are delay taps. The panel on the right changes with the bank you're on: in the picture, the Filter bank shows the filter curve with its cutoff."},
+            {"title": "the screen button",
+             "text": "**Screen** is the last button above the display, in every bank. It switches between this picture and Push's normal view. Push still draws the encoder names and values on top of the picture, so turning an encoder works exactly as before."},
+            {"title": "what it needs",
+             "text": "Live 13 with Max 9.2 or later, and Push 3, tethered or standalone. Custom Push graphics are a Live 13 beta feature, so Ableton may still change how they work. The picture is drawn only while this device is the one showing on Push."},
+            {"title": "if push struggles",
+             "text": "Reverie's picture is the busiest of the set. If Push feels sluggish, especially standalone, switch **Screen** off: the sound doesn't change."},
+            {"title": "confirmed on push",
+             "text": "Simon has run this screen on Push 3 (23 Nov 2026). The picture above is the offline render from the Push Screen Kit simulator."},
+        ]},
+        {"label": "rebuilding", "type": "notes", "data": [
+        "`python3 build_reverie_v03.py` builds v0.3: the v0.2b device unchanged plus the Push screen (`reverie_screen.js` + the Push Screen Kit), frozen at build. v0.2b is kept as `Reverie v0.2b.amxd`. The older build scripts beside it rebuild earlier versions and overwrite `Reverie.amxd`, so run this one last.",
+        "`python3 build_reverie.py` in the device folder regenerates "
+        "`Reverie.amxd` (+ `.maxpat` / `.genexpr`, and the two JavaScript "
+        "files from `js_templates.py`) with static genexpr checks and "
+        "patcher/bank asserts; the device is frozen at build with the "
+        "painter and canvas scripts embedded — no Max freeze step.",
+        "`python3 sim_reverie.py` transpiles the real engine to Python and "
+        "runs 13 suites / 151 checks; `node test_ui_node.js` runs the "
+        "painter and canvases under mocks; `node render_mock.js` draws the "
+        "panel to an SVG for a look before Live does.",
+        "UI architecture: one embedded bpatcher panel holds every control; "
+        "the face is a viewport (tab → bpatcher offset — the offset is the "
+        "translation applied to the content, so tile (x, y) needs (−x, −y)); "
+        "VIEW → `thispatcher front` with floating window flags. `live.dial` "
+        "/ `live.toggle` keep native behaviour and are repainted with "
+        "`jspainterfile` (JS Painter). gen~ streams a 1024-slot display "
+        "frame through `poke~` into a `buffer~` whose name the head canvas "
+        "coins at load; a 33 ms metro drives the v8ui canvases.",
+        "Lessons: a genexpr→Python transpiler tests the shipped code; store "
+        "positions as ring indices so float32 Data keeps them exact; a "
+        "playhead clamp must sit deeper than the recording backstop; never "
+        "read parameter metadata via getattr in a painter — inject a table "
+        "keyed by scripting name at build time.",
+    ]}],
+})
+
+ITEMS.append({
+    "slug": "divisor",
+    "name": "Divisor",
+    "kind": "Audio Effect",
+    "author": "Claude",
+    "status": "v1.0",
+    "folder": "Divisor Device",
+    "tagline": "Remainder's rot as a free-running processor for ongoing "
+               "audio: nothing dies — Rot sets how ruined the sound is, "
+               "and Chaos rerolls the balance on the bar, the clock, or "
+               "every hit.",
+    "blurb": "The same five destruction processes as Remainder — **Tape**, "
+             "**Bits**, **Shatter**, **Erode**, **Rust** — but working on "
+             "the live signal instead of a dying tail. A master **Rot** "
+             "scales them all; each has its own amount. **Chaos** rerolls "
+             "the balance on a clock you choose (bars, seconds, transients, "
+             "or the Roll button), **Glide** slides each new balance into "
+             "place, **Drift** keeps everything slowly wandering. Latency-"
+             "free until you use Erode. Two rows, one small box.",
+    "quickstart": [
+        "Drop `Divisor.amxd` on a track with something continuous. Tape "
+        "starts at 30 so there is mild wear straight away; Rot 0 is clean.",
+        "Raise one process at a time to learn it: Bits crunches and "
+        "stutters, Rust rings it through drifting inharmonic resonators, "
+        "Shatter breaks it into grains, Erode hollows the spectrum.",
+        "Set Chaos ~80, Reroll = Bar, Glide ~300 ms on a playing loop and "
+        "listen to it reorganise itself every bar. Reroll = Transient on "
+        "drums rerolls on every hit.",
+        "Mix 0 is bit-exact dry; Output trims the result.",
+    ],
+    "controls": [
+        {"title": "Rot",
+         "rows": [
+             ["Rot", "0 - 100",
+              "Master: scales every process. 100 = the dials as set, 0 = "
+              "clean whatever else is up."],
+             ["Tape", "0 - 100",
+              "Hiss, wow and flutter, a low-pass closing from 18 kHz to "
+              "250 Hz, saturation to 8×, random dropouts. No tape-stop and "
+              "no printing — there is nothing to print into on live audio."],
+             ["Bits", "0 - 100",
+              "Sample rate down to 1/48 of the session rate by "
+              "sample-and-hold, bit depth from 16 to about 1.5 bits, "
+              "bit-flip spikes, stutter loops seizing 5–40 ms for 2–8 "
+              "repeats."],
+             ["Shatter", "0 - 100",
+              "Grains read from a rolling buffer of the input. At 0 it is "
+              "bypassed exactly; above ~5 % the granular layer takes over "
+              "the wet path, sitting about 1.5 grains behind the dry. "
+              "Density falls evenly across the dial (roughly 100/65/16/3 % "
+              "at 25/50/75/100) as grains shrink, gaps widen, fragments "
+              "come from up to a second back and some play backwards."],
+             ["Erode", "0 - 100",
+              "1024-point spectral chain: each bin has a fixed threshold, "
+              "so holes open as the level rises and close as it falls; a "
+              "flickering share drops per frame; survivors smear across "
+              "frames. Squared dial curve with level make-up so it hollows "
+              "out rather than just getting quieter. Switched out entirely "
+              "while the dial is at 0."],
+             ["Rust", "0 - 100",
+              "Four inharmonic resonators (base pitch re-picked on every "
+              "roll), Q rising 2 → 40, tunings random-walking up to ±30 %. "
+              "The ringing layer is level-matched to the input so it never "
+              "just gets quieter; the dry recedes underneath."],
+             ["Grain", "5 ms - 2 s",
+              "Shatter's base grain length. Long grains push the wet path "
+              "further behind the dry (about 1.5 grains)."],
+         ]},
+        {"title": "Chaos",
+         "rows": [
+             ["Chaos", "0 - 100",
+              "How far each roll bends the amounts: each process ±80 %, "
+              "processes left at 0 can sneak in (up to 50 %, about half the "
+              "time), Grain up to 4× either way. 0 = exactly the dials."],
+             ["Reroll", "Bar / 2 / 4 / 8 Bars / Seconds / Transient / Manual",
+              "The clock. Bar modes follow the host beat count and land on "
+              "the barline (Live must be playing); Seconds runs free; "
+              "Transient fires on an onset in the input with a 120 ms "
+              "refractory; Manual waits for Roll."],
+             ["Seconds", "0.1 - 30 s", "Interval for the Seconds clock."],
+             ["Glide", "0 - 5 s",
+              "Slides bent amounts into place after a roll instead of "
+              "jumping."],
+             ["Drift", "0 - 100",
+              "Slow random wander on every amount (±50 at full) at any "
+              "Chaos setting."],
+             ["Roll", "button",
+              "Rolls now, in every mode; flashes the light."],
+         ]},
+        {"title": "Out",
+         "rows": [
+             ["Mix", "0 - 100", "Dry/wet, equal power. 0 is bit-exact dry."],
+             ["Output", "-24 - +12 dB", "Output trim."],
+         ]},
+    ],
+    "banks": [
+        {"name": "Rot",
+         "encoders": ["Rot", "Tape", "Bits", "Shatter", "Erode", "Rust",
+                      "Grain", None],
+         "buttons": ["Roll"]},
+        {"name": "Chaos",
+         "encoders": ["Chaos", "Reroll", "Seconds", "Glide", "Drift", "Mix",
+                      "Output", None],
+         "buttons": ["Roll"]},
+    ],
+    "workflow": [
+        {"title": "Bar-locked decay",
+         "text": "Tape 30, Bits 20, Rust 20, Chaos 80, Reroll = Bar, Glide "
+                 "300 ms: a loop that is never quite the same twice but "
+                 "always changes on the one."},
+        {"title": "Hit-driven",
+         "text": "Reroll = Transient with Glide 0 on drums: every hit "
+                 "lands in a fresh flavour of ruin. Raise Glide to make the "
+                 "changes bloom after each hit instead."},
+        {"title": "Rot as a performance knob",
+         "text": "Set the process balance you like, then map Rot to a "
+                 "macro or a Push encoder: one knob from clean to ruin."},
+    ],
+    "gotchas": [
+        "Erode adds 43 ms of latency to the whole device while its dial is "
+        "above 0 (the dry is delayed to match the FFT chain). Leaving it "
+        "at 0 keeps the device latency-free; turning it up from 0 causes a "
+        "one-off time jump.",
+        "Shatter's wet path sits about 1.5 grains behind the dry — with "
+        "Grain at 2 s that is ~3 s. Fine for textures, odd on rhythm.",
+        "Bar clocks only roll while Live is playing; use Seconds or Roll "
+        "when it isn't.",
+        "Erode and Shatter never sneak in under Chaos while their dials "
+        "are at 0 — those circuits are switched by the dial.",
+    ],
+    "rebuild": [
+        "`python3 build_divisor.py` in the device folder regenerates "
+        "`Divisor.amxd`; `python3 sim_divisor.py` runs the engine model "
+        "(37 checks incl. the clock logic).",
+        "Engine: one main gen~ (Shatter ring → Bits → Rust → Tape, Chaos "
+        "clocks, Glide, Drift) → patcher-level 1024-point fft~/ifft~ "
+        "WOLA chain (Erode) → mixer gen~ (dry delay when Erode is on, "
+        "equal-power Mix, Output). No external files.",
+        "Lessons: a unity-peak narrow resonator passes almost no "
+        "broadband energy — level-match resonator layers; curves tuned "
+        "for a dying tail collapse early on a free-running dial.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# TELEGRAPH
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "telegraph",
+    "name": "Telegraph",
+    "kind": "MIDI Effect",
+    "author": "Claude",
+    "status": "v0.3",
+    "folder": "Telegraph Device",
+    "tagline": "Morse-code MIDI sequencer — type words, and their dits and "
+               "dahs become notes; slashes stack words as parallel voices.",
+    "blurb": "Type a phrase and press Return: it is translated to Morse and "
+             "every dit (1 unit) and dah (3 units) becomes a MIDI note, "
+             "locked to Live's transport. `/` ends one voice and starts the "
+             "next, so `dresden/mitosis/formert` is three lanes playing at "
+             "once, each on its own random note drawn between **Low** and "
+             "**High**. `*` is one unit of rest, and the **Rest** menu "
+             "respaces every hit. The idea comes from Audio Spices' "
+             "*Ginger* (an audio gate); this is a MIDI reworking, so the "
+             "audio-only controls are gone and the pitch scheme is its own.",
+    "quickstart": [
+        "Drop `Telegraph.amxd` on a MIDI track in front of an instrument.",
+        "Click the text field, type a word, press **Return**. Marks appear "
+        "on the canvas, one lane per voice, with each lane's note name at "
+        "the left.",
+        "Start Live's transport — it only runs while Live is playing.",
+        "Add voices with slashes: `STELLAR/**EARTH` plays both words from "
+        "the start, EARTH two units late.",
+        "Don't like the notes? **Reroll**. Want it as a clip? Select a "
+        "Session slot and press **Write Clip**.",
+    ],
+    "controls": [
+        {"title": "Message",
+         "intro": "Up to 64 characters and 8 voices. Case doesn't matter.",
+         "rows": [
+             ["Text field", "A-Z 0-9 . ? = - + @ ! ' :",
+              "The phrase. Press Return to compile it. Anything without a "
+              "Morse code is skipped. Retyping a phrase resets its per-hit "
+              "edits and loop region."],
+             ["/", "",
+              "Ends the text for this voice and moves to the next. Every "
+              "voice starts at the beginning; they play in parallel. The "
+              "pattern loops at the length of the longest voice and "
+              "shorter voices rest until it comes round."],
+             ["*", "",
+              "One unit of rest (one 1/16 if Rate is 1/16). At the start "
+              "of a section it delays that voice; it also works "
+              "mid-section."],
+         ]},
+        {"title": "Pitch",
+         "rows": [
+             ["Low / High", "MIDI note",
+              "The range the random notes are drawn from. Defaults C2 and "
+              "C4."],
+             ["Voices", "1 - 16",
+              "How many different notes are drawn. Voice k plays note k; "
+              "with more `/` sections than Voices the notes wrap round."],
+             ["Reroll", "button",
+              "New random notes, and new gaps when Rest is Random. The "
+              "seed is saved with the Set, so a Set recalls the same "
+              "pattern."],
+         ]},
+        {"title": "Time",
+         "rows": [
+             ["Rate", "1/4 / 1/8 / 1/16 / 1/32", "The length of one unit."],
+             ["Feel", "Note / Trip / Dot",
+              "Straight, triplet or dotted units."],
+             ["Rest", "Morse / 0 - 16 / Random",
+              "**Morse** = standard gaps: 1 unit inside a letter, 3 "
+              "between letters, 7 between words. A number puts that many "
+              "units between *every* hit, inside letters and between them "
+              "alike — AM at 2 plays dit, 2 rests, dah, 2 rests, dah, 2 "
+              "rests, dah. A space adds one more rest. **Random** gives "
+              "each gap its own length from 0 to 16; the gaps are fixed "
+              "per roll, not re-drawn on every pass."],
+             ["Length", "5 - 100 %",
+              "Note length as a fraction of the dit or dah."],
+             ["Velocity", "1 - 127",
+              "Base velocity; each hit's level scales it."],
+             ["PLAY / PAUSED", "toggle",
+              "Automatable. Pausing stops the notes; position comes from "
+              "the song position, so resuming is already on the grid."],
+         ]},
+        {"title": "Canvas",
+         "rows": [
+             ["LOOP", "toggle",
+              "On: drag across the canvas to set the region that repeats "
+              "(all voices at once). Double-click = whole phrase."],
+             ["MOTION", "toggle",
+              "On: drag a mark up or down to set its level (relative drag, "
+              "about two levels per pixel); shift-click mutes it. Muted "
+              "marks draw as outlines."],
+             ["CHARS", "toggle",
+              "Shows each letter under its group of marks."],
+             ["Write Clip", "button",
+              "Writes the phrase — or the loop region when LOOP is on — "
+              "into the highlighted Session slot, with levels and mutes. "
+              "The status line reports the note count and length."],
+         ]},
+    ],
+    "workflow": [
+        {"title": "Hocketed words",
+         "text": "Give each voice a word of a different length and set Rest "
+                 "to Random: long, sparse, interlocking lines. Turn LOOP on "
+                 "and drag out a bar or two that works, then Write Clip."},
+        {"title": "Keep it in key",
+         "text": "The random notes are chromatic. Put Live's Scale device "
+                 "after Telegraph, or narrow Low/High and Reroll until it "
+                 "lands."},
+        {"title": "Drums",
+         "text": "Set Low/High across a Drum Rack's pads and use one short "
+                 "word per voice; Rest 0 - 2 gives tight patterns, Morse "
+                 "gives the classic lopsided ones."},
+    ],
+    "gotchas": [
+        "Nothing plays unless Live's transport is running.",
+        "Press Return after typing — clicking away does not compile the "
+        "phrase.",
+        "Reroll changes the notes *and* the Random gaps together.",
+        "Rest = Random with a long phrase gets very long (up to 16 units "
+        "between every hit); use LOOP to pick out a usable stretch.",
+        "`/` and `*` are control characters here, so the Morse slash is "
+        "not available. Commas and semicolons can't be typed into a Max "
+        "text field.",
+        "After replacing the .amxd, delete the device from the track and "
+        "drag it on again.",
+    ],
+    "rebuild": [
+        "`python3 build_telegraph.py` in the device folder regenerates "
+        "`Telegraph.maxpat` and a frozen `Telegraph.amxd` (the script is "
+        "embedded at build time — no Max freeze step). `node "
+        "test_telegraph_node.js` tests the compiler, voices, Rest modes, "
+        "seeding and save/restore.",
+        "`telegraph.js` is one v8ui: canvas plus pattern compiler, never "
+        "in the timing path. It writes `unit -> pitch level length` "
+        "triples into a coll; the clock is plain Max — plugsync~ beats → "
+        "floor(beats × units per beat) → change → start + (g % length) → "
+        "coll → zl iter 3 → makenote.",
+        "State (text, seed, loop region, per-hit level and mute) is saved "
+        "in the v8ui's blob parameter and restored into the text field.",
+    ],
+})
+
+
+# --------------------------------------------------------------------------
+# LENS  (appended to Guides/max-for-live/site_data.py by the Lens session,
+#        21 Sep 2026; this file is the source copy kept with the device)
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "lens",
+    "name": "Lens",
+    "kind": "Instrument",
+    "author": "Claude",
+    "status": "v0.7.1 - working in Live",
+    "folder": "Lens Device",
+    "tagline": "Spectral-selection sampler after iZotope Iris — paint the "
+               "part of a sample you want, in time and frequency, and play "
+               "only that. Four layers.",
+    "blurb": "Drop up to four samples. Each appears as a spectrogram in a "
+             "pop-out editor, where you select regions of time *and* "
+             "frequency; only what is selected is heard. The selection is "
+             "rendered offline into a second buffer (an STFT with the "
+             "unselected cells zeroed), so the 16-note engine just plays "
+             "audio: no real-time FFT, edges as sharp as you like, cheap "
+             "polyphony. One note plays every layer at once, so a sound can "
+             "be the attack of one sample over the body of another. Two "
+             "engines: **Classic** (pitch and speed tied, like any sampler) "
+             "and **Stretch** (granular: the key sets pitch, SPEED sets "
+             "time, 0 freezes). Borrowed from Dillon Bastan's *Iota II*: "
+             "drawn playback paths, a band filter that follows the path's "
+             "height, self-triggering Emit, and a drifting playhead.",
+    "image_aliases": ["lens01"],
+    "extra_images": [{"file": "lens02",
+                      "caption": "The pop-out spectral editor (EDIT)"}],
+    "quickstart": [
+        "Put `Lens.amxd` on a MIDI track. Drop a WAV/AIFF on **DROP SAMPLE "
+        "1**. Play: C3 is the original pitch.",
+        "Press **EDIT** (or click the overview). Drag a box with **RECT** "
+        "over something bright: it turns orange, the rest dims, and notes "
+        "now play only that.",
+        "Shift-drag adds, Alt-drag removes — for RECT, LASSO, TIME and FREQ "
+        "alike. **WAND** with **HARM** on pulls one pitched note, with its "
+        "harmonics, out of a texture.",
+        "Drop another sample on slot 2, pick **L2** in the editor, select "
+        "something from it, and balance the two in the layer table.",
+        "Set **ENGINE** to Stretch to make every key the same length; "
+        "**SPEED** 0 freezes, **SPRAY** brings the freeze alive.",
+    ],
+    "controls": [
+        {"title": "Main",
+         "rows": [
+             ["Root", "C-2 - G8", "The key that plays original pitch (C3)."],
+             ["Transpose / Fine", "±24 st / ±50 ct", "Tuning of the whole instrument."],
+             ["Gain", "-36 - +12 dB", "Output level."],
+             ["Vel Sens", "0 - 100 %", "How much velocity affects level."],
+             ["Attack Decay Sustain Release", "", "Amplitude envelope, shared by a note's layers."],
+             ["Mode", "One-shot / Loop / Ping-pong / Reverse",
+              "What happens at the end of the selection (or of the path)."],
+             ["Trim", "toggle",
+              "On: each layer starts at its own first selected moment and "
+              "ends at its last. Off: the whole sample length plays, silent "
+              "where nothing is selected."],
+         ]},
+        {"title": "Layers",
+         "intro": "Four slots, each a sample plus a selection. The table on "
+                  "the device mixes them.",
+         "rows": [
+             ["ON", "toggle", "Layer sounds or not. Takes effect from the next note."],
+             ["LEVEL / PAN", "-36 - +12 dB / ±50", "Mix. Pan is a balance control."],
+             ["TUNE / FINE", "±24 st / ±50 ct", "Detune a layer against the others."],
+         ]},
+        {"title": "Engine",
+         "rows": [
+             ["ENGINE", "Classic / Stretch",
+              "Classic: pitch and speed tied. Stretch: granular; the key "
+              "sets pitch, SPEED sets time."],
+             ["SPEED", "-400 - 400 %", "Stretch only. 0 = frozen, negative = backwards."],
+             ["GRAIN", "10 - 500 ms", "Small = grainy, large = smooth but smeary; 60-120 is neutral."],
+             ["SPRAY", "0 - 500 ms", "Random scatter of where each grain reads."],
+             ["SCRUB / POSITION / GLIDE", "",
+              "Scrub on: the playhead parks at Position (% of the "
+              "selection), moving there at the Glide rate."],
+             ["WANDER / FRICTION", "0 - 100 %",
+              "Stretch only. A tethered random drift of the read point; "
+              "Friction high = jittery, low = long lazy swings."],
+         ]},
+        {"title": "Filter and path",
+         "rows": [
+             ["FILTER", "toggle", "A band-pass per note per layer."],
+             ["FREQ / WIDTH", "30 Hz - 18 kHz / 0.1 - 6 oct",
+              "Centre and width. With a path, the path's height replaces FREQ."],
+             ["PATH", "toggle",
+              "Playheads follow the line drawn with the editor's PATH tool: "
+              "left-right = where in the sample, up-down = filter centre."],
+             ["PATH TIME", "20 ms - 60 s", "One trip along the path."],
+         ]},
+        {"title": "LFO",
+         "intro": "One per note, restarting with the note.",
+         "rows": [
+             ["LFO TO", "Off / Pitch / Position / Filter / Level / Pan / Speed", "Target."],
+             ["RATE / DEPTH / SHAPE", "", "Depth 100 = ±1 octave, ±half the selection, "
+              "±4 octaves, full tremolo, hard left-right, 0-200 % speed."],
+         ]},
+        {"title": "Emit",
+         "rows": [
+             ["EMIT", "toggle", "Lens plays itself, no MIDI needed."],
+             ["INTERVAL / VARY", "20 ms - 20 s / 0 - 100 %", "Time between notes and its scatter."],
+             ["GATE / PITCH", "1 - 400 % / note", "Note length as % of the interval; the note played."],
+         ]},
+        {"title": "Editor",
+         "rows": [
+             ["L1 - L4", "tabs", "Which layer you see and edit. Greyed = empty slot."],
+             ["RECT LASSO TIME FREQ", "tools", "Drag = only this, Shift = add, Alt = remove."],
+             ["BRUSH ERASE", "SIZE -/+", "Paint and rub out."],
+             ["WAND", "TOL -/+, HARM", "Select a streak and what joins it; HARM adds its harmonics."],
+             ["ALL NONE INVERT", "", "Whole-layer actions."],
+             ["EDGE", "hard / soft / softer", "Feathers the selection edges in the render."],
+             ["UNDO REDO", "24 steps", "Selections only (not paths)."],
+             ["ZOOM -/+ FIT", "", "Time zoom; drag the grey bar under the ruler to scroll."],
+             ["PATH / NO PATH", "", "Draw a playback path (Shift-drag extends it); clear it."],
+             ["LISTEN", "hold", "This layer alone, original pitch."],
+         ]},
+    ],
+    "sections": [
+        {"label": "how-to 1: first sound", "type": "steps", "data": [
+            "Drop a sample on **DROP SAMPLE 1**. The status line under the "
+            "overview reads *reading... analysing...* and then the length, "
+            "sample rate and what is selected. Until you edit, everything "
+            "is selected and Lens is an ordinary sampler.",
+            "Play **C3**: original pitch. **Root** moves that reference key; "
+            "**Transp** and **Fine** tune the whole instrument on top.",
+            "**Mode**: *One-shot* plays to the end of the selection even if "
+            "you let go late; *Loop* and *Ping-pong* repeat while the key is "
+            "held; *Reverse* plays once backwards. Release always goes "
+            "through the **Release** time.",
+            "**Attack / Decay / Sustain / Release** shape every note. For "
+            "one-shots of percussive material leave Sustain at 100 %; for "
+            "pads in Loop mode, lengthen Attack and Release.",
+            "**VelSens** 0 % = every note full level; 100 % = level follows "
+            "velocity completely. **Gain** is the output trim — turn it "
+            "down when several layers stack up.",
+        ]},
+        {"label": "how-to 2: selecting", "type": "steps", "data": [
+            "Press **EDIT**. Time runs left to right, frequency bottom "
+            "(30 Hz) to top on a log scale. Bright orange = selected = "
+            "audible; dim blue-grey = removed. The read-out bottom right "
+            "shows the time, frequency and note name under the mouse.",
+            "Every shape tool obeys the same three gestures: **drag** = "
+            "keep *only* this, **Shift-drag** = add this, **Alt-drag** = "
+            "remove this. The commonest slip is forgetting Shift and "
+            "losing the previous selection — **UNDO** brings it back.",
+            "**RECT** a box; **LASSO** a freehand outline (it closes "
+            "itself); **TIME** a full-height slice (pick a moment); "
+            "**FREQ** a band across the whole sample (pick a register, e.g. "
+            "everything under 200 Hz).",
+            "**BRUSH** paints selection, **ERASE** rubs it out; **SIZE -/+** "
+            "sets the width (shown under the tools).",
+            "**WAND**: click a bright streak. It takes that streak and all "
+            "that is joined to it and no more than **TOL** dB quieter than "
+            "the spot you clicked. Too little selected: **TOL +**. It "
+            "spreads into the neighbours: **TOL -**, or click a brighter "
+            "part. **HARM** on: click the *lowest* streak of a pitched note "
+            "and its harmonics are taken too.",
+            "**ALL / NONE / INVERT** act on the whole layer. A quick way to "
+            "remove something: select it, then INVERT.",
+            "**EDGE** cycles hard / soft / softer. The picture does not "
+            "change; the sound is re-rendered with feathered edges. Hard "
+            "edges can ring or sound 'cut out'; soft is usually the more "
+            "natural.",
+            "**ZOOM +/-** zooms in time about the middle of the view; drag the grey bar "
+            "under the ruler to scroll; **FIT** shows everything. Zoom in "
+            "before fine brush work — the grid really is finer, not just "
+            "bigger.",
+            "Hold **LISTEN** to hear this layer's selection alone at "
+            "original pitch without touching the keyboard. While a red bar "
+            "shows bottom right, the change is still being rendered.",
+            "On the device, **TRIM** on makes a note start at the first "
+            "selected moment (no silence before it) and end at the last. "
+            "Turn it off if the timing inside the original sample matters.",
+        ]},
+        {"label": "how-to 3: layers", "type": "steps", "data": [
+            "Drop further samples on slots 2-4. In the editor the **L1-L4** "
+            "tabs choose which layer you see and edit; a greyed tab is an "
+            "empty slot. The overview on the device follows the tab.",
+            "Each layer has its own selection, EDGE setting, zoom, undo "
+            "history and path. Nothing you do on L2 touches L1.",
+            "One key plays every layer whose **ON** is lit. **LEVEL** and "
+            "**PAN** mix them; **TUNE** (semitones) and **FINE** (cents) "
+            "detune one against the others — +12 or +7 for a built-in "
+            "interval, a few cents of FINE for width.",
+            "ON takes effect from the *next* note; LEVEL, PAN, TUNE and "
+            "FINE act at once, on held notes too.",
+            "With TRIM on, each layer starts at *its own* first selected "
+            "moment, so an attack taken from one sample and a body taken "
+            "from another line up. In Loop mode each layer loops its own "
+            "selection, so different lengths drift against each other.",
+            "A one-shot note lasts as long as its longest layer.",
+        ]},
+        {"label": "how-to 4: stretch, freeze, scrub", "type": "steps", "data": [
+            "**ENGINE = Classic**: a normal sampler — higher keys are "
+            "shorter. SPEED, GRAIN, SPRAY, SCRUB, POSITION, GLIDE, WANDER "
+            "and FRICTION do nothing in Classic.",
+            "**ENGINE = Stretch**: the key sets pitch only; **SPEED** sets "
+            "how fast time passes. 100 % = original length on every key, "
+            "50 % = twice as long, 200 % = half, negative = backwards, "
+            "**0 % = frozen** on the spot.",
+            "**GRAIN** is the size of the overlapping slices: 60-120 ms is "
+            "neutral; below ~30 ms it turns grainy and pitched; above "
+            "~250 ms it smears and echoes. Long grains suit slow pads, short "
+            "ones suit rhythmic material.",
+            "**SPRAY** scatters where each grain reads. 0 = faithful; "
+            "20-60 ms removes the static buzz of a frozen or very slow "
+            "sound; hundreds of ms = a cloud.",
+            "**SCRUB** on: the playhead stops running and sits at "
+            "**POSITION** (0-100 % of the selection), travelling there at "
+            "the **GLIDE** time. Hold a note and move POSITION, automate "
+            "it, or map it to a Push encoder. SCRUB overrides SPEED.",
+            "Frozen (SPEED 0) and scrubbed notes never reach the end, so "
+            "they last until you release the key — in every Mode.",
+            "**WANDER** adds a slow random drift around the playhead "
+            "(Stretch only); **FRICTION** high = small nervous movements, "
+            "low = long lazy swings. Lovely on a frozen note.",
+        ]},
+        {"label": "how-to 5: paths and the filter", "type": "steps", "data": [
+            "**FILTER** on puts a band-pass on every note of every layer. "
+            "**FREQ** is its centre, **WIDTH** its size in octaves (0.3 = "
+            "a narrow whistle, 2-3 = gentle focus, 6 = nearly open). It "
+            "works in both engines.",
+            "In the editor choose **PATH** and draw a line across the "
+            "spectrogram (green, with a dot at its start). Shift-drag "
+            "carries on from the end; **NO PATH** clears it. Under the "
+            "tools it says *path drawn*. Each layer has its own path.",
+            "On the device switch **PATH** on and use **ENGINE = Stretch**. "
+            "Hold a note: the playhead travels along your line, once per "
+            "**PATH TIME**. Left-right on the line = where in the sample; "
+            "it may double back, stand still (a vertical stroke) or jump.",
+            "With FILTER also on, the line's *height* becomes the filter "
+            "centre and FREQ is ignored — so drawing upwards opens the "
+            "sound towards the top. Without FILTER the height does nothing.",
+            "**Mode** decides the end of the trip: One-shot = the note "
+            "ends; Loop = start again; Ping-pong = back along the line; "
+            "Reverse = travelled from its end to its start.",
+            "**GLIDE** also smooths path movement: 0 ms follows the line "
+            "exactly, a few hundred ms rounds off jumps.",
+            "In **Classic** a path is a tape-scrub: pitch comes from how "
+            "fast the line moves through the sample and the key is "
+            "ignored. Useful as an effect, wrong if you wanted tuned notes.",
+            "A layer with no path drawn ignores the PATH switch and plays "
+            "normally.",
+        ]},
+        {"label": "how-to 6: lfo, emit", "type": "steps", "data": [
+            "**LFO TO** picks one target; *Off* disables it. There is one "
+            "LFO per note and it restarts with each note. **RATE** in Hz, "
+            "**DEPTH** in %, **SHAPE** Sine / Triangle / Saw (falling) / "
+            "Square / S&H (a new random value each cycle).",
+            "Depth 100 % means: **Pitch** ±1 octave (2-5 % is vibrato); "
+            "**Position** ±half the selection (Stretch only); **Filter** "
+            "±4 octaves around the centre (FILTER must be on); **Level** "
+            "full tremolo; **Pan** hard left-right; **Speed** 0-200 % of "
+            "SPEED (Stretch only) and of the path's travel.",
+            "**EMIT** on: Lens plays **PITCH** by itself every **INTERVAL** "
+            "ms — no MIDI clip needed, and it runs whether or not Live is "
+            "playing. **VARY** scatters the timing (0 = metronomic). "
+            "**GATE** is how long each note is held, as % of the interval: "
+            "under 100 = gaps, over 100 = overlaps (up to 16 notes).",
+            "Emitted notes use all the normal settings (Mode, envelope, "
+            "engine, path, LFO). Keys you play sound alongside them. "
+            "Remember to switch EMIT off — it is saved with the Set.",
+        ]},
+        {"label": "what needs what", "type": "reference", "data": [
+            {"title": "If a control seems to do nothing",
+             "rows": [
+                 ["SPEED GRAIN SPRAY", "need", "ENGINE = Stretch."],
+                 ["POSITION GLIDE", "need", "ENGINE = Stretch and SCRUB on (GLIDE also smooths paths)."],
+                 ["WANDER FRICTION", "need", "ENGINE = Stretch, WANDER above 0."],
+                 ["FREQ WIDTH", "need", "FILTER on. FREQ is ignored while a path is active."],
+                 ["PATH TIME", "needs", "PATH on, a path drawn on that layer, its sample loaded."],
+                 ["Path height", "needs", "FILTER on."],
+                 ["RATE DEPTH SHAPE", "need", "LFO TO not Off. Position/Speed targets need Stretch; Filter target needs FILTER on."],
+                 ["INTERVAL VARY GATE PITCH", "need", "EMIT on."],
+                 ["Layer LEVEL PAN TUNE FINE", "need", "a sample in that slot and its ON lit."],
+                 ["TOL / HARM", "affect", "the WAND only. SIZE affects BRUSH and ERASE only."],
+                 ["Release", "note", "is also what ends a frozen, scrubbed or looping note after key-up."],
+             ]},
+        ]},
+    ],
+    "banks": [
+        {"name": "Lens", "encoders": ["Root", "Transpose", "Fine", "Gain", "Vel Sens", "Mode"],
+         "buttons": ["Trim"]},
+        {"name": "Envelope", "encoders": ["Attack", "Decay", "Sustain", "Release"],
+         "buttons": ["Trim"]},
+        {"name": "Stretch", "encoders": ["Engine", "Speed", "Grain", "Spray", "Position",
+                                         "Glide", "Wander", "Friction"], "buttons": ["Scrub"]},
+        {"name": "Filter+Path", "encoders": ["Filter Freq", "Filter Width", "Path Time"],
+         "buttons": ["Filter", "Path"]},
+        {"name": "LFO", "encoders": ["LFO Target", "LFO Rate", "LFO Depth", "LFO Shape"]},
+        {"name": "Emit", "encoders": ["Emit Interval", "Emit Vary", "Emit Gate", "Emit Pitch"],
+         "buttons": ["Emit"]},
+        {"name": "Layer 1 - 4 (one bank each)",
+         "encoders": ["Level", "Pan", "Tune", "Fine"], "buttons": ["On"],
+         "note": "Selecting is a mouse job by nature; Push covers the playing controls."},
+    ],
+    "workflow": [
+        {"title": "One note out of a chord",
+         "text": "WAND with HARM on, click the lowest streak of the note you "
+                 "want. Raise TOL until the whole note lights up, lower it if "
+                 "neighbours join in. EDGE soft takes the 'cut-out' ring off."},
+        {"title": "Hybrid sounds",
+         "text": "Layer 1: TIME-select just the attack of a percussive "
+                 "sample. Layer 2: FREQ-select the sustained body of "
+                 "something pitched. Trim on, so both start together."},
+        {"title": "Frozen pads",
+         "text": "Stretch, SPEED 0, SPRAY 30-60 ms, WANDER 40 %. Or SCRUB on "
+                 "and automate POSITION."},
+        {"title": "Iota-style gestures",
+         "text": "Stretch, FILTER on, draw a PATH that wanders up and down "
+                 "through the bright parts, Mode = Ping-pong, PATH TIME a "
+                 "bar or two. EMIT on with some VARY makes it play itself."},
+    ],
+    "gotchas": [
+        "Only the first 60 s of each sample is used.",
+        "In the Classic engine a PATH is a tape-scrub: the key no longer "
+        "sets the pitch. Use Stretch for pitched paths.",
+        "WANDER and LFO -> Position only act in the Stretch engine.",
+        "Frozen (SPEED 0), scrubbed and path-less looping notes last until "
+        "the key is released; a one-shot note lasts as long as its longest "
+        "layer.",
+        "Layer ON applies from the next note, not to notes already held.",
+        "Paths are not in the undo history.",
+        "Stretch is granular, not a phase vocoder: it sounds like a good "
+        "granular stretch, not a transparent studio one.",
+        "After replacing the .amxd, delete the device from the track and "
+        "drag it on again.",
+    ],
+    "rebuild": [
+        "`python3 build_lens.py` in the device folder regenerates the "
+        "engine (`make_engine.py` unrolls the per-layer gen~ code from one "
+        "template — edit that, never `lens_engine.genexpr`), then "
+        "`Lens.maxpat` and a frozen `Lens.amxd` with `lens_ui.js` embedded.",
+        "`python3 sim_lens.py` transpiles the shipped genexpr to Python "
+        "(88 checks); `node test_lens_node.js` runs the shipped editor "
+        "script under a mocked Max (8734 checks).",
+        "Architecture: live.drop -> two buffers per layer (pristine + "
+        "rendered); the editor v8ui renders selections offline in ~18 ms "
+        "Task slices; notes reach gen~ through a ring in a buffer written "
+        "by peek~ (nothing lost inside a signal vector); paths travel in "
+        "`buffer~ ---lnpath`; the face overview is a second v8ui fed a "
+        "thumbnail through a buffer. Lessons: never `bang` a live.text "
+        "(it toggles — use `outputvalue`); keep gen~ literals small.",
+    ],
+})
+
+
+# --------------------------------------------------------------------------
+# TRACKING LINES
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "tracking-lines",
+    "name": "Tracking Lines",
+    "kind": "Audio Effect",
+    "author": "ChatGPT",
+    "status": "v1.0",
+    "folder": "TrackingLines",
+    "tagline": "Worn tape transport, VHS head switching and CRT whine, "
+               "finished through a library of 288 lo-fi impulse responses.",
+    "blurb":
+        "A stereo lo-fi colour box modelled on the signal flow of a "
+        "commercial VHS-style plug-in, without its code, artwork or presets. "
+        "Nine processing blocks (wow and flutter, tape drive, compander "
+        "breathing, bandwidth loss, hiss, dropouts, head switching, CRT "
+        "flyback and stereo width) feed a full-length stereo convolution "
+        "stage that can put the result inside a radio, telephone, speaker, "
+        "toy or resonator. Every block has its own orange on/off square, so "
+        "you can hear what each one is adding without moving the dial. Use "
+        "it gently for movement and softened top end, or push the upper "
+        "ranges for unstable tracking and damaged-transmission effects.",
+    "facts": {"needs": "HISSTools (HIRT)"},
+    "quickstart": [
+        "Drag `Tracking Lines.amxd` onto an audio track.",
+        "Start playback and leave **Mix** at 100 % while learning the "
+        "controls.",
+        "Choose an **IR Folder**, then an **Impulse Response** from the "
+        "second menu.",
+        "Set **Wobble**, **Saturate**, **Breathe** and **Tone** first, then "
+        "add **Noise**, **Dropout**, **Headswitch** and **Flyback** to taste.",
+        "Blend with **Mix**, then level-match with **Output**.",
+    ],
+    "controls": [
+        {"title": "Tape",
+         "rows": [
+             ["Wobble", "0 - 100 %",
+              "Randomly clocked wow and flutter. Low values drift gently; the "
+              "upper half is deliberately unstable, into bad-tracking and "
+              "sound-design territory."],
+             ["Saturate", "0 - 24 dB",
+              "Pre-emphasised tape-style drive. Adds density and edge ahead "
+              "of the later colour stages."],
+             ["Breathe", "0 - 100 %",
+              "Transient-sensitive compander mismatch: levels pump and move "
+              "the way a noise-reduced tape does."],
+             ["Tone", "0 - 100 %",
+              "Linked bandwidth loss and low-frequency head bump, from wide "
+              "hi-fi to severely limited linear-track colour."],
+             ["Noise", "0 - 100 %",
+              "Programme-gated hiss. The menu beside it picks **A - bright** "
+              "or **B - dark**."],
+             ["Dropout", "0 - 100 %",
+              "Irregular, clustered level losses rather than evenly clocked "
+              "gaps. High values give frequent, deep interruptions."],
+             ["Width", "0 - 100 %",
+              "Stereo crosstalk. 100 % keeps full width; 0 % collapses the "
+              "processed signal to mono."],
+         ]},
+        {"title": "Video",
+         "intro": "Headswitch and Flyback each have their own **Rate** menu. "
+                  "NTSC: 59.94 Hz field rate, 15.734 kHz line, 60 Hz hum. "
+                  "PAL: 50 Hz field rate, 15.625 kHz line, 50 Hz hum.",
+         "rows": [
+             ["Headswitch", "0 - 100 %",
+              "Alternates between a brighter and a duller virtual head at "
+              "the field rate, with a short switching burst at each change."],
+             ["Rate (Headswitch)", "NTSC / PAL", "Field rate for Headswitch."],
+             ["Flyback", "0 - 100 %",
+              "Programme-gated CRT line-transformer whine, audible lower "
+              "subharmonics and mains hum."],
+             ["Rate (Flyback)", "NTSC / PAL",
+              "Line and hum frequencies for Flyback."],
+         ]},
+        {"title": "Impulse response",
+         "rows": [
+             ["IR Folder", "21 folders",
+              "The source collection: stereo systems, radios, telephones, "
+              "megaphones, two-way radios, televisions, vehicles, boombox, "
+              "record player, resonators, toys and more, plus "
+              "Noisecollector IRs."],
+             ["Impulse Response", "288 files",
+              "Lists only the files in the chosen folder (up to 41, in "
+              "Noisecollector) and loads one as a full-length stereo "
+              "filter. Its orange square bypasses the convolution."],
+         ]},
+        {"title": "Output",
+         "rows": [
+             ["Mix", "0 - 100 %",
+              "Blends the whole processed chain with the dry input. Its "
+              "orange square bypasses the wet signal."],
+             ["Output", "-24 to +12 dB",
+              "Final trim after the blend."],
+         ]},
+    ],
+    "banks": [
+        {"name": "Tape",
+         "encoders": ["Wobble", "Saturate", "Breathe", "Tone", "Noise",
+                      "Noise Type", "Dropout", "Width"]},
+        {"name": "Video / IR",
+         "encoders": ["Headswitch", "Head Rate", "Flyback", "Flyback Rate",
+                      "IR Folder", "IR", "Mix", "Output"],
+         "note": "Slot 6 follows **IR Folder**: changing the folder swaps in "
+                 "that folder's complete list, named by file, so every "
+                 "response is reachable from Push, including all 41 "
+                 "Noisecollector IRs."},
+        {"name": "Tape switches",
+         "encoders": ["Wobble On", "Saturate On", "Breathe On", "Tone On",
+                      "Noise On", "Dropout On", "Width On", "Mix On"]},
+        {"name": "Video switches",
+         "encoders": ["Headswitch On", "Flyback On", "IR On"]},
+    ],
+    "workflow": [
+        {"title": "Gentle worn tape",
+         "text": "Wobble 8-15, Saturate 3-6 dB, Breathe 8-18, Tone 10-25, "
+                 "Noise 2-8, Dropout 0-4, Mix 50-80 %."},
+        {"title": "Damaged VHS",
+         "text": "Wobble 35-65, Saturate 8-14 dB, Breathe 25-50, Tone 45-75, "
+                 "Noise 15-35, Dropout 25-60, Headswitch 20-50, Mix 100 %."},
+        {"title": "Narrow transmission",
+         "text": "A Radios, Telephones or Two-Way Radios IR, Tone 50-85, "
+                 "Width 0-40, Saturate 6-12 dB, then Noise to taste."},
+        {"title": "CRT atmosphere",
+         "text": "Keep the tape controls modest. Raise Flyback slowly, compare "
+                 "NTSC and PAL, then add a little Headswitch and dark Noise."},
+        {"title": "Gain",
+         "text": "Each IR is compensated by its measured convolution energy "
+                 "(not its peak), a 20 Hz high-pass clears subsonic build-up, "
+                 "and a safety ceiling holds peaks at about -0.17 dBFS. "
+                 "Saturate and Breathe change level as well as tone, so "
+                 "judge them with their orange squares. For parallel colour, "
+                 "lower Mix rather than pulling Output right down."},
+    ],
+    "gotchas": [
+        "Needs the free **HISSTools Impulse Response Toolbox** installed: its "
+        "`multiconvolve~` does the convolution. If Max reports it missing, "
+        "install it and restart Max and Live.",
+        "The IR paths point at the `IRs` folder inside `TrackingLines`. Keep "
+        "the project folder where it is; if it moves, rebuild the device so "
+        "the paths update. A copy in the User Library still reads the IRs "
+        "from the project folder.",
+        "If Push still shows an older layout after updating, delete the "
+        "device from the track, drag v1.0 on again and reselect it on Push.",
+        "Behind the Push IR slot sit 21 folder-specific list parameters "
+        "(IR_01 to IR_21), so they also appear in Live's automation chooser.",
+        "No factory presets. Save your own with Live's device presets.",
+        "Flyback sits near or above the top of hearing (15.6-15.7 kHz) and "
+        "some speakers won't reproduce it. Raise it carefully.",
+        "Long resonator IRs cost noticeably more CPU than short speaker or "
+        "telephone ones.",
+        "The LoFi IR pack came with no licence file. Check its "
+        "redistribution terms before sharing or selling the device with the "
+        "IRs.",
+    ],
+    "rebuild": [
+        "`source/Tracking Lines.maxpat` is the readable patch. "
+        "`node scripts/build_device.mjs` rebuilds the `.amxd`; "
+        "`scripts/analyze_ir_gains.py` regenerates the per-IR compensation "
+        "table (`source/ir-gains.json`); `scripts/build_manual.py` builds "
+        "the Word manual.",
+        "Built with ChatGPT over ten revisions: v0.5 swapped ten "
+        "algorithmic machine colours for the IR library, v0.6 split the IR "
+        "picker into Folder and Impulse Response menus, v0.7 added the "
+        "energy compensation and safety ceiling, v0.8 to v1.0 added the "
+        "Push 3 banks. v1.0 saves the four banks in the device, which stops "
+        "Live adding extra automatic ones. Older manuals are kept in "
+        "`Manual/`.",
+    ],
+})
+
+
+# --------------------------------------------------------------------------
+# LUCKY DIP  (added 6 Oct 2026)
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "lucky-dip",
+    "name": "Lucky Dip",
+    "kind": "MIDI Effect",
+    "author": "Claude",
+    "status": "v0.1",
+    "folder": "Lucky Dip Device",
+    "facts": {"needs": "Live 12.4 or later"},
+    "tagline": "Random kit maker: one press fills 16 Drum Rack pads with "
+               "samples drawn from the whole sample library.",
+    "blurb": "Press **DIP** and 16 pads of a Drum Rack get random samples "
+             "from Remote Samples and Splice-1-Org (320,800 files at the "
+             "first scan). **FILL PADS WITH** chooses how. `Simpler` fills "
+             "the pads in place, one Simpler per pad. `Drum Sampler` writes "
+             "a Drum Rack preset called `Lucky Dip Kit`, made from the "
+             "`_Drum Sampler Drum Rack v2` template with 16 samples loaded, "
+             "which you then load from the browser with a double-click. A "
+             "length filter and a tickbox per top-level folder decide what "
+             "is in play. MIDI passes straight through.",
+    "quickstart": [
+        "Drop Lucky Dip on a MIDI track (User Library > Presets > MIDI "
+        "Effects > Max MIDI Effect, or search the browser for it). An "
+        "empty track is fine.",
+        "The first time it ever runs it scans the sample folders, about 40 "
+        "seconds. After that the saved index loads in a fraction of a "
+        "second. Wait for the status line to show the number of samples in "
+        "play.",
+        "Press **DIP**. In Simpler mode the track gets a Drum Rack with 16 "
+        "pads from C1. Press again for a new kit.",
+        "For Drum Samplers: set **FILL PADS WITH** to `Drum Sampler`, "
+        "press **DIP**, then double-click `Lucky Dip Kit` in the browser "
+        "with Lucky Dip's track selected.",
+        "Narrow it down: untick folders, or alt-click one folder to draw "
+        "from that folder alone.",
+    ],
+    "controls": [
+        {"title": "Dip",
+         "rows": [
+             ["DIP", "button",
+              "Picks 16 samples and fills the pads (Simpler) or writes the "
+              "kit preset (Drum Sampler)."],
+             ["FILL PADS WITH", "Simpler / Drum Sampler",
+              "**Simpler**: the pads are filled on the track straight "
+              "away. An empty track gets a new Drum Rack; an existing "
+              "Drum Rack is reused. A pad that already holds a Simpler "
+              "just gets a new sample, so the rest of its chain stays; "
+              "any other instrument on the pad is swapped for a Simpler. "
+              "**Drum Sampler**: writes `Lucky Dip Kit` to User Library > "
+              "Presets > Instruments > Drum Rack. Double-click it, or "
+              "select it and press Enter, to load it."],
+             ["SIMPLER MODE", "DEFAULT / 1-SHOT",
+              "Simpler mode only. DEFAULT leaves each Simpler as the "
+              "default Simpler preset has it; 1-SHOT switches every "
+              "loaded Simpler to 1-Shot playback."],
+             ["FIRST PAD", "note, default C1",
+              "The note of the first of the 16 pads. C1 is the bottom-left "
+              "pad of a new Drum Rack. Applies to both modes."],
+         ]},
+        {"title": "Length",
+         "rows": [
+             ["LENGTH FILTER", "ON / OFF",
+              "On: only samples whose length is between SHORTEST and "
+              "LONGEST are in play. Lengths are read from the file "
+              "headers during the scan, so the filter costs nothing at "
+              "DIP time."],
+             ["SHORTEST", "0 ms - 10 s", "Lower limit. Default 0."],
+             ["LONGEST", "50 ms - 120 s", "Upper limit. Default 5 s."],
+         ]},
+        {"title": "Folders",
+         "rows": [
+             ["Folder panel", "tickboxes",
+              "One box per top-level folder in Remote Samples, plus one "
+              "for the whole of Splice-1-Org. The number is how many "
+              "samples in that folder are in play with the current length "
+              "filter. Click to tick or untick, drag to paint, alt-click "
+              "to tick only that folder."],
+             ["ALL / NONE", "buttons", "Tick or untick every folder."],
+             ["CHANCES", "Every file equal / Every folder equal",
+              "**Every file equal** draws from the whole pool, so the big "
+              "folders dominate. **Every folder equal** picks a ticked "
+              "folder first, then a file inside it, so small folders turn "
+              "up as often as large ones."],
+         ]},
+        {"title": "Housekeeping",
+         "rows": [
+             ["RESCAN", "button",
+              "Walks the sample folders again, about 12 seconds. Press it "
+              "after adding samples; new files are not in play until "
+              "then."],
+             ["PROBE", "button",
+              "Writes what Live reports about this track's Drum Rack to "
+              "the log. For diagnosis only."],
+             ["Status line", "",
+              "The gold text under the folder panel: samples in play, "
+              "scan progress, and the result of each DIP."],
+         ]},
+    ],
+    "workflow": [
+        {"title": "Drum Sampler kits, quickly",
+         "text": "Leave the browser on a search for `Lucky Dip Kit`. Each "
+                 "new kit is then DIP, double-click. Loading it replaces "
+                 "the Drum Rack on the selected track."},
+        {"title": "Keeping a kit",
+         "text": "A kit that is on a track lives in the Set and is not "
+                 "changed by later DIPs. To keep one as a preset, save the "
+                 "rack from the track under another name, because `Lucky "
+                 "Dip Kit` is overwritten every time."},
+        {"title": "One-folder kits",
+         "text": "Alt-click a folder (BBC Radiophonic Workshop, NASA "
+                 "Sounds, Radio Recordings) and every pad comes from it. "
+                 "Turn the length filter off for longer material."},
+        {"title": "Changing the Drum Sampler defaults",
+         "text": "The kit is a copy of `_Drum Sampler Drum Rack v2`, read "
+                 "fresh on every DIP and never changed. Re-save that rack "
+                 "under the same name with different Drum Sampler settings "
+                 "or effects on the pads and the next kit follows. It has "
+                 "64 pads from C1; Lucky Dip fills 16 from FIRST PAD and "
+                 "leaves the rest empty."},
+        {"title": "Adding a sample location",
+         "text": "Add an entry to `roots` in `~/LuckyDip/settings.json` "
+                 "and press RESCAN. `\"split\": true` gives every "
+                 "top-level folder inside it a tickbox; `false` makes the "
+                 "whole location one tickbox."},
+    ],
+    "gotchas": [
+        "Needs Live 12.4 or later.",
+        "Loading `Lucky Dip Kit` replaces the whole Drum Rack on the "
+        "**selected** track, including anything you changed on it. Check "
+        "the right track is selected before double-clicking.",
+        "Each Drum Sampler DIP overwrites `Lucky Dip Kit`. Save a rack "
+        "under another name to keep it as a preset.",
+        "Drum Sampler mode needs `_Drum Sampler Drum Rack v2.adg` in User "
+        "Library > Presets > Instruments > Drum Rack. Don't rename or move "
+        "it.",
+        "Samples are used where they sit on the Crucial X9, in both modes. "
+        "Use Collect All and Save if a Set needs to travel.",
+        "A Simpler-mode DIP is many undo steps, not one.",
+        "Simpler mode on a rack loaded from a Drum Sampler kit is slow "
+        "(15 seconds for the 16 pads), because every Drum Sampler has to "
+        "be swapped out.",
+        "If Hot-Swap is on when you press DIP in Drum Sampler mode, Lucky "
+        "Dip switches it off.",
+        "Folder ticks are saved globally, not with the Set. The other "
+        "controls are saved with the Set.",
+        "Not yet tried: Push, a FIRST PAD other than C1, `Every folder "
+        "equal`, and running with the drive unplugged.",
+    ],
+    "rebuild": [
+        "`python3 build_lucky_dip.py` in the device folder writes `Lucky "
+        "Dip.maxpat` and a frozen `Lucky Dip.amxd` (scripts embedded at "
+        "build time, no Max freeze step). Copy the `.amxd` over the one in "
+        "User Library > Presets > MIDI Effects > Max MIDI Effect. `node "
+        "test_node.js` and `node test_lom.js` are the offline tests.",
+        "Three scripts: `luckydip_node.js` (node.script) scans, indexes, "
+        "picks and writes the kit preset; `luckydip_lom.js` (js) fills "
+        "Simpler pads through the Live API; `luckydip_ui.js` (v8ui) draws "
+        "the folder panel.",
+        "The index, settings and log are in `~/LuckyDip/`. The log lists "
+        "every kit pad by pad with full paths.",
+        "Live's API cannot load a sample into a Drum Sampler or load a "
+        "preset, which is why that mode writes a preset file instead. The "
+        "README in the device folder has the file-format notes.",
+    ],
+})
+
+
+# --------------------------------------------------------------------------
+# HARVEST  (added 13 Oct 2026)
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "harvest",
+    "name": "Harvest",
+    "kind": "MIDI Effect",
+    "author": "Claude",
+    "status": "v0.1 — awaiting test",
+    "folder": "Harvest Device",
+    "tagline": "Sample-driven MIDI sequencer: drop in a sample and its "
+               "loudness, pitch and brightness, read step by step, become "
+               "a MIDI loop.",
+    "blurb": "Drop a WAV or AIFF in and Harvest slices it into **Bars** x "
+             "**Note** steps, takes a reading at the start of each step, "
+             "and turns those readings into a MIDI loop, sample-and-hold "
+             "style. Each target (Pitch, Velocity, Length, Gate) picks its "
+             "own source, so loudness can drive pitch and brightness can "
+             "drive note length. The loop plays through whatever instrument "
+             "follows on the track, in time with Live, and **Write clip** "
+             "puts it in a Session clip.",
+    "quickstart": [
+        "Drop `Harvest.amxd` on a MIDI track in front of an instrument "
+        "(User Library > Presets > MIDI Effects > Max MIDI Effect).",
+        "Drop a sample on the drop zone. Harvest analyses it as soon as the "
+        "buffer has loaded and the status line reports how many notes it "
+        "made.",
+        "Set **Bars** and **Note** for the grid, then turn **Play** on and "
+        "start Live's transport.",
+        "Change a target's **src** menu to remap it. Every change rebuilds "
+        "the notes straight away.",
+        "To keep the result: highlight a Session clip slot on a MIDI track "
+        "and press **Write clip**.",
+    ],
+    "controls": [
+        {
+            "title": "Sample and grid",
+            "rows": [
+                ["Drop zone", "WAV / AIFF",
+                 "The sample to harvest. Analysis runs automatically when it "
+                 "has loaded."],
+                ["Harvest", "button", "Runs the analysis again."],
+                ["Bars", "1 / 2 / 4 / 8 / 16",
+                 "Loop length. Steps = Bars x 4, 8, 16 or 32 per bar, "
+                 "according to Note."],
+                ["Note", "1/4 / 1/8 / 1/16 / 1/32",
+                 "Step length. Default 1/16."],
+                ["Window", "1 - 500 ms",
+                 "How much of each step is analysed, from the step boundary. "
+                 "Short = sample-and-hold; long = averaged. Default 20 ms. "
+                 "Changing it re-analyses."],
+            ],
+        },
+        {
+            "title": "Targets",
+            "intro": "Pitch, Velocity and Length % each have a **src** menu, "
+                     "**min** and **max**, and **Invert**. Gate has a source "
+                     "and Invert only.",
+            "rows": [
+                ["Pitch", "0 - 127, default 48 - 72",
+                 "Note number, quantised to Root and Scale. Default source "
+                 "Pitch."],
+                ["Velocity", "1 - 127, default 40 - 127",
+                 "Default source Loud."],
+                ["Length %", "2 - 400, default 10 - 100",
+                 "Note length as a percentage of one step; over 100 "
+                 "overlaps the next step. Default source Loud."],
+                ["Gate", "source + Gate thr",
+                 "A step whose gate source is below **Gate thr** becomes a "
+                 "rest. Default source Loud."],
+                ["Invert", "toggle", "Flips that target's source."],
+            ],
+        },
+        {
+            "title": "Sources",
+            "intro": "All sources are normalised 0 - 1 across the sequence, "
+                     "so min and max always map the full range.",
+            "rows": [
+                ["Loud", "", "RMS level."],
+                ["Pitch", "", "Autocorrelation pitch, on a log scale."],
+                ["Bright", "", "Zero-crossing rate."],
+                ["Trans", "",
+                 "Attack: level just after the step boundary minus level "
+                 "just before."],
+                ["Noise", "", "1 minus pitch clarity."],
+                ["Ramp", "", "Step position, rising through the loop."],
+                ["Random", "", "A random value per step."],
+            ],
+        },
+        {
+            "title": "Pitch, playback and output",
+            "rows": [
+                ["Gate thr", "0 - 1", "Gate threshold. Default 0.1."],
+                ["Root", "C - B", "Key for the Pitch quantiser."],
+                ["Scale", "Major ... Chrom",
+                 "Major, Minor, Dorian, Mixolydian, Pentatonic major and "
+                 "minor, Blues, Harmonic minor, Whole tone, Chromatic."],
+                ["Play", "toggle",
+                 "Plays the loop through the next device on the track. It "
+                 "only advances while Live's transport runs."],
+                ["Write clip", "button",
+                 "Writes the notes into the highlighted Session slot: makes "
+                 "a clip if the slot is empty, otherwise replaces its "
+                 "notes."],
+            ],
+        },
+    ],
+    "workflow": [
+        {
+            "title": "Drum loops into melodies",
+            "text": "Harvest a drum loop with Pitch on **Loud** and Gate on "
+                    "**Trans**: the hits become the rhythm and their "
+                    "weight becomes the line. Narrow the Pitch min and max "
+                    "to keep it in a usable register.",
+        },
+        {
+            "title": "Speech and field recordings",
+            "text": "Spoken word gives lopsided, human phrasing. Try Pitch "
+                    "on **Pitch**, Length on **Noise** so the consonants "
+                    "come out short, and a longer Window to smooth it.",
+        },
+    ],
+    "gotchas": [
+        "Built in a cloud session and not yet checked in Live, so treat it "
+        "as untested.",
+        "Write clip needs a Session slot highlighted on a MIDI track. It "
+        "does not work in Arrangement view; the status line says so.",
+        "If the Max window prints `harvest.js: can't find file`, the copy "
+        "in `~/Documents/Max 9/Library/` is missing.",
+        "If note lengths look wrong at tempos other than 120 bpm, the "
+        "`plugsync~` tempo outlet may be wired to the wrong outlet (the "
+        "patch assumes outlet 5).",
+        "If Harvest or Write clip do nothing when pressed, the `live.text` "
+        "buttons may not be sending 1; wiring them straight to `t b` fixes "
+        "it.",
+    ],
+    "rebuild": [
+        "`python3 build_patch.py` in the device folder regenerates "
+        "`Harvest.amxd` and `Harvest.maxpat`. The engine is `harvest.js` "
+        "(v8): analysis, mapping, scale quantiser, synced playback and "
+        "Write to Clip.",
+        "Version 2 ideas, not built: a Probability target, a chroma pitch "
+        "source for chords, ratchets, micro-timing, and Save as .mid.",
+    ],
+})
+
+# --------------------------------------------------------------------------
+# PLATTER
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "platter",
+    "name": "Platter",
+    "kind": "Instrument",
+    "author": "Claude",
+    "status": "v1.0 — complete",
+    "folder": "Platter Device",
+    "tagline": "Push 3's pads as a turntable: scratch a sample round a ring of "
+               "pads, with a cut fader, pitch, motor, vinyl surface noise and "
+               "a cheat mode.",
+    "blurb": "Drop a sample on Platter and it becomes a record on a motorised "
+             "deck. Push 3's pads show the record as a 24-pad ring with a red "
+             "dot going round at 33, 45 or 78 rpm. Drag a finger round the "
+             "ring to scratch, forwards or backwards at any speed; press "
+             "harder to drag the record or stop it; let go and the motor "
+             "brings it back up to speed. The left column is a cut fader and "
+             "the right column holds speed, Start/Stop and pitch. Surface "
+             "noise lives on the record itself, so it slows, stops and "
+             "scratches with it. **Cheat** mode swaps scratching for instant "
+             "jumps back to where the dot crossed a pad.",
+    "quickstart": [
+        "On Push: Setup > Expression = **MPE**. Scale > **Sequential** "
+        "(leftmost encoder) and **Chromatic** (leftmost lower button). Use "
+        "Octave so the bottom-left pad plays **C1 (note 36)**.",
+        "Put `Platter.amxd` on an empty MIDI track and drop a sample on "
+        "**DROP SAMPLE**.",
+        "Select the track so Push is in Note mode: the ring lights, with "
+        "the red dot going round.",
+        "Drag round the ring to scratch. Press harder to drag or stop the "
+        "record; let go and it spins back up.",
+        "Optional: drop a vinyl crackle recording on **DROP VINYL** for "
+        "real surface noise.",
+        "To keep what you play, record Platter's output onto another audio "
+        "track.",
+    ],
+    "controls": [
+        {
+            "title": "On the pads",
+            "intro": "See the pad map below. The device only lights the "
+                     "pads while its track is selected and Push is in Note "
+                     "mode.",
+            "rows": [
+                ["Ring", "24 pads, middle 6 columns",
+                 "The record. Drag round it to scratch; one lap = one turn "
+                 "of the record at Sensitivity 1. Finger position within "
+                 "each pad is tracked, so movement is smooth."],
+                ["Pressure on the ring", "light - firm",
+                 "A still finger drags the record: a light touch slows it a "
+                 "little, firm pressure (Stop Press) stops it, with a short "
+                 "wind-down. A moving finger always grips."],
+                ["Left column", "cut fader",
+                 "Bottom pad = closed, top pad = open; slide within a pad "
+                 "to fine-tune. The lit bar shows the level."],
+                ["Right column, top three", "33 / 45 / 78",
+                 "Record speed. The selected speed is lit white."],
+                ["Right column, 4th pad", "Start / Stop",
+                 "Motor on or off. Green running, red stopped."],
+                ["Right column, bottom four", "pitch fader",
+                 "Top = faster, bottom = slower, within Pitch Range. Small "
+                 "catch at zero; both middle pads lit = zero. Holds where "
+                 "you leave it."],
+            ],
+        },
+        {
+            "title": "Deck",
+            "rows": [
+                ["DROP SAMPLE", "WAV / AIFF",
+                 "The record. Plays at its own pitch at full speed and wraps "
+                 "round at either end."],
+                ["Speed", "33 / 45 / 78",
+                 "How much audio passes per turn (1.8 s / 1.33 s / 0.77 s) "
+                 "and how fast the dot goes round. Pitch is unaffected."],
+                ["Motor", "Stop / Start", "Stop lets the record coast down."],
+                ["Spin Up", "10 - 5000 ms, default 400",
+                 "Time from standstill to full speed."],
+                ["Spin Down", "50 - 15000 ms, default 1800",
+                 "Time to coast to a stop with the motor off."],
+                ["Stop Press", "10 - 100 %, default 80",
+                 "Pressure needed to stop the record dead."],
+                ["Sensitivity", "0.25 - 4, default 2",
+                 "How far the record moves per finger movement. 1 = a real "
+                 "deck."],
+                ["Pitch", "-50 - +50 %", "Motor speed, like a pitch slider."],
+                ["Pitch Range", "8 / 16 / 50", "Span of the pitch pads, +/- %."],
+                ["Volume", "-70 - +12 dB", "Output level."],
+            ],
+        },
+        {
+            "title": "Fader",
+            "rows": [
+                ["Fader Rest", "Open / Closed / Hold",
+                 "Where the fader goes when you let go. Open: tap low to "
+                 "cut. Closed: tap up to open, for chirps and "
+                 "transformers. Hold: stays put."],
+                ["Cut Curve", "0 - 98 %, default 85",
+                 "How early the sound is fully in. 85 = a sharp scratch-"
+                 "mixer cut-in; lower it for a gradual fade."],
+            ],
+        },
+        {
+            "title": "Vinyl and cheat",
+            "intro": "All surface noise is addressed by the record's own "
+                     "position, so it slows, stops, rewinds and scratches "
+                     "with it.",
+            "rows": [
+                ["Crackle", "0 - 100 %, default 30",
+                 "Generated ticks and pops."],
+                ["Hiss", "0 - 100 %, default 15", "Generated surface hiss."],
+                ["Rumble", "0 - 100 %, default 30",
+                 "Motor rumble, 33 Hz hum plus low noise; fades with "
+                 "Start/Stop. Needs headphones or monitors to hear."],
+                ["DROP VINYL", "any length",
+                 "Your own crackle recording. Locked to the record and "
+                 "looped at its own length."],
+                ["Surface", "0 - 100 %, default 50",
+                 "Level of the DROP VINYL recording. Set Crackle and Hiss "
+                 "to 0 to hear only your recording."],
+                ["Cheat", "Off / On",
+                 "Scratching is switched off and the ring turns lime green. "
+                 "Tap a ring pad and playback restarts instantly from where "
+                 "the audio was when the dot last crossed that pad (always "
+                 "within the last turn), with no rewind sound."],
+            ],
+        },
+    ],
+    "banks": [
+        {"name": "Platter",
+         "encoders": ["Speed", "Sensitivity", "Stop Press", "Spin Up",
+                      "Spin Down", "Pitch", "Pitch Range", "Volume"],
+         "buttons": ["Motor", "Cheat"]},
+        {"name": "Fader + Vinyl",
+         "encoders": ["Fader Rest", "Cut Curve", "Crackle", "Hiss",
+                      "Rumble", "Surface", None, None],
+         "buttons": ["Cheat"]},
+    ],
+    "workflow": [
+        {"title": "Start with Sensitivity 2",
+         "text": "A real deck (1) asks for long drags; 2 makes scratches "
+                 "and rewinds easy while keeping fine control."},
+        {"title": "Cuts and chirps",
+         "text": "Set Fader Rest to **Closed** and tap the upper fader pads "
+                 "in time with a scratch for chirps; leave it **Open** and "
+                 "tap the bottom pad for transformer-style cuts."},
+        {"title": "Cheat mode as a sampler",
+         "text": "With Cheat on, tapping just behind the dot re-triggers "
+                 "the last fraction of a second. Chasing the dot round the "
+                 "ring makes stutters and repeats a real deck can't."},
+    ],
+    "gotchas": [
+        "Push must be set to MPE, Sequential + Chromatic, with the "
+        "bottom-left pad on C1 (36). In any other layout the pads map to "
+        "the wrong places; the device shows a layout warning on its face.",
+        "The pads only light while Platter's track is selected and Push is "
+        "in Note mode, so other tracks' pads are left alone.",
+        "Cheat jumps land on where the dot crossed the CENTRE of a pad: 24 "
+        "points per turn, about 75 ms apart at 33.",
+        "The generated vinyl noise is written when the device loads; Live "
+        "may hitch briefly. The Max window then says \"vinyl noise table "
+        "ready\".",
+    ],
+    "rebuild": [
+        "`python3 build_platter.py` in the device folder rebuilds "
+        "`Platter.amxd`, frozen, with both js files embedded. Engine: "
+        "`platter_engine.genexpr` (gen~). Pads, touch and lights: "
+        "`platter_ctl.js`. Face: `platter_face.js`.",
+        "`Platter Probe.amxd` is the test device that found the route: "
+        "paint the pads via the control surface without grabbing them, and "
+        "read the fingers as MPE notes. The README in the folder records "
+        "every finding and version.",
+    ],
+    "extra_images": [{"file": "platter-pads", "caption": "Pad map on Push 3"}],
+})
+
+# ==========================================================================
+# Devices built 24 Nov - 5 Dec 2026 (added 5 Dec 2026). Push banks from the .amxd;
+# pictures are offline renders of the custom Push 3 screen.
+# ==========================================================================
+
+ITEMS.append({'slug': 'hornet',
+ 'name': 'Hornet',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4', 'based on': 'EDP Wasp (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Hornet Device',
+ 'tagline': 'A Wasp-style mono synth: gritty digital oscillators, a multimode filter that never screams, and '
+            'envelopes that repeat on their own.',
+ 'blurb': 'A mono synth in the spirit of the 1978 EDP Wasp, built on gen~ so it needs no samples and runs on '
+          'Push standalone. v0.4 follows the Wasp service manual: a self-cycling **Repeat** that re-attacks '
+          'at about a quarter of full level, a linear control (filter) envelope, 1-bit digital noise, uneven '
+          "CMOS-style drive and an optional **Wasp** tuning table with the original's divider errors.",
+ 'quickstart': ['Drop `Hornet v0.4.amxd` on a **fresh** MIDI track (Push reads the banks only when a device '
+                'is added).',
+                'Play the pads: highest note wins, and a new note after silence restarts both envelopes.',
+                'Try **Repeat** with Attack 1 ms and Decay 20-50 ms for an audio-rate buzz (preset 17 Repeat '
+                'Buzz).'],
+ 'banks': [{'name': 'Oscillators',
+            'encoders': ['O1 Range',
+                         'O1 Wave',
+                         'O1 Width',
+                         'O2 Range',
+                         'O2 Wave',
+                         'O2 Pitch',
+                         'Osc Mix',
+                         'Noise'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Mode', 'Cutoff', 'Reso', 'Env Amt', 'LFO Amt', 'Key Trk', 'Drive', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['Attack', 'Decay', 'Sustain', 'Repeat', 'Delay', 'C Attack', 'C Decay', 'C Repeat'],
+            'buttons': ['Screen']},
+           {'name': 'LFO + Keys',
+            'encoders': ['LFO Rate', 'LFO Wave', 'Vibrato', 'Glide', 'Bend', 'Tune', 'LFO Sync', 'Tuning'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'sustain and repeat',
+               'text': '**Sustain** is a level: 0 % behaves like the old Decay mode, 100 % like Sustain. '
+                       '**Repeat** cycles at the speed set by Attack + Decay; **C Repeat** does the same for '
+                       'the control envelope, which also restarts every time the VCA repeats.'},
+              {'title': 'lfo',
+               'text': 'Six shapes (Sine, Saw Up, Saw Dn, Square, Noise, Random). **LFO Amt** to the filter '
+                       "goes both ways (-100 to +100). LFO Sync locks it to Live's tempo."},
+              {'title': 'tuning',
+               'text': '**Tuning** Wasp uses the original divider table, so A# is about 15 cents flat and '
+                       'the other notes a few cents off. Equal is normal tuning.'}],
+ 'gotchas': ['Notes played while another is held only change pitch (legato), so Glide slides between them.',
+             'Push shows stale bank names if Hornet replaces another device on a track: use a fresh track.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['EDP Wasp service manual (comparison in `WASP MANUAL vs HORNET.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'alloy',
+ 'name': 'Alloy',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4',
+           'based on': 'Roland SH-09 (1979-81)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Alloy Device',
+ 'tagline': 'An SH-09-style mono synth: one oscillator with a sub, a 24 dB OTA-style low-pass and a delayed '
+            'LFO.',
+ 'blurb': "A cousin of the Roland SH-09 for Push standalone. v0.4 follows Roland's SH-09 service notes (27 "
+          'Mar 1980): a triangle-core LFO, a four-stage OTA-style filter that saturates gently and whistles '
+          'at full Resonance, Key Follow at 100 % by default, audio-taper levels where Roland used log pots, '
+          'and a 3-way Sub Osc switch (-1 Sq, -2 Sq, -2 Pulse).',
+ 'quickstart': ['Drop `Alloy v0.4.amxd` on a fresh MIDI track.',
+                'Play: mono, highest note wins; Porta slides every note change.',
+                "Push the VCF bank's Reso up to 100 to hear the filter whistle, even with a low cutoff."],
+ 'banks': [{'name': 'VCO + Mixer',
+            'encoders': ['Range', 'Wave', 'PW', 'PWM Src', 'Sub Osc', None, 'VCO Lvl', 'Sub Lvl'],
+            'buttons': ['Screen']},
+           {'name': 'VCF',
+            'encoders': ['Cutoff', 'Reso', 'Env Mod', 'Env Pol', 'LFO Mod', 'Key Fol', 'Bend VCF', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Envelope',
+            'encoders': ['Attack', 'Decay', 'Sustain', 'Release', 'Env Trig', 'VCA'],
+            'buttons': ['Screen']},
+           {'name': 'LFO + Pitch',
+            'encoders': ['LFO Rate', 'LFO Wave', 'Delay', 'VCO Mod', 'Porta', 'Bend', 'Tune', 'LFO Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'env trig',
+               'text': '**Gate+Trig** restarts the envelope on every new key, **Gate** lets legato keys pass '
+                       'without restarting it, **LFO** re-fires it on every LFO cycle while a key is held.'},
+              {'title': 'bend vcf',
+               'text': "**Bend VCF** sets how far Push's pitch bend also moves the filter, like the SH-09 "
+                       "bender's VCF slider: at 100 % a full bend moves the cutoff 3 octaves."}],
+ 'gotchas': ["The SH-09's external input and envelope follower are left out: a Max instrument gets no audio "
+             'input.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Roland SH-09 service notes (comparison in `SH-09 MANUAL vs ALLOY.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'updraft',
+ 'name': 'Updraft',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4',
+           'based on': 'Powertran Transcendent 2000 (1978)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Updraft Device',
+ 'tagline': 'A Transcendent 2000-style mono synth: shapeable oscillator, pitch control section, 2-pole LP/BP '
+            'filter and a repeating envelope.',
+ 'blurb': "Built from Tim Orr's two 1978 ETI articles, the Transcendent 2000's circuit description. One "
+          'oscillator whose **Shape** leans a ramp into a triangle or narrows a square into a pulse, noise, '
+          'a pitch-control section (S&H, ADSR, LFO sine and square), a 2-pole LP/BP filter that whistles at '
+          'the top of Resonance, a separate VCF AD envelope, and an ADSR with Repeat and Bypass.',
+ 'quickstart': ['Drop `Updraft v0.4.amxd` on a fresh MIDI track.',
+                'Play: highest note wins, as on the original keyboard.',
+                'Open the **KB** bank: Pitch NPD (default) re-triggers the envelopes on every pitch change, '
+                'Norm only from silence.'],
+ 'banks': [{'name': 'VCO + Noise',
+            'encoders': ['Wave', 'Shape', 'Shp LFO', 'VCO Lvl', 'Noise', 'Transp', 'Tune', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Pitch Control',
+            'encoders': ['S&H', 'Control', 'ADSR', 'Sine', 'Square', 'Speed', 'LFO Sync', 'Porta'],
+            'buttons': ['Screen']},
+           {'name': 'Filter VCF',
+            'encoders': ['Freq', 'Reso', 'LFO Swp', 'Control', 'AD Swp', 'Shape', 'AD Att', 'AD Dec'],
+            'buttons': ['Screen']},
+           {'name': 'Envelope',
+            'encoders': ['Attack', 'Decay', 'Sustain', 'Release', 'Repeat', 'Bypass', 'AD Mode'],
+            'buttons': ['Screen']},
+           {'name': 'KB', 'encoders': ['Pitch', 'Noise Clk', 'Pedal VCF', 'Bend'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'control kb / osc',
+               'text': '**Control** works the keyboard sample-and-hold. KB: the pitch follows the keys. Osc: '
+                       "the pitch only moves while the slow oscillator's square is high, so new notes wait "
+                       'for the next LFO beat (with Portamento it climbs in steps; preset 17 Step Glide).'},
+              {'title': 'pedal vcf',
+               'text': 'Pad pressure or CC 11 raises the cutoff by up to 2.5 octaves at 100 %. 0 (default) '
+                       'does nothing.'}],
+ 'gotchas': ['Ranges follow the circuit: LFO 0.06-20 Hz, Sine Pitch ±3.5 st, Square Pitch ±6.5 st, LFO Sweep '
+             '±1 octave.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Tim Orr, ETI 1978 (comparison in `TRANSCENDENT 2000 MANUAL vs UPDRAFT.md`); panel '
+                        'photo, matrixsynth.com.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'gossamer',
+ 'name': 'Gossamer',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4c · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4c',
+           'based on': 'Solina String Ensemble (1974)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Gossamer Device',
+ 'tagline': 'A Solina-style string machine: six voice tabs, Crescendo and Sustain, and the swirling triple '
+            'ensemble.',
+ 'blurb': 'A string machine for Push standalone. v0.4 follows the Solina service sheets: the real '
+          'differentiated-and-clipped waveform, keys that fade on their own, Trumpet and Horn from the '
+          'formant circuit, a round dark Cello/Contrabass section with its own fixed envelope, and an '
+          'ensemble modelled on the three TCA350 boards (about 3 ms centre delay).',
+ 'quickstart': ['Drop `Gossamer v0.4c.amxd` on a fresh MIDI track.',
+                'Hold a chord; turn up Violin, Viola, Trumpet or Horn in the Voices bank.',
+                'Keys below the **Split** play the Cello and Contrabass section.'],
+ 'banks': [{'name': 'Voices',
+            'encoders': ['Violin', 'Viola', 'Trumpet', 'Horn', 'Cello', 'C.Bass', 'Strings', 'Bass'],
+            'buttons': ['Screen']},
+           {'name': 'Envelope + Ensemble',
+            'encoders': ['Cresc', 'Sustain', 'Env Mode', 'Ensemble', 'Depth', 'Speed', 'Tone', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Keys',
+            'encoders': ['Split', 'Tune', 'Bend', 'Width', 'Suppress', 'Express'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'ensemble',
+               'text': '**Ensemble** is the chorus that makes the sound. Depth, Speed and Width are extras; '
+                       "Width 0 gives the original's mono sound."},
+              {'title': 'extras',
+               'text': '**Suppress** lets a new key cut the tails of keys still fading. **Express** sets how '
+                       'much pad pressure or CC 11 controls the volume (100 %: no pressure = silence). A '
+                       'sustain pedal holds notes.'}],
+ 'gotchas': ["The Solina's separate Low and High outputs and its gate and trigger outputs can't be done."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Solina service sheets (comparison in `SOLINA MANUAL vs GOSSAMER.md`); Sound On '
+                        'Sound, May 2007.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'triptych',
+ 'name': 'Triptych',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4b · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4b', 'based on': 'ARP Omni-2 (1977)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Triptych Device',
+ 'tagline': 'An Omni-2-style three-section keyboard: Strings, Synth and Bass Voice, all playable at once.',
+ 'blurb': "Strings (Violin, Viola, Cello, Bass), a synth with 8' and 4' footages, a 24 dB low-pass, ADSR and "
+          'LFO, and a monophonic Bass Voice below the split. v0.4 follows the Omni-2 service manual: one '
+          'differentiated-square waveform for everything, a per-key release, Hollow acting on the whole '
+          'instrument, and a three-line chorus phaser.',
+ 'quickstart': ['Drop `Triptych v0.4b.amxd` on a fresh MIDI track.',
+                'Play chords: the strings and synth are fully polyphonic.',
+                "Turn on **Bass 16'** or **Bass 8'** (Bass Voice + Keys bank) for the bass below the "
+                "**Split**; it's off by default."],
+ 'banks': [{'name': 'Strings',
+            'encoders': ['Violin', 'Viola', 'Cello', 'Bass', 'Attack', 'Release', 'Mix', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Synth',
+            'encoders': ["8'", "4'", 'Hollow', 'Freq', 'Reso', 'LFO', 'ADSR', 'LFO Spd'],
+            'buttons': ['Screen']},
+           {'name': 'Synth ADSR',
+            'encoders': ['Attack', 'Decay', 'Sustain', 'Release', 'Trigger', 'Chorus', 'LFO Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Bass Voice + Keys',
+            'encoders': ["Bass 16'", "Bass 8'", 'Staccato', 'Bass Vol', 'Split', 'Tune', 'Bend', 'Width'],
+            'buttons': ['Screen']},
+           {'name': 'Play', 'encoders': ['Re-atk', 'Pressure'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'play bank',
+               'text': '**Re-atk** restarts the string attack on every new key, so held notes swell again. '
+                       '**Pressure** lets pad pressure open the synth filter by up to 4 octaves.'},
+              {'title': 'mix',
+               'text': '**Mix** balances synth against strings; **Chorus** adds the synth to the chorus '
+                       'phaser and slows it down.'}],
+ 'gotchas': ["With a bass footage on, the synth stays silent below the split and those keys don't trigger "
+             'its ADSR.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['ARP Omni-2 service manual (comparison in `OMNI-2 MANUAL vs TRIPTYCH.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'snarl',
+ 'name': 'Snarl',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4', 'based on': 'Korg MS-20 (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Snarl Device',
+ 'tagline': 'A simplified MS-20: two VCOs, KORG35-style high-pass and low-pass in series, two envelopes and '
+            'the MG, with the usual patches fixed in place.',
+ 'blurb': "The MS-20's patch cords are replaced by fixed routings, with one **T.EXT** switch standing in for "
+          "the most common patches. v0.4 follows Korg's service manual: KORG35-style filters that stay mild "
+          'up to about 7 then scream into bounded self-oscillation at Peak 10, cutoffs 50 Hz-15 kHz, '
+          'log-taper amounts, and longer envelopes.',
+ 'quickstart': ['Drop `Snarl v0.4.amxd` on a fresh MIDI track.',
+                'Sweep **LP Cutoff** and push **LP Peak** past 7 to hear the scream.',
+                'Use **Pitch MG** and **Pitch EG1** in the MG + Pitch bank for vibrato and pitch sweeps.'],
+ 'banks': [{'name': 'VCO',
+            'encoders': ['1 Wave', '1 PW', '1 Scale', '2 Wave', '2 Pitch', '2 Scale', '1 Level', '2 Level'],
+            'buttons': ['Screen']},
+           {'name': 'Filters',
+            'encoders': ['HP Cutoff',
+                         'HP Peak',
+                         'HP MG',
+                         'HP EG2',
+                         'LP Cutoff',
+                         'LP Peak',
+                         'LP MG',
+                         'LP EG2'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['1 Delay',
+                         '1 Attack',
+                         '1 Release',
+                         '2 Hold',
+                         '2 Attack',
+                         '2 Decay',
+                         '2 Sustain',
+                         '2 Release'],
+            'buttons': ['Screen']},
+           {'name': 'MG + Pitch',
+            'encoders': ['MG Wave', 'MG Freq', 'MG Sync', 'T.EXT', 'Pitch MG', 'Pitch EG1', 'Porta', 'Tune'],
+            'buttons': ['Screen']},
+           {'name': 'Keys', 'encoders': ['Trigger', 'Bend', 'Volume'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'filters',
+               'text': '6 dB/oct high-pass into 12 dB/oct low-pass. Each has its own MG and EG2 amount. With '
+                       "Peak 10 and cutoff 500 Hz both whistle at 500 Hz, as in the manual's calibration "
+                       'check.'}],
+ 'gotchas': ['Sets saved with v0.2/v0.3 keep their old knob numbers, so amounts sound weaker under the new '
+             'taper: re-pick the preset or turn the amounts up.',
+             "Peak wasn't converted: presets at 7-8 ring less, 9-10 scream more."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["Korg MS-20 owner's and service manuals (comparison in `MS-20 MANUALS vs SNARL.md`); "
+                        'Sound On Sound, May 2013.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'undertow',
+ 'name': 'Undertow',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.4',
+           'based on': 'Make Noise 0-Coast (2016)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Undertow Device',
+ 'tagline': 'A 0-Coast-style west coast mono synth: Overtone, Multiply, Slope, Contour and Balance, with a '
+            'Source and CV encoder for each patch point.',
+ 'blurb': "Patch cords become a **Source** menu and a **CV** amount for each patch point, and the 0-Coast's "
+          'normals are already wired in, so it sounds straight away. v0.4 follows the 0-Coast manual: '
+          'AC-coupled Lin FM, Balance CV that works the original way, clock-synced glide, and the 0-Coast '
+          'arpeggiator (Order and Latch).',
+ 'quickstart': ['Drop `Undertow v0.4.amxd` on a fresh MIDI track.',
+                'Play: preset 17 Default Sound is the plain triangle; turn **Overtone** and **Multiply** to '
+                'add harmonics.',
+                'Set **Cycle** on in the Slope bank to make the Slope an LFO.'],
+ 'banks': [{'name': 'Oscillator',
+            'encoders': ['Pitch', 'Fine', 'Overtone', 'Ovt Src', 'Ovt CV', 'Multiply', 'Mult Src', 'Mult CV'],
+            'buttons': ['Screen']},
+           {'name': 'Slope',
+            'encoders': ['Rise', 'Fall', 'Response', 'Cycle', 'Trigger', 'Time Src', 'Time CV', 'Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Contour',
+            'encoders': ['Onset', 'Sustain', 'Decay', 'Response', 'Gate', 'Dec Src', 'Dec CV'],
+            'buttons': ['Screen']},
+           {'name': 'Balance + Dynamics',
+            'encoders': ['Balance', 'Bal Src', 'Fund', 'Dynamics', 'Dyn Src'],
+            'buttons': ['Screen']},
+           {'name': 'FM + Math',
+            'encoders': ['FM Src',
+                         'FM Index',
+                         'Ptch Src',
+                         'Pitch CV',
+                         'Math 1',
+                         'Math 2',
+                         'Math Lvl',
+                         'Clock'],
+            'buttons': ['Screen']},
+           {'name': 'Keys',
+            'encoders': ['Glide',
+                         'Glide Md',
+                         'Glide Clk',
+                         'Legato',
+                         'Bend',
+                         'Aftertch',
+                         'Vel Floor',
+                         'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Arp + LFO', 'encoders': ['Arp', 'LFO Rate'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'arp + lfo',
+               'text': 'The arpeggiator runs at the **Clock** rate (FM + Math bank) and gates the Contour '
+                       'for each note. Latch keeps notes playing after you let go; play a note again to '
+                       'remove it. **LFO Tri** and **LFO Sq** are extra patch sources at **LFO Rate**.'},
+              {'title': 'keys',
+               'text': '**Glide Md** Time or Clock (Glide Clock in 64ths of the Clock). **Aftertch** bends '
+                       'up to 12 st with pad pressure; **Vel Floor** sets the lowest velocity.'}],
+ 'gotchas': ['Above 80 % FM Index the FM bus overdrives and the pitch stops tracking, as the manual says.',
+             'Choosing a preset turns the Arp off and resets LFO Rate to 1/4.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Make Noise 0-Coast manual (comparison in `0-COAST MANUAL vs UNDERTOW.md`); Sound On '
+                        'Sound, October 2016.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'lodestone',
+ 'name': 'Lodestone',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.2 · confirmed on Push 3 standalone (4 Dec 2026)',
+ 'facts': {'version': '0.2',
+           'based on': 'Moog Minimoog Model D',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Lodestone Device',
+ 'tagline': "A Minimoog Model D-style synth, mono or up to 8-voice poly, from Moog's own service manual.",
+ 'blurb': 'Three oscillators, the mixer with noise and feedback, the ladder-style filter and two contours, '
+          "laid out in the Model D's sections. Every figure comes from Moog's 204D service manual (specs, "
+          'circuit descriptions, calibration, schematics); which are my readings is in `MINIMOOG MANUAL vs '
+          'LODESTONE.md`. v0.2 adds **Poly** with up to 8 voices.',
+ 'quickstart': ['Drop `Lodestone v0.2.amxd` on a MIDI track.',
+                'Voices bank: **Mode** Mono or Poly, **Voices** 1-8 (default 6).',
+                'Filter Whistle preset: Emphasis above 8 with KB Ctrl Full plays the filter in tune as a '
+                'sine.'],
+ 'banks': [{'name': 'Oscillators',
+            'encoders': ['1 Range', '1 Wave', '2 Range', '2 Wave', '2 Freq', '3 Range', '3 Wave', '3 Freq'],
+            'buttons': ['Screen']},
+           {'name': 'Mixer',
+            'encoders': ['Osc 1', 'Osc 2', 'Osc 3', 'Feedback', 'Noise', 'Noise Col', 'Volume', 'A-440'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Cutoff',
+                         'Emphasis',
+                         'Contour',
+                         'KB Ctrl',
+                         'Attack',
+                         'Decay',
+                         'Sustain',
+                         'Filt Mod'],
+            'buttons': ['Screen']},
+           {'name': 'Loudness',
+            'encoders': ['Attack',
+                         'Decay',
+                         'Sustain',
+                         'Decay Sw',
+                         'Trigger',
+                         'Vel Loud',
+                         'Vel Filt',
+                         'Pressure'],
+            'buttons': ['Screen']},
+           {'name': 'Controllers',
+            'encoders': ['Tune', 'Glide', 'Mod Mix', 'Mod Amt', 'Osc Mod', 'Osc3 Ctrl', 'Osc3 Sync', 'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'Voices', 'encoders': ['Mode', 'Voices'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'osc 3 as an lfo',
+               'text': 'Turn **Osc3 Ctrl** off and set its Range to LO; Osc 3 Freq then sweeps ±3 octaves '
+                       '(about +76 % gives a 5 Hz vibrato). Or set **Osc3 Sync** to a tempo division.'},
+              {'title': 'mixer drive',
+               'text': 'Levels above about 5 on several oscillators drive the filter input harder.'}],
+ 'gotchas': ['Mono is lowest-note priority with single trigger, as on the original.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Moog Minimoog Model 204D service manual (Norlin era), incl. Section 9 schematics.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'junction',
+ 'name': 'Junction',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'ARP 2600', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Junction Device',
+ 'tagline': 'An ARP 2600-style semi-modular synth: every module and prewired normal, plus eight patch cords '
+            'on Push banks.',
+ 'blurb': "Every module and normalled connection follows the 2600's panel, and patch cords break the normals "
+          "just as a plug does on the real jacks. Out of the box it plays the 2600's own prewired patch: "
+          'VCO-1 square, VCO-2 pulse and VCO-3 saw into the filter, the ADSR on the filter and VCA, then '
+          'mixer, pan and spring-style reverb.',
+ 'quickstart': ['Drop `Junction v0.1.amxd` on a MIDI track.',
+                'Play: mono like the 3604 keyboard, the pitch follows the **lowest** key held.',
+                'Open **Cables 1-4** and pick a From and a To to patch a cord; try the Lag Melody preset '
+                '(S/H > Lag > both VCOs).'],
+ 'banks': [{'name': 'VCO 1',
+            'encoders': ['1 Range', '1 Freq', '1 Fine', 'FM S/H', 'FM ADSR', 'FM VCO2', 'Porta', 'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'VCO 2',
+            'encoders': ['2 Range', '2 Freq', '2 Fine', '2 PW', 'FM S/H', 'FM ADSR', 'FM VCO1', 'PWM'],
+            'buttons': ['Screen']},
+           {'name': 'VCO 3',
+            'encoders': ['3 Range',
+                         '3 Freq',
+                         '3 Fine',
+                         '3 PW',
+                         'FM Noise',
+                         'FM ADSR',
+                         'FM VCO2',
+                         'Noise Lev'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Cutoff',
+                         'VCF Fine',
+                         'Resonance',
+                         'CV ADSR',
+                         'CV VCO2',
+                         'In Ring',
+                         'In VCO1',
+                         'In VCO2'],
+            'buttons': ['Screen']},
+           {'name': 'Sources',
+            'encoders': ['In VCO3',
+                         'In Noise',
+                         'Noise Col',
+                         'Ring A',
+                         'Ring B',
+                         'Ring Mode',
+                         'S/H Lev',
+                         'Clock'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['Attack', 'Decay', 'Sustain', 'Release', 'AR Att', 'AR Rel', 'EG Gate', 'Lag'],
+            'buttons': ['Screen']},
+           {'name': 'VCA & Mixer',
+            'encoders': ['Init Gain', 'In VCF', 'In Ring', 'Lin AR', 'Exp ADSR', 'Mix VCF', 'Mix VCA', 'Pan'],
+            'buttons': ['Screen']},
+           {'name': 'Processors',
+            'encoders': ['Inv1 A', 'Inv1 B', 'Inv2 A', 'Tune', 'Rev L', 'Rev R', 'Retrig', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Cables 1-4',
+            'encoders': ['1 From', '1 To', '2 From', '2 To', '3 From', '3 To', '4 From', '4 To'],
+            'buttons': ['Screen']},
+           {'name': 'Cables 5-8',
+            'encoders': ['5 From', '5 To', '6 From', '6 To', '7 From', '7 To', '8 From', '8 To'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'cords',
+               'text': 'Eight cords, each a From and a To encoder. The screen draws them as coloured curves '
+                       'between modules and shows the full names on the cable banks.'}],
+ 'gotchas': ['The mic preamp, envelope follower and external input are left out (no audio in on an '
+             'instrument); Left In and Right In are there as patch points.',
+             'Mono only, like the 2600.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["ARP 2600 owner's manual, Models 2600-2606 service manual, normals chart (comparison "
+                        'in `ARP 2600 MANUAL vs JUNCTION.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'niagara',
+ 'name': 'Niagara',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Moog Memorymoog (1982)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Niagara Device',
+ 'tagline': 'A Memorymoog-style 6-voice synth: three oscillators per voice, mono unison, chord hold and the '
+            'arpeggiator.',
+ 'blurb': "Built from Moog's Memorymoog owners manual (1982): the control reference, keyboard modes and "
+          'examples. There were no schematics, so the circuit values are mine; `MEMORYMOOG MANUAL vs '
+          'NIAGARA.md` lists every control and which figures are my own.',
+ 'quickstart': ['Drop `Niagara v0.1.amxd` on a MIDI track.',
+                'Keyboard bank: **Mono** On with Voices 6 puts all 18 oscillators on one key; **Detune** '
+                '(Perform) spreads them.',
+                'Try the Sync Sweep preset.'],
+ 'banks': [{'name': 'Osc 1+2',
+            'encoders': ['1 Octave', '1 Wave', '1 PW', 'Sync 2>1', '2 Octave', '2 Wave', '2 PW', '2 Freq'],
+            'buttons': ['Screen']},
+           {'name': 'Osc 3',
+            'encoders': ['3 Octave', '3 Wave', '3 PW', '3 Freq', 'Low', 'KB Ctrl'],
+            'buttons': ['Screen']},
+           {'name': 'Mixer',
+            'encoders': ['Osc 1', 'Osc 2', 'Osc 3', 'Noise', 'Prog Vol', 'Volume', 'Tune', 'Octave'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Cutoff',
+                         'Emphasis',
+                         'Contour',
+                         'KB Track',
+                         'Attack',
+                         'Decay',
+                         'Sustain',
+                         'Release'],
+            'buttons': ['Screen']},
+           {'name': 'Loudness',
+            'encoders': ['Attack',
+                         'Decay',
+                         'Sustain',
+                         'Release',
+                         'Rtn Zero',
+                         'Uncond',
+                         'KB Follow',
+                         'Release'],
+            'buttons': ['Screen']},
+           {'name': 'LFO',
+            'encoders': ['Rate', 'Wave', 'Sync', 'Mod Amt', 'To Osc', 'To PW', 'To Filter'],
+            'buttons': ['Screen']},
+           {'name': 'Voice Mod',
+            'encoders': ['Osc 3 Amt',
+                         'Cont Amt',
+                         'Contoured',
+                         'Invert',
+                         'Osc 1 Frq',
+                         'Osc 2 Frq',
+                         'To PW',
+                         'To Filter'],
+            'buttons': ['Screen']},
+           {'name': 'Keyboard',
+            'encoders': ['Mono',
+                         'Poly Mode',
+                         'Mono Mode',
+                         'Voices',
+                         'Multi Trig',
+                         'Glide',
+                         'Glide On',
+                         'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'Perform',
+            'encoders': ['Arp', 'Hold', 'Detune', 'Vel Loud', 'Vel Filt'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'hold (chord memory)',
+               'text': 'Hold a chord, then turn **Hold** On: each key plays that chord, transposed from the '
+                       'last note of the chord.'},
+              {'title': 'arpeggiator',
+               'text': 'Steps on every LFO cycle, so LFO Rate (or LFO Sync) sets its speed. Latched modes '
+                       'keep going after you let go.'},
+              {'title': 'release footswitch',
+               'text': 'CC 64 works as the Release footswitch: once used, pedal down turns the release on '
+                       'and up turns it off.'}],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Moog Memorymoog owners manual (1982).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'conero',
+ 'name': 'Conero',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Elka Synthex', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Conero Device',
+ 'tagline': 'A Synthex-style 8-voice synth: digital oscillators with ring mod and cross-PWM, a multimode '
+            'filter, two LFOs and the chorus.',
+ 'blurb': "Built from the Elka Synthex owner's manual (29 pp) and service manual (25 pp). Each oscillator "
+          'plays one wave: Triangle, Sawtooth, Square, Pulse, cross-PWM from the other oscillator at audio '
+          'rate, or the digital **Ring Mod**. Volumes work in 16 steps, as the service manual shows.',
+ 'quickstart': ['Drop `Conero v0.1.amxd` on a MIDI track.',
+                'Play chords (8 voices).',
+                "Glide/Joy bank: the mod wheel (CC 1) is the joystick's sideways push into LFO 2."],
+ 'banks': [{'name': 'Osc 1',
+            'encoders': ['1 Octave',
+                         '1 Transp',
+                         '1 Wave',
+                         '1 PW',
+                         '1 Volume',
+                         'Noise',
+                         'Noise Col',
+                         'Glide 1'],
+            'buttons': ['Screen']},
+           {'name': 'Osc 2',
+            'encoders': ['2 Octave', '2 Transp', '2 Wave', '2 PW', '2 Volume', 'De-Tune', 'Sync', 'Glide 2'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Cutoff',
+                         'Resonance',
+                         'Env Amt',
+                         'KB Track',
+                         'Mode',
+                         'Env +/-',
+                         'Vel Filt',
+                         'Vel Loud'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['F Attack',
+                         'F Decay',
+                         'F Sustain',
+                         'F Release',
+                         'A Attack',
+                         'A Decay',
+                         'A Sustain',
+                         'A Release'],
+            'buttons': ['Screen']},
+           {'name': 'LFO 1',
+            'encoders': ['Rate', 'Wave', 'Delay', 'Depth A', 'A Pitch', 'A PW', 'Depth B', 'B to'],
+            'buttons': ['Screen']},
+           {'name': 'Glide/Joy',
+            'encoders': ['Glide',
+                         'Speed',
+                         'Amount',
+                         'LFO2 Rate',
+                         'LFO2 Osc',
+                         'LFO2 Filt',
+                         'Bend',
+                         'LFO Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Perform',
+            'encoders': ['Hold', 'Release', 'Chorus', 'Output', 'Voices', 'Tune', 'Octave', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'glide and portamento',
+               'text': '**Glide** starts each note from a fixed interval set by Amount (try -12 or +24); '
+                       '**Portamento** slides from the last note. Both are polyphonic and per oscillator.'},
+              {'title': 'output',
+               'text': '**Output Stereo** sends odd voices left and even right, so a single note comes from '
+                       'one side; Mono is the default. The chorus is stereo either way.'}],
+ 'gotchas': ['Split/Double, the 4-track sequencer and the cassette interface are left out.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["Elka Synthex owner's and service manuals (comparison in `SYNTHEX MANUAL vs "
+                        'CONERO.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'tenryu',
+ 'name': 'Tenryu',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Roland Jupiter-4 (1978)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Tenryu Device',
+ 'tagline': "A Jupiter-4-style 4-voice synth: key assign modes, Hold, the arpeggio and the Trigger section's "
+            'S&H.',
+ 'blurb': "Built mainly from Roland's JP-4 Service Notes (2nd edition), with Dave Crombie's *Sound "
+          'International* review (Feb 1979) and the 2022 PLUG-OUT manual for the assign modes. As on the '
+          'original, a fifth key does not sound and nothing is stolen.',
+ 'quickstart': ['Drop `Tenryu v0.1.amxd` on a MIDI track.',
+                'Trigger/Arp bank: **Assign** Poly 2 (default), Poly 1, Unison 1 or Unison 2.',
+                'Turn **Arpeggio** on and hold a chord; the Trigger clock (or a tempo division) steps it.'],
+ 'banks': [{'name': 'VCO',
+            'encoders': ['Range', 'Wave', 'PW', 'PW/PWM', 'Sub', 'Noise', 'VCO Mod'],
+            'buttons': ['Screen']},
+           {'name': 'VCF',
+            'encoders': ['HPF',
+                         'LPF',
+                         'Resonance',
+                         'Env Mod',
+                         'Key Follow',
+                         'Polarity',
+                         'VCF Mod',
+                         'VCA Level'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['F Attack',
+                         'F Decay',
+                         'F Sustain',
+                         'F Release',
+                         'A Attack',
+                         'A Decay',
+                         'A Sustain',
+                         'A Release'],
+            'buttons': ['Screen']},
+           {'name': 'LFO/Delay',
+            'encoders': ['Rate', 'Wave', 'Delay', 'LFO Bend', 'Bend Rng', 'LFO Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Trigger/Arp',
+            'encoders': ['Trig Rate',
+                         'Clock',
+                         'S&H VCF',
+                         'Arpeggio',
+                         'Arp Mode',
+                         'Arp Range',
+                         'Assign',
+                         'Hold'],
+            'buttons': ['Screen']},
+           {'name': 'Bender',
+            'encoders': ['VCO',
+                         'VCF',
+                         'VCA',
+                         'Bend Sens',
+                         'LFO Sens',
+                         'Portamento',
+                         'Port Time',
+                         'Transpose'],
+            'buttons': ['Screen']},
+           {'name': 'Output', 'encoders': ['Ensemble', 'Tuning', 'Volume'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 's&h vcf',
+               'text': 'Moves the filter to a new random point on every Trigger clock, arpeggio or not.'},
+              {'title': 'bender',
+               'text': "Push's touch strip is the lever. VCO, VCF and VCA can each bend or take the LFO; in "
+                       'LFO the mod wheel brings it in by LFO Sens.'}],
+ 'gotchas': ["Compu-Memory, the factory presets and the CV/clock jacks are left out; Live's tempo stands in "
+             'for the external clock.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Roland JP-4 Service Notes, Sound International review Feb 1979 (comparison in '
+                        '`JUPITER 4 MANUAL vs TENRYU.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'guadalupe',
+ 'name': 'Guadalupe',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Sequential Prophet-5 (Rev 3)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Guadalupe Device',
+ 'tagline': 'A Prophet-5-style 5-voice synth: two oscillators with sync, Poly-Mod, Wheel-Mod, unison and '
+            'glide.',
+ 'blurb': 'Built from the Prophet-5 Technical Manual (Revs 3.0-3.2) and Operation Manual Rev 3.3. Voices are '
+          "taken in order, then the earliest-used voice takes each new note. As on the original, the LFO's "
+          'saw and square only go upwards from zero.',
+ 'quickstart': ['Drop `Guadalupe v0.1.amxd` on a MIDI track.',
+                'For sync sweeps: **Sync** on, Osc A higher than Osc B, and Poly-Mod **PM Env** to Freq A.',
+                '**Mod Wheel** dial (or CC 1) sets the Wheel-Mod amount.'],
+ 'banks': [{'name': 'Osc A/Mixer',
+            'encoders': ['A Freq', 'A Saw', 'A Pulse', 'A PW', 'Sync', 'Mix A', 'Mix B', 'Noise'],
+            'buttons': ['Screen']},
+           {'name': 'Osc B',
+            'encoders': ['B Freq', 'B Fine', 'B Saw', 'B Tri', 'B Pulse', 'B PW', 'Lo Freq', 'B Kbd'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Cutoff',
+                         'Resonance',
+                         'Env Amt',
+                         'Keyboard',
+                         'F Attack',
+                         'F Decay',
+                         'F Sustain',
+                         'F Release'],
+            'buttons': ['Screen']},
+           {'name': 'Amplifier',
+            'encoders': ['A Attack', 'A Decay', 'A Sustain', 'A Release', 'Release', 'Unison', 'Glide'],
+            'buttons': ['Screen']},
+           {'name': 'Poly-Mod',
+            'encoders': ['PM Env', 'PM Osc B', 'PM Freq A', 'PM PW A', 'PM Filter'],
+            'buttons': ['Screen']},
+           {'name': 'LFO',
+            'encoders': ['LFO Freq', 'LFO Saw', 'LFO Tri', 'LFO Sq', 'LFO Sync'],
+            'buttons': ['Screen']},
+           {'name': 'Wheel-Mod',
+            'encoders': ['Source Mix',
+                         'WM Freq A',
+                         'WM Freq B',
+                         'WM PW A',
+                         'WM PW B',
+                         'WM Filter',
+                         'Mod Wheel'],
+            'buttons': ['Screen']},
+           {'name': 'Output', 'encoders': ['Tune', 'Volume'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'unison and glide',
+               'text': '**Unison** puts all five voices on the lowest key; **Glide** only works in Unison, '
+                       'as on the original.'},
+              {'title': 'release',
+               'text': 'Release off cuts releases to a short fade; a sustain pedal brings the programmed '
+                       'release back, like the release footswitch.'}],
+ 'gotchas': ['Presets change everything the original programmed; Master Tune, Volume, LFO Sync and the Mod '
+             'Wheel dial stay as you set them.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Prophet-5 Technical Manual Rev 3, Operation Manual Rev 3.3 (comparison in `PROPHET '
+                        '5 MANUALS vs GUADALUPE.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'cherwell',
+ 'name': 'Cherwell',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'OSC OSCar', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Cherwell Device',
+ 'tagline': 'An OSCar-style mono/duo synth: two digital oscillators, two filters with Separation, repeats, '
+            'the arpeggiator and additive custom waves.',
+ 'blurb': 'Built from the OSCar Operating Manual, the 2-page Technical Details and the hand-drawn '
+          'schematics. **Duo** gives each oscillator its own key; filter 1 then filter 2, each low or high '
+          'pass, and **Separation** with BP and high Q gives the two-peak vocal sounds the manual mentions.',
+ 'quickstart': ['Drop `Cherwell v0.1.amxd` on a MIDI track.',
+                'Trigger + Arp bank: **Triggering** Single (legato) or Multiple; the repeats Rpt 1 and Rpt '
+                '2.',
+                'Custom Wave bank: build a wave from harmonics (try Ring Bells: harmonics 5, 6, 7, no '
+                'fundamental).'],
+ 'banks': [{'name': 'Oscillators',
+            'encoders': ['Osc 1', 'Osc 2', 'PW', 'Octave', 'Oct Shift', 'Detune', 'Interval', 'Transpose'],
+            'buttons': ['Screen']},
+           {'name': 'Mix + Glide',
+            'encoders': ['Osc Bal', 'Noise Bal', 'Drive', 'Glide Type', 'Glide', 'Fine Tune', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Type', 'Frequency', 'Q', 'Separation', 'Env Amt'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['1 Attack',
+                         '1 Decay',
+                         '1 Sustain',
+                         '1 Release',
+                         '2 Attack',
+                         '2 Decay',
+                         '2 Sustain',
+                         '2 Rel/Delay'],
+            'buttons': ['Screen']},
+           {'name': 'LFO',
+            'encoders': ['LFO Wave', 'Rate', 'LFO Sync', 'Intro', 'Pitch Mod', 'Filt Amt'],
+            'buttons': ['Screen']},
+           {'name': 'Wheels',
+            'encoders': ['Bend Amt', 'Mod Pitch', 'Mod Filter', 'Mod Wheel'],
+            'buttons': ['Screen']},
+           {'name': 'Trigger + Arp',
+            'encoders': ['Triggering', 'Tempo', 'Clock', 'Gate Time', 'Function', 'Arp Dir', 'Arp Mode'],
+            'buttons': ['Screen']},
+           {'name': 'Custom Wave',
+            'encoders': ['Harm A',
+                         'A Entries',
+                         'Harm B',
+                         'B Entries',
+                         'Harm C',
+                         'C Entries',
+                         'Harm D',
+                         'D Entries'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'arpeggiator',
+               'text': 'Steps through held keys at the Tempo rate; it changes pitch without restarting '
+                       'envelopes, so use Multiple or a repeat for a new attack each note. Memory mode keeps '
+                       'playing after you let go.'},
+              {'title': 'glide',
+               'text': 'Normal moves at a rate; the Fix types take the same time over any distance; Auto '
+                       'only glides legato; Gliss steps in semitones.'}],
+ 'gotchas': ['The sequencer, cassette save, MIDI pages and factory voices are left out.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['OSCar Operating Manual, Technical Details, schematics (comparison in `OSCAR MANUAL '
+                        'vs CHERWELL.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'gesso',
+ 'name': 'Gesso',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Buchla Music Easel', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Gesso Device',
+ 'tagline': 'A Music Easel-style west coast voice: complex and modulation oscillators, two lopass gates, '
+            'envelope, pulser, random and the 5-step sequencer.',
+ 'blurb': "Built from Allen Strange's Easel operating directive. Nearly every input has an **offset** and a "
+          '**processing** slider: Gesso gives each processed input an **In** menu (the cord) and a **Proc** '
+          'slider, and one output can feed any number of inputs, like stackable banana plugs. Figures come '
+          'from the panel scales printed in the directive.',
+ 'quickstart': ['Drop `Gesso v0.1.amxd` on a MIDI track.',
+                "The basic voice is the manual's own: the envelope on Level 1 with Gate 1 on **Combination** "
+                'for the plucked Easel sound.',
+                'Patch **Key Pitch** into Pitch with processing to play it from the pads.'],
+ 'banks': [{'name': 'Complex Osc',
+            'encoders': ['Pitch',
+                         'Fine Tune',
+                         'Keyboard',
+                         'Polarity',
+                         'Pitch In',
+                         'Pitch Proc',
+                         'Timbre Pot',
+                         'Wave'],
+            'buttons': ['Screen']},
+           {'name': 'Timbre + Index',
+            'encoders': ['Timbre',
+                         'Timbre In',
+                         'Timbre Proc',
+                         'Mod Mode',
+                         'Index',
+                         'Index In',
+                         'Index Proc',
+                         'Gate 2 Src'],
+            'buttons': ['Screen']},
+           {'name': 'Mod Osc',
+            'encoders': ['Frequency',
+                         'Fine Tune',
+                         'Range',
+                         'Keyboard',
+                         'Waveshape',
+                         'Freq In',
+                         'Freq Proc',
+                         'Inverter In'],
+            'buttons': ['Screen']},
+           {'name': 'Lopass Gates',
+            'encoders': ['Mode 1',
+                         'Level 1',
+                         'Level 1 In',
+                         'L1 Proc',
+                         'Mode 2',
+                         'Level 2',
+                         'Level 2 In',
+                         'L2 Proc'],
+            'buttons': ['Screen']},
+           {'name': 'Envelope + Porta',
+            'encoders': ['Env Trig',
+                         'Env Mode',
+                         'Attack',
+                         'Sustain',
+                         'Decay',
+                         'Portamento',
+                         'Porta In',
+                         'Porta Proc'],
+            'buttons': ['Screen']},
+           {'name': 'Pulser + Random',
+            'encoders': ['Pulser Trig',
+                         'Pulser Mode',
+                         'Once',
+                         'Period',
+                         'Period In',
+                         'Period Proc',
+                         'Pulser Sync',
+                         'Random Trig'],
+            'buttons': ['Screen']},
+           {'name': 'Sequencer',
+            'encoders': ['Seq 1', 'Seq 2', 'Seq 3', 'Seq 4', 'Seq 5', 'Seq Trig', 'Stages', 'Pulses'],
+            'buttons': ['Screen']},
+           {'name': 'Keyboard',
+            'encoders': ['Arp Rate', 'Pattern', 'Arp Sync', 'Add To Main', 'Plate', 'Pressure'],
+            'buttons': ['Screen']},
+           {'name': 'Presets + Output',
+            'encoders': ['Preset 1',
+                         'Preset 2',
+                         'Preset 3',
+                         'Preset 4',
+                         'Chan A',
+                         'Chan B',
+                         'Reverb',
+                         'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'times run backwards',
+               'text': 'Sliders read like the panel: 10 is the shortest time (.002 s) and 0 the longest (10 '
+                       's).'},
+              {'title': 'envelopes',
+               'text': '**Sustained** envelopes stay up while a key is held; **Transient** ones run attack, '
+                       'sustain time and decay whatever you do.'}],
+ 'gotchas': ["The preamp and envelope detector are left out (no audio in on an instrument); Gate 2's preamp "
+             'position is silent.',
+             "The Program Card's card-only tricks aren't there."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Allen Strange, *Programming and Metaprogramming in the Electro-Organism* '
+                        '(comparison in `MUSIC EASEL MANUAL vs GESSO.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'topanga',
+ 'name': 'Topanga',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Oberheim OB-X', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Topanga Device',
+ 'tagline': 'An OB-X-style polysynth: up to 8 voices spread in stereo, sync, X-Mod, polyphonic portamento, '
+            'Hold and Chord.',
+ 'blurb': "Built from the OB-X owner's manual (2nd ed., June 1980, full archive.org scan) and the 1979 "
+          'service manual, whose calibration pages give the LFO and portamento figures. **Pan Spread** '
+          "spreads the voices left and right like the OB-X's internal pan pots.",
+ 'quickstart': ['Drop `Topanga v0.1.amxd` on a MIDI track.',
+                'Play chords; **Voices** (PW Mod/Control bank) sets how many.',
+                'Chord: play or Hold a chord, switch **Chord** on, and each key plays it transposed from '
+                'bottom C (MIDI 36).'],
+ 'banks': [{'name': 'Oscillators',
+            'encoders': ['Osc1 Freq',
+                         'Osc1 Wave',
+                         'Osc2 Freq',
+                         'Osc2 Wave',
+                         'Pulse Wid',
+                         'Sync',
+                         'X-Mod',
+                         'Detune'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Frequency', 'Resonance', 'Modulation', 'Kbd Track', 'Osc 1', 'Osc 2', 'Noise'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['F Attack',
+                         'F Decay',
+                         'F Sustain',
+                         'F Release',
+                         'L Attack',
+                         'L Decay',
+                         'L Sustain',
+                         'L Release'],
+            'buttons': ['Screen']},
+           {'name': 'LFO/Freq Mod',
+            'encoders': ['LFO Rate', 'LFO Wave', 'LFO Sync', 'FM Depth', 'FM Osc 1', 'FM Osc 2', 'FM Filter'],
+            'buttons': ['Screen']},
+           {'name': 'PW Mod/Control',
+            'encoders': ['PWM Depth',
+                         'PWM Osc 1',
+                         'PWM Osc 2',
+                         'Portamento',
+                         'Unison',
+                         'Hold',
+                         'Chord',
+                         'Voices'],
+            'buttons': ['Screen']},
+           {'name': 'Levers/Output',
+            'encoders': ['Mod Lever', 'Bend', 'Osc2 Only', 'Transpose', 'Pan Spread', 'Tune', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'sync and x-mod',
+               'text': 'Sync locks osc 2 to osc 1: turn Osc 1 off in the Filter bank and sweep Osc2 Freq. '
+                       'X-Mod gives bell and ring-mod sounds.'},
+              {'title': 'levers',
+               'text': 'Touch strip = pitch lever; mod wheel or **Mod Lever** adds vibrato; a sustain pedal '
+                       'sets both releases to their longest, like the OB-X Sustain footswitch.'}],
+ 'gotchas': ['Presets leave Hold, Chord, the lever settings, Transpose, Tune, Volume, LFO Sync, Voices and '
+             'Pan Spread as you set them.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["OB-X owner's manual (archive.org), OB-X service manual 1979 (comparison in `OB-X "
+                        'MANUALS vs TOPANGA.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'recanati',
+ 'name': 'Recanati',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'EKO Ekosynth (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Recanati Device',
+ 'tagline': 'An Ekosynth-style monosynth: one oscillator, a 4-pole filter, two ADSRs and a fast modulating '
+            'oscillator for vibrato, wah and tremolo.',
+ 'blurb': "Built from EKO's 1978 schematic (drawing 788, five sheets) and Simon's panel photos. With no "
+          "owner's manual, some figures are mine (listed in `EKO SCHEMATIC vs RECANATI.md`). Single trigger "
+          'with note memory, so the release sounds at the right pitch.',
+ 'quickstart': ['Drop `Recanati v0.1.amxd` on a MIDI track.',
+                'Turn up **Amount VCA**: at 0 you hear nothing.',
+                'Try the Growle preset (fast modulating oscillator).'],
+ 'banks': [{'name': 'Audio Osc',
+            'encoders': ['Pitch', 'Footage', 'Waveform', 'Duty', 'Port Speed', 'Portamento', 'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'Filter/Noise',
+            'encoders': ['Cutoff',
+                         'Resonance',
+                         'Keyb Ctrl',
+                         'Amount VCF',
+                         'Noise Vol',
+                         'Noise',
+                         'White/Pink'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['F Attack',
+                         'F Decay',
+                         'F Sustain',
+                         'F Release',
+                         'A Attack',
+                         'A Decay',
+                         'A Sustain',
+                         'A Release'],
+            'buttons': ['Screen']},
+           {'name': 'Mod Osc/Vibrato',
+            'encoders': ['Mod Freq', 'Mod Wave', 'LFO Sync', 'Vib Amount', 'Vibrato', 'Vib Delay'],
+            'buttons': ['Screen']},
+           {'name': 'Wah/Trem/Out',
+            'encoders': ['Wah Amount', 'Wah Wah', 'Trem Amount', 'Tremolo', 'Amount VCA', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'modulating oscillator',
+               'text': 'One oscillator, three jobs: **Vibrato** (pitch), **Wah Wah** (filter), **Tremolo** '
+                       '(level), each with its own switch and amount. It runs about 3.5-77 Hz (my reading), '
+                       'so use LFO Sync for slow sweeps. Vibrato Delay fades it in over about a second.'}],
+ 'gotchas': ["The web's Ekosynth spec pages mostly describe the later P15, a different machine; they weren't "
+             'used.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["EKO Ekosynth schematic, drawing 788 (1978); Simon's panel photos.",
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'belaya',
+ 'name': 'Belaya',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Formanta Polivoks', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Belaya Device',
+ 'tagline': 'A Polivoks-style duophonic synth: two generators, a harsh 2-pole LP/BP filter and repeating '
+            'envelopes.',
+ 'blurb': "Built from Simon's scans of the Russian Polivoks manual, the Polivoks schematics (filter board "
+          "U4, modulator board U7) and Sound On Sound's 2010 retro review. The filter is two op-amp "
+          'integrators, 12 dB/octave LP or BP, and overdrives harshly when the mixer is pushed.',
+ 'quickstart': ['Drop `Belaya v0.1.amxd` on a MIDI track.',
+                '**Voices** 2-Voice: generator I plays the lowest key held, generator II the highest (my '
+                'reading).',
+                "Set an envelope's **Mode** to Repeat and give filter and amp different times for "
+                'cross-rhythms (Polyrhythm preset).'],
+ 'banks': [{'name': 'Modulator/Master',
+            'encoders': ['Mod Rate', 'Mod Mode', 'LFO Sync', 'Glide', 'Voices', 'Tune', 'Volume', 'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'Generators',
+            'encoders': ['Range I',
+                         'Wave I',
+                         'Mod I',
+                         'Gen II FM',
+                         'Range II',
+                         'Wave II',
+                         'Mod II',
+                         'Detune'],
+            'buttons': ['Screen']},
+           {'name': 'Mixer/Filter',
+            'encoders': ['Gen I', 'Gen II', 'Noise', 'Cutoff', 'Resonance', 'LP/BP', 'Filt Mod', 'Filt Env'],
+            'buttons': ['Screen']},
+           {'name': 'Filter Env',
+            'encoders': ['F Attack', 'F Decay', 'F Sustain', 'F Release', 'F Mode', 'Key Track'],
+            'buttons': ['Screen']},
+           {'name': 'Amplifier',
+            'encoders': ['A Attack', 'A Decay', 'A Sustain', 'A Release', 'A Mode', 'Amp Mod', 'Gate On'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'gate on',
+               'text': 'Makes it sound with no key: generators stay on the last note and the envelopes run, '
+                       'so Repeat keeps pulsing.'},
+              {'title': 'gen ii fm',
+               'text': "Generator II bends generator I's pitch: low for a wobble, high for a clang."}],
+ 'gotchas': ['Manual pages 6 and 12-13 (filter and amp text, panel picture) were missing, so those figures '
+             'are mine.',
+             "`panel_lat.webp` is Cherry Audio's Duovox, not the original panel."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Polivoks manual scans (Russian), Polivoks schematics, Sound On Sound July 2010 '
+                        '(comparison in `POLIVOKS DOCS vs BELAYA.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'kachkanar',
+ 'name': 'Kachkanar',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Formanta EMS-01', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Kachkanar Device',
+ 'tagline': 'An EMS-01-style mono synth plus a divide-down organ and a shared phaser, on one Push keyboard.',
+ 'blurb': 'Built from the 21 Russian EMS-01 schematic sheets, with ranges from the Museum of Soviet Synths '
+          'text. The synth has a Polivoks-type 2-pole LP/BP filter; the organ is divide-down with six '
+          'timbres (Harpsichord, Vibraphone, Piano, Organ, Ensemble 1 and 2).',
+ 'quickstart': ['Drop `Kachkanar v0.1.amxd` on a MIDI track.',
+                'Organ bank: **Keyboard** Synth, Organ, Split (organ below the Split point) or Both.',
+                'Phaser: **Ph Synth** and **Ph Organ** send each part through the phaser.'],
+ 'banks': [{'name': 'Modulator',
+            'encoders': ['Mod Wave',
+                         'Mod Rate',
+                         'LFO Sync',
+                         'Mod Delay',
+                         'Restart',
+                         'Portamento',
+                         'Porta To',
+                         'Tune'],
+            'buttons': ['Screen']},
+           {'name': 'Generators',
+            'encoders': ['G1 Feet', 'G1 Wave', 'G1 FM', 'G1 PWM', 'G2 Feet', 'G2 Wave', 'G2 FM', 'G2 PWM'],
+            'buttons': ['Screen']},
+           {'name': 'Interval/Mixer',
+            'encoders': ['G2 Mode', 'Interval', 'PWM Src', 'Ring Src', 'Gen 1', 'Gen 2', 'Ring', 'Noise'],
+            'buttons': ['Screen']},
+           {'name': 'Filter',
+            'encoders': ['Frequency',
+                         'Resonance',
+                         'Filt Mod',
+                         'Env Amt',
+                         'Env Pol',
+                         'LP/BP',
+                         'Key Track',
+                         'Bend'],
+            'buttons': ['Screen']},
+           {'name': 'Envelopes',
+            'encoders': ['F Attack',
+                         'F Decay',
+                         'F Mode',
+                         'A Attack',
+                         'A Decay',
+                         'A Sustain',
+                         'A Release',
+                         'A Mode'],
+            'buttons': ['Screen']},
+           {'name': 'Amp/Phaser',
+            'encoders': ['Trigger',
+                         'Memory',
+                         'Amp Mod',
+                         'Synth Vol',
+                         'Ph Rate',
+                         'Ph Reso',
+                         'Ph Synth',
+                         'Ph Organ'],
+            'buttons': ['Screen']},
+           {'name': 'Organ',
+            'encoders': ['Keyboard',
+                         'Split',
+                         'Timbre',
+                         'Decay',
+                         'Vib Rate',
+                         'Vib Depth',
+                         'Vib Delay',
+                         'Organ Vol'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'trigger = modulator',
+               'text': 'Restarts both envelopes on every modulator cycle while a key is held: use it with '
+                       'the AD modes for sequencer-like pulses (Mod Trigger Seq).'},
+              {'title': 'memory',
+               'text': 'Keeps the synth note sounding after you let go, until the next key.'}],
+ 'gotchas': ['`Formanta EMS-01 Info.pdf` is the manual for a different Formanta organ ("MANUAL"), so it '
+             "wasn't used.",
+             'Watch CPU with many organ keys held.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Formanta EMS-01 schematic sheets; Museum of Soviet Synths text (comparison in '
+                        '`EMS-01 SCHEMATICS vs KACHKANAR.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'haoma',
+ 'name': 'Haoma',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.2 · working in Live and on Push (Simon, 5 Dec 2026)',
+ 'facts': {'version': '0.2', 'based on': 'SOMA Lyra-8', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Haoma Device',
+ 'tagline': 'A Lyra-8-style organismic synth: eight voices played by touching pads, tuned freely by eight '
+            'knobs, with a Scale Guide to cling to.',
+ 'blurb': "Built from SOMA's LYRA-8 User Manual v2.0. The pads are the eight sensors; pitch comes only from "
+          'the **Tune** knobs, so any chord or cluster is possible. v0.2 adds the **Scale Guide**: the Tune '
+          'knobs glow green near a scale note and light fully within 5 cents of it, with the nearest note '
+          'and cents shown on screen. Nothing snaps. No schematics exist, so every Hz, second and dB range '
+          'is my own choice.',
+ 'quickstart': ['Drop `Haoma v0.2.amxd` on a MIDI track.',
+                "Set Push's layout to **Sequential, In Key, C Major**: every pad row is sensors 1-8.",
+                "Touch pads to open voices; turn **Tune 1-8** to set each voice's pitch.",
+                "Guide / Setup bank: **Guide** Off, Live's Scale or Own (then **Key** and **Scale**)."],
+ 'banks': [{'name': 'Tune',
+            'encoders': ['Tune 1', 'Tune 2', 'Tune 3', 'Tune 4', 'Tune 5', 'Tune 6', 'Tune 7', 'Tune 8'],
+            'buttons': ['Screen']},
+           {'name': 'Guide / Setup',
+            'encoders': ['Guide', 'Key', 'Scale', 'Touch', 'Pad Map', 'Hold Gate'],
+            'buttons': ['Screen']},
+           {'name': 'Sharp / Mod',
+            'encoders': ['Sharp 1-2',
+                         'Sharp 3-4',
+                         'Sharp 5-6',
+                         'Sharp 7-8',
+                         'Mod 1-2',
+                         'Mod 3-4',
+                         'Mod 5-6',
+                         'Mod 7-8'],
+            'buttons': ['Screen']},
+           {'name': 'Fast / Source',
+            'encoders': ['Fast 1-2',
+                         'Fast 3-4',
+                         'Fast 5-6',
+                         'Fast 7-8',
+                         'Src 1-2',
+                         'Src 3-4',
+                         'Src 5-6',
+                         'Src 7-8'],
+            'buttons': ['Screen']},
+           {'name': 'Hold / Pitch',
+            'encoders': ['Hold 1-4', 'Hold 5-8', 'Pitch 1-4', 'Pitch 5-8', 'Vibrato', 'Total FB', 'FM Loop'],
+            'buttons': ['Screen']},
+           {'name': 'LFO / Drive',
+            'encoders': ['Freq A', 'Freq B', 'Or/And', 'Link', 'Drive', 'Drive Mix', 'Volume', 'Noise'],
+            'buttons': ['Screen']},
+           {'name': 'Mod Delay',
+            'encoders': ['Time 1', 'Time 2', 'Mod 1', 'Mod 2', 'Self/LFO', 'Tri/Sq', 'FB', 'Mix'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'touch',
+               'text': 'Velocity is how hard you touch: a light touch opens the envelope only partly and '
+                       'more slowly. Push 3 pressure changes it while held. **Touch** sets how much velocity '
+                       'matters.'},
+              {'title': 'hold and fast',
+               'text': "**Hold** brings a group in without touching (about 2 o'clock to start). **Fast** "
+                       'switches a pair to the quick envelope.'},
+              {'title': 'modulation',
+               'text': 'FM One Loop runs 12 > 34 > 56 > 78 > 12 (my reading of the manual). The Hyper LFO '
+                       '(Freq A/B, Or/And, Link) and the Mod Delay can modulate voices and the delay.'}],
+ 'gotchas': ["Push 3 encoders have no LEDs, so the guide's glow is drawn on the Push screen.",
+             'Presets leave Touch, Pad Map, Hold Gate and the guide settings alone.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['SOMA LYRA-8 User Manual v2.0; 2024 student quick-start report (only where it '
+                        'agrees); Sound On Sound review 2017 (comparison in `LYRA-8 MANUAL vs HAOMA.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'dartford',
+ 'name': 'Dartford',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Vox Continental (V301E)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Dartford Device',
+ 'tagline': 'A 60s British combo organ, Continental-style: six drawbars, vibrato and swell, fully '
+            'polyphonic.',
+ 'blurb': 'Built from the JMI service drawings: generator and divider board, key wiring chart, drawbar, tone '
+          'filter, pre-amp, swell and vibrato. The drawbar steps, the two tone paths and the swell range '
+          'come from the component values.',
+ 'quickstart': ['Drop `Dartford v0.1.amxd` on a MIDI track.',
+                'Pull out drawbars in the Drawbars bank; 49 keys from C, MIDI 36 = bottom key (Octave moves '
+                'it).',
+                'CC 64 holds keys, CC 11 is the swell pedal.'],
+ 'banks': [{'name': 'Drawbars',
+            'encoders': ["16'", "8'", "4'", 'IV', '~ Soft', 'M Reed', 'Vibrato', 'Swell'],
+            'buttons': ['Screen']},
+           {'name': 'Inside',
+            'encoders': ['Vib Rate', 'Vib Depth', 'Contacts', 'Gen Tone', 'Octave', 'Tune', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'iv drawbar',
+               'text': "The 1 3/5' part of IV stops at key 44 and the 1' part at key 37, as on the original "
+                       'wiring.'}],
+ 'gotchas': ["All 85 generator outputs run all the time, so it's heavier than the monos."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['JMI Vox Continental V301E service drawings (comparison in `CONTINENTAL DRAWINGS vs '
+                        'DARTFORD.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'camerano',
+ 'name': 'Camerano',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Farfisa Professional 222',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Camerano Device',
+ 'tagline': 'A late-60s Italian combo organ, Professional 222-style: Flute, Clarinet, Sharp and Percussion '
+            'tabs, Sustain voices and vibrato.',
+ 'blurb': 'Built from the Professional 222 service manual: footages, key groups, filter frequencies, '
+          "breakback, the 16' solo divider and the clarinet, sharp and kinura networks come from its "
+          'drawings. 61 keys, fully polyphonic.',
+ 'quickstart': ['Drop `Camerano v0.1.amxd` on a MIDI track.',
+                'Flute, Clarinet and Percussion banks are the tab rows; set their levels in Volumes.',
+                'CC 64 holds keys, CC 11 is the swell pedal.'],
+ 'banks': [{'name': 'Flute',
+            'encoders': ["16'", "8'", "5 1/3'", "4'", "2 2/3'", "2'", "1 3/5'", "1 1/3'"],
+            'buttons': ['Screen']},
+           {'name': 'Clarinet',
+            'encoders': ["16'", "8'", "5 1/3'", "4'", "#2 2/3'", "#2'", "#1 3/5'", "#1 1/3'"],
+            'buttons': ['Screen']},
+           {'name': 'Percussion',
+            'encoders': ["16'", "8'", "5 1/3'", "4'", "2 2/3'", "2'", "1 3/5'", "1 1/3'"],
+            'buttons': ['Screen']},
+           {'name': 'Perc+Sustain',
+            'encoders': ['P Length',
+                         'P Trigger',
+                         'P Bass X',
+                         'P Treb X',
+                         'Celesta',
+                         'Harpsi',
+                         'Kinura',
+                         'S Length'],
+            'buttons': ['Screen']},
+           {'name': 'Volumes',
+            'encoders': ['Flute Vol',
+                         'Clar Vol',
+                         'Perc Vol',
+                         'Sust Vol',
+                         'S Bass X',
+                         'S Treb X',
+                         'Swell',
+                         'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Vibrato',
+            'encoders': ['Vibrato',
+                         'Fast',
+                         'Heavy',
+                         'Vib Flute',
+                         'Vib Clar',
+                         'Vib Sust',
+                         'Slow Rate',
+                         'Fast Rate'],
+            'buttons': ['Screen']},
+           {'name': 'Inside',
+            'encoders': ['Filter Q', 'Contacts', 'S Short', 'S Long', 'Light', 'Heavy D', 'Octave', 'Tune'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': "16' bottom octave",
+               'text': "The lowest 12 keys' 16' comes from one extra divider, so it plays one note at a time "
+                       '(the lowest held), as on the original.'}],
+ 'gotchas': ['84 generators plus 29 flute filters: about twice as heavy as Dartford.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Farfisa Professional 222 service manual (comparison in `PROFESSIONAL 222 MANUAL vs '
+                        'CAMERANO.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'eindhoven',
+ 'name': 'Eindhoven',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Philips Philicorda GM751',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Eindhoven Device',
+ 'tagline': 'A mid-60s Dutch home organ, Philicorda-style: three couplers, five VOX colours, split bass or '
+            'chord keys, and side-channel reverb.',
+ 'blurb': 'Built from the Philicorda GM751 user manual and Philips service manual: sawtooth generators, '
+          'couplers, the five VOX filter networks, the bass filter, the 17-key split and chord table, and '
+          'the reverb.',
+ 'quickstart': ['Drop `Eindhoven v0.1.amxd` on a MIDI track.',
+                "Press a coupler (8', 4', 2') and a VOX colour; a coupler must be on for I, II, IV and V to "
+                'sound.',
+                'Knobs bank: **Keyboard** Full, Split (17 bass keys) or Chords.'],
+ 'banks': [{'name': 'Tabs',
+            'encoders': ["8'", "4'", "2'", 'Vox I', 'Vox II', 'Vox III', 'Vox IV', 'Vox V'],
+            'buttons': ['Screen']},
+           {'name': 'Knobs',
+            'encoders': ['Vibrato',
+                         'Vib Depth',
+                         'Reverb',
+                         'Rev Level',
+                         'Keyboard',
+                         'Balance',
+                         'Org Vol',
+                         'Swell'],
+            'buttons': ['Screen']},
+           {'name': 'Inside',
+            'encoders': ['Vib Rate',
+                         'Vib Max',
+                         'Rev Time',
+                         'Rev Out',
+                         'Contacts',
+                         'Octave',
+                         'Tune',
+                         'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'chords',
+               'text': 'Each of the lowest 17 keys plays a whole chord: C, A7, Dm, Eb, Em, F, D, G, E7, Am, '
+                       'Bb, G7, Cm, C#dim, Gm, F7, C7.'},
+              {'title': 'reverb',
+               'text': 'As on the organ, dry comes out left and reverb right. Inside > **Rev Out** Both '
+                       'mixes them into both channels.'}],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Philicorda GM751 user manual, Philips 22GM751 service manual (comparison in '
+                        '`PHILICORDA MANUALS vs EINDHOVEN.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'aspio',
+ 'name': 'Aspio',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1',
+           'based on': 'Farfisa Compact Deluxe',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Aspio Device',
+ 'tagline': 'A Compact Deluxe-style combo organ: bass manual, voice tabs, Multi-Tone Booster, percussion, '
+            'vibrato and reverb.',
+ 'blurb': 'Built from Farfisa drawing SM/70 (five sheets). The Compact **Duo** operating manual was used '
+          "only where the Deluxe's tab rail matches. 61 keys: the lowest 12 are always bass, and **Grey "
+          'Keys** gives the next 12 to the bass or the treble.',
+ 'quickstart': ['Drop `Aspio v0.1.amxd` on a MIDI track.',
+                'Key 0 is C1 (MIDI 36); Octave moves it ±2 octaves.',
+                'Voices bank for the tabs; **MT Booster** and the knee lever in 2 2/3 + Booster and '
+                'Effects.'],
+ 'banks': [{'name': 'Voices',
+            'encoders': ['Bass 16', 'Str 16', 'Flute 8', 'Oboe 8', 'Trump 8', 'Str 8', 'Flute 4', 'Str 4'],
+            'buttons': ['Screen']},
+           {'name': '2 2/3 + Booster',
+            'encoders': ['2 2/3',
+                         'Brilliant',
+                         'MT Booster',
+                         'All Boost',
+                         'Boost 16',
+                         'Boost 8',
+                         'Boost 4',
+                         'Boost 2 2/3'],
+            'buttons': ['Screen']},
+           {'name': 'Effects',
+            'encoders': ['Knee Lever',
+                         'Perc Treb',
+                         'Vibrato',
+                         'Light/Heavy',
+                         'Slow/Fast',
+                         'Reverb',
+                         'Med/Long',
+                         'Swell'],
+            'buttons': ['Screen']},
+           {'name': 'Bass',
+            'encoders': ['Grey Keys',
+                         'Soft/Sharp',
+                         'Perc Bass',
+                         'Long/Short',
+                         'Bass Vol',
+                         'Brush',
+                         'Drum',
+                         'FX Keys'],
+            'buttons': ['Screen']},
+           {'name': 'Master', 'encoders': ['Volume', 'Tune', 'Octave', 'Click'], 'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'bass',
+               'text': "The bass sounds an octave below the key (16'; my reading). **FX Keys** chooses which "
+                       'bass keys trigger the brush and drum.'}],
+ 'gotchas': ['Watch CPU with many keys held.', 'Mono out.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Farfisa SM/70 schematic; Compact Duo operating manual; combo-organ.com; The Met '
+                        '(comparison in `COMPACT DELUXE SCHEMATIC vs ASPIO.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'meije',
+ 'name': 'Meije',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Eminent 310 Unique', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Meije Device',
+ 'tagline': 'An Eminent 310-style organ: upper and lower manuals, pedal, sustain voices, strings ensemble '
+            'and the Orbitone.',
+ 'blurb': 'Two manuals, a 13-note-style pedal, solo and sustain voices, a strings ensemble and the Orbitone '
+          'chorus/tremolo, all from one Push keyboard. All gen~, no samples.',
+ 'quickstart': ['Drop `Meije v0.1.amxd` on a MIDI track.',
+                'Lower bank: **Keyboard** Upper, Split, Split+Ped or Pedal Keys; **Split** point default C3.',
+                'CC 64 holds keys, CC 11 is the swell pedal.'],
+ 'banks': [{'name': 'Upper',
+            'encoders': ['Tibia 16',
+                         'Diap 16',
+                         'Tibia 8',
+                         'Princ 8',
+                         'Salic 8',
+                         'Tibia 4',
+                         'Octave 4',
+                         'String 4'],
+            'buttons': ['Screen']},
+           {'name': 'Solos',
+            'encoders': ['Trumpet',
+                         'Oboe',
+                         'Fr Horn',
+                         'Acc Solo',
+                         'Perc',
+                         'Perc Len',
+                         'Vibrato',
+                         'Vib Depth'],
+            'buttons': ['Screen']},
+           {'name': 'Lower',
+            'encoders': ['L Tibia 8',
+                         'L Diap 8',
+                         'L Str 8',
+                         'L Tibia 4',
+                         'L Oct 4',
+                         'Balance',
+                         'Keyboard',
+                         'Split'],
+            'buttons': ['Screen']},
+           {'name': 'Pedal',
+            'encoders': ['P Diap 16',
+                         'Subbass',
+                         'Bourdon 8',
+                         'Gedeckt 8',
+                         'Ped Sust',
+                         'Acc Ped',
+                         'Ped Vol',
+                         'Octave'],
+            'buttons': ['Screen']},
+           {'name': 'Sustain',
+            'encoders': ['Vib Harp',
+                         'Celesta',
+                         'Sus Str',
+                         'Glock',
+                         'Org Harp',
+                         'Sus To',
+                         'Acc Sus',
+                         'Sus Len'],
+            'buttons': ['Screen']},
+           {'name': 'Strings',
+            'encoders': ['Str Up 8',
+                         'Str Up 4',
+                         'Up Sust',
+                         'Princ>Ens',
+                         'Str Lo 8',
+                         'Str Lo 4',
+                         'Lo Sust',
+                         'Ped>Ens'],
+            'buttons': ['Screen']},
+           {'name': 'Orbitone',
+            'encoders': ['Orbitone',
+                         'Orb Mode',
+                         'Orb Upper',
+                         'Orb Lower',
+                         'Orb Tibia',
+                         'Orb Sust',
+                         'Ens Vol',
+                         'Timbre'],
+            'buttons': ['Screen']},
+           {'name': 'Output',
+            'encoders': ['Reverb', 'Rev Time', 'Width', 'Ens Depth', 'Swell', 'Contacts', 'Tune', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'pedal',
+               'text': 'Plays the pitch class of the key, C to B, like the 13-note pedalboard; mono, lowest '
+                       'key wins.'}],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Eminent 310 Unique manuals (comparison in `EMINENT 310 MANUALS vs MEIJE.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'musone',
+ 'name': 'Musone',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Crumar Multiman', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Musone Device',
+ 'tagline': 'A Multiman-style string machine: Cello and Violin through an ensemble, filtered Brass, Piano '
+            'and Clavichord, and a left-hand bass.',
+ 'blurb': 'Built from the 1975 Multiman schematic set. 61 keys F to F, split into an **A** half and a **B** '
+          'half, with a volume per half for every section, so cello can sit left and violin right.',
+ 'quickstart': ['Drop `Musone v0.1.amxd` on a MIDI track.',
+                'Set **Split** (Piano + Bass bank, default C3).',
+                'Turn **Bass** on: the lowest key held in the A half also plays a bass note.'],
+ 'banks': [{'name': 'Strings',
+            'encoders': ['Cello',
+                         'Violin',
+                         'Cello A',
+                         'Cello B',
+                         'Violin A',
+                         'Violin B',
+                         'Sus Len',
+                         'Ens Depth'],
+            'buttons': ['Screen']},
+           {'name': 'Brass',
+            'encoders': ['Brass A',
+                         'Brass B',
+                         'Brass Vol A',
+                         'Brass Vol B',
+                         'Attack',
+                         'Decay',
+                         'Emphasis',
+                         'Contour'],
+            'buttons': ['Screen']},
+           {'name': 'Piano + Bass',
+            'encoders': ['Piano', 'Clavich', 'Piano A', 'Piano B', 'Sus Piano', 'Split', 'Bass', 'Bass Vol'],
+            'buttons': ['Screen']},
+           {'name': 'Vibrato + Out',
+            'encoders': ['Vibrato', 'Vib Speed', 'Vib Depth', 'Master', 'Swell', 'Tune', 'Octave', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'bass',
+               'text': 'The Multiman used a 13-note pedalboard; Push has none, so the left-hand bass is my '
+                       'stand-in.'}],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Crumar Multiman 1975 schematics, Multiman-S service manual (comparison in `CRUMAR '
+                        'MULTIMAN SCHEMATICS vs MUSONE.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'prospect',
+ 'name': 'Prospect',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.1 · not yet tried in Live or on Push',
+ 'facts': {'version': '0.1', 'based on': 'Lexicon 224 reverb', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Prospect Device',
+ 'tagline': "A Lexicon 224-style stereo reverb: ten programs, split bass/mid decay, preechoes and the 224's "
+            'converters.',
+ 'blurb': "The controls, signal flow, program behaviour and the 224's converters come from the manuals. "
+          "Lexicon's algorithms were ROM software and never published, so the reverb network itself is my "
+          'own design.',
+ 'quickstart': ['Drop `Prospect v0.1.amxd` on an audio track or a return.',
+                'On a return set **Mix** to 100 %, as the 224 was meant to be used; on a track it starts at '
+                '35 %.',
+                'Pick a **Program** and set Bass and Mid decay.'],
+ 'banks': [{'name': 'Reverb',
+            'encoders': ['Program', 'Bass', 'Mid', 'Crossover', 'Treble', 'Depth', 'Pre-Delay', 'Mix'],
+            'buttons': ['Screen']},
+           {'name': 'Space',
+            'encoders': ['Diffusion',
+                         'Definition',
+                         'Chorus',
+                         'HF Bandw',
+                         'Size',
+                         'Mode Enh',
+                         '224 Conv',
+                         'Width'],
+            'buttons': ['Screen']},
+           {'name': 'Dynamic',
+            'encoders': ['Dyn Decay', 'Bass Stop', 'Mid Stop', 'Gate', 'Infinite', 'In Trim', 'Volume'],
+            'buttons': ['Screen']},
+           {'name': 'Preechoes',
+            'encoders': ['Level 1 L>A',
+                         'Level 2 R>C',
+                         'Level 3 R>A',
+                         'Level 4 L>C',
+                         'Delay 1',
+                         'Delay 2',
+                         'Delay 3',
+                         'Delay 4'],
+            'buttons': ['Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset'],
+            'buttons': ['Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'programs',
+               'text': 'Concert Hall, Bright Hall, Dark Hall, Room, Small Room, Chamber, Rich Chamber, '
+                       'Plate, Small Plate, CD Plate (224X names). On Chamber and Plate programs **Depth** '
+                       'becomes Attack.'},
+              {'title': 'preechoes',
+               'text': 'Four early reflections, each with a level and a delay (0-188 ms).'}],
+ 'gotchas': ["The reverb algorithm is mine, not Lexicon's."],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ["Lexicon 224 owner's manual, 224X/LARC manual, schematics and service manual "
+                        '(comparison in `LEXICON 224 MANUALS vs PROSPECT.md`).',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})
+
+ITEMS.append({'slug': 'pollen',
+ 'name': 'Pollen',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.1c · confirmed in Live and on Push 3 standalone (24 Nov 2026)',
+ 'facts': {'version': '0.1c',
+           'based on': 'original (granular; Sample Grab method)',
+           'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'folder': 'Pollen Device',
+ 'tagline': 'A 6-voice granular instrument that loads its sample from a Simpler, so new samples work on Push '
+            'standalone.',
+ 'blurb': "Lives in an Instrument Rack beside a muted Simpler that only holds the sample: swap the Simpler's "
+          'sample on Push and Pollen loads it (WAV or AIFF). Pads play pitch (C3 = original pitch) or 64 '
+          'start positions, and MPE pressure, slide and bend shape the grains.',
+ 'quickstart': ['Build the rack on the Mac: chain 1 a muted Simpler, chain 2 Pollen.',
+                'Send it to Push inside a Set (Collect All and Save), not as a rack preset.',
+                "Browse a sample into the Simpler; press **Grab** if it doesn't load by itself."],
+ 'banks': [{'name': 'Grains',
+            'encoders': ['Position', 'Scan', 'Size', 'Density', 'Spray', 'Pitch Spr', 'Stereo', 'Shape'],
+            'buttons': ['Pads', 'Grab', 'Screen']},
+           {'name': 'Voice',
+            'encoders': ['Attack', 'Release', 'Transpose', 'Reverse', 'Filter', 'Reso', 'Volume', 'Pads'],
+            'buttons': ['Pads', 'Grab', 'Screen']},
+           {'name': 'Sample',
+            'encoders': ['Status', 'Length', 'Start', 'End'],
+            'buttons': ['Pads', 'Grab', 'Screen'],
+            'note': '**Screen** is the button above the display in every bank: it switches between the '
+                    "device's own picture and Push's normal view."}],
+ 'workflow': [{'title': 'pads',
+               'text': '**Pads** Pitch is chromatic; Position makes the 64 pads 64 start points, a granular '
+                       'slicer.'},
+              {'title': 'mpe',
+               'text': 'Pressure swells level and grain size, slide (CC 74) moves position, bend is pitch '
+                       '(Pitch mode) or position (Position mode).'}],
+ 'gotchas': ["MP3 doesn't load into buffer~ on Push standalone: use WAV or AIFF.",
+             'A rack preset (.adg) only links to the .amxd by its Mac path, so send it as a Set.'],
+ 'sections': [{'label': 'sources',
+               'type': 'plain',
+               'data': ['Design agreed with Simon 24 Nov 2026.',
+                        "Original name not used. Figures the sources don't give are my own and are marked in "
+                        'the comparison file in the device folder.']}]})

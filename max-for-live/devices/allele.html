@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>allele — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">63</p>
+  <h1>allele</h1>
+  <p class="ch-sub">A Morphagene-style tape and microsound recorder: record, cut into splices, play back as genes.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/allele.png" alt="Allele"></div><figcaption>allele</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">63.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">An audio effect that records what comes into it (or takes a sample from a Simpler before it), cuts the recording into splices, and plays them back as genes: windows that can be tiny, overlapped, pitched, reversed, spread across the stereo field and stacked into chords. Reels up to about 2:55, up to 300 splices. The name, screen and extras are mine; <code>MORPHAGENE MANUAL vs ALLELE.md</code> says what follows the manual.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · built 9 dec 2026, tried in live by simon; save reel on push untested</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>Make Noise Morphagene (manual, firmware to MG203)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Allele Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">63.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">On a MIDI track add a Simpler, load a WAV or AIFF (not MP3), then add <code>Allele v0.1.amxd</code> after it. The sample becomes splice 1. Turn the Simpler down.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn up <b>Gene Size</b>, move <b>Vari-Speed</b> (middle = stopped, ±50 = normal speed, left = backwards), raise <b>Morph</b>.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press <b>Splice</b> a few times while it plays, then turn <b>Pads</b> on and tap between splices.</span></li>
+<li><span class="step-n">04</span><span class="step-t">To record live sound instead: an audio track (Ext. In, monitoring <b>In</b>), press <b>Rec New</b>, play, press it again.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">63.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">gene</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Organize<span class="rng">splices</span></dt><dd>Picks the next splice; the change waits for the current gene to end (Org Mode Now jumps at once).</dd></div>
+<div class="ctl-row"><dt>Slide<span class="rng">0 - 100 %</span></dt><dd>Moves the gene start through the splice.</dd></div>
+<div class="ctl-row"><dt>Gene Size<span class="rng">0 - 100 %</span></dt><dd>0 = the whole splice; up = shorter genes, down to a few ms. A time, so speed does not change it.</dd></div>
+<div class="ctl-row"><dt>Vari-Speed<span class="rng">bipolar</span></dt><dd>Middle stopped, right forward, left backward; ±50 = 1/1; far right +12 st, far left -26 st.</dd></div>
+<div class="ctl-row"><dt>Morph<span class="rng">0 - 100 %</span></dt><dd>Gaps, then seamless (~12 %), then 2-3 overlapping genes, stereo spread, and above 75 % a 4th gene pitched into a chord.</dd></div>
+<div class="ctl-row"><dt>S.O.S.<span class="rng">0 - 100 %</span></dt><dd>Live input (0) to reel (100). Recording writes this blend: sound-on-sound.</dd></div>
+<div class="ctl-row"><dt>Clock<span class="rng">Off / note values</span></dt><dd>Follows Live&#x27;s tempo. Morph ≤ 40 %: each tick restarts the gene; above: time stretch to one clock period.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">63.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">gene</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Organize</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Slide</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Gene Size</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Vari-Speed</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Morph</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">S.O.S.</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Clock</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Rec</span>
+<span class="btn">Rec New</span>
+<span class="btn">Splice</span>
+<span class="btn">Shift</span>
+<span class="btn">Play</span>
+<span class="btn">Pads</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">modulate</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Wander Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wander Shape</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Wander &gt; Slide</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Wander &gt; Gene</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Wander &gt; Speed</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Wander &gt; Morph</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Wander &gt; Organize</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Follow &gt; Slide</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Rec</span>
+<span class="btn">Rec New</span>
+<span class="btn">Splice</span>
+<span class="btn">Shift</span>
+<span class="btn">Play</span>
+<span class="btn">Pads</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">reel</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Input Gain</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Play Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Organize Mode</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Gene Window</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Record Source</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Chord 2</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Chord 3</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Chord 4</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Del Marker</span>
+<span class="btn">Clear Markers</span>
+<span class="btn">Del Audio</span>
+<span class="btn">Clear Reel</span>
+<span class="btn">Save Reel</span>
+<span class="btn">Grab</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Clear Markers, Del Audio and Clear Reel need pressing twice.</p>
+</div>
+<div class="bank">
+<div class="bank-head">status</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Source</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Saved</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Del Marker</span>
+<span class="btn">Clear Markers</span>
+<span class="btn">Del Audio</span>
+<span class="btn">Clear Reel</span>
+<span class="btn">Save Reel</span>
+<span class="btn">Grab</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Rec</span>
+<span class="btn">Rec New</span>
+<span class="btn">Splice</span>
+<span class="btn">Shift</span>
+<span class="btn">Play</span>
+<span class="btn">Pads</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">18 presets.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">63.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">record types</h3><p><b>Rec</b> overdubs the current splice while it loops (Time Lag Accumulation). <b>Rec New</b> records a new splice at the end of the reel. With Clock on, both start on the next tick.</p>
+<h3 class="sub">pads</h3><p>With <b>Pads</b> on the 64 pads are splices (top-left = 1). Green playing, white next, red recording, two blues for the rest. Only while Allele is the device in view.</p>
+<h3 class="sub">saving</h3><p><b>Save Reel</b> writes <code>Allele Reel &lt;date time&gt;.wav</code> beside the Simpler&#x27;s sample; the Set keeps the path and markers and reloads them. Check Status &gt; Saved (Saved / Failed).</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">63.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>MP3 samples do not load on Push standalone; use WAV or AIFF.</li><li>Without Save Reel the recording only lives until the Set is closed.</li><li>Whether Push standalone lets a device write a WAV is untested: check Status &gt; Saved.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">63.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Make Noise Morphagene manual (makenoisemusic.com, firmware to MG203).</li><li>Sample loading from a Simpler: the sample-source kit (confirmed on Push standalone 24 Nov 2026).</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="fx-dice.html"><span>previous</span>fx dice</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="athanor.html"><span>next</span>athanor</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-09</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

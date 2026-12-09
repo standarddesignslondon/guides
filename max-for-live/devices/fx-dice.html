@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fx dice — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">62</p>
+  <h1>fx dice</h1>
+  <p class="ch-sub">Keeps one effect on at a time, picked at random, in time with the beat or at a rate in Hz.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/fx-dice.png" alt="FX Dice"></div><figcaption>fx dice</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">62.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Put it after the effects on a track and it switches exactly one of them on and the rest off, every 1/2 note by default (Dry can make &quot;all off&quot; one of the choices). Everything can be set up on Push 3 standalone: no Rack, chains or macro mapping needed. Two more modes drive the chains of an Audio Effect Rack or the macro variations of a Rack.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · confirmed in use by simon (9 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>based on</dt><dd>original (random effect switcher)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>FX Dice Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">62.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">On a MIDI track put the instrument, then the effects to choose from (e.g. Reverb, Echo, Redux).</span></li>
+<li><span class="step-n">02</span><span class="step-t">Add <code>FX Dice v0.2.amxd</code> after them. Anything after FX Dice (a Limiter, say) is left alone.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press Play: every 1/2 note one effect is on and the others off.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Want two settings of the same effect? Add that effect twice.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">62.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">fx dice</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">On</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Hz</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Chance</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Dry</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">No Repeat</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Range</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Roll</span>
+<span class="btn">Sync</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Roll</b> (button 2) picks a new one now, <b>Sync</b> (button 3) switches Beat / Hz timing, <b>Screen</b> (button 8) switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">62.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">modes</h3><p><b>Devices</b>: the audio effects to the left of FX Dice, back to the instrument (or the nearest <b>Range</b> 1-16), switched with their on/off buttons. <b>Chains</b>: put it after an Audio Effect Rack; every chain is muted except the picked one (build that Rack on the Mac). <b>Variations</b>: put it inside a Rack; it recalls a random macro variation (variations can be made on Push: jog wheel &gt; Add Variation).</p>
+<h3 class="sub">timing</h3><p><b>Rate</b> in note values: 1/32, 1/16, 1/8, 1/4 (one beat), 1/2, then 1, 2, 4, 8 bars. With <b>Sync</b> on Hz, <b>Hz</b> sets 0.05-20 changes a second, not locked to the grid. Both only run while the transport plays.</p>
+<h3 class="sub">chance and repeats</h3><p><b>Chance</b> is how likely a change is at each step. <b>No Repeat</b> never picks the same one twice in a row. <b>Dry</b> adds &quot;all off&quot; as a choice.</p>
+<h3 class="sub">push 3 screen</h3><p>A tile per choice (effect, chain or variation), the current one lit in the track colour, and a bar counting down to the next change.</p>
+<h3 class="sub">presets on push</h3><p>Group the instrument, effects and FX Dice into a Rack on Push and save the Rack preset (hold Save + the upper display button).</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">62.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Switching an effect off cuts its tail (a reverb stops dead), the same as switching chains.</li><li>If an effect&#x27;s on/off switch is mapped to a Macro, FX Dice can&#x27;t move it and says so on its face.</li><li>Very fast Hz rates make many Live API calls a second; turn Hz down if Push stutters.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">62.5</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Idea and setup from Simon (9 Dec 2026); Live Object Model (Chain mute, Device On, RackDevice variations) from the Cycling 74 LOM reference.</li><li>v0.1 had Rate 1/16 to 8 bars only; v0.2 adds 1/32, 1/4, 1/2 and the Hz switch.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="pollen.html"><span>previous</span>pollen</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="allele.html"><span>next</span>allele</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-09</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

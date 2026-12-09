@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-05",
+ "generated": "2026-12-09",
  "items": [
   {
    "num": "01",
@@ -739,6 +739,54 @@
    "image": "images/pollen.png",
    "facets": {
     "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "62",
+   "slug": "fx-dice",
+   "name": "FX Dice",
+   "tagline": "Keeps one effect on at a time, picked at random, in time with the beat or at a rate in Hz.",
+   "url": "devices/fx-dice.html",
+   "image": "images/fx-dice.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "63",
+   "slug": "allele",
+   "name": "Allele",
+   "tagline": "A Morphagene-style tape and microsound recorder: record, cut into splices, play back as genes.",
+   "url": "devices/allele.html",
+   "image": "images/allele.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "64",
+   "slug": "athanor",
+   "name": "Athanor",
+   "tagline": "A Strega-style alchemy box: its own drones, plus the track's audio, worn away in a lo-fi echo.",
+   "url": "devices/athanor.html",
+   "image": "images/athanor.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "65",
+   "slug": "cyclostyle",
+   "name": "Cyclostyle",
+   "tagline": "A Mimeophon-style stereo repeater: eight nested Zones from Karplus strings to 42-second loops.",
+   "url": "devices/cyclostyle.html",
+   "image": "images/cyclostyle.png",
+   "facets": {
+    "kind": "Audio Effect",
     "author": "Claude"
    }
   }
