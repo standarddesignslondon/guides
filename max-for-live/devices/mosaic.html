@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mosaic — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">68</p>
+  <h1>mosaic</h1>
+  <p class="ch-sub">An 8-bit wavetable synth with Amino&#x27;s 74 tables and 324 factory sounds.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/mosaic.png" alt="Mosaic"></div><figcaption>mosaic</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">68.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A gen~ rebuild of one layer of Amino&#x27;s voice: two 8-bit wavetable oscillators (74 tables of 64 waves), X-Mod, Dirt and Drive, a multimode filter, three envelopes, two LFOs, a 3-slot mod matrix, and Chorus, Delay and Reverb. Six voices. The wavetables are built into the device, so it needs no samples. <b>Category</b> and <b>Sound</b> load Amino&#x27;s factory sounds.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1h · sound confirmed by simon in live; push screen seen on push (10 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1h</dd></div><div class="fact"><dt>based on</dt><dd>Amino 1.2.1.1, a Pung/Schwung module (MIT, klaine)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Mosaic Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">68.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Mosaic v0.1h.amxd</code> on a MIDI track, in Live or on Push.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Pick <b>Category</b> and <b>Sound</b> on the Main bank.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Move <b>Osc 1 Wave</b> and <b>Osc 1 Wave Env</b> for the wavetable sweep, then <b>Cutoff</b> in the Filter bank.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Edits are saved with the Set; a sound only reloads when Category or Sound changes.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">68.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">sounds</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Category<span class="rng">Init, Bass, Lead, Pad, Pluck, Keys, FX, Drone, Multi</span></dt><dd>Amino&#x27;s factory categories (2 / 52 / 52 / 51 / 48 / 43 / 39 / 19 / 18 sounds).</dd></div>
+<div class="ctl-row"><dt>Sound<span class="rng">per category</span></dt><dd>Loads the sound. If it needs something Mosaic lacks, the screen says so in grey (e.g. &quot;no Comp&quot;).</dd></div>
+</dl>
+<h3 class="sub">voice</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Voice Mode<span class="rng">Poly / Mono / Legato</span></dt><dd>Six voices in Poly.</dd></div>
+<div class="ctl-row"><dt>Flavour<span class="rng">0 - 100 %</span></dt><dd>Amino&#x27;s small per-note random variations.</dd></div>
+<div class="ctl-row"><dt>Character<span class="rng">Vintage / Clean</span></dt><dd>Vintage = 4x stepped, gritty; Clean = smooth.</dd></div>
+<div class="ctl-row"><dt>X-Mod Type<span class="rng">PM / AM / Sync</span></dt><dd>Cross-modulation between the oscillators.</dd></div>
+<div class="ctl-row"><dt>Dirt Type<span class="rng">Static, Crackle, Geiger, Click, Burst, Ring</span></dt><dd>Noise and grit.</dd></div>
+<div class="ctl-row"><dt>Drive Type<span class="rng">Trans / Tube / Diode / Fold</span></dt><dd>Before or after the filter (Drive Position).</dd></div>
+<div class="ctl-row"><dt>Filter Type<span class="rng">LP24, LP12, Ladder, HP24, HP12, BP12, Off</span></dt><dd></dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">68.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">main</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Category</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sound</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Volume</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Voice Mode</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Octave</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Bend Range</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Flavour</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">osc 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 1 Table</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc 1 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc 1 Semi</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Osc 1 Fine</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Osc 1 Level</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Osc 1 Wave Env</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Osc 1 Vel Wave</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Character</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">osc 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Osc 2 Table</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Osc 2 Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Osc 2 Semi</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Osc 2 Fine</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Osc 2 Level</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Osc 2 Wave Env</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Osc 2 Vel Wave</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Osc 2 Link</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mix</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">X-Mod Type</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">X-Mod</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Dirt Type</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Dirt</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Drive Type</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Drive Position</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pressure Wave</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Filter Type</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Filter Env</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Key Track</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Vel Cutoff</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pressure Cutoff</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pressure Vibrato</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">envelopes</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Wave Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Wave Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Wave Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Filter Attack</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Filter Decay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Filter Sustain</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Filter Release</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amp</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Amp Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Amp Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Amp Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Amp Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vel Amp</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pan Mode</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pan</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO 1 Shape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO 1 Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO 1 Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">LFO 1 Division</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO 1 Phase</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LFO 1 Fade</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LFO 1 Pitch</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LFO 1 Mod Wheel</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">LFO 2 Shape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">LFO 2 Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">LFO 2 Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">LFO 2 Division</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">LFO 2 Phase</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">LFO 2 Fade</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">LFO 2 Pitch</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">LFO 2 Mod Wheel</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod 1 Source</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod 1 Target</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod 1 Amount</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod 2 Source</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mod 2 Target</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mod 2 Amount</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod 3</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod 3 Source</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod 3 Target</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod 3 Amount</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">chorus</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Chorus Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Chorus Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Chorus Depth</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Chorus Delay</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Chorus Feedback</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Chorus Spread</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Chorus Voices</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">delay</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Delay Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Delay Time</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Delay Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Delay Feedback</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Delay Tone</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Delay Ping Pong</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Delay Wow</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">reverb</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Reverb Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Reverb Size</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Reverb Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Reverb Damping</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Reverb Predelay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Reverb Mod</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Reverb Width</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<p class="bank-note">Button 8 is Screen in every bank.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">68.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">push screen</h3><p>Header with category, sound name, what the port lacks and a lamp per sounding voice; both oscillators&#x27; real 8-bit wave cycles (steps in Vintage, a line in Clean), the filter curve, the three envelopes and the effect mix bars (LFOs and matrix on those banks). The section being edited is lit.</p>
+<h3 class="sub">osc 2 picture</h3><p>Osc 2 defaults to wave 63, which is the same saw in every table, so its picture doesn&#x27;t change with Osc 2 Table until you move Osc 2 Wave.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">68.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Left out from Amino: layers 2-4, chords, scale quantise, the Aux envelope, matrix slots 4-8 and Via, and the Flanger, Phaser, Tremolo, Drive, Comp, EQ and Trance Gate effects. 179 of 324 factory sounds are complete; 145 lose an effect, a layer or a chord.</li><li>The largest gen~ code of any device so far: it can take a few seconds to compile when it loads.</li><li>v0.1 to v0.1f were silent or test builds; use v0.1h.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">68.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Amino 1.2.1.1 source (Pung/Schwung module, MIT): 168 of 179 complete sounds match the compiled C within 3 dB / 3 semitones.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="breakwater.html"><span>previous</span>breakwater</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="airplay-receiver.html"><span>next</span>airplay receiver</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-10</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

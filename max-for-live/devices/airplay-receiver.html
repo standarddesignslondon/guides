@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>airplay receiver — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">69</p>
+  <h1>airplay receiver</h1>
+  <p class="ch-sub">Turns Push 3 into an AirPlay speaker: whatever the iPhone plays comes out of this track.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/airplay-receiver.png" alt="AirPlay Receiver"></div><figcaption>airplay receiver</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">69.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">An audio effect that makes the Push show up in the iPhone&#x27;s AirPlay list. A Node script inside the device answers the AirPlay 1 handshake, decrypts the stream and decodes Apple Lossless in JavaScript; the audio then plays through a buffer~ ring and gen~, the same route as SW Radio Standalone. Whatever is already on the track passes through as well. No Pung or Push Hack code is used.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · confirmed by simon on push 3 standalone (10 dec 2026): plays cleanly, cover art shows</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>clean-room AirPlay 1 receiver (protocol from shairport-sync, MIT; ALAC decoder after David Hammerton)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>AirPlay Receiver Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">69.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>AirPlay Receiver v0.1.amxd</code> on an audio track (empty is fine) and monitor the track. <b>Status</b> should say Waiting.</span></li>
+<li><span class="step-n">02</span><span class="step-t">On the iPhone, open AirPlay (Control Centre, or the AirPlay button in Music) and pick <b>Push 3</b>.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Status goes Connected, then Playing. Set the level with <b>Gain</b>, or let the phone&#x27;s volume buttons drive it.</span></li>
+<li><span class="step-n">04</span><span class="step-t">To record it: another audio track with Input Type = this track, Post FX, and record.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">69.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">airplay</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Listen<span class="rng">Off / On</span></dt><dd>On = the Push appears in the iPhone&#x27;s AirPlay list; Off = it disappears.</dd></div>
+<div class="ctl-row"><dt>Gain<span class="rng">-70 to +12 dB</span></dt><dd>Output level.</dd></div>
+<div class="ctl-row"><dt>Phone Vol<span class="rng">Follow / Ignore</span></dt><dd>Follow = the iPhone&#x27;s volume buttons change the level here too.</dd></div>
+<div class="ctl-row"><dt>Latency<span class="rng">100 - 2000 ms</span></dt><dd>Audio held in hand before playing (default 500 ms). Raise it if Wi-Fi drops cause clicks.</dd></div>
+<div class="ctl-row"><dt>Name<span class="rng">Push 3 / Push AirPlay / Ableton Push / Studio Push</span></dt><dd>The name shown on the iPhone.</dd></div>
+<div class="ctl-row"><dt>Status<span class="rng">read-out</span></dt><dd>Off, Waiting, Connected, Playing, Paused or Error.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">69.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">airplay</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Listen</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Gain</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Phone Vol</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Latency</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Name</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Status</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Listen</span>
+<span class="btn">Screen</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">69.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">push screen</h3><p>Cover art (or a blue AirPlay mark), song title, artist and album, a progress bar with elapsed and remaining time, the status, the receiver name, the packet rate (about 125 pkt/s) and a stereo level meter.</p>
+<h3 class="sub">on the mac</h3><p>macOS&#x27;s own AirPlay Receiver holds port 5000, so in Live on the Mac the device uses 5001; macOS may ask once to allow incoming connections.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">69.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>AirPlay 1 only: no AirPlay 2 features (multi-room, Home app speaker groups). The iPhone treats it as an AirPlay 1 speaker.</li><li>Phone and Push must be on the same Wi-Fi network.</li><li>You hear it only if the track is monitored or armed.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">69.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>shairport-sync (Mike Brady, MIT): protocol details and the published AirPort Express key.</li><li>David Hammerton&#x27;s ALAC decoder, ported to JavaScript (bit-exact against ffmpeg on test files).</li><li>AirPlay Probe v0.1 (9 Dec 2026): showed Node on Push standalone can listen on TCP 5000 and answer mDNS.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="mosaic.html"><span>previous</span>mosaic</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-10</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

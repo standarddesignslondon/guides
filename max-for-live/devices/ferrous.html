@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ferrous — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">66</p>
+  <h1>ferrous</h1>
+  <p class="ch-sub">Metallic FM percussion, one sound per device, made to sit on Drum Rack pads.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/ferrous.png" alt="Ferrous"></div><figcaption>ferrous</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">66.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A gen~ rebuild of Sophie&#x27;s C sound engine: FM metal percussion with six models (Fuse, Stack, Split, Shard, Pipe, Boom), a crusher, drive, a multimode filter and a comb &quot;ring&quot;. Sophie is one instrument with 16 pads; Ferrous is one sound per device, so it fits a Drum Rack and Push edits whichever pad is selected with its normal controls. The <b>Sound</b> menu offers Sophie&#x27;s 16 factory pads.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1b · confirmed by simon in live and on push 3 standalone (10 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1b</dd></div><div class="fact"><dt>based on</dt><dd>Sophie 0.6.0, a Pung/Schwung module (MIT, Matt Estela + digisophie)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Ferrous Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">66.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Ferrous v0.1b.amxd</code> on a Drum Rack pad (or a MIDI track to try one sound).</span></li>
+<li><span class="step-n">02</span><span class="step-t">Pick a starting point with <b>Sound</b> (Sound bank, encoder 8): Kick, Snare, hats, cymbals, bells and so on.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Shape it with <b>Model</b>, <b>Color</b>, <b>Metal</b>, <b>Feedback</b>, <b>Decay</b> and <b>Sweep</b>.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Repeat on other pads to build a kit, then save the Drum Rack and send it to Push with Ferrous.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">66.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">sound</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Model<span class="rng">Fuse / Stack / Split / Shard / Pipe / Boom</span></dt><dd>The FM structure.</dd></div>
+<div class="ctl-row"><dt>Color<span class="rng">0 - 100 %</span></dt><dd>Sets the modulator ratios.</dd></div>
+<div class="ctl-row"><dt>Feedback<span class="rng">0 - 100 %</span></dt><dd>Operator feedback; Feedback Mode (Ring bank) picks Raw or Smooth.</dd></div>
+<div class="ctl-row"><dt>Sweep<span class="rng">0 - 100 %</span></dt><dd>Pitch sweep at the start of each hit.</dd></div>
+<div class="ctl-row"><dt>Sound<span class="rng">16 sounds</span></dt><dd>Loads one of Sophie&#x27;s 16 factory pads (tuned as on Sophie).</dd></div>
+</dl>
+<h3 class="sub">tone and ring</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Filter Type<span class="rng">LP / HP / Notch / DJ / BP</span></dt><dd>Multimode filter after the crusher and drive.</dd></div>
+<div class="ctl-row"><dt>Key<span class="rng">Fixed / Follow</span></dt><dd>Fixed (default) plays at its own tuning from any pad; Follow tracks the note, C1 = root.</dd></div>
+<div class="ctl-row"><dt>Ring Time / Feedback / Mix / Tone</dt><dd>A comb filter that rings after the hit.</dd></div>
+<div class="ctl-row"><dt>Tail Mode<span class="rng">Hit / Live</span></dt><dd>Whether the tail belongs to the hit or keeps running.</dd></div>
+<div class="ctl-row"><dt>Body<span class="rng">0 - 100 %</span></dt><dd>The kick&#x27;s sub thump.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">66.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">sound</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Model</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Tune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Color</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Metal</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Feedback</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sweep</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sound</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Hit</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">tone</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Crush</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Filter Type</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Level</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Velocity Sensitivity</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Key</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Hit</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">ring</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Ring Time</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Ring Feedback</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Ring Mix</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ring Tone</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Metal Decay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Feedback Mode</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tail Mode</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Body</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Hit</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Hit (button 2) auditions the sound.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">66.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">kits</h3><p>Build the kit in Live: a Drum Rack, Ferrous on each pad, a Sound per pad, then save the rack and send it to Push together with Ferrous. Effects can go after a pad&#x27;s Ferrous (that pad only) or after the Drum Rack (the whole kit).</p>
+<h3 class="sub">push screen</h3><p>Header with sound name, model and a hit lamp; operators (ratios + a feedback curl), envelope with a playhead after each hit, tone (crush steps, drive curve, filter shape) and the ring echoes. The section being edited is lit.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">66.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Use v0.1b: in v0.1 notes went through the slow js queue, so 16 Ferrous in one rack made hits ~3 s late and Live sluggish.</li><li>A Drum Rack preset refers to the .amxd by its path in the User Library: keep Ferrous v0.1b in <code>_Makers/Claude/1 Devices</code> on both the Mac and Push.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">66.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Sophie 0.6.0 source (Pung/Schwung module, MIT): engine checked against the compiled C, 26/26 cases.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="cyclostyle.html"><span>previous</span>cyclostyle</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="breakwater.html"><span>next</span>breakwater</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-10</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

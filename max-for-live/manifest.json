@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "items": [
   {
    "num": "01",
@@ -785,6 +785,54 @@
    "tagline": "A Mimeophon-style stereo repeater: eight nested Zones from Karplus strings to 42-second loops.",
    "url": "devices/cyclostyle.html",
    "image": "images/cyclostyle.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "66",
+   "slug": "ferrous",
+   "name": "Ferrous",
+   "tagline": "Metallic FM percussion, one sound per device, made to sit on Drum Rack pads.",
+   "url": "devices/ferrous.html",
+   "image": "images/ferrous.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "67",
+   "slug": "breakwater",
+   "name": "Breakwater",
+   "tagline": "A break slicer: two breaks cut into 8 slices and re-sequenced in time with Live.",
+   "url": "devices/breakwater.html",
+   "image": "images/breakwater.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "68",
+   "slug": "mosaic",
+   "name": "Mosaic",
+   "tagline": "An 8-bit wavetable synth with Amino's 74 tables and 324 factory sounds.",
+   "url": "devices/mosaic.html",
+   "image": "images/mosaic.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "69",
+   "slug": "airplay-receiver",
+   "name": "AirPlay Receiver",
+   "tagline": "Turns Push 3 into an AirPlay speaker: whatever the iPhone plays comes out of this track.",
+   "url": "devices/airplay-receiver.html",
+   "image": "images/airplay-receiver.png",
    "facets": {
     "kind": "Audio Effect",
     "author": "Claude"

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>breakwater — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">67</p>
+  <h1>breakwater</h1>
+  <p class="ch-sub">A break slicer: two breaks cut into 8 slices and re-sequenced in time with Live.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/breakwater.png" alt="Breakwater"></div><figcaption>breakwater</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">67.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A gen~ rebuild of Breakbeat&#x27;s slice engine. Two samples, A and B, are each cut into 8 slices and replayed in time with Live&#x27;s transport. <b>Complexity</b> decides how far it strays from the straight order, anchors pull slices home, and there are retrigs, push and drag, stretch rolls and B fills at the end of each phrase. The pads play slices by hand. Samples come from two Simplers in the same rack, so it works on Push standalone.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.3 · confirmed by simon on push 3 standalone (10 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.3</dd></div><div class="fact"><dt>based on</dt><dd>Breakbeat 0.4.47, a Pung/Schwung module (MIT, mestela)</dd></div><div class="fact"><dt>push screen</dt><dd>custom, retro LED/LCD (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Breakwater Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">67.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Make an Instrument Rack with three chains: <b>A</b> (Simpler with the main break, chain off), <b>B</b> (Simpler with a fill, chain off) and <b>Breakwater</b>.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Load WAV or AIFF breaks (MP3 doesn&#x27;t load on Push). A Source and B Source should read &quot;Loaded&quot;.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press Play. Choose a <b>Style</b>, or turn <b>Complexity</b> up from 0.</span></li>
+<li><span class="step-n">04</span><span class="step-t">For B fills: set <b>Phrase</b> (Main) to 2-16 bars and <b>B Chance</b> up; set <b>Fill Length</b> and <b>Fill Start</b> in the Fill bank.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Send it to Push as a Set (Collect All and Save, drag the project folder to Push).</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">67.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">main</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Complexity<span class="rng">0 - 100 %</span></dt><dd>Chance that a slot plays another slice instead of its own.</dd></div>
+<div class="ctl-row"><dt>A / B Length<span class="rng">Auto, 1/4 bar - 8 bars</span></dt><dd>How long the whole sample lasts; this sets the playback speed. Auto picks the nearest fit at the current tempo.</dd></div>
+<div class="ctl-row"><dt>B Chance<span class="rng">0 - 100 %</span></dt><dd>Chance of a B fill in each phrase.</dd></div>
+<div class="ctl-row"><dt>Phrase<span class="rng">Off, 2 - 16 bars</span></dt><dd>Off = never B. Fills sit at the end of each phrase.</dd></div>
+<div class="ctl-row"><dt>Style<span class="rng">13 presets</span></dt><dd>Pung&#x27;s Straight, Calm, Mid, Frantic plus my own. Doesn&#x27;t change lengths, volumes or pad quantise.</dd></div>
+</dl>
+<h3 class="sub">fill</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Fill Length<span class="rng">1 / 2 / 4 / 8 bars / Whole B</span></dt><dd>How long a B fill lasts: the last bars of the phrase, never longer than the phrase.</dd></div>
+<div class="ctl-row"><dt>Fill Start<span class="rng">Slice 1 / In Time / Random</span></dt><dd>Slice 1 = Breakbeat&#x27;s way; In Time = B as if it had played since the top of the phrase; Random = any slice, then onwards.</dd></div>
+</dl>
+<h3 class="sub">pads</h3>
+<p class="lead">Sequential layout, Chromatic mode. Any octave works.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Bottom row (C1 - G1)<span class="rng">A slices 1 - 8</span></dt><dd>Stopped: auditions the slice. Playing: takes over at the next 8th or 16th (Pad Quantise), then the pattern carries on.</dd></div>
+<div class="ctl-row"><dt>Next row (G#1 - D#2)<span class="rng">B slices 1 - 8</span></dt><dd>Same, for B.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">67.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">main</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Complexity</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Length</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">B Length</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">B Chance</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Phrase</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Style</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">B Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">anchors</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Anchor 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Anchor 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Anchor 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Anchor 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Anchor 5</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Anchor 6</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Anchor 7</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Anchor 8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">retrig</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Retrig 2x</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Push 2x</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Drag 2x</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Retrig 3x</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Retrig 4x</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Retrig 8x</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Retrig 16x</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Retrig 32x</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">stretch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Stretch Chance</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Stretch Min</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Stretch Max</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Span Min</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Span Max</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pitch Min</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pitch Max</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Grain FX</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">shape</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Grain Cycle</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Pad Quantise</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">A Source</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">B Source</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">fill</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Fill Length</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fill Start</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Screen Check</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">–</span>
+<span class="btn">Grab</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">–</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Screen Check shows the Push screen&#x27;s state (Drawing, No Push, Error...) for troubleshooting.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">67.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">push screen</h3><p>Retro 80s look: two rows of 8 amber LED cells (A on top, B below), each holding its slice as a dot-matrix waveform; the playing cell glows and fills with the playhead, retrigs show as red dots. A green LCD on the right has a 7-segment bar.beat counter, PLAY/PAD/A/B/STR annunciators, a status line (&quot;A6 R4&quot;, &quot;B2 S2 X4 +5&quot;, &quot;STOP&quot;) and the sample name as a scrolling marquee.</p>
+<h3 class="sub">new samples on push</h3><p>Browse a new sample into either Simpler on Push and Breakwater follows; the screen redraws once the sample has arrived.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">67.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Pads don&#x27;t latch: a tap plays its slice once, then the pattern resumes.</li><li>Phrase starts at Off, so B never plays until you set it.</li><li>Assumes 4/4. Manual slice markers and Early End from Breakbeat are left out.</li><li>Don&#x27;t use the breaks bundled with Breakbeat; load your own.</li><li>Racks saved with an older Breakwater keep pointing at that version; swap in the new one and re-save.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">67.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Breakbeat 0.4.47 source (Pung/Schwung module, MIT): engine tests 43/43 against its behaviour.</li><li>Sample loading from a Simpler: the sample-source kit.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="ferrous.html"><span>previous</span>ferrous</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="mosaic.html"><span>next</span>mosaic</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-10</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

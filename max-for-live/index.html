@@ -13,7 +13,7 @@
   <h1>max for live<br>devices</h1>
   <p class="hero-sub">user guide</p>
   <p class="hero-blurb">An aide-mémoire for the devices in the Max for Live folder — what every control does, how the Push 3 encoders are laid out, and the handful of things each one needs you to remember.</p>
-  <p class="hero-count">65 devices</p>
+  <p class="hero-count">69 devices</p>
 </header>
 <div class="filters"><input type="search" id="q" placeholder="search" autocomplete="off"><div class="fgroup" data-field="kind"><button class="f on" data-f="kind" data-v="">all types</button><button class="f" data-f="kind" data-v="Audio Effect">audio effect</button><button class="f" data-f="kind" data-v="Instrument">instrument</button><button class="f" data-f="kind" data-v="MIDI Effect">midi effect</button></div><div class="fgroup" data-field="author"><button class="f on" data-f="author" data-v="">everyone</button><button class="f" data-f="author" data-v="ChatGPT">chatgpt</button><button class="f" data-f="author" data-v="Claude">claude</button></div></div>
 <div class="index-list" id="grid">
@@ -472,6 +472,34 @@
   <span class="r-desc">A Mimeophon-style stereo repeater: eight nested Zones from Karplus strings to 42-second loops.</span>
   <span class="r-kind">audio effect</span>
   <span class="r-thumb"><img src="images/cyclostyle.png" alt="" loading="lazy"></span>
+</a><a class="row" href="devices/ferrous.html"
+   data-kind="Instrument" data-author="Claude" data-text="ferrous metallic fm percussion, one sound per device, made to sit on drum rack pads. a gen~ rebuild of sophie&#x27;s c sound engine: fm metal percussion with six models (fuse, stack, split, shard, pipe, boom), a crusher, drive, a multimode filter and a comb &quot;ring&quot;. sophie is one instrument with 16 pads; ferrous is one sound per device, so it fits a drum rack and push edits whichever pad is selected with its normal controls. the **sound** menu offers sophie&#x27;s 16 factory pads. instrument claude">
+  <span class="r-num">66</span>
+  <span class="r-name">ferrous</span>
+  <span class="r-desc">Metallic FM percussion, one sound per device, made to sit on Drum Rack pads.</span>
+  <span class="r-kind">instrument</span>
+  <span class="r-thumb"><img src="images/ferrous.png" alt="" loading="lazy"></span>
+</a><a class="row" href="devices/breakwater.html"
+   data-kind="Instrument" data-author="Claude" data-text="breakwater a break slicer: two breaks cut into 8 slices and re-sequenced in time with live. a gen~ rebuild of breakbeat&#x27;s slice engine. two samples, a and b, are each cut into 8 slices and replayed in time with live&#x27;s transport. **complexity** decides how far it strays from the straight order, anchors pull slices home, and there are retrigs, push and drag, stretch rolls and b fills at the end of each phrase. the pads play slices by hand. samples come from two simplers in the same rack, so it works on push standalone. instrument claude">
+  <span class="r-num">67</span>
+  <span class="r-name">breakwater</span>
+  <span class="r-desc">A break slicer: two breaks cut into 8 slices and re-sequenced in time with Live.</span>
+  <span class="r-kind">instrument</span>
+  <span class="r-thumb"><img src="images/breakwater.png" alt="" loading="lazy"></span>
+</a><a class="row" href="devices/mosaic.html"
+   data-kind="Instrument" data-author="Claude" data-text="mosaic an 8-bit wavetable synth with amino&#x27;s 74 tables and 324 factory sounds. a gen~ rebuild of one layer of amino&#x27;s voice: two 8-bit wavetable oscillators (74 tables of 64 waves), x-mod, dirt and drive, a multimode filter, three envelopes, two lfos, a 3-slot mod matrix, and chorus, delay and reverb. six voices. the wavetables are built into the device, so it needs no samples. **category** and **sound** load amino&#x27;s factory sounds. instrument claude">
+  <span class="r-num">68</span>
+  <span class="r-name">mosaic</span>
+  <span class="r-desc">An 8-bit wavetable synth with Amino&#x27;s 74 tables and 324 factory sounds.</span>
+  <span class="r-kind">instrument</span>
+  <span class="r-thumb"><img src="images/mosaic.png" alt="" loading="lazy"></span>
+</a><a class="row" href="devices/airplay-receiver.html"
+   data-kind="Audio Effect" data-author="Claude" data-text="airplay receiver turns push 3 into an airplay speaker: whatever the iphone plays comes out of this track. an audio effect that makes the push show up in the iphone&#x27;s airplay list. a node script inside the device answers the airplay 1 handshake, decrypts the stream and decodes apple lossless in javascript; the audio then plays through a buffer~ ring and gen~, the same route as sw radio standalone. whatever is already on the track passes through as well. no pung or push hack code is used. audio effect claude">
+  <span class="r-num">69</span>
+  <span class="r-name">airplay receiver</span>
+  <span class="r-desc">Turns Push 3 into an AirPlay speaker: whatever the iPhone plays comes out of this track.</span>
+  <span class="r-kind">audio effect</span>
+  <span class="r-thumb"><img src="images/airplay-receiver.png" alt="" loading="lazy"></span>
 </a>
 </div>
 <p class="empty-msg" id="empty" hidden>nothing matches that.</p>
@@ -480,7 +508,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-09</span>
+  <div class="sf-col"><span>generated 2026-12-10</span>
   <span>build_site.py</span></div>
 </footer>
 </body>
