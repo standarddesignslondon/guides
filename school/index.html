@@ -21,6 +21,7 @@
   :root{ --paper:#000000; --ink:#ffffff; --soft:#a3a3a3; --rule:#303030; --wash:#161616; }
 }
 body[data-kid="sidney"]{ --kid:#ff4a1c; --kid-ink:#000000; }
+body[data-kid="homework"]{ --kid:#ffec3d; --kid-ink:#000000; }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -61,6 +62,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
   font-size:clamp(60px,20vw,132px); font-weight:900; opacity:1; letter-spacing:-0.035em;
   font-variation-settings:"wdth" 125; order:-1; flex-basis:100%;
 }
+.name.long[aria-pressed="true"]{font-size:clamp(40px,13vw,132px)}
 .name:hover{opacity:1}
 .name:focus-visible{outline-color:var(--kid-ink)}
 .status{font-size:19px; line-height:1.3; font-weight:500; margin:14px 0 0; max-width:30em}
@@ -163,6 +165,23 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
 .foot{max-width:1080px; margin:0 auto; padding:18px var(--gut) calc(40px + env(safe-area-inset-bottom));
   font-size:13px; color:var(--soft); border-top:2px solid var(--ink); display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between}
 .foot button{text-decoration:underline; color:var(--soft)}
+/* ---------- all homework (both boys) ---------- */
+.page.solo{max-width:760px}
+@media (min-width:900px){ .page.solo{grid-template-columns:minmax(0,1fr)} }
+.who{display:inline-block; font-size:11px; line-height:1.35; font-weight:800; padding:0 5px; margin-right:7px;
+  vertical-align:1px; background:var(--kid); color:var(--kid-ink); font-variation-settings:"wdth" 75; letter-spacing:.02em}
+.task[data-kid="ivon"]{ --kid:#2340ff; --kid-ink:#ffffff; }
+.task[data-kid="sidney"]{ --kid:#ff4a1c; --kid-ink:#000000; }
+.task[data-kid="sidney"] .detail .body a{color:#d9380d}
+@media (prefers-color-scheme:dark){
+  .task[data-kid="ivon"] .detail .body a{color:#8d9bff}
+  .task[data-kid="sidney"] .detail .body a{color:#ff7a55}
+}
+.due-h .split{margin-left:auto}
+.late-b{margin-top:14px; color:#d21f1f}
+@media (prefers-color-scheme:dark){ .late-b{color:#ff7b6b} }
+.late-box{padding-bottom:8px}
+
 .stale{background:var(--hi); color:var(--hi-ink); padding:8px var(--gut); font-size:14px; font-weight:600}
 </style>
 </head>
@@ -182,8 +201,8 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
     <div class="names" id="names" role="group" aria-label="Whose timetable"></div>
     <p class="status" id="status"></p>
   </div></header>
-  <main class="page">
-    <section aria-labelledby="h-tt"><h2 id="h-tt">timetable</h2><div id="tt"></div></section>
+  <main class="page" id="main">
+    <section aria-labelledby="h-tt" id="tt-sec"><h2 id="h-tt">timetable</h2><div id="tt"></div></section>
     <section aria-labelledby="h-hw"><h2 id="h-hw">homework <span id="hw-count"></span></h2><div id="hw"></div></section>
   </main>
   <footer class="foot"><span id="checked"></span><button type="button" id="forget">Lock this device</button></footer>
@@ -196,6 +215,7 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
   var $ = function (id) { return document.getElementById(id); };
   var DATA = null, ENC = null, kid = null, openTask = null, openDays = {};
   var MORE_STORE = 'school.more', moreOpen = false;
+  var ALL = 'homework', SUBJBY = {};
 
   // ---------- crypto ----------
   function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -314,22 +334,29 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
   function start(d) {
     DATA = d; moreOpen = read(MORE_STORE) === '1'; $('lock').hidden = true; $('app').hidden = false;
     var want = (location.hash || '').slice(1) || read(KID_STORE);
-    kid = d.people.some(function (p) { return p.id === want; }) ? want : d.people[0].id;
+    kid = (want === ALL || d.people.some(function (p) { return p.id === want; })) ? want : d.people[0].id;
+    SUBJBY = {}; d.people.forEach(function (q) { indexSubjects(q); SUBJBY[q.id] = SUBJ; });
     render();
   }
-  function pick(id) { kid = id; openTask = null; openDays = {}; store(KID_STORE, id); try { history.replaceState(null, '', '#' + id); } catch (e) {} render(); }
+  function pick(id) { kid = id; openTask = null; openDays = {}; lateOpen = false; store(KID_STORE, id); try { history.replaceState(null, '', '#' + id); } catch (e) {} render(); }
+
+  function nameButtons(current) {
+    var names = $('names'); names.textContent = '';
+    DATA.people.map(function (q) { return [q.id, q.name.toLowerCase()]; }).concat([[ALL, 'homework']]).forEach(function (q) {
+      var b = el('button', 'name' + (q[1].length > 6 ? ' long' : ''), q[1]); b.type = 'button';
+      b.setAttribute('aria-pressed', String(q[0] === current));
+      b.addEventListener('click', function () { pick(q[0]); });
+      names.appendChild(b);
+    });
+  }
 
   function render() {
+    if (kid === ALL) return renderAll();
+    $('tt-sec').hidden = false; $('main').classList.remove('solo'); $('h-hw').firstChild.nodeValue = 'homework ';
     var p = person(), today = iso(new Date());
     document.body.setAttribute('data-kid', p.id); indexSubjects(p);
     document.title = p.name.toLowerCase() + ' / school';
-    var names = $('names'); names.textContent = '';
-    DATA.people.forEach(function (q) {
-      var b = el('button', 'name', q.name.toLowerCase()); b.type = 'button';
-      b.setAttribute('aria-pressed', String(q.id === p.id));
-      b.addEventListener('click', function () { pick(q.id); });
-      names.appendChild(b);
-    });
+    nameButtons(p.id);
     renderStatus(p, today); renderTimetable(p, today); renderHomework(p, today);
     $('checked').textContent = 'Last checked ' + stamp(p.at) + ' from ' + p.source + '. Updates about 06:30 and 16:00.'
       + (p.ttConfirmedThrough ? ' Timetable confirmed to ' + longDate(p.ttConfirmedThrough) + '; later days show the usual A/B pattern and may change.' : '');
@@ -490,8 +517,9 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
     });
   }
 
-  function task(p, t, late) {
-    var wrap = el('div', 'task' + (t.done ? ' done' : '')), id = 'd-' + t.id;
+  function task(p, t, late, pref) {
+    pref = pref || '';
+    var key = pref + t.id, wrap = el('div', 'task' + (t.done ? ' done' : '')), id = 'd-' + key;
     var b = el('button', 'task-b'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
     var title = el('span', 't-title'); title.appendChild(dot(t.subject)); title.appendChild(document.createTextNode(t.title)); b.appendChild(title);
     var sub = [t.subject, late ? 'was due ' + shortDate(t.due) : '', t.dueAt && t.dueAt !== '23:59' ? (late ? '' : 'by ' + t.dueAt) : '', t.done ? (t.type === 'Assignment' ? 'done' : 'ticked off') : ''].filter(Boolean).join(', ');
@@ -505,8 +533,8 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
       wrap.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); d.hidden = !open;
       if (open && !d.firstChild) fill(d, p, t);
     }
-    b.addEventListener('click', function () { var open = d.hidden; toggle(open); openTask = open ? t.id : null; });
-    if (openTask === t.id) toggle(true);
+    b.addEventListener('click', function () { var open = d.hidden; toggle(open); openTask = open ? key : null; });
+    if (openTask === key) toggle(true);
     return wrap;
   }
 
@@ -543,14 +571,96 @@ body[data-kid="sidney"] .detail .body a{color:#d9380d}
     if (t.url) { var s = el('a', 'src', 'Open in ' + p.source); s.href = t.url; s.target = '_blank'; s.rel = 'noopener noreferrer'; d.appendChild(s); }
   }
 
+  // ---------- all homework: both boys on one page, day by day ----------
+  var lateOpen = false;   // the overdue section starts closed every time the page loads
+  function renderAll() {
+    var today = iso(new Date());
+    document.body.setAttribute('data-kid', ALL); document.title = 'homework / school';
+    nameButtons(ALL);
+    $('tt-sec').hidden = true; $('main').classList.add('solo'); $('h-hw').firstChild.nodeValue = DATA.people.map(function (p) { return p.name.toLowerCase(); }).join(' + ') + ' ';
+    var all = [];
+    DATA.people.forEach(function (p) { p.hw.forEach(function (t) { all.push({ p: p, t: t }); }); });
+    all.sort(function (a, b) {
+      var x = a.t, y = b.t;
+      return x.due < y.due ? -1 : x.due > y.due ? 1 : (x.dueAt || '99:99') < (y.dueAt || '99:99') ? -1 : (x.dueAt || '99:99') > (y.dueAt || '99:99') ? 1
+        : a.p.name < b.p.name ? -1 : a.p.name > b.p.name ? 1 : x.title < y.title ? -1 : 1;
+    });
+    var late = all.filter(function (e) { return e.t.due < today && !e.t.done; }).reverse();   // most recent first
+    var ahead = all.filter(function (e) { return e.t.due >= today; });
+    var todo = ahead.filter(function (e) { return !e.t.done; });
+
+    // status line
+    var parts = [];
+    if (todo.length) {
+      var first = todo[0].t.due, when = first === today ? 'today' : first === add(today, 1) ? 'tomorrow' : 'on ' + dayName(first);
+      var counts = DATA.people.map(function (p) {
+        var n = todo.filter(function (e) { return e.p === p && e.t.due === first; }).length;
+        return n ? p.name + ' ' + n : '';
+      }).filter(Boolean);
+      parts.push('Next due ' + when + ': <b>' + esc(counts.join(', ')) + '</b>.');
+      parts.push(plural(todo.length, 'thing') + ' to do in all.');
+    } else parts.push('Nothing due. Check Satchel One and Teams if that seems unlikely.');
+    $('status').innerHTML = parts.join(' ');
+    $('hw-count').textContent = todo.length ? todo.length + ' to do' : '';
+
+    var box = $('hw'); box.textContent = '';
+
+    // overdue / not ticked off: collapsed by default
+    if (late.length) {
+      var lb = el('button', 'more-b late-b'); lb.type = 'button'; lb.setAttribute('aria-controls', 'late-box');
+      var ll = el('span'), lc = el('span', 'chev', '›'); lc.setAttribute('aria-hidden', 'true');
+      lb.appendChild(ll); lb.appendChild(lc);
+      var lp = el('div', 'late-box'); lp.id = 'late-box';
+      var setLate = function (open) {
+        lateOpen = open; lb.setAttribute('aria-expanded', String(open)); lb.classList.toggle('open', open); lp.hidden = !open;
+        ll.textContent = (open ? 'Hide overdue' : 'Overdue') + ' or not ticked off (' + late.length + ')';
+        if (open && !lp.firstChild) late.forEach(function (e) { lp.appendChild(allTask(e, true)); });
+      };
+      lb.addEventListener('click', function () { setLate(lp.hidden); });
+      box.appendChild(lb); box.appendChild(lp); setLate(lateOpen);
+    }
+
+    if (!ahead.length) { box.appendChild(el('p', 'none', 'Nothing due from today on.')); }
+    var groups = [], by = {};
+    ahead.forEach(function (e) { var k = e.t.due; if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(e); });
+    groups.forEach(function (k) {
+      var h = el('h3', 'due-h');
+      var rel = k === today ? 'today' : k === add(today, 1) ? 'tomorrow' : '';
+      h.appendChild(el('span', rel === 'today' ? 'hi' : '', rel || shortDate(k)));
+      if (rel) h.appendChild(el('small', '', shortDate(k)));
+      var split = DATA.people.map(function (p) {
+        var n = by[k].filter(function (e) { return e.p === p && !e.t.done; }).length;
+        return n ? p.name.toLowerCase() + ' ' + n : '';
+      }).filter(Boolean).join(' \u00b7 ');
+      if (split) h.appendChild(el('small', 'split', split));
+      box.appendChild(h);
+      by[k].forEach(function (e) { box.appendChild(allTask(e, false)); });
+    });
+
+    // footer: both boys' check times; yellow bar if either is stale
+    $('checked').textContent = DATA.people.map(function (p) { return p.name + ' checked ' + stamp(p.at) + ' from ' + p.source + '.'; }).join(' ');
+    var old = DATA.people.filter(function (p) { return (Date.now() - new Date(p.at).getTime()) / 3600000 >= 30; });
+    $('stale').hidden = !old.length;
+    if (old.length) $('stale').textContent = old.map(function (p) { return p.name + ' has not updated since ' + stamp(p.at); }).join('. ') + ', so new homework may be missing.';
+  }
+
+  function allTask(e, late) {
+    SUBJ = SUBJBY[e.p.id] || {};            // each boy keeps the subject colours of his own page
+    var w = task(e.p, e.t, late, e.p.id + ':');
+    w.setAttribute('data-kid', e.p.id);
+    var sub = w.querySelector('.t-sub');
+    sub.insertBefore(el('span', 'who', e.p.name.toLowerCase()), sub.firstChild);
+    return w;
+  }
+
   // ---------- keep it current ----------
   var loadedAt = Date.now();
-  setInterval(function () { if (DATA && !document.hidden) { var p = person(), t = iso(new Date()); renderStatus(p, t); renderTimetable(p, t); } }, 60000);
+  setInterval(function () { if (DATA && !document.hidden && kid !== ALL) { var p = person(), t = iso(new Date()); renderStatus(p, t); renderTimetable(p, t); } }, 60000);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden || !DATA) return;
     if (Date.now() - loadedAt > 10 * 60000) { loadedAt = Date.now(); load(); } else render();
   });
-  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (DATA && h && h !== kid && DATA.people.some(function (p) { return p.id === h; })) pick(h); });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (DATA && h && h !== kid && (h === ALL || DATA.people.some(function (p) { return p.id === h; }))) pick(h); });
 
   if (!window.crypto || !crypto.subtle) showLock('This browser cannot unlock the page. Open it over https in Safari or Chrome.');
   else load();
