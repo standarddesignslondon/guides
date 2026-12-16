@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dilate — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">71</p>
+  <h1>dilate</h1>
+  <p class="ch-sub">Makes a MIDI clip any whole-number ratio longer or shorter, with optional snap to a grid.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/dilate.png" alt="Dilate"></div><figcaption>dilate</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/dilate-snap.png" alt="x3/2 with starts snapped to 1/16"></div><figcaption>x3/2 with starts snapped to 1/16</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">71.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">New length = old length x Multiply / Divide. Multiply 3 turns one bar into three; Multiply 3 with Divide 2 turns two bars into three. Every note start and length is scaled by the same ratio and the loop follows. Snap can pull the result onto a grid, or leave it as straight arithmetic. It rewrites the clip itself.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · confirmed by simon on push 3 standalone (14 dec 2026)</dd></div><div class="fact"><dt>based on</dt><dd>original (Simon&#x27;s idea, 14 Dec 2026; grew out of Spall&#x27;s Stretch buttons)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>folder</dt><dd>Dilate Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">71.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Dilate v0.1.amxd</code> on a MIDI track. It works on the clip playing on that track, or the clip in the selected scene if none is playing.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Set <b>Multiply</b> (and <b>Divide</b> if you want a fraction). The picture shows the clip now on top and a faint preview of the result below.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press <b>Apply</b>. The clip is rewritten and the preview turns solid.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Keep turning the dials to try other ratios: each one starts again from the original.</span></li>
+<li><span class="step-n">05</span><span class="step-t"><b>Restore</b> puts the original back; <b>Keep</b> accepts the result.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">71.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">length</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Multiply<span class="rng">1 - 16</span></dt><dd>Times longer.</dd></div>
+<div class="ctl-row"><dt>Divide<span class="rng">1 - 16</span></dt><dd>Times shorter. Together they give ratios such as 3/2 or 1/3.</dd></div>
+</dl>
+<h3 class="sub">grid</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Snap<span class="rng">Off / Starts / Starts+Ends</span></dt><dd>Off = straight arithmetic, nothing moved. Starts = note starts go to the nearest grid line, lengths stay as calculated. Starts+Ends = both ends go to the grid.</dd></div>
+<div class="ctl-row"><dt>Grid<span class="rng">1/32, 1/16T, 1/16, 1/8T, 1/8, 1/4</span></dt><dd>The grid Snap uses, counted from the loop start.</dd></div>
+<div class="ctl-row"><dt>Loop<span class="rng">Scale / Whole Bars / Keep</span></dt><dd>Scale = the loop follows the ratio. Whole Bars = the same, rounded up to whole bars. Keep = the loop is left alone.</dd></div>
+</dl>
+<h3 class="sub">clip</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Target<span class="rng">Track / Selected</span></dt><dd>Track = the clip playing on this track, else the selected scene. Selected = the clip open in Clip View.</dd></div>
+<div class="ctl-row"><dt>Dest<span class="rng">In Place / Copy</span></dt><dd>Copy stretches a duplicate in the next free slot.</dd></div>
+<div class="ctl-row"><dt>Live<span class="rng">Off / On</span></dt><dd>On = after Apply, the clip follows the dials.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">71.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">dilate</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Multiply</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Divide</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Snap</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Grid</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Loop</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Target</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Dest</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Live</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Apply</span>
+<span class="btn">Restore</span>
+<span class="btn">Keep</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Apply</b> is button 2, <b>Restore</b> 3, <b>Keep</b> 4 and <b>Screen</b> 8.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">71.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">one beat to four bars</h3><p>Loop the beat, set Multiply 16, Apply. For three bars from one, Multiply 3.</p>
+<h3 class="sub">odd ratios on the grid</h3><p>A ratio such as 3/2 puts notes between grid lines. Set Snap to Starts and choose a Grid to pull them on; the status line says how many were moved.</p>
+<h3 class="sub">push 3 screen</h3><p>Top lane: the clip now. Bottom lane: after the stretch, faint while it is a preview and solid once applied, with a green line at the new loop end. The ratio is shown large on the right.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">71.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>When shrinking with Snap on, two notes of the same pitch can land on one grid line. The louder one is kept and the status line counts them as merged.</li><li>With Loop on Keep, notes that land past the loop end stay in the clip but are not played.</li><li>Restore is held in memory only. Reloading the Set forgets the original.</li><li>If you edit the clip by hand after Apply, Dilate lets go of it and will not overwrite your edit.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">71.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 build_dilate.py</code> in the sources folder (needs the Push Screen Kit beside it). Tests: <code>node tests/test_core.js</code>, <code>node tests/test_ctl.js</code>.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">71.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Idea from Simon (14 Dec 2026). The clip reading and writing code is Spall v0.2&#x27;s.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="spall.html"><span>previous</span>spall</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="partitur.html"><span>next</span>partitur</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-16</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spall — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">70</p>
+  <h1>spall</h1>
+  <p class="ch-sub">A hammer for MIDI clips: the notes under it shatter into smaller pieces that fly off in time and pitch.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/spall.png" alt="Spall"></div><figcaption>spall</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/spall-face.png" alt="The face in Live (offline mock-up of v0.1; v0.2 adds the /2 and x2 Stretch buttons beside the status line)"></div><figcaption>the face in live (offline mock-up of v0.1; v0.2 adds the /2 and x2 stretch buttons beside the status line)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">70.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Treats the notes of a MIDI clip as glass. Where the hammer lands, notes break into smaller pieces of differing sizes; some fly forwards or backwards in time, some up or down in pitch, some lumps stick together. It rewrites the clip itself, so the result is ordinary notes you can edit, and anything from a gentle nudge to a complete reorganisation is possible. It can also cast a fresh clip of raw material to smash.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · confirmed by simon in live (13 dec 2026) and on push 3 standalone (14 dec 2026)</dd></div><div class="fact"><dt>based on</dt><dd>original (Simon&#x27;s atom-smasher idea, 12 Dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>folder</dt><dd>Spall Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">70.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Spall v0.2.amxd</code> on a MIDI track. It works on the clip playing on that track, or the clip in the selected scene if none is playing.</span></li>
+<li><span class="step-n">02</span><span class="step-t">No clip yet? Press <b>Cast</b> to make one out of raw material in Live&#x27;s current scale.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Set <b>Impact</b> (where in the clip) and <b>Height</b> (which pitch) to aim the hammer, <b>Size</b> for how much it covers, <b>Force</b> for how hard.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Smash</b>. Press it again for a different break of the same original.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Turn any dial and the clip is re-smashed from the original. <b>Restore</b> puts the original back; <b>Keep</b> accepts the result.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">70.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">hammer</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Impact<span class="rng">0 - 100 %</span></dt><dd>Where along the loop the hammer lands. In Live, click or drag in the picture.</dd></div>
+<div class="ctl-row"><dt>Height<span class="rng">0 - 100 %</span></dt><dd>Where in pitch it lands (0 % = bottom of the picture, 100 % = top).</dd></div>
+<div class="ctl-row"><dt>Size<span class="rng">1 - 100 %</span></dt><dd>Radius of the blow. 100 % reaches the whole clip.</dd></div>
+<div class="ctl-row"><dt>Force<span class="rng">0 - 100 %</span></dt><dd>How hard the blow is: more pieces, flying further.</dd></div>
+<div class="ctl-row"><dt>Head<span class="rng">Bar / Round</span></dt><dd>Round = a blow at one place in time and pitch. Bar = hits every pitch at that time.</dd></div>
+</dl>
+<h3 class="sub">flight</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Time Bias<span class="rng">-100 - 100 %</span></dt><dd>Pieces fly more backwards (left) or forwards (right).</dd></div>
+<div class="ctl-row"><dt>Pitch Bias<span class="rng">-100 - 100 %</span></dt><dd>Pieces fly more downwards or upwards.</dd></div>
+<div class="ctl-row"><dt>Scatter Time<span class="rng">0 - 16 beats</span></dt><dd>The furthest a piece can travel in time.</dd></div>
+<div class="ctl-row"><dt>Scatter Pitch<span class="rng">0 - 36 st</span></dt><dd>The furthest a piece can travel in pitch.</dd></div>
+</dl>
+<h3 class="sub">debris</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Dust<span class="rng">0 - 100 %</span></dt><dd>How fine the pieces get (down to 1/128 notes) and how many are pulverised.</dd></div>
+<div class="ctl-row"><dt>Clump<span class="rng">0 - 100 %</span></dt><dd>How many pieces stay stuck together as bigger lumps, or fly together.</dd></div>
+<div class="ctl-row"><dt>Velocity Loss<span class="rng">0 - 100 %</span></dt><dd>Small and hard-hit pieces get quieter.</dd></div>
+<div class="ctl-row"><dt>Seed<span class="rng">1 - 128</span></dt><dd>Which break you get. Smash picks a new one each press; dial back to return to one you liked.</dd></div>
+<div class="ctl-row"><dt>Snap<span class="rng">Off / Scale / Clip</span></dt><dd>Pitch snap: to Live&#x27;s scale, or to the pitches already in the clip.</dd></div>
+<div class="ctl-row"><dt>Grid<span class="rng">Off, 1/64 - 1/8</span></dt><dd>Time grid the pieces land on.</dd></div>
+<div class="ctl-row"><dt>Edge<span class="rng">Extend / Wrap / Bounce</span></dt><dd>What happens to pieces that leave the loop: the clip grows by whole bars, or they wrap round, or bounce back.</dd></div>
+</dl>
+<h3 class="sub">clip</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Target<span class="rng">Track / Selected</span></dt><dd>Track = the clip playing on this track, else the selected scene. Selected = the clip open in Clip View.</dd></div>
+<div class="ctl-row"><dt>Dest<span class="rng">In Place / Copy</span></dt><dd>Copy smashes a duplicate in the next free slot and leaves the original whole.</dd></div>
+<div class="ctl-row"><dt>Material<span class="rng">Pane / Rods / Beads / Lattice / Monolith</span></dt><dd>What Cast makes: Pane (a held chord), Rods (long notes), Beads (steady eighths), Lattice (sixteenths + bass), Monolith (one long note).</dd></div>
+<div class="ctl-row"><dt>Cast Bars<span class="rng">1 - 8</span></dt><dd>Length of the cast clip.</dd></div>
+<div class="ctl-row"><dt>Live<span class="rng">Off / On</span></dt><dd>On = the clip is re-smashed as you turn dials.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">70.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">smash</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Impact</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Height</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Size</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Force</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Time Bias</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pitch Bias</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Dust</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Clump</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Smash</span>
+<span class="btn">Restore</span>
+<span class="btn">Keep</span>
+<span class="btn">Cast</span>
+<span class="btn">Stretch /2</span>
+<span class="btn">Stretch x2</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">debris</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Scatter Time</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Scatter Pitch</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Velocity Loss</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Seed</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Snap</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Grid</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Edge</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Head</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Smash</span>
+<span class="btn">Restore</span>
+<span class="btn">Keep</span>
+<span class="btn">Cast</span>
+<span class="btn">Stretch /2</span>
+<span class="btn">Stretch x2</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">clip</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Target</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Dest</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Material</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Cast Bars</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Live</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Smash</span>
+<span class="btn">Restore</span>
+<span class="btn">Keep</span>
+<span class="btn">Cast</span>
+<span class="btn">Stretch /2</span>
+<span class="btn">Stretch x2</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank. <b>Stretch /2</b> and <b>Stretch x2</b> (v0.2) halve or double the clip, notes and loop together. <b>Screen</b> switches between Spall&#x27;s picture and Push&#x27;s normal view.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">70.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">smash, restore, keep</h3><p>The first Smash stores the original. Every later Smash or dial move starts again from that original, so breaks never pile up by accident. <b>Keep</b> makes the current result the new starting point, so the next Smash breaks the pieces again.</p>
+<h3 class="sub">from nothing</h3><p><b>Cast</b> pours a clip of the chosen Material, in Live&#x27;s scale, into the next free slot of the track, ready to smash.</p>
+<h3 class="sub">zoom and stretch</h3><p>Loop a small part of a smashed clip, then <b>Stretch x2</b> a few times to open it out: one beat becomes four bars after four presses. For other ratios use Dilate.</p>
+<h3 class="sub">push 3 screen</h3><p>The clip as a piano roll with the hammer drawn over it; after a Smash the pieces fly to their new places. The line at the bottom right counts notes, pieces, bars and the seed.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">70.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Restore is held in memory only. Reloading the Set forgets the original.</li><li>If you edit the clip by hand after a Smash, Spall lets go of it and will not overwrite your edit. Press Smash to start from the edited clip.</li><li>It changes the clip, not the MIDI passing through: notes you play go straight through the device.</li><li>MPE data and clip envelopes are not moved with the pieces.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">70.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 build_spall.py</code> in the sources folder (needs the Push Screen Kit beside it). Tests: <code>node tests/test_core.js</code>, <code>node tests/test_ctl.js</code>.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">70.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Idea from Simon (12 Dec 2026). Clip notes are read and written through the Live Object Model (get_all_notes_extended, remove_notes_extended, add_new_notes).</li><li>v0.1 (12 Dec 2026) had no Stretch buttons; v0.2 (14 Dec 2026) adds them.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="airplay-receiver.html"><span>previous</span>airplay receiver</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="dilate.html"><span>next</span>dilate</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-16</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

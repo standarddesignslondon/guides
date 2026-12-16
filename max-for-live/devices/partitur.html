@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>partitur — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">72</p>
+  <h1>partitur</h1>
+  <p class="ch-sub">An effect score: sixteen effects wait on the track and an eight-lane step sequencer punches them in and out.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/partitur.png" alt="Partitur"></div><figcaption>partitur</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/partitur-timeline.png" alt="The score as drawn in Live (the TIMELINE window; offline render of a demonstration score)"></div><figcaption>the score as drawn in live (the timeline window; offline render of a demonstration score)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/partitur-repeat.png" alt="Push, Repeat Rev bank: Repeat&#x27;s six dials with Warp and Break"></div><figcaption>push, repeat rev bank: repeat&#x27;s six dials with warp and break</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/partitur-mod.png" alt="Push, Mod 1 2 bank"></div><figcaption>push, mod 1 2 bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/partitur-rack.png" alt="Push, Macros bank: the screen shows the rack order"></div><figcaption>push, macros bank: the screen shows the rack order</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">72.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Sixteen effects, from tape repeats and varispeed to ring modulator, wavefolder, spring and plate, sit silent until a note in the score switches one in. Each of the eight lanes plays one effect, with its own number of steps, step length, direction and chance, so lanes drift against each other. Notes can be any length and each has its own amount. Four modulators and four macros move any dial, and the effects can run in any order. On Push the 64 pads become the sequencer.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.6 · confirmed by simon in live (13 dec 2026) and on push 3 standalone (15 dec 2026)</dd></div><div class="fact"><dt>based on</dt><dd>the idea of Phase Fiasco&#x27;s Kazu (effect sequencer) and Tape Fiasco 2 (time section); own name, look, code and sound</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.6</dd></div><div class="fact"><dt>folder</dt><dd>Partitur Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">72.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Partitur v0.6.amxd</code> after an instrument or on an audio track and start Live&#x27;s transport.</span></li>
+<li><span class="step-n">02</span><span class="step-t">It opens empty, with six effects waiting on lanes 1 to 6. In the score, drag across a lane to draw a note: the effect is in for as long as the note lasts.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Drag a note up or down for its amount. Click a note to remove it. Hold <b>IN</b> at the right of a lane to punch that effect in by hand.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Pick a lane (1 to 8) and set its <b>Effect</b>, <b>Steps</b>, <b>Step =</b>, <b>Direction</b> and <b>Chance</b>. Its effect&#x27;s dials appear below.</span></li>
+<li><span class="step-n">05</span><span class="step-t">On Push press <b>Pads</b>: the pads become the score (rows = lanes, columns = steps). Tap for a note, hold one pad and tap another further right for a long note.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">72.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">lane (the selected lane)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Lane<span class="rng">1 - 8</span></dt><dd>Which lane the other lane controls show.</dd></div>
+<div class="ctl-row"><dt>Effect<span class="rng">Off / 16 effects / Mod Only</span></dt><dd>The lane&#x27;s effect. Several lanes may use the same one. Mod Only plays nothing and exists for a modulator to follow.</dd></div>
+<div class="ctl-row"><dt>Steps<span class="rng">1 - 32</span></dt><dd>Length of the lane&#x27;s loop.</dd></div>
+<div class="ctl-row"><dt>Step Rate<span class="rng">1/32 / 1/16T / 1/16 / 1/8T / 1/8 / 1/4T / 1/4 / 1/2 / 1 Bar</span></dt><dd>Length of one step.</dd></div>
+<div class="ctl-row"><dt>Direction<span class="rng">Forward / Backward / Ping Pong / Random</span></dt><dd>How the playhead moves.</dd></div>
+<div class="ctl-row"><dt>Amount<span class="rng">5 - 100 %</span></dt><dd>Amount for new notes; shows the amount of a note you hold or drag.</dd></div>
+<div class="ctl-row"><dt>Chance<span class="rng">0 - 100 %</span></dt><dd>How likely each note of the lane is to play.</dd></div>
+<div class="ctl-row"><dt>Page<span class="rng">1-8 / 9-16 / 17-24 / 25-32</span></dt><dd>Push: which eight steps the pads show in Grid view.</dd></div>
+</dl>
+<h3 class="sub">time and tape</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Repeat Size<span class="rng">1/4 / 1/8 / 1/8T / 1/16 / 1/16T / 1/32 / 1/64</span></dt><dd>Length of the slice that is repeated.</dd></div>
+<div class="ctl-row"><dt>Repeat Climb<span class="rng">-12 - 12 st</span></dt><dd>Pitch step added on every repeat.</dd></div>
+<div class="ctl-row"><dt>Repeat Decay<span class="rng">0 - 100 %</span></dt><dd>Each repeat quieter than the last.</dd></div>
+<div class="ctl-row"><dt>Repeat Gate<span class="rng">10 - 100 %</span></dt><dd>Shortens each repeat.</dd></div>
+<div class="ctl-row"><dt>Repeat Warp<span class="rng">Off / Wobble / Slip / Lurch / Stall / Havoc / Scratch</span></dt><dd>Bends every repeat: Wobble (slight pitch drift), Slip (half or double speed), Lurch (bigger speed jumps), Stall (slows down), Havoc (random pitch and reverse), Scratch (forward then back).</dd></div>
+<div class="ctl-row"><dt>Repeat Break<span class="rng">Off / Nudge / Skip / Scatter / Dropout</span></dt><dd>Which slice is repeated: Nudge (steps back through earlier slices), Skip, Scatter (random earlier slices), Dropout (some repeats silent).</dd></div>
+<div class="ctl-row"><dt>Reverse Window<span class="rng">1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars</span></dt><dd>How much is played backwards before it grabs again.</dd></div>
+<div class="ctl-row"><dt>Reverse Pitch<span class="rng">-12 - 12 st</span></dt><dd>Pitch of the backwards tape.</dd></div>
+<div class="ctl-row"><dt>Vari Speed<span class="rng">-100 - 100 %</span></dt><dd>Tape speed. 0 = tape stop, 50 = half speed, negative = backwards.</dd></div>
+<div class="ctl-row"><dt>Vari Glide<span class="rng">0 - 100 %</span></dt><dd>How slowly the motor reaches that speed.</dd></div>
+<div class="ctl-row"><dt>Vari Wow<span class="rng">0 - 100 %</span></dt><dd>Speed wobble.</dd></div>
+<div class="ctl-row"><dt>Vari Heat<span class="rng">0 - 100 %</span></dt><dd>Tape saturation.</dd></div>
+<div class="ctl-row"><dt>Freeze Speed<span class="rng">0 - 100 %</span></dt><dd>0 = hold the moment; higher scrubs through it.</dd></div>
+<div class="ctl-row"><dt>Freeze Grain<span class="rng">5 - 100 Hz</span></dt><dd>Grain rate: low is chunky, high is smooth.</dd></div>
+<div class="ctl-row"><dt>Freeze Scatter<span class="rng">0 - 100 %</span></dt><dd>Random jumps of the grains.</dd></div>
+<div class="ctl-row"><dt>Freeze Pitch<span class="rng">-12 - 12 st</span></dt><dd>Pitch of the held sound.</dd></div>
+<div class="ctl-row"><dt>Rotor Pitch<span class="rng">-24 - 24 st</span></dt><dd>Pitch shift of the rotating head.</dd></div>
+<div class="ctl-row"><dt>Rotor Detune<span class="rng">0 - 50</span></dt><dd>Detune between the two sides.</dd></div>
+<div class="ctl-row"><dt>Rotor Head<span class="rng">10 - 120 ms</span></dt><dd>Size of the head window: short is grainy.</dd></div>
+</dl>
+<h3 class="sub">studio and modular</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Ring Freq<span class="rng">20 - 5000 Hz</span></dt><dd>Carrier frequency.</dd></div>
+<div class="ctl-row"><dt>Ring Spread<span class="rng">0 - 100 %</span></dt><dd>Carrier offset between left and right.</dd></div>
+<div class="ctl-row"><dt>Ring Diode<span class="rng">0 - 100 %</span></dt><dd>From clean multiplier to diode ring.</dd></div>
+<div class="ctl-row"><dt>Ring Sweep<span class="rng">0 - 100 %</span></dt><dd>Slow sweep of the carrier.</dd></div>
+<div class="ctl-row"><dt>Shift Amount<span class="rng">-100 - 100 %</span></dt><dd>Frequency shift up or down (fine near the middle).</dd></div>
+<div class="ctl-row"><dt>Shift Spread<span class="rng">0 - 100 %</span></dt><dd>Opposite shift left and right.</dd></div>
+<div class="ctl-row"><dt>Shift Regen<span class="rng">0 - 95 %</span></dt><dd>Feedback: spiralling barber-pole tones.</dd></div>
+<div class="ctl-row"><dt>Fold Drive<span class="rng">0 - 100 %</span></dt><dd>Level into the folder.</dd></div>
+<div class="ctl-row"><dt>Fold Symmetry<span class="rng">-100 - 100 %</span></dt><dd>Offset: uneven folds.</dd></div>
+<div class="ctl-row"><dt>Fold Shape<span class="rng">0 - 100 %</span></dt><dd>Sine folds to triangle folds.</dd></div>
+<div class="ctl-row"><dt>Fold Tone<span class="rng">0 - 100 %</span></dt><dd>Low-pass after the folder.</dd></div>
+<div class="ctl-row"><dt>Filter Freq<span class="rng">40 - 16000 Hz</span></dt><dd>Cutoff.</dd></div>
+<div class="ctl-row"><dt>Filter Reso<span class="rng">0 - 100 %</span></dt><dd>Resonance.</dd></div>
+<div class="ctl-row"><dt>Filter Type<span class="rng">0 - 100 %</span></dt><dd>Low, band or high pass.</dd></div>
+<div class="ctl-row"><dt>Filter Sweep<span class="rng">-100 - 100 %</span></dt><dd>Each note pings a sweep down or up to the cutoff.</dd></div>
+<div class="ctl-row"><dt>Comb Note<span class="rng">24 - 96</span></dt><dd>Pitch the comb is tuned to.</dd></div>
+<div class="ctl-row"><dt>Comb Regen<span class="rng">-99 - 99 %</span></dt><dd>Feedback; negative gives the hollow, octave-down kind.</dd></div>
+<div class="ctl-row"><dt>Comb Damp<span class="rng">0 - 100 %</span></dt><dd>Darkens the ringing.</dd></div>
+<div class="ctl-row"><dt>Comb Spread<span class="rng">0 - 50</span></dt><dd>Detune between left and right.</dd></div>
+<div class="ctl-row"><dt>Chop Rate<span class="rng">1/4 / 1/8 / 1/8T / 1/16 / 1/16T / 1/32</span></dt><dd>Speed of the chopping.</dd></div>
+<div class="ctl-row"><dt>Chop Depth<span class="rng">0 - 100 %</span></dt><dd>How deep the cuts are.</dd></div>
+<div class="ctl-row"><dt>Chop Shape<span class="rng">0 - 100 %</span></dt><dd>Soft tremolo to hard gate.</dd></div>
+<div class="ctl-row"><dt>Chop Vactrol<span class="rng">0 - 100 %</span></dt><dd>Low-pass gate character: plucky and dull-edged.</dd></div>
+<div class="ctl-row"><dt>Crush Rate<span class="rng">0 - 100 %</span></dt><dd>Sample-rate reduction.</dd></div>
+<div class="ctl-row"><dt>Crush Bits<span class="rng">1 - 16</span></dt><dd>Bit depth.</dd></div>
+<div class="ctl-row"><dt>Crush Jitter<span class="rng">0 - 100 %</span></dt><dd>Unsteady clock.</dd></div>
+<div class="ctl-row"><dt>Ferric Heat<span class="rng">0 - 100 %</span></dt><dd>Tape saturation.</dd></div>
+<div class="ctl-row"><dt>Ferric Wow<span class="rng">0 - 100 %</span></dt><dd>Speed drift.</dd></div>
+<div class="ctl-row"><dt>Ferric Dull<span class="rng">0 - 100 %</span></dt><dd>Lost highs.</dd></div>
+<div class="ctl-row"><dt>Ferric Wear<span class="rng">0 - 100 %</span></dt><dd>Hiss and dropouts.</dd></div>
+</dl>
+<h3 class="sub">space (the tail rings on after the note)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Echo Time<span class="rng">1/32 ... 1/2 (8 choices)</span></dt><dd>Delay time, synced.</dd></div>
+<div class="ctl-row"><dt>Echo Regen<span class="rng">0 - 110 %</span></dt><dd>Feedback; past 100 % it builds.</dd></div>
+<div class="ctl-row"><dt>Echo Wobble<span class="rng">0 - 100 %</span></dt><dd>Tape speed wobble.</dd></div>
+<div class="ctl-row"><dt>Echo Heads<span class="rng">Single / Double / Triple / Ping Pong</span></dt><dd>Number and placing of playback heads.</dd></div>
+<div class="ctl-row"><dt>Spring Decay<span class="rng">0 - 100 %</span></dt><dd>Length of the tail.</dd></div>
+<div class="ctl-row"><dt>Spring Tension<span class="rng">0 - 100 %</span></dt><dd>Tight and bright to loose and slow.</dd></div>
+<div class="ctl-row"><dt>Spring Tone<span class="rng">0 - 100 %</span></dt><dd>Brightness.</dd></div>
+<div class="ctl-row"><dt>Spring Drip<span class="rng">0 - 100 %</span></dt><dd>The chirpy splash of a hit spring.</dd></div>
+<div class="ctl-row"><dt>Plate Decay<span class="rng">0 - 100 %</span></dt><dd>Length of the tail.</dd></div>
+<div class="ctl-row"><dt>Plate Damp<span class="rng">0 - 100 %</span></dt><dd>Darkens the tail.</dd></div>
+<div class="ctl-row"><dt>Plate Size<span class="rng">0 - 100 %</span></dt><dd>Size of the plate.</dd></div>
+</dl>
+<h3 class="sub">master</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Mix<span class="rng">0 - 100 %</span></dt><dd>Dry / wet of the whole device.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 6 dB</span></dt><dd>Output level.</dd></div>
+<div class="ctl-row"><dt>Fade<span class="rng">1 - 200 ms</span></dt><dd>How fast effects fade in and out.</dd></div>
+</dl>
+<h3 class="sub">modulators (1 - 4)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Shape<span class="rng">Off / Sine / Triangle / Ramp Up / Ramp Down / Square / Random / Drift / Envelope / Lane 1 - 8</span></dt><dd>Random = a new value each cycle. Drift = glides between random values. Envelope = follows the input&#x27;s loudness. Lane = follows that lane&#x27;s notes and their amounts.</dd></div>
+<div class="ctl-row"><dt>Rate<span class="rng">8 Bars / 4 Bars / 2 Bars / 1 Bar / 1/2 / 1/4 / 1/8 / 1/16 / 1/32</span></dt><dd>Length of one cycle, locked to the song position.</dd></div>
+<div class="ctl-row"><dt>Depth<span class="rng">-100 - 100 %</span></dt><dd>How far the target moves, as a share of its travel.</dd></div>
+<div class="ctl-row"><dt>Target<span class="rng">None or any of the 63 effect and master dials</span></dt><dd>The dial this modulator moves.</dd></div>
+</dl>
+<h3 class="sub">macros (1 - 4)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Macro<span class="rng">0 - 100 %</span></dt><dd>At 0 it does nothing; turned up it moves its two targets.</dd></div>
+<div class="ctl-row"><dt>Target A / B<span class="rng">None or any of the 63 dials</span></dt><dd>The two dials the macro moves.</dd></div>
+<div class="ctl-row"><dt>Depth A / B<span class="rng">-100 - 100 %</span></dt><dd>How far each target moves at full macro.</dd></div>
+</dl>
+<h3 class="sub">rack</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Rack Pick<span class="rng">the 16 effects</span></dt><dd>Chooses an effect to move.</dd></div>
+<div class="ctl-row"><dt>Rack Place<span class="rng">1 - 16</span></dt><dd>Its place in the signal order; the others shift along.</dd></div>
+<div class="ctl-row"><dt>AS LANES (Live)<span class="rng">button</span></dt><dd>Effects take the order of the lanes, lane 1 first; unused effects follow.</dd></div>
+<div class="ctl-row"><dt>DEFAULT (Live)<span class="rng">button</span></dt><dd>Back to the starting order.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">72.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">lane</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Lane</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Effect</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Steps</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Step Rate</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Direction</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Amount</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Page</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Chance</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Pads</b> (button 2), <b>Dice</b> (3), <b>Clear</b> (4), <b>Pad View</b> (5), <b>Tails</b> (6), <b>Free Run</b> (7), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">repeat rev</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Repeat Size</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Repeat Climb</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Repeat Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Repeat Gate</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Repeat Warp</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Repeat Break</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Reverse Window</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Reverse Pitch</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">vari freeze</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Vari Speed</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Vari Glide</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Vari Wow</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Vari Heat</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Freeze Speed</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Freeze Grain</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Freeze Scatter</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Freeze Pitch</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">rotor ring</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rotor Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Rotor Detune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Rotor Head</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ring Freq</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Ring Spread</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ring Diode</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Ring Sweep</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">shift fold</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Shift Amount</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Shift Spread</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Shift Regen</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Fold Drive</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Fold Symmetry</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Fold Shape</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Fold Tone</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter comb</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Filter Freq</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Filter Reso</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Filter Type</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Filter Sweep</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Comb Note</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Comb Regen</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Comb Damp</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Comb Spread</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">chop crush</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Chop Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Chop Depth</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Chop Shape</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Chop Vactrol</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Crush Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Crush Bits</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Crush Jitter</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">ferric echo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Ferric Heat</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Ferric Wow</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Ferric Dull</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ferric Wear</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Echo Time</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Echo Regen</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Echo Wobble</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Echo Heads</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">spring plate</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Spring Decay</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Spring Tension</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Spring Tone</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Spring Drip</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Plate Decay</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Plate Damp</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Plate Size</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">master</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Output</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fade</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod 1 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod 1 Shape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod 1 Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod 1 Depth</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod 1 Target</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mod 2 Shape</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mod 2 Rate</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mod 2 Depth</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mod 2 Target</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod 3 4</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mod 3 Shape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Mod 3 Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mod 3 Depth</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Mod 3 Target</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mod 4 Shape</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mod 4 Rate</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mod 4 Depth</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mod 4 Target</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">macros</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Macro 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Macro 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Macro 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Macro 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Rack Pick</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Rack Place</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">macro set 1 2</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Macro 1 Target A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Macro 1 Depth A</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Macro 1 Target B</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Macro 1 Depth B</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Macro 2 Target A</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Macro 2 Depth A</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Macro 2 Target B</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Macro 2 Depth B</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">macro set 3 4</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Macro 3 Target A</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Macro 3 Depth A</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Macro 3 Target B</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Macro 3 Depth B</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Macro 4 Target A</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Macro 4 Depth A</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Macro 4 Target B</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Macro 4 Depth B</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Dice</span>
+<span class="btn">Clear</span>
+<span class="btn">Pad View</span>
+<span class="btn">Tails</span>
+<span class="btn">Free Run</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">72.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">drawing in live</h3><p>Drag across empty steps = a note of that length. Click a note = remove. Drag a note up or down = amount (a % tag shows it). Drag its right part sideways = new length. Click a lane name = select; double-click = lane on or off. <b>TIMELINE</b> opens the score in a large floating window. <b>DICE</b> fills the selected lane at random; <b>CLEAR</b> empties it.</p>
+<h3 class="sub">pads on push</h3><p><b>Pad View = Grid</b>: each pad row is a lane (top = lane 1), eight steps across; the Page encoder moves along the 32 steps. Tap = note on or off, hold + tap further right = long note, hold a note + turn Amount = its amount. <b>Pad View = Lane</b>: the top four rows are all 32 steps of the selected lane; row 6 = lanes on or off, row 7 = select a lane, row 8 = punch an effect in while held.</p>
+<h3 class="sub">polyrhythm</h3><p>Give lanes different Steps (say 16, 12 and 7), or different Step Rates, and they slide against each other. Direction can be Forward, Backward, Ping Pong or Random per lane.</p>
+<h3 class="sub">modulation</h3><p>On the <b>MOD</b> page (Push: Mod 1 2, Mod 3 4) each modulator moves one dial with an LFO shape, random values, the input&#x27;s loudness, or a lane. For step modulation set a lane&#x27;s Effect to <b>Mod Only</b>, draw notes at different amounts, and choose that lane as a modulator&#x27;s Shape. <b>MACRO</b> page: each macro dial moves two dials by their own depths.</p>
+<h3 class="sub">the rack</h3><p>The sixteen effects run in any order. Live: <b>RACK</b> page, drag an effect to a new place, or press <b>AS LANES</b>. Push: Macros bank, <b>Rack Pick</b> and <b>Rack Place</b>; the screen shows the rack on that bank. The tape effects record the sound at their own place, so Repeat after Crush repeats the crushed sound.</p>
+<h3 class="sub">push 3 screen</h3><p>The whole score with moving playheads, the selected lane&#x27;s settings in the top line, and the bank&#x27;s values below. With Pads on, a frame marks the eight steps the pads show.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">72.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>With Live stopped the score does not run. Turn <b>Free Run</b> on to let it run on its own, or hold IN to punch an effect in.</li><li>Repeat, Reverse, Varispeed and Rotor play from a rolling recording of the last 10 seconds, so a note at the very start of playback has little or nothing to play.</li><li>Echo, Spring and Plate ring on after their note. <b>Tails</b> = Cut stops them with the note.</li><li>Modulation moves the value the engine uses, not the dial you see.</li><li>Dragging a note&#x27;s amount also sets the Amount used for the next note you draw.</li><li>AS LANES is a one-off press: the order does not follow later changes to the lanes. It is on the Live face only.</li><li>The rack adds 15 samples (0.3 ms) of delay, dry signal included.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">72.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 build_partitur.py</code> in the sources folder (needs the Push Screen Kit beside it). Tests: <code>node tests/test_engine.js</code> (about 9 minutes), <code>node tests/test_ctl.js</code>, <code>python3 tests/scope_check.py partitur_engine.genexpr</code>.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">72.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Idea and brief from Simon (12 Dec 2026), after the manuals of Phase Fiasco&#x27;s Kazu and Tape Fiasco 2. Not built from them: drawn modulation curves, X/Y pad, scale snap, a master compressor, stutter timing patterns and Tape Fiasco&#x27;s extra colour effects.</li><li>v0.2 (12 Dec) added Repeat Warp and Break and lane Chance; v0.3 modulators and macros; v0.4 the rack; v0.5 (13 Dec) level fixes (Spring was about 14 dB too loud); v0.6 empty default score and AS LANES.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="dilate.html"><span>previous</span>dilate</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-16</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

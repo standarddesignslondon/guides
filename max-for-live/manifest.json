@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-10",
+ "generated": "2026-12-16",
  "items": [
   {
    "num": "01",
@@ -833,6 +833,42 @@
    "tagline": "Turns Push 3 into an AirPlay speaker: whatever the iPhone plays comes out of this track.",
    "url": "devices/airplay-receiver.html",
    "image": "images/airplay-receiver.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "70",
+   "slug": "spall",
+   "name": "Spall",
+   "tagline": "A hammer for MIDI clips: the notes under it shatter into smaller pieces that fly off in time and pitch.",
+   "url": "devices/spall.html",
+   "image": "images/spall.png",
+   "facets": {
+    "kind": "MIDI Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "71",
+   "slug": "dilate",
+   "name": "Dilate",
+   "tagline": "Makes a MIDI clip any whole-number ratio longer or shorter, with optional snap to a grid.",
+   "url": "devices/dilate.html",
+   "image": "images/dilate.png",
+   "facets": {
+    "kind": "MIDI Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "72",
+   "slug": "partitur",
+   "name": "Partitur",
+   "tagline": "An effect score: sixteen effects wait on the track and an eight-lane step sequencer punches them in and out.",
+   "url": "devices/partitur.html",
+   "image": "images/partitur.png",
    "facets": {
     "kind": "Audio Effect",
     "author": "Claude"
