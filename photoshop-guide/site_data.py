@@ -6628,3 +6628,166 @@ ITEMS.append({
         {"label": "installing", "type": "steps", "data": INSTALL_STEPS},
     ],
 })
+
+ITEMS.append({
+    "slug": "noisefloor",
+    "name": "Noisefloor",
+    "kind": "UXP panel",
+    "app": "Photoshop",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "Noisefloor-Photoshop-Plugin",
+    "tagline": "Grit, grain and noise from every medium: silver grain, digital sensors, "
+               "audio-born noise, dither and compression, pixel shuffling, weather, wear "
+               "and tear, old copying machines and transmission, aimed at exactly the part of the "
+               "picture you want.",
+    "blurb":
+        "A rack of noise generators run in series, each one modelled on a real "
+        "process where there is one. **Silver grain** drops discs of silver at "
+        "random as a Poisson process whose density follows the tone, the Boolean "
+        "model of Newson, Faraj, Delon and Galerne (IPOL 2017), then prints them "
+        "through a soft enlarger. **Sensor noise** works in linear light with shot, "
+        "read and fixed-pattern noise, banding, hot pixels and a Bayer demosaic. "
+        "The audio generators turn the colours of noise (white, pink, brown, blue, "
+        "violet), crackle, hum, wow, flutter and bitcrushing into textures. The "
+        "**Target** decides where it all goes: the whole image, a selection, the "
+        "contents of a layer (type stays live), a hue, saturation or lightness "
+        "band, or just the edges, either bounded or free to spill beyond. Version "
+        "1.1 adds **weather** (fog by Koschmieder's law, rain, drops on glass, snow "
+        "and ash, condensation and frost), **wear and tear** (smudges, scratches, "
+        "folds and crumples, stains, dust, rubbed ink) and **mechanical "
+        "reproduction** (photocopier generations, mimeograph, ditto and carbon, "
+        "typewriter ribbon and rubber stamp, paper tooth, scanner faults). "
+        "Version 1.2 adds **weather as grit**: not pictures of weather but what it "
+        "does to the picture seen through it. Mist lifts and softens unevenly, rain "
+        "flecks it with small dragged lights, snow eats it away to white, wind and "
+        "sand drag and pit it, heat makes it shimmer, frost bites in. "
+        "Version 1.3 does the same for **wear** and **copying**: abrasion, rubbing, "
+        "cracks, stain blooms, grime, bleaching and smears; toner collapse, stencil "
+        "starvation, single-ink fade, ribbon and stamp, paper bite and scan drag. "
+        "Version 1.4 adds **transmission as grit**: what sending a picture line by line "
+        "does to it. Bursts of static, dropouts, gritty echoes of its own edges, lines "
+        "that slip sideways, a fading signal filling with noise, and tone sent as "
+        "on/off pulses. It also adds **recipes** that combine several families, and "
+        "**Randomise**, **Shake up** and **Back** for exploring. RGB only, by choice.",
+    "facts": {"version": "1.4.0",
+              "requires": "Photoshop 24.2+ (built for Photoshop Beta), RGB, 8 or 16-bit",
+              "plugin id": "com.simonmorse.noisefloor"},
+    "quickstart": [
+        "Install `CCX Installers/Noisefloor.ccx` with the Unified Plugin Installer "
+        "Agent (full path to the file), then open **Plugins › Noisefloor**.",
+        "Choose a preset, for example **Tri-X type 400, normal**, and press "
+        "**Preview**. It renders a 100% crop around the selection (or the middle "
+        "of the picture), so grain looks exactly as it will.",
+        "Adjust the generator, add more with **+ Add** in the Rack, and press "
+        "**Update** to redo the last preview in place.",
+        "Set the **Target**, then press **Render**. The result is a new layer "
+        "and one undo step.",
+    ],
+    "controls": [
+        {"title": "Generators (phase 1)", "rows": [
+            ["Silver grain (physical model)", "chemical", "Boolean-model grain: radius, size variation, enlarger softness, clumping, black-and-white or colour dye layers, negative or slide."],
+            ["Development faults", "chemical", "Mottle, reticulation, adjacency effects and Mackie lines, bromide drag, drying marks."],
+            ["Sensor noise", "sensors", "Gain (shot noise), read noise, PRNU and DSNU patterns, row and column banding, hot pixels, Bayer colour blotches, noise-reduction smear, sensor pixel size."],
+            ["Coloured noise", "audio-born", "Spectral colour from violet through white to brown, finest and largest size, direction and stretch, distribution, follow-the-picture."],
+            ["Crackle, pops and hiss", "audio-born", "Clicks drawn as short dashes along the scan, bigger pops, fine hiss."],
+            ["Hum, wow, flutter and dropouts", "audio-born", "Mains-hum bands, slow and fast line wobble, dropouts filled with the held line, black, white, grey or noise."],
+            ["Bitcrush and sample-rate", "audio-born", "Bits, sample hold, clock jitter, drive into clipping, along rows or columns."],
+            ["Quantise and dither", "digital", "Levels per channel with ordered, blue-noise, random or error-diffusion dither, at any dot size."],
+            ["Compression (JPEG generation loss)", "digital", "Block DCT at a quality, repeated generations with a shift, halved colour, enlarged blocks."],
+            ["Salt, pepper and stuck pixels", "digital", "Single-pixel faults in clusters."],
+            ["Noise materials", "digital", "Value, Perlin, ridged and cellular noise blended in."],
+            ["Scatter, diffuse and frost", "pixel-randomising", "Diffuse, frosted glass, shimmer, row and column jitter, with a directional drift for dispersal."],
+            ["Crumble and erode", "pixel-randomising", "Randomised rank filter that eats or swells edges in chunks."],
+            ["Dissolve", "pixel-randomising", "Pixels drop out to white, black or transparency, steered by tone."],
+            ["Tile shuffle", "pixel-randomising", "Blocks replaced by a neighbour, the block before, or flipped."],
+        ]},
+        {"title": "Generators (1.1)", "rows": [
+            ["Fog, mist and haze", "weather", "I = J t + A (1 - t) with t = exp(-density x depth). Depth from height, low-lying mist, brightness, centre outwards, evenly, or a greyscale layer named depth (white = far). Patchiness, fog brightness, warm or cool, softening."],
+            ["Rain", "weather", "Streaks in depth layers: amount, length, width, angle and wander, depth range, strength, streak tone (light rain on dark, or dark on a bright sky)."],
+            ["Drops on glass", "weather", "Each drop flips and shrinks the scene behind it, with a dark rim; running drops stretch down; blur between drops."],
+            ["Snow, sleet, ash and airborne dust", "weather", "Soft flakes from small and sharp to big and out of focus, wind streaks, snow, sleet, ash, dark specks or pollen."],
+            ["Condensation and frost", "weather", "Milky droplet veil or frost crystals, evenly or creeping in from the edges, with blur behind."],
+            ["Smudges and smears", "wear", "Thumb smudge, wet ink dragged dark, or dry rub dragged light, along a wandering direction."],
+            ["Scratches and scuffs", "wear", "Soft long scratches or clustered scuffs, lighter, darker or both."],
+            ["Creases, folds and crumples", "wear", "Grid folds lit from one side, random creases, or a crumpled sheet, with ink cracking along the folds."],
+            ["Stains and ageing", "wear", "Foxing, tide marks, grime, yellowing and sun fading, with an edge bias."],
+            ["Dust and lint", "wear", "Soft specks with a brightness control (default amount 0.18); hairs and fibres off by default."],
+            ["Rubbed and worn", "wear", "Ink rubbed back to the paper in patches, more at the edges, ink only or everything."],
+            ["Photocopier", "mechanical", "Generations of blur, hard contrast, toner specks, drum streaks, patchy blacks and edge shadow, black toner or colour."],
+            ["Stencil, spirit and carbon duplicators", "mechanical", "Mimeograph, ditto (purple, fading across the sheet) and carbon copy: starvation, bleed, ghost impression, paper fibre."],
+            ["Typewriter ribbon, rubber stamp and roller", "mechanical", "Ribbon weave, stamp pressure and voids with squashed edges, or streaky starved roller ink."],
+            ["Paper tooth and fibres", "mechanical", "Tooth relief lit from one side, fibres, laid and chain lines, dry-brush ink break, paper tint."],
+            ["Scanner faults", "mechanical", "Sensor lines, lamp falloff, colour misregistration, stepper banding, stretched bands where the original moved."],
+        ]},
+        {"title": "Weather as grit (1.2)", "rows": [
+            ["Mist and fog grit", "weather grit", "Lifts towards the mist's tone and softens in drifting patches, with a droplet grain so it is never a smooth wash."],
+            ["Rain grit", "weather grit", "Many small lights, clumped and dragged along the fall, with the picture smeared where the rain is thickest and an optional wet haze."],
+            ["Snow grit", "weather grit", "Flakes eat the picture to white; Amount is roughly the share lost. The rest is softened and lightened."],
+            ["Wind, dust and sandblast", "weather grit", "Picture dragged downwind in gusts, pitted with fine grit, veiled in dust colour."],
+            ["Heat shimmer", "weather grit", "Horizontal wobble bands, softer where they move, optionally stronger lower down."],
+            ["Frost bite", "weather grit", "Jagged white crystals growing from the edges, the shadows, the lights or everywhere."],
+        ]},
+        {"title": "Wear as grit (1.3)", "rows": [
+            ["Abrasion grit", "wear grit", "Tiny clumped scuffs lifting the picture back to the paper; long and sparse for scratches, short and dense for scuffing."],
+            ["Rubbed-away grit", "wear grit", "Worn back to paper grain by grain, patches thinning into speckle, edge bias."],
+            ["Crack grit", "wear grit", "Broken, grainy white cracks: craze, crumple, random creases or a fold grid, with slip across folds."],
+            ["Stain bloom grit", "wear grit", "Mottled brown blooms freckled with rust specks, darker dried rims."],
+            ["Grime grit", "wear grit", "Fine dark dirt in clumps, more at the edges and in the darks, optionally dragged."],
+            ["Bleach grit", "wear grit", "Lights blown to paper grain by grain, colours drained, shadows lifted."],
+            ["Smear grit", "wear grit", "Short strokes carrying the picture's own colour, or darker only (wet ink) or lighter only (dry rub)."],
+        ]},
+        {"title": "Copying as grit (1.3)", "rows": [
+            ["Toner grit", "copying grit", "Tone collapsing to toner or none, clumpy grain at the threshold, pinholes and strays; generations harden it."],
+            ["Stencil starvation grit", "copying grit", "Darks thinning into fibrous streaky speckle in starved patches, heavy ink bleeding; keeps the picture's colours."],
+            ["Single-ink fade grit", "copying grit", "The picture pulled into one ink (purple ditto, blue-black carbon) that thins and grains across the sheet."],
+            ["Ribbon and stamp grit", "copying grit", "Darks broken on a woven grain, dropouts, fuzzy edges, uneven pressure."],
+            ["Paper bite", "copying grit", "Ink only on the peaks of the tooth, so darks break like a dry brush; fibre flecks."],
+            ["Scan drag grit", "copying grit", "Bands dragged along the scan, wandering colour fringes, line noise and grain."],
+        ]},
+        {"title": "Transmission as grit (1.4)", "intro": "Every one has a **Lines** option: run across (the default) or run down.", "rows": [
+            ["Static grit", "transmission", "Bursts of specks along the lines, each dragged a little: burst length, specks, drag, hiss, clumping. Specks light, dark, both or coloured."],
+            ["Dropout grit", "transmission", "Stretches of line lost and replaced by the line before, a streak of the last value, white, black or grey. Ragged ends break them into grit."],
+            ["Echo grit", "transmission", "Faint copies of the picture's edges trailing behind it: delay, up to three echoes, spacing, break-up into grains, same way round, reversed or alternating."],
+            ["Line slip grit", "transmission", "Lines slipping sideways along themselves: slip, line thickness, drift (neighbours slip together), bursts and fine fray."],
+            ["Fading signal grit", "transmission", "Drifting bands where the picture loses contrast and fills with noise streaked along the lines; mono or colour noise."],
+            ["Keyed pulse grit", "transmission", "Tone sent as on/off pulses, more where the picture is dark: line height, gap, pulse length, threshold, timing wobble; in the picture's colours or black on paper."],
+        ]},
+        {"title": "Recipes and Randomise (1.4)", "rows": [
+            ["Recipes", "preset group", "Fourteen racks that combine families, such as Newspaper wire photo, Pocket snapshot decades later, Mimeographed fanzine and Night camera in the rain."],
+            ["Randomise", "button", "A new rack of one to five generators from different families, with values drawn around their defaults."],
+            ["Shake up", "button", "Keeps the rack and moves its values (and sometimes its seeds and options)."],
+            ["Wildness", "0 - 100%", "How far Randomise and Shake up may stray. The strongest settings stay capped and dust stays soft."],
+            ["Back", "button", "Steps back through Randomise, Shake up, Randomise stage, Defaults and preset choices, up to 30 steps."],
+            ["Randomise stage", "button", "Replaces only the selected stage."],
+        ]},
+        {"title": "Stage mix", "rows": [
+            ["Mix", "0 - 200%", "How much of this stage; above 100 exaggerates it."],
+            ["Shadows / Mid-tones / Highlights", "0 - 1", "Where in the tonal range the stage acts."],
+            ["Change applied as", "colour and tone, tone only, colour only", "Strips the colour or the tone out of the stage's change."],
+        ]},
+        {"title": "Target", "rows": [
+            ["Where", "whole, selection, layer contents", "Layer contents of a type, shape or smart-object layer are read from a temporary rasterised copy."],
+            ["Colour band", "hue, saturation, lightness", "Only colours in the band, with soft edges."],
+            ["Edges only", "0 - 1", "Concentrates the grit on contours."],
+            ["Reach", "bounded, spill", "Bounded clips to the target; Spill lets grain fade out over the spill distance and lets moved pixels land outside."],
+            ["Edge softness", "px", "Feathers the target."],
+            ["Protect it instead", "", "Inverts the target."],
+        ]},
+        {"title": "Output", "rows": [
+            ["Read pixels from", "merged, selected layer", "Selected layer must be a pixel layer; it is hidden under a full result."],
+            ["Make", "result, grit only", "Grit only is a neutral grey Linear Light layer holding just the change."],
+            ["Clip grit to the selected layer", "", "Keeps type live underneath and the grit inside its shape."],
+            ["Preview crop", "px", "Size of the 100% preview crop."],
+        ]},
+    ],
+    "gotchas": [
+        "RGB documents only (Simon chose to leave CMYK out). 32-bit is refused.",
+        "Big documents render in strips: an A1 at 300 dpi with the physical silver grain or Sensor noise can take a couple of minutes. Coloured noise is the quick route.",
+        "Clipping grit to a layer keeps it inside the layer's shape, so Spill has no visible effect there.",
+        "Fog's **A layer named depth** reads a layer called depth (any case) and hides it while the picture is read. Paint it in greys, white for far.",
+        "The duplicators turn the whole picture into ink on paper; lower **Mix** in Stage mix to keep some of the original.",
+        "Randomise and Shake up never change Where or Output, and never pick Fog's depth layer.",
+        "User presets live in the plugin's storage, which an update can clear: use **Export presets…** before installing a new version.",
+    ],
+})

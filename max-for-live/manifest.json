@@ -897,6 +897,18 @@
     "kind": "Audio Effect",
     "author": "Claude"
    }
+  },
+  {
+   "num": "75",
+   "slug": "reverse-clip",
+   "name": "Reverse Clip",
+   "tagline": "Reverses an audio clip in its own cell, on Push 3 standalone, with Undo.",
+   "url": "devices/reverse-clip.html",
+   "image": "images/reverse-clip.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
   }
  ]
 }

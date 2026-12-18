@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reverse clip — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">75</p>
+  <h1>reverse clip</h1>
+  <p class="ch-sub">Reverses an audio clip in its own cell, on Push 3 standalone, with Undo.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/reverse-clip.png" alt="Reverse Clip"></div><figcaption>reverse clip</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">75.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Push has no Reverse button for audio clips, and Live&#x27;s clip Reverse isn&#x27;t on Push at all. This device does that one job. Pick a track and a cell, press Reverse, and the clip is swapped for a reversed copy in the same cell. The copy is a real WAV file saved beside the original, so the result is an ordinary clip you can warp, slice, convert or resample. Undo puts the original back with its settings.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v1.0 · working on push 3 standalone (simon, 18 dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>1.0</dd></div><div class="fact"><dt>folder</dt><dd>Reverse Clip Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">75.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Reverse Clip v1.0.amxd</code> on any track. It is an audio effect and leaves that track&#x27;s sound alone.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn <b>Track</b> to the clip&#x27;s track. It counts every track in the Set, left to right, and shows its name.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Cell</b> to the clip&#x27;s cell (1 is the top). The screen shows the clip&#x27;s name.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Reverse</b> (button 2). The status runs Reading, Reversing, Writing, Swapping, Done.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Press <b>Undo</b> (button 3) to put the original back.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">75.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">reverse</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Track<span class="rng">every track, in Set order</span></dt><dd>The track holding the clip. MIDI and group tracks are named but refused.</dd></div>
+<div class="ctl-row"><dt>Cell<span class="rng">1 - 256</span></dt><dd>The cell (scene) number, 1 at the top.</dd></div>
+<div class="ctl-row"><dt>Status<span class="rng">Ready / Reading / Reversing / Writing / Swapping / Done / Undoing / Undone / Failed</span></dt><dd>What the device is doing. A failure is explained on the screen.</dd></div>
+<div class="ctl-row"><dt>Undo Steps<span class="rng">0 - 16</span></dt><dd>How many reverses can be undone.</dd></div>
+<div class="ctl-row"><dt>Reverse<span class="rng">button 2</span></dt><dd>Reverses the picked clip in place.</dd></div>
+<div class="ctl-row"><dt>Undo<span class="rng">button 3</span></dt><dd>Undoes the newest reverse first.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">75.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">reverse</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Track</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Cell</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Status</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Undo Steps</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Reverse</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Reverse</b> is button 2, <b>Undo</b> button 3, <b>Screen</b> button 8.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">75.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">what happens</h3><p>The clip&#x27;s file is read into the device, reversed sample by sample, and saved as <code>&lt;name&gt; rev.wav</code> beside the original (for a recording made on Push, that is the Set&#x27;s project folder). If that folder can&#x27;t be written to, it goes in Push&#x27;s <code>User Library/Samples</code>. The clip in the cell is then replaced by a new clip made from that file.</p>
+<h3 class="sub">what carries over</h3><p>Colour, gain, transpose, detune, warp mode and the Warp switch. The name gets &quot; rev&quot; added; reversing it again takes it off. On unwarped clips the start, end and loop are mirrored, so the same part of the sound plays, backwards.</p>
+<h3 class="sub">undo</h3><p>Undo makes a clip from the original file again, with the original name, markers and settings. It keeps up to 16 steps, newest first. Both files stay on disk.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">75.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>On warped clips the Warp switch and mode carry over but the markers are set afresh by Live, so check them.</li><li>The Undo list is cleared when the device reloads, for example when the Set is reopened.</li><li>Undo only works while the cell still holds the reversed clip. If you&#x27;ve changed that cell, that step is dropped.</li><li>MP3 clips can&#x27;t be read on Push. Use WAV or AIFF.</li><li>A clip that is playing stops when it is replaced.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">75.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>The picked clip&#x27;s name in large type, its track and cell, the status in colour (green when done, orange on a failure), a progress bar, the number of undo steps and the last message.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">75.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Live Object Model (Cycling &#x27;74, read 18 Dec 2026): Clip.file_path, ClipSlot.create_audio_clip (since Live 11.3.25), ClipSlot.delete_clip; Max buffer~ writewave.</li><li>Proven first with Reverse Clip Probe v0.1b on Push 3 standalone, which also tested a route through Simpler&#x27;s own Reverse.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">75.8</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 build_rev.py</code> in the device folder rebuilds the .amxd. <code>node tests/test_ctl.js</code> runs 26 checks against a fake Live Set.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="trunk-call.html"><span>previous</span>trunk call</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-18</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

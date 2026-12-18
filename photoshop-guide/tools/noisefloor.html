@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noisefloor — adobe</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">adobe</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">17</p>
+  <h1>noisefloor</h1>
+  <p class="ch-sub">Grit, grain and noise from every medium: silver grain, digital sensors, audio-born noise, dither and compression, pixel shuffling, weather, wear and tear, old copying machines and transmission, aimed at exactly the part of the picture you want.</p>
+</header>
+<figure class="shot"><div class="shot-frame empty"><span>images/noisefloor.png</span></div><figcaption>picture pending</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">17.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A rack of noise generators run in series, each one modelled on a real process where there is one. <b>Silver grain</b> drops discs of silver at random as a Poisson process whose density follows the tone, the Boolean model of Newson, Faraj, Delon and Galerne (IPOL 2017), then prints them through a soft enlarger. <b>Sensor noise</b> works in linear light with shot, read and fixed-pattern noise, banding, hot pixels and a Bayer demosaic. The audio generators turn the colours of noise (white, pink, brown, blue, violet), crackle, hum, wow, flutter and bitcrushing into textures. The <b>Target</b> decides where it all goes: the whole image, a selection, the contents of a layer (type stays live), a hue, saturation or lightness band, or just the edges, either bounded or free to spill beyond. Version 1.1 adds <b>weather</b> (fog by Koschmieder&#x27;s law, rain, drops on glass, snow and ash, condensation and frost), <b>wear and tear</b> (smudges, scratches, folds and crumples, stains, dust, rubbed ink) and <b>mechanical reproduction</b> (photocopier generations, mimeograph, ditto and carbon, typewriter ribbon and rubber stamp, paper tooth, scanner faults). Version 1.2 adds <b>weather as grit</b>: not pictures of weather but what it does to the picture seen through it. Mist lifts and softens unevenly, rain flecks it with small dragged lights, snow eats it away to white, wind and sand drag and pit it, heat makes it shimmer, frost bites in. Version 1.3 does the same for <b>wear</b> and <b>copying</b>: abrasion, rubbing, cracks, stain blooms, grime, bleaching and smears; toner collapse, stencil starvation, single-ink fade, ribbon and stamp, paper bite and scan drag. Version 1.4 adds <b>transmission as grit</b>: what sending a picture line by line does to it. Bursts of static, dropouts, gritty echoes of its own edges, lines that slip sideways, a fading signal filling with noise, and tone sent as on/off pulses. It also adds <b>recipes</b> that combine several families, and <b>Randomise</b>, <b>Shake up</b> and <b>Back</b> for exploring. RGB only, by choice.</p>
+    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.4.0</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+ (built for Photoshop Beta), RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.noisefloor</dd></div><div class="fact"><dt>folder</dt><dd>Noisefloor-Photoshop-Plugin</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">17.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Install <code>CCX Installers/Noisefloor.ccx</code> with the Unified Plugin Installer Agent (full path to the file), then open <b>Plugins › Noisefloor</b>.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Choose a preset, for example <b>Tri-X type 400, normal</b>, and press <b>Preview</b>. It renders a 100% crop around the selection (or the middle of the picture), so grain looks exactly as it will.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Adjust the generator, add more with <b>+ Add</b> in the Rack, and press <b>Update</b> to redo the last preview in place.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Set the <b>Target</b>, then press <b>Render</b>. The result is a new layer and one undo step.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">17.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">generators (phase 1)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Silver grain (physical model)<span class="rng">chemical</span></dt><dd>Boolean-model grain: radius, size variation, enlarger softness, clumping, black-and-white or colour dye layers, negative or slide.</dd></div>
+<div class="ctl-row"><dt>Development faults<span class="rng">chemical</span></dt><dd>Mottle, reticulation, adjacency effects and Mackie lines, bromide drag, drying marks.</dd></div>
+<div class="ctl-row"><dt>Sensor noise<span class="rng">sensors</span></dt><dd>Gain (shot noise), read noise, PRNU and DSNU patterns, row and column banding, hot pixels, Bayer colour blotches, noise-reduction smear, sensor pixel size.</dd></div>
+<div class="ctl-row"><dt>Coloured noise<span class="rng">audio-born</span></dt><dd>Spectral colour from violet through white to brown, finest and largest size, direction and stretch, distribution, follow-the-picture.</dd></div>
+<div class="ctl-row"><dt>Crackle, pops and hiss<span class="rng">audio-born</span></dt><dd>Clicks drawn as short dashes along the scan, bigger pops, fine hiss.</dd></div>
+<div class="ctl-row"><dt>Hum, wow, flutter and dropouts<span class="rng">audio-born</span></dt><dd>Mains-hum bands, slow and fast line wobble, dropouts filled with the held line, black, white, grey or noise.</dd></div>
+<div class="ctl-row"><dt>Bitcrush and sample-rate<span class="rng">audio-born</span></dt><dd>Bits, sample hold, clock jitter, drive into clipping, along rows or columns.</dd></div>
+<div class="ctl-row"><dt>Quantise and dither<span class="rng">digital</span></dt><dd>Levels per channel with ordered, blue-noise, random or error-diffusion dither, at any dot size.</dd></div>
+<div class="ctl-row"><dt>Compression (JPEG generation loss)<span class="rng">digital</span></dt><dd>Block DCT at a quality, repeated generations with a shift, halved colour, enlarged blocks.</dd></div>
+<div class="ctl-row"><dt>Salt, pepper and stuck pixels<span class="rng">digital</span></dt><dd>Single-pixel faults in clusters.</dd></div>
+<div class="ctl-row"><dt>Noise materials<span class="rng">digital</span></dt><dd>Value, Perlin, ridged and cellular noise blended in.</dd></div>
+<div class="ctl-row"><dt>Scatter, diffuse and frost<span class="rng">pixel-randomising</span></dt><dd>Diffuse, frosted glass, shimmer, row and column jitter, with a directional drift for dispersal.</dd></div>
+<div class="ctl-row"><dt>Crumble and erode<span class="rng">pixel-randomising</span></dt><dd>Randomised rank filter that eats or swells edges in chunks.</dd></div>
+<div class="ctl-row"><dt>Dissolve<span class="rng">pixel-randomising</span></dt><dd>Pixels drop out to white, black or transparency, steered by tone.</dd></div>
+<div class="ctl-row"><dt>Tile shuffle<span class="rng">pixel-randomising</span></dt><dd>Blocks replaced by a neighbour, the block before, or flipped.</dd></div>
+</dl>
+<h3 class="sub">generators (1.1)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Fog, mist and haze<span class="rng">weather</span></dt><dd>I = J t + A (1 - t) with t = exp(-density x depth). Depth from height, low-lying mist, brightness, centre outwards, evenly, or a greyscale layer named depth (white = far). Patchiness, fog brightness, warm or cool, softening.</dd></div>
+<div class="ctl-row"><dt>Rain<span class="rng">weather</span></dt><dd>Streaks in depth layers: amount, length, width, angle and wander, depth range, strength, streak tone (light rain on dark, or dark on a bright sky).</dd></div>
+<div class="ctl-row"><dt>Drops on glass<span class="rng">weather</span></dt><dd>Each drop flips and shrinks the scene behind it, with a dark rim; running drops stretch down; blur between drops.</dd></div>
+<div class="ctl-row"><dt>Snow, sleet, ash and airborne dust<span class="rng">weather</span></dt><dd>Soft flakes from small and sharp to big and out of focus, wind streaks, snow, sleet, ash, dark specks or pollen.</dd></div>
+<div class="ctl-row"><dt>Condensation and frost<span class="rng">weather</span></dt><dd>Milky droplet veil or frost crystals, evenly or creeping in from the edges, with blur behind.</dd></div>
+<div class="ctl-row"><dt>Smudges and smears<span class="rng">wear</span></dt><dd>Thumb smudge, wet ink dragged dark, or dry rub dragged light, along a wandering direction.</dd></div>
+<div class="ctl-row"><dt>Scratches and scuffs<span class="rng">wear</span></dt><dd>Soft long scratches or clustered scuffs, lighter, darker or both.</dd></div>
+<div class="ctl-row"><dt>Creases, folds and crumples<span class="rng">wear</span></dt><dd>Grid folds lit from one side, random creases, or a crumpled sheet, with ink cracking along the folds.</dd></div>
+<div class="ctl-row"><dt>Stains and ageing<span class="rng">wear</span></dt><dd>Foxing, tide marks, grime, yellowing and sun fading, with an edge bias.</dd></div>
+<div class="ctl-row"><dt>Dust and lint<span class="rng">wear</span></dt><dd>Soft specks with a brightness control (default amount 0.18); hairs and fibres off by default.</dd></div>
+<div class="ctl-row"><dt>Rubbed and worn<span class="rng">wear</span></dt><dd>Ink rubbed back to the paper in patches, more at the edges, ink only or everything.</dd></div>
+<div class="ctl-row"><dt>Photocopier<span class="rng">mechanical</span></dt><dd>Generations of blur, hard contrast, toner specks, drum streaks, patchy blacks and edge shadow, black toner or colour.</dd></div>
+<div class="ctl-row"><dt>Stencil, spirit and carbon duplicators<span class="rng">mechanical</span></dt><dd>Mimeograph, ditto (purple, fading across the sheet) and carbon copy: starvation, bleed, ghost impression, paper fibre.</dd></div>
+<div class="ctl-row"><dt>Typewriter ribbon, rubber stamp and roller<span class="rng">mechanical</span></dt><dd>Ribbon weave, stamp pressure and voids with squashed edges, or streaky starved roller ink.</dd></div>
+<div class="ctl-row"><dt>Paper tooth and fibres<span class="rng">mechanical</span></dt><dd>Tooth relief lit from one side, fibres, laid and chain lines, dry-brush ink break, paper tint.</dd></div>
+<div class="ctl-row"><dt>Scanner faults<span class="rng">mechanical</span></dt><dd>Sensor lines, lamp falloff, colour misregistration, stepper banding, stretched bands where the original moved.</dd></div>
+</dl>
+<h3 class="sub">weather as grit (1.2)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Mist and fog grit<span class="rng">weather grit</span></dt><dd>Lifts towards the mist&#x27;s tone and softens in drifting patches, with a droplet grain so it is never a smooth wash.</dd></div>
+<div class="ctl-row"><dt>Rain grit<span class="rng">weather grit</span></dt><dd>Many small lights, clumped and dragged along the fall, with the picture smeared where the rain is thickest and an optional wet haze.</dd></div>
+<div class="ctl-row"><dt>Snow grit<span class="rng">weather grit</span></dt><dd>Flakes eat the picture to white; Amount is roughly the share lost. The rest is softened and lightened.</dd></div>
+<div class="ctl-row"><dt>Wind, dust and sandblast<span class="rng">weather grit</span></dt><dd>Picture dragged downwind in gusts, pitted with fine grit, veiled in dust colour.</dd></div>
+<div class="ctl-row"><dt>Heat shimmer<span class="rng">weather grit</span></dt><dd>Horizontal wobble bands, softer where they move, optionally stronger lower down.</dd></div>
+<div class="ctl-row"><dt>Frost bite<span class="rng">weather grit</span></dt><dd>Jagged white crystals growing from the edges, the shadows, the lights or everywhere.</dd></div>
+</dl>
+<h3 class="sub">wear as grit (1.3)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Abrasion grit<span class="rng">wear grit</span></dt><dd>Tiny clumped scuffs lifting the picture back to the paper; long and sparse for scratches, short and dense for scuffing.</dd></div>
+<div class="ctl-row"><dt>Rubbed-away grit<span class="rng">wear grit</span></dt><dd>Worn back to paper grain by grain, patches thinning into speckle, edge bias.</dd></div>
+<div class="ctl-row"><dt>Crack grit<span class="rng">wear grit</span></dt><dd>Broken, grainy white cracks: craze, crumple, random creases or a fold grid, with slip across folds.</dd></div>
+<div class="ctl-row"><dt>Stain bloom grit<span class="rng">wear grit</span></dt><dd>Mottled brown blooms freckled with rust specks, darker dried rims.</dd></div>
+<div class="ctl-row"><dt>Grime grit<span class="rng">wear grit</span></dt><dd>Fine dark dirt in clumps, more at the edges and in the darks, optionally dragged.</dd></div>
+<div class="ctl-row"><dt>Bleach grit<span class="rng">wear grit</span></dt><dd>Lights blown to paper grain by grain, colours drained, shadows lifted.</dd></div>
+<div class="ctl-row"><dt>Smear grit<span class="rng">wear grit</span></dt><dd>Short strokes carrying the picture&#x27;s own colour, or darker only (wet ink) or lighter only (dry rub).</dd></div>
+</dl>
+<h3 class="sub">copying as grit (1.3)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Toner grit<span class="rng">copying grit</span></dt><dd>Tone collapsing to toner or none, clumpy grain at the threshold, pinholes and strays; generations harden it.</dd></div>
+<div class="ctl-row"><dt>Stencil starvation grit<span class="rng">copying grit</span></dt><dd>Darks thinning into fibrous streaky speckle in starved patches, heavy ink bleeding; keeps the picture&#x27;s colours.</dd></div>
+<div class="ctl-row"><dt>Single-ink fade grit<span class="rng">copying grit</span></dt><dd>The picture pulled into one ink (purple ditto, blue-black carbon) that thins and grains across the sheet.</dd></div>
+<div class="ctl-row"><dt>Ribbon and stamp grit<span class="rng">copying grit</span></dt><dd>Darks broken on a woven grain, dropouts, fuzzy edges, uneven pressure.</dd></div>
+<div class="ctl-row"><dt>Paper bite<span class="rng">copying grit</span></dt><dd>Ink only on the peaks of the tooth, so darks break like a dry brush; fibre flecks.</dd></div>
+<div class="ctl-row"><dt>Scan drag grit<span class="rng">copying grit</span></dt><dd>Bands dragged along the scan, wandering colour fringes, line noise and grain.</dd></div>
+</dl>
+<h3 class="sub">transmission as grit (1.4)</h3>
+<p class="lead">Every one has a <b>Lines</b> option: run across (the default) or run down.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Static grit<span class="rng">transmission</span></dt><dd>Bursts of specks along the lines, each dragged a little: burst length, specks, drag, hiss, clumping. Specks light, dark, both or coloured.</dd></div>
+<div class="ctl-row"><dt>Dropout grit<span class="rng">transmission</span></dt><dd>Stretches of line lost and replaced by the line before, a streak of the last value, white, black or grey. Ragged ends break them into grit.</dd></div>
+<div class="ctl-row"><dt>Echo grit<span class="rng">transmission</span></dt><dd>Faint copies of the picture&#x27;s edges trailing behind it: delay, up to three echoes, spacing, break-up into grains, same way round, reversed or alternating.</dd></div>
+<div class="ctl-row"><dt>Line slip grit<span class="rng">transmission</span></dt><dd>Lines slipping sideways along themselves: slip, line thickness, drift (neighbours slip together), bursts and fine fray.</dd></div>
+<div class="ctl-row"><dt>Fading signal grit<span class="rng">transmission</span></dt><dd>Drifting bands where the picture loses contrast and fills with noise streaked along the lines; mono or colour noise.</dd></div>
+<div class="ctl-row"><dt>Keyed pulse grit<span class="rng">transmission</span></dt><dd>Tone sent as on/off pulses, more where the picture is dark: line height, gap, pulse length, threshold, timing wobble; in the picture&#x27;s colours or black on paper.</dd></div>
+</dl>
+<h3 class="sub">recipes and randomise (1.4)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Recipes<span class="rng">preset group</span></dt><dd>Fourteen racks that combine families, such as Newspaper wire photo, Pocket snapshot decades later, Mimeographed fanzine and Night camera in the rain.</dd></div>
+<div class="ctl-row"><dt>Randomise<span class="rng">button</span></dt><dd>A new rack of one to five generators from different families, with values drawn around their defaults.</dd></div>
+<div class="ctl-row"><dt>Shake up<span class="rng">button</span></dt><dd>Keeps the rack and moves its values (and sometimes its seeds and options).</dd></div>
+<div class="ctl-row"><dt>Wildness<span class="rng">0 - 100%</span></dt><dd>How far Randomise and Shake up may stray. The strongest settings stay capped and dust stays soft.</dd></div>
+<div class="ctl-row"><dt>Back<span class="rng">button</span></dt><dd>Steps back through Randomise, Shake up, Randomise stage, Defaults and preset choices, up to 30 steps.</dd></div>
+<div class="ctl-row"><dt>Randomise stage<span class="rng">button</span></dt><dd>Replaces only the selected stage.</dd></div>
+</dl>
+<h3 class="sub">stage mix</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Mix<span class="rng">0 - 200%</span></dt><dd>How much of this stage; above 100 exaggerates it.</dd></div>
+<div class="ctl-row"><dt>Shadows / Mid-tones / Highlights<span class="rng">0 - 1</span></dt><dd>Where in the tonal range the stage acts.</dd></div>
+<div class="ctl-row"><dt>Change applied as<span class="rng">colour and tone, tone only, colour only</span></dt><dd>Strips the colour or the tone out of the stage&#x27;s change.</dd></div>
+</dl>
+<h3 class="sub">target</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Where<span class="rng">whole, selection, layer contents</span></dt><dd>Layer contents of a type, shape or smart-object layer are read from a temporary rasterised copy.</dd></div>
+<div class="ctl-row"><dt>Colour band<span class="rng">hue, saturation, lightness</span></dt><dd>Only colours in the band, with soft edges.</dd></div>
+<div class="ctl-row"><dt>Edges only<span class="rng">0 - 1</span></dt><dd>Concentrates the grit on contours.</dd></div>
+<div class="ctl-row"><dt>Reach<span class="rng">bounded, spill</span></dt><dd>Bounded clips to the target; Spill lets grain fade out over the spill distance and lets moved pixels land outside.</dd></div>
+<div class="ctl-row"><dt>Edge softness<span class="rng">px</span></dt><dd>Feathers the target.</dd></div>
+<div class="ctl-row"><dt>Protect it instead</dt><dd>Inverts the target.</dd></div>
+</dl>
+<h3 class="sub">output</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Read pixels from<span class="rng">merged, selected layer</span></dt><dd>Selected layer must be a pixel layer; it is hidden under a full result.</dd></div>
+<div class="ctl-row"><dt>Make<span class="rng">result, grit only</span></dt><dd>Grit only is a neutral grey Linear Light layer holding just the change.</dd></div>
+<div class="ctl-row"><dt>Clip grit to the selected layer</dt><dd>Keeps type live underneath and the grit inside its shape.</dd></div>
+<div class="ctl-row"><dt>Preview crop<span class="rng">px</span></dt><dd>Size of the 100% preview crop.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">17.3</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>RGB documents only (Simon chose to leave CMYK out). 32-bit is refused.</li><li>Big documents render in strips: an A1 at 300 dpi with the physical silver grain or Sensor noise can take a couple of minutes. Coloured noise is the quick route.</li><li>Clipping grit to a layer keeps it inside the layer&#x27;s shape, so Spill has no visible effect there.</li><li>Fog&#x27;s <b>A layer named depth</b> reads a layer called depth (any case) and hides it while the picture is read. Paint it in greys, white for far.</li><li>The duplicators turn the whole picture into ink on paper; lower <b>Mix</b> in Stage mix to keep some of the original.</li><li>Randomise and Shake up never change Where or Output, and never pick Fog&#x27;s depth layer.</li><li>User presets live in the plugin&#x27;s storage, which an update can clear: use <b>Export presets…</b> before installing a new version.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="hexrack.html"><span>previous</span>hexrack</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>adobe</span>
+  <span>process guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-18</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

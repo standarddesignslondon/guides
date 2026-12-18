@@ -217,6 +217,19 @@
     "kind": "UXP panel",
     "author": "Claude"
    }
+  },
+  {
+   "num": "17",
+   "slug": "noisefloor",
+   "name": "Noisefloor",
+   "tagline": "Grit, grain and noise from every medium: silver grain, digital sensors, audio-born noise, dither and compression, pixel shuffling, weather, wear and tear, old copying machines and transmission, aimed at exactly the part of the picture you want.",
+   "url": "tools/noisefloor.html",
+   "image": null,
+   "facets": {
+    "app": "Photoshop",
+    "kind": "UXP panel",
+    "author": "Claude"
+   }
   }
  ]
 }

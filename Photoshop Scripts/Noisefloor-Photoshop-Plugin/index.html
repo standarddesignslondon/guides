@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    html, body { height: 100%; }
+    body {
+        overflow-y: scroll; overflow-x: hidden; margin: 0; padding: 10px 12px 18px;
+        font-family: "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 12px; color: #d6d6d6;
+    }
+    h1 { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 2px; color: #e8e8e8; }
+    .tag { font-size: 10px; color: #7a7a7a; margin: 0 0 8px; }
+    h2 {
+        font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+        color: #9a9a9a; margin: 14px 0 6px; border-bottom: 1px solid #3a3a3a; padding-bottom: 3px; cursor: pointer;
+    }
+    h2 .tw { color: #6f6f6f; margin-right: 4px; }
+    .sec.closed .body { display: none; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0; gap: 6px; }
+    .row label { flex: 1 1 auto; white-space: nowrap; overflow: hidden; }
+    select { width: 175px; background: #262626; color: #e6e6e6; border: 1px solid #444; border-radius: 3px; padding: 3px; font-size: 12px; }
+    select.wide { width: 100%; }
+    input[type="text"], input[type="number"] { width: 58px; background: #262626; color: #e6e6e6; border: 1px solid #444; border-radius: 3px; padding: 3px 5px; font-size: 12px; text-align: right; }
+    input[type="text"].wide { width: 100%; text-align: left; box-sizing: border-box; }
+    input[type="range"] { width: 104px; }
+    .hint { font-size: 10px; color: #7a7a7a; margin: 3px 0 6px; line-height: 1.4; }
+    #note, #genNote { font-size: 11px; color: #b7b2a6; margin: 6px 0 4px; line-height: 1.45; min-height: 14px; }
+    .buttons { display: flex; gap: 6px; margin-top: 10px; }
+    button { flex: 1; padding: 7px 0; border-radius: 4px; border: 1px solid #555; background: #333; color: #e6e6e6; font-size: 12px; cursor: pointer; }
+    button:hover { background: #3e3e3e; }
+    button.small { flex: 0 0 auto; padding: 3px 8px; font-size: 11px; }
+    #renderBtn { background: #2d5b9e; border-color: #3a6cb5; font-weight: 600; }
+    #renderBtn:hover { background: #366bb8; }
+    #status { margin-top: 8px; font-size: 11px; color: #8fae8f; min-height: 14px; white-space: pre-line; }
+    #status.err { color: #c98080; }
+    .modified { color: #d9b36c; }
+    .stg { color: #d9b36c; text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+    .tab { flex: 0 1 auto; padding: 4px 8px; font-size: 11px; border-radius: 3px; border: 1px solid #444; background: #262626; color: #bdbdbd; cursor: pointer; }
+    .tab.on { background: #2d5b9e; border-color: #3a6cb5; color: #fff; }
+    .tab.off { opacity: 0.5; text-decoration: line-through; }
+    .sub { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8a8a8a; margin: 10px 0 2px; }
+
+    /* Light and Lightest Photoshop themes (UXP prefers-color-scheme, UXP 4.1+). Dark themes use the rules above. */
+@media (prefers-color-scheme: lightest), (prefers-color-scheme: light) {
+    body { color: #1b1b1b; }
+    h1 { color: #000; }
+    h2 { color: #333; border-bottom-color: #8c8c8c; }
+    h2 .tw { color: #555; }
+    .tag, .sub { color: #3a3a3a; }
+    .hint { color: #444; }
+    #note, #genNote { color: #4f4430; }
+    select, input[type="text"], input[type="number"], textarea { background: #fbfbfb; color: #1b1b1b; border-color: #8c8c8c; }
+    button { background: #e6e6e6; border-color: #8c8c8c; color: #1b1b1b; }
+    button:hover { background: #d4d4d4; }
+    #renderBtn { color: #fff; }
+    #status { color: #2f6b2f; }
+    #status.err { color: #a33030; }
+    .modified, .stg { color: #8a5a00; }
+    .tab { background: #fbfbfb; border-color: #8c8c8c; color: #333; }
+    .tab.on { background: #2d5b9e; border-color: #3a6cb5; color: #fff; }
+}
+</style>
+</head>
+<body>
+    <h1>NOISEFLOOR</h1>
+    <div class="tag">grit, grain and noise</div>
+
+    <div class="row"><label>Preset</label><span id="presetMod" class="modified"></span></div>
+    <select id="preset" class="wide"></select>
+    <div id="note"></div>
+    <div class="row">
+        <input type="text" id="userName" class="wide" placeholder="name for a user preset">
+        <button class="small" id="saveUser">Save</button>
+        <button class="small" id="deleteUser">Delete</button>
+    </div>
+    <div class="row">
+        <button class="small" id="exportUser">Export presets…</button>
+        <button class="small" id="importUser">Import…</button>
+    </div>
+
+    <div class="sec" id="secRack">
+        <h2><span class="tw">▾</span>Rack</h2>
+        <div class="body">
+            <div id="stageTabs" class="tabs"></div>
+            <div class="row">
+                <button class="small" id="stageAdd">+ Add</button>
+                <button class="small" id="stageDup">Duplicate</button>
+                <button class="small" id="stageLeft">◀</button>
+                <button class="small" id="stageRight">▶</button>
+                <button class="small" id="stageDel">Remove</button>
+                <label style="flex:0 0 auto">On <input type="checkbox" id="stageOn"></label>
+            </div>
+            <div class="hint">Generators run in series, left to right: the picture comes out of one and goes into the next. The Generator and Stage sections edit the selected one.</div>
+        </div>
+    </div>
+
+    <div class="sec" id="secGen">
+        <h2><span class="tw">▾</span>Generator <span class="stg" id="stgGen"></span></h2>
+        <div class="body">
+            <select id="gen" class="wide"></select>
+            <div id="genNote"></div>
+            <div id="genParams"></div>
+            <div class="row"><label>Seed</label><input type="text" id="seed"><button class="small" id="reseed">New</button></div>
+        </div>
+    </div>
+
+    <div class="sec" id="secStage">
+        <h2><span class="tw">▾</span>Stage mix <span class="stg" id="stgStage"></span></h2>
+        <div class="body">
+            <div class="row"><label>Mix (%)</label><input type="range" id="mix"><input type="text" id="mixN"></div>
+            <div class="row"><label>Shadows</label><input type="range" id="shadows"><input type="text" id="shadowsN"></div>
+            <div class="row"><label>Mid-tones</label><input type="range" id="mids"><input type="text" id="midsN"></div>
+            <div class="row"><label>Highlights</label><input type="range" id="highs"><input type="text" id="highsN"></div>
+            <div class="row"><label>Change applied as</label>
+                <select id="colourMode"><option value="keep">It comes (colour and tone)</option><option value="mono">Tone only (monochrome)</option><option value="chroma">Colour only</option></select></div>
+            <div class="hint">Mix above 100% exaggerates the stage. Shadows, mid-tones and highlights say where in the tonal range it acts.</div>
+        </div>
+    </div>
+
+    <div class="sec" id="secTarget">
+        <h2><span class="tw">▾</span>Target</h2>
+        <div class="body">
+            <div class="row"><label>Where</label>
+                <select id="area"><option value="whole">Whole image</option><option value="selection">Selection</option><option value="layer">Contents of the selected layer</option></select></div>
+            <div class="row"><label>Colour band</label><input type="checkbox" id="bandOn"></div>
+            <div id="bandRows">
+                <div class="row"><label>Hue centre (°)</label><input type="range" id="hue"><input type="text" id="hueN"></div>
+                <div class="row"><label>Hue width (°, 360 = any)</label><input type="range" id="hueWidth"><input type="text" id="hueWidthN"></div>
+                <div class="row"><label>Saturation from (%)</label><input type="range" id="satLo"><input type="text" id="satLoN"></div>
+                <div class="row"><label>Saturation to (%)</label><input type="range" id="satHi"><input type="text" id="satHiN"></div>
+                <div class="row"><label>Lightness from (%)</label><input type="range" id="litLo"><input type="text" id="litLoN"></div>
+                <div class="row"><label>Lightness to (%)</label><input type="range" id="litHi"><input type="text" id="litHiN"></div>
+                <div class="row"><label>Band softness</label><input type="range" id="bandSoft"><input type="text" id="bandSoftN"></div>
+            </div>
+            <div class="row"><label>Edges only</label><input type="range" id="edges"><input type="text" id="edgesN"></div>
+            <div class="row"><label>Edge width (px)</label><input type="range" id="edgeRadius"><input type="text" id="edgeRadiusN"></div>
+            <div class="row"><label>Reach</label>
+                <select id="contain"><option value="bounded">Bounded (stays inside)</option><option value="spill">Spill (can travel beyond)</option></select></div>
+            <div class="row"><label>Spill distance (px)</label><input type="range" id="spill"><input type="text" id="spillN"></div>
+            <div class="row"><label>Edge softness (px)</label><input type="range" id="feather"><input type="text" id="featherN"></div>
+            <div class="row"><label>Protect it instead (invert)</label><input type="checkbox" id="invert"></div>
+            <div class="hint">Where, the colour band and Edges only multiply together. Bounded clips the grit to the target. Spill lets it reach beyond: grain and noise fade out over the spill distance, and moved pixels (Scatter, Tile shuffle) can land outside. For a type, shape or smart-object layer, its contents are read from a temporary copy, so the original stays editable.</div>
+        </div>
+    </div>
+
+    <div class="sec" id="secOutput">
+        <h2><span class="tw">▾</span>Output</h2>
+        <div class="body">
+            <div class="row"><label>Read pixels from</label>
+                <select id="source"><option value="merged">Everything visible (merged)</option><option value="layer">The selected layer only</option></select></div>
+            <div class="row"><label>Make</label>
+                <select id="kind"><option value="full">The result, as a new layer</option><option value="grit">Grit only (grey, Linear Light)</option></select></div>
+            <div class="row"><label>Clip grit to the selected layer</label><input type="checkbox" id="clip"></div>
+            <div class="row"><label>Layer opacity (%)</label><input type="range" id="strength"><input type="text" id="strengthN"></div>
+            <div class="row"><label>Preview crop (px, at 100%)</label><input type="range" id="proxy"><input type="text" id="proxyN"></div>
+            <div class="hint">Grit only puts just the change on a neutral grey layer in Linear Light, so you can move it, mask it or lower it later. Clipping it to a type layer keeps the type live underneath; clipping also keeps the grit inside the layer's shape, so pair it with Bounded rather than Spill. Preview renders a 100% crop around the selection (or the middle of the picture), so grain looks exactly as it will. Render does the whole picture in strips.</div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button id="previewBtn">Preview</button>
+        <button id="updateBtn">Update</button>
+        <button id="renderBtn">Render</button>
+    </div>
+    <div class="row"><label>Wildness (%)</label><input type="range" id="wild"><input type="text" id="wildN"></div>
+    <div class="buttons">
+        <button id="rackRandBtn">Randomise</button>
+        <button id="shakeBtn">Shake up</button>
+        <button id="backBtn">Back</button>
+    </div>
+    <div class="buttons">
+        <button id="randomBtn">Randomise stage</button>
+        <button id="resetBtn">Defaults</button>
+    </div>
+    <div class="hint">Randomise builds a new rack from different families. Shake up keeps the rack and moves its values. Wildness sets how far they stray. Neither touches Where or Output. Back steps back through them (and through preset choices).</div>
+    <div id="status"></div>
+
+    <script src="nf_core.js"></script>
+    <script src="nf_gens.js"></script>
+    <script src="nf_gens2.js"></script>
+    <script src="nf_gens3.js"></script>
+    <script src="nf_gens4.js"></script>
+    <script src="nf_gens5.js"></script>
+    <script src="nf_engine.js"></script>
+    <script src="nf_presets.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
