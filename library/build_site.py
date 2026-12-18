@@ -382,6 +382,57 @@ def item_page(item, i):
                 "\n".join(parts), depth=1, klass="item")
 
 
+
+def gallery_html():
+    """Optional fold-out picture index above the list. Switched on by
+    SUBJECT["gallery"] = {"field": <item key holding a category>,
+    "order": [category, ...], "label": "...", "hint": "..."}. Each item may
+    name "gallery_image" (fuzzy file name in images/) to use a picture other
+    than its main one."""
+    g = SUBJECT.get("gallery")
+    if not g:
+        return ""
+    pd = SUBJECT.get("page_dir", "pages")
+    field = g.get("field", "category")
+    idx = image_index()
+
+    def card(item):
+        img = idx.get(key(item.get("gallery_image", ""))) \
+            if item.get("gallery_image") else None
+        img = img or find_images(item)[0]
+        url = f'{E(pd)}/{E(item["slug"])}.html'
+        pic = (f'<img src="images/{E(img)}" alt="{E(item["name"])}" '
+               f'loading="lazy">' if img else '<span class="no-thumb"></span>')
+        return (f'<div class="g-card"><a class="g-pic" href="{url}">{pic}</a>'
+                f'<a class="g-name" href="{url}">{E(item["name"].lower())}</a>'
+                f'<p class="g-line">{rich(item["tagline"])}</p></div>')
+
+    az = sorted(ITEMS, key=lambda it: it["name"].lower())
+    order = list(g.get("order", []))
+    cats = sorted({str(it.get(field, "")) for it in ITEMS})
+    order += [c for c in cats if c and c not in order]
+    groups, jump = [], []
+    for c in order + [""]:
+        members = [it for it in az if str(it.get(field, "")) == c]
+        if not members:
+            continue
+        name = c or "uncategorised"
+        jump.append(f'<a href="#g-{anchor(name)}">{E(name.lower())}</a>')
+        groups.append(f'<h3 class="g-head" id="g-{anchor(name)}">'
+                      f'{E(name.lower())} <span>{len(members)}</span></h3>'
+                      f'<div class="g-grid">{"".join(card(m) for m in members)}'
+                      f'</div>')
+    noun = SUBJECT.get("noun_plural", "items")
+    return f"""<details class="gallery" id="gallery">
+<summary><span class="g-title">{E(g.get("label", "picture index"))}</span>
+<span class="g-hint">{E(g.get("hint", "every " + SUBJECT.get("noun", "item") + " at a glance"))} &middot; {len(ITEMS)} {E(noun)}</span></summary>
+<div class="g-views"><button class="gv on" data-view="az">a–z</button><button class="gv" data-view="type">by type</button></div>
+<div class="g-view" data-view="az"><div class="g-grid">{"".join(card(it) for it in az)}</div></div>
+<div class="g-view" data-view="type" hidden><nav class="g-jump">{"".join(jump)}</nav>{"".join(groups)}</div>
+</details>
+"""
+
+
 def index_page():
     pd = SUBJECT.get("page_dir", "pages")
     rows = []
@@ -430,7 +481,7 @@ def index_page():
   <p class="hero-blurb">{rich(SUBJECT.get('blurb', ''))}</p>
   <p class="hero-count">{len(ITEMS)} {E(noun)}</p>
 </header>
-{''.join(f)}
+{gallery_html()}{''.join(f)}
 <div class="index-list" id="grid">
 {''.join(rows)}
 </div>
@@ -682,6 +733,47 @@ ul.gotchas li:first-child:before{top:0}
 .sf-col{display:flex; flex-direction:column; gap:3px}
 .siteftr .sf-col:last-child{text-align:right}
 
+/* ---------- picture index (gallery) ---------- */
+.gallery{border-bottom:1px solid var(--line)}
+.gallery>summary{list-style:none; cursor:pointer; padding:18px 0;
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.gallery>summary::-webkit-details-marker{display:none}
+.gallery>summary:before{content:"+"; font-size:15px; width:12px;
+  color:var(--accent); font-weight:600}
+.gallery[open]>summary:before{content:"−"}
+.g-title{font-size:15px; font-weight:600}
+.g-hint{font-size:12px; color:var(--soft)}
+.gallery>summary:hover .g-title{color:var(--accent)}
+.g-views{display:flex; gap:16px; padding:0 0 18px}
+.gv{font:inherit; font-size:13px; padding:0; cursor:pointer; border:0;
+  background:none; color:var(--soft); border-bottom:1px solid transparent;
+  line-height:1.9}
+.gv:hover{color:var(--ink)}
+.gv.on{color:var(--ink); border-bottom-color:var(--accent)}
+.g-view[hidden]{display:none}
+.g-grid{display:grid; grid-template-columns:1fr 1fr; gap:34px 30px;
+  padding:0 0 36px}
+.g-card{min-width:0}
+.g-pic{display:flex; align-items:center; justify-content:center;
+  background:var(--panel); height:170px; padding:14px; overflow:hidden}
+.g-pic img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+.g-pic .no-thumb{height:100%}
+.g-name{display:inline-block; font-size:17px; font-weight:600;
+  letter-spacing:-0.01em; margin:11px 0 3px}
+.g-card:hover .g-name{color:var(--accent)}
+.g-line{font-size:13px; color:var(--mid); line-height:1.45; margin:0}
+.g-jump{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px;
+  color:var(--soft); padding:0 0 8px}
+.g-jump a:hover{color:var(--accent)}
+.g-head{font-size:12px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; padding:22px 0 9px; margin:0 0 18px;
+  border-bottom:1px solid var(--ink); scroll-margin-top:60px}
+.g-head span{color:var(--soft); font-weight:400; margin-left:6px}
+@media (max-width:760px){
+  .g-grid{grid-template-columns:1fr}
+  .g-pic{height:130px}
+}
+
 @media (max-width:980px){
   .row{grid-template-columns:38px 1fr 150px; gap:0 16px}
   .r-desc{grid-column:2/4; grid-row:2; padding-top:5px}
@@ -750,6 +842,21 @@ JS = """
     state.q = e.target.value.trim().toLowerCase();
     apply();
   });
+})();
+(function () {
+  var g = document.getElementById('gallery');
+  if (!g) return;
+  var btns = g.querySelectorAll('button.gv');
+  var views = g.querySelectorAll('.g-view');
+  function show(v) {
+    btns.forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+    views.forEach(function (d) { d.hidden = d.dataset.view !== v; });
+    try { localStorage.setItem('gallery-view', v); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.view); });
+  });
+  try { var s = localStorage.getItem('gallery-view'); if (s) show(s); } catch (e) {}
 })();
 """
 
@@ -932,6 +1039,9 @@ def build_subject():
         if m:
             used.add(m)
         used.update(x["file"] for x in ex)
+        gi = image_index().get(key(it.get("gallery_image", "")))
+        if it.get("gallery_image") and gi:
+            used.add(gi)
     unused = [f for f in sorted(image_index().values()) if f not in used]
 
     print("built %d %s pages + index."

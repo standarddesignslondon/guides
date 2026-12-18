@@ -38,3 +38,18 @@
     apply();
   });
 })();
+(function () {
+  var g = document.getElementById('gallery');
+  if (!g) return;
+  var btns = g.querySelectorAll('button.gv');
+  var views = g.querySelectorAll('.g-view');
+  function show(v) {
+    btns.forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+    views.forEach(function (d) { d.hidden = d.dataset.view !== v; });
+    try { localStorage.setItem('gallery-view', v); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.view); });
+  });
+  try { var s = localStorage.getItem('gallery-view'); if (s) show(s); } catch (e) {}
+})();

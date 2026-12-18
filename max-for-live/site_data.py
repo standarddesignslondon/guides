@@ -7796,3 +7796,102 @@ ITEMS.append({'slug': 'capstan',
                         "hiss and saturation amounts are mostly Claude's settings and are not yet taken from service manuals.",
                         'v0.1 (16 Dec) the loop and 18 machines; v0.2 (17 Dec) the Pitch dials, Pitch To, Detune, the CPU reading and four more '
                         'presets.']}]})
+
+
+# ---------------------------------------------------------------- picture index
+# Fold-out picture index at the top of the landing page (build_site.py
+# gallery_html). Categories match the library's types; add a new device's
+# slug here when it gets a page. Order = the library's filter order.
+SUBJECT["gallery"] = {
+    "field": "category",
+    "label": "picture index",
+    "hint": "every device at a glance, a–z or by type",
+    "order": ["delay", "reverb", "eq", "dynamics", "distortion", "modulation",
+              "filter", "pitch", "spatial", "tape", "granular", "amp", "vocal",
+              "synth", "sampler", "drums", "sequencer", "analyser", "utility",
+              "other"],
+}
+CATEGORY = {
+    'cascade': 'delay',
+    'microcosmos': 'granular',
+    'kurzwellen': 'other',
+    'pulsograph': 'drums',
+    'oram': 'synth',
+    'the-1958-machine': 'tape',
+    'splice-tape-collage': 'tape',
+    'ondes-martenot': 'synth',
+    'sw-radio': 'other',
+    'yt-sampler': 'sampler',
+    'preset-scroll': 'utility',
+    'manual-tape': 'sampler',
+    'scene-placer': 'spatial',
+    'false-memory': 'distortion',
+    'tape-error': 'tape',
+    'strip-silence': 'utility',
+    'disintegration': 'tape',
+    'magnabelt': 'sampler',
+    'evening-star': 'tape',
+    'mood': 'delay',
+    'bad-mood': 'delay',
+    'gen-loss': 'tape',
+    'composite': 'other',
+    'regatta': 'sequencer',
+    'remainder': 'other',
+    'reverie': 'granular',
+    'divisor': 'other',
+    'telegraph': 'sequencer',
+    'lens': 'sampler',
+    'tracking-lines': 'tape',
+    'lucky-dip': 'utility',
+    'harvest': 'sequencer',
+    'platter': 'sampler',
+    'hornet': 'synth',
+    'alloy': 'synth',
+    'updraft': 'synth',
+    'gossamer': 'synth',
+    'triptych': 'synth',
+    'snarl': 'synth',
+    'undertow': 'synth',
+    'lodestone': 'synth',
+    'junction': 'synth',
+    'niagara': 'synth',
+    'conero': 'synth',
+    'tenryu': 'synth',
+    'guadalupe': 'synth',
+    'cherwell': 'synth',
+    'gesso': 'synth',
+    'topanga': 'synth',
+    'recanati': 'synth',
+    'belaya': 'synth',
+    'kachkanar': 'synth',
+    'haoma': 'synth',
+    'dartford': 'synth',
+    'camerano': 'synth',
+    'eindhoven': 'synth',
+    'aspio': 'synth',
+    'meije': 'synth',
+    'musone': 'synth',
+    'prospect': 'reverb',
+    'pollen': 'granular',
+    'fx-dice': 'utility',
+    'allele': 'granular',
+    'athanor': 'other',
+    'cyclostyle': 'delay',
+    'ferrous': 'drums',
+    'breakwater': 'sampler',
+    'mosaic': 'synth',
+    'airplay-receiver': 'utility',
+    'spall': 'sequencer',
+    'dilate': 'utility',
+    'partitur': 'other',
+    'capstan': 'tape',
+}
+for _it in ITEMS:
+    _it.setdefault("category", CATEGORY.get(_it["slug"], ""))
+
+# Picture index uses the Live face render (page 1 of the 10 Dec 2026 Face Kit
+# previews, images/<slug>-face.png) where one exists (Simon, 18 Dec 2026).
+GALLERY_IMAGE = ['allele', 'alloy', 'aspio', 'athanor', 'belaya', 'breakwater', 'camerano', 'cherwell', 'conero', 'cyclostyle', 'dartford', 'eindhoven', 'ferrous', 'fx-dice', 'gesso', 'gossamer', 'guadalupe', 'haoma', 'hornet', 'junction', 'kachkanar', 'lodestone', 'meije', 'mosaic', 'musone', 'niagara', 'pollen', 'prospect', 'recanati', 'snarl', 'spall', 'tenryu', 'topanga', 'triptych', 'undertow', 'updraft']
+for _it in ITEMS:
+    if _it["slug"] in GALLERY_IMAGE:
+        _it.setdefault("gallery_image", _it["slug"] + "-face")
