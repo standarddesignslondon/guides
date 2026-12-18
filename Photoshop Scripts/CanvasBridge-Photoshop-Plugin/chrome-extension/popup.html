@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 260px; margin: 0; padding: 12px 14px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; background: #1e1e1e; color: #eee; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .dot { width: 9px; height: 9px; border-radius: 5px; background: #a33030; flex: none; }
+  .dot.on { background: #3c9a3c; }
+  button { width: 100%; margin-top: 10px; padding: 7px; background: #3a3a3a; color: #eee; border: 1px solid #5a5a5a; border-radius: 4px; cursor: pointer; font: inherit; }
+  button:hover { background: #474747; }
+  p { margin: 10px 0 0; font-size: 12px; opacity: .75; }
+</style>
+</head>
+<body>
+  <h1>Canvas Bridge</h1>
+  <div class="row"><span class="dot" id="hDot"></span><span id="hText">Checking helper…</span></div>
+  <div class="row"><span class="dot" id="pDot"></span><span id="pText">Checking Photoshop…</span></div>
+  <button id="attach">Attach Photoshop canvas to this page</button>
+  <p>Right-click any image and choose "Send image to Photoshop". In a prompt box, Option+Shift+P attaches the canvas.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

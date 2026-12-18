@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trunk call — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">74</p>
+  <h1>trunk call</h1>
+  <p class="ch-sub">Your sound sent down one of eighteen telephone systems, from a 1955 carbon-microphone line to a 2020 video call.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/trunk-call.png" alt="Trunk Call"></div><figcaption>trunk call</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-systems.png" alt="The eighteen system pictures, each at two moments (offline render)"></div><figcaption>the eighteen system pictures, each at two moments (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-handshake.png" alt="Push, Call bank: preset Handshake (Bell 103)"></div><figcaption>push, call bank: preset handshake (bell 103)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-gsm.png" alt="Push, Call bank: preset No Bars (GSM)"></div><figcaption>push, call bank: preset no bars (gsm)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-conference.png" alt="Push, Call bank: preset Frozen Meeting (Conference)"></div><figcaption>push, call bank: preset frozen meeting (conference)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-line.png" alt="Push, Line bank: preset Ocean Floor (Atlantic TASI)"></div><figcaption>push, line bank: preset ocean floor (atlantic tasi)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-coder.png" alt="Push, Coder bank: preset Robot Clerk (Secure LPC-10)"></div><figcaption>push, coder bank: preset robot clerk (secure lpc-10)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-handset.png" alt="Push, Handset bank with Drop Level on encoder 7"></div><figcaption>push, handset bank with drop level on encoder 7</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/trunk-call-face.png" alt="The picture panel on the Live face (offline render)"></div><figcaption>the picture panel on the live face (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">74.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">The sound is coded the way a real telephone system coded it, sent down a line with that system&#x27;s faults, and decoded at the far end. There are undersea cables that lend your pauses to other callers, shortwave links, the first digital trunks, satellite hops, modems, a fax machine, field radios, scrambler phones, car phones, GSM, internet calls and a conference call with someone&#x27;s bad connection. One Distance dial takes each system from its best day to barely hanging on. Dropouts can run free or lock to the tempo.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · runs in live and on push 3 standalone (simon, 18 dec 2026); still being tested</dd></div><div class="fact"><dt>based on</dt><dd>the idea of Tapechild&#x27;s Telecom plug-in, which Simon saw on 17 Dec 2026; an original device, with the systems researched from standards and histories</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>systems</dt><dd>18</dd></div><div class="fact"><dt>presets</dt><dd>18</dd></div><div class="fact"><dt>folder</dt><dd>Trunk Call Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">74.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Trunk Call v0.4.amxd</code> on an audio track or after an instrument. It opens on Trunk Carrier at Distance 25.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn <b>System</b> to walk through the eighteen systems. The picture and colours change with the era.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Distance</b> up to make the line worse in that system&#x27;s own way.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Drop</b> for one dropout, or turn <b>Drops</b> up for more. Set <b>Drop Sync</b> to a note value and start the transport to put them on the grid.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Try the presets: Robot Clerk (LPC-10 on one note), Stutter Call (GSM repeating frames in time), Handshake (Bell 103 with carrier), Frozen Meeting.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">74.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">call</h3>
+<p class="lead">Distance is the main dial. Every other dial adds to what Distance gives, so they all start at 0.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>System<span class="rng">18 systems</span></dt><dd>Which telephone system carries the call. Each has its own coder, band, noise, echo and way of failing.</dd></div>
+<div class="ctl-row"><dt>Distance<span class="rng">0 - 100 %</span></dt><dd>0 is that system on its best day, 100 is barely hanging on. It moves the system&#x27;s own noise, errors, dropouts, fading, echo and clipping together.</dd></div>
+<div class="ctl-row"><dt>Errors<span class="rng">0 - 100 %</span></dt><dd>Extra bit errors on the coded numbers. On the analogue systems it makes clicks.</dd></div>
+<div class="ctl-row"><dt>Drops<span class="rng">0 - 100 %</span></dt><dd>How often you make the line go, free-running or on the grid (see Drop Sync). At 0 only the system&#x27;s own drops remain.</dd></div>
+<div class="ctl-row"><dt>Noise<span class="rng">0 - 100 %</span></dt><dd>Extra line noise.</dd></div>
+<div class="ctl-row"><dt>Bleed<span class="rng">0 - 100 %</span></dt><dd>What leaks in: the modem&#x27;s carrier, a neighbour&#x27;s call heard upside down, or the GSM buzz, whichever the system has.</dd></div>
+<div class="ctl-row"><dt>Mix<span class="rng">0 - 100 %</span></dt><dd>Dry to wet. The call is mono; the dry signal stays stereo.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 12 dB</span></dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">line</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Echo<span class="rng">0 - 100 %</span></dt><dd>An extra echo on top of the system&#x27;s own.</dd></div>
+<div class="ctl-row"><dt>Echo Time<span class="rng">5 - 1500 ms</span></dt><dd>Delay of that echo.</dd></div>
+<div class="ctl-row"><dt>Drift<span class="rng">-100 - 100 Hz</span></dt><dd>Moves every frequency by the same number of Hz, like a mistuned carrier, so harmonies go sour.</dd></div>
+<div class="ctl-row"><dt>Fade<span class="rng">0 - 100 %</span></dt><dd>Extra fading.</dd></div>
+<div class="ctl-row"><dt>Weather<span class="rng">0 - 100 %</span></dt><dd>How fast and how far everything wanders.</dd></div>
+<div class="ctl-row"><dt>Crackle<span class="rng">0 - 100 %</span></dt><dd>Crackle.</dd></div>
+<div class="ctl-row"><dt>Hum<span class="rng">0 - 100 %</span></dt><dd>Mains hum.</dd></div>
+<div class="ctl-row"><dt>Clip<span class="rng">0 - 100 %</span></dt><dd>Cuts the start of each phrase after a pause, as TASI did on the Atlantic cable.</dd></div>
+</dl>
+<h3 class="sub">coder</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Rate<span class="rng">3 - 400 %</span></dt><dd>The coder&#x27;s sample rate as a percentage of the real one. Bell 103 at 3 % is the true 300 bit/s.</dd></div>
+<div class="ctl-row"><dt>Bits<span class="rng">-6 - 6 bits</span></dt><dd>Fewer or more bits. On the vocoders, coarser or finer filter numbers.</dd></div>
+<div class="ctl-row"><dt>Burst<span class="rng">0 - 100 %</span></dt><dd>Errors spread evenly (0) or in clumps (100).</dd></div>
+<div class="ctl-row"><dt>Voice<span class="rng">Tracked / Monotone / Whisper</span></dt><dd>Vocoder systems only. <b>Tracked</b> follows the pitch of the input, <b>Monotone</b> speaks on one note, <b>Whisper</b> uses noise only.</dd></div>
+<div class="ctl-row"><dt>Monotone<span class="rng">40 - 400 Hz</span></dt><dd>The note for Monotone.</dd></div>
+<div class="ctl-row"><dt>Band<span class="rng">50 - 300 %</span></dt><dd>Channel width as a percentage of the system&#x27;s own.</dd></div>
+<div class="ctl-row"><dt>Tone<span class="rng">-100 - 100</span></dt><dd>Darker or brighter earpiece.</dd></div>
+<div class="ctl-row"><dt>Low Keep<span class="rng">0 - 400 Hz</span></dt><dd>Lows below this frequency go round the call untouched. Good on drums and bass. 0 = off.</dd></div>
+</dl>
+<h3 class="sub">handset and drops</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Drive<span class="rng">-12 - 24 dB</span></dt><dd>Level into the handset.</dd></div>
+<div class="ctl-row"><dt>Carbon<span class="rng">0 - 100 %</span></dt><dd>Carbon microphone grit.</dd></div>
+<div class="ctl-row"><dt>Compander<span class="rng">0 - 100 %</span></dt><dd>Compander: squeezes the level before the line and restores it after.</dd></div>
+<div class="ctl-row"><dt>Drop Length<span class="rng">10 - 800 %</span></dt><dd>Length of a dropout as a percentage of the system&#x27;s own.</dd></div>
+<div class="ctl-row"><dt>Drop Sync<span class="rng">Free / 1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar</span></dt><dd>Free, or dropouts on a note grid. The grid needs the transport running.</dd></div>
+<div class="ctl-row"><dt>Drop Fill<span class="rng">Auto / Silence / Noise / Repeat / Carrier / Off</span></dt><dd>What you hear while the line is gone. <b>Auto</b> is what that system did. <b>Silence</b>, <b>Noise</b>, <b>Repeat</b> (the last moment again, fading) or <b>Carrier</b> (modem screech) force one. <b>Off</b> stops every drop, including the system&#x27;s own at high Distance; the Drop button still works.</dd></div>
+<div class="ctl-row"><dt>Drop Level<span class="rng">-40 - 6 dB</span></dt><dd>Trims the Noise, Carrier and Repeat fills. At 0 dB noise sits about 6 dB under the call and carrier about 9 dB under, because both follow the level of the call just before the drop.</dd></div>
+<div class="ctl-row"><dt>Drop<span class="rng">button</span></dt><dd>One dropout now.</dd></div>
+<div class="ctl-row"><dt>Hold Line<span class="rng">Off / On</span></dt><dd>Loops the last moment until released. With Drop Sync on a note value the loop is that length.</dd></div>
+<div class="ctl-row"><dt>CPU<span class="rng">display</span></dt><dd>Live&#x27;s own average CPU figure for the whole Set, once a second.</dd></div>
+</dl>
+<h3 class="sub">the 18 systems</h3>
+<p class="lead">Year and audio band, then what it is and where the figures come from. Anything not credited to a source is a setting chosen for character.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>1 Local Loop<span class="rng">1955, 300 Hz - 3 kHz</span></dt><dd>Rotary set, carbon microphone, copper pair. analogue, carbon transmitter, loaded copper pair. Carbon microphone grit, mains hum and crackle; all figures are Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>2 Trunk Carrier<span class="rng">1950s, 300 Hz - 3.4 kHz</span></dt><dd>Long-distance carrier: your call stacked with hundreds. analogue, single sideband, 4 kHz slots, 2600 Hz hangs up. 4 kHz channel spacing, 300-3400 Hz voice band; 2600 Hz in-band tone = line idle, voice energy there could drop a call (talk-off); pitch offset and crosstalk amounts Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>3 Atlantic TASI<span class="rng">1960, 300 Hz - 3.2 kHz</span></dt><dd>Undersea cable; your pauses are lent to other callers. analogue, speech interpolation, 74 calls on 37 circuits. TASI on TAT-1: at least 17 ms clipped from the start of a talkspurt, plus 0-500 ms freeze-out when busy; 74 conversations on 37 circuits; band limits Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>4 HF Radiophone<span class="rng">1950s, 300 Hz - 2.7 kHz</span></dt><dd>Overseas call by shortwave, single sideband. analogue, shortwave SSB, selective fading. All figures are Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>5 T1 Digital<span class="rng">1962, 300 Hz - 3.4 kHz</span></dt><dd>First digital trunk: 8000 samples a second, 7 bits. PCM, 7 bit, companded, 8 kHz, 56 kbit/s. 1962, 24 channels, 8000 samples/s, D1 bank 7 bits per sample with companding; mu = 100 is from memory, not re-checked.</dd></div>
+<div class="ctl-row"><dt>6 Early Bird<span class="rng">1965, 300 Hz - 3.4 kHz</span></dt><dd>Geostationary satellite: a quarter second each way. analogue, satellite hop, echo suppressor. Echo suppressors mute one direction and clip the first syllable; the 540 ms round trip is worked out from the 35,786 km orbit height, the rest Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>7 Bell 103<span class="rng">1962, 300 Hz - 3 kHz</span></dt><dd>300 baud modem: two whistling tones for 1 and 0. 1-bit CVSD, FSK 1270 / 1070 Hz, 300 baud. Originate tones 1270 Hz mark, 1070 Hz space, 300 bit/s. A real 300 bit/s cannot carry sound, so the 1-bit coder here runs 32 times faster; turn Rate to 3 % for the true speed.</dd></div>
+<div class="ctl-row"><dt>8 Tactical CVSD<span class="rng">1970s, 300 Hz - 3 kHz</span></dt><dd>Field telephone: 1 bit per sample, shrugs off errors. 1-bit CVSD, 16 kbit/s, military. CVSD: 1 bit per sample, step grows when the last 3 bits agree, about 1 ms leaky integrator; TRI-TAC field phones used 16 kbit/s.</dd></div>
+<div class="ctl-row"><dt>9 Group 3 Fax<span class="rng">1980, 300 Hz - 3.4 kHz</span></dt><dd>A fax machine sent your audio as black and white dots. 1-bit dots, 1728 dots a line, V.29 9600 bit/s. V.29: 9600 bit/s, 2400 baud, 1700 Hz carrier. The sound is turned into 1-bit dots; an error spoils the rest of that scan line and the line above is repeated (as fax machines do, from memory).</dd></div>
+<div class="ctl-row"><dt>10 AMPS Cellular<span class="rng">1983, 300 Hz - 3 kHz</span></dt><dd>First-generation car phone: FM radio, static, fades. analogue FM, 30 kHz channels, 2:1 compander. 1983, 30 kHz channels, analogue, prone to static and noise; compander, fade speed and mute length Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>11 Secure LPC-10<span class="rng">1984, 100 Hz - 3.6 kHz</span></dt><dd>Scrambler phone: only pitch, loudness and 10 filter numbers. LPC vocoder, 2400 bit/s, 22.5 ms frames. FED-STD-1015 / FIPS 137, 1984: 2.4 kbit/s, 22.5 ms frames, 10 coefficients, 8 kHz.</dd></div>
+<div class="ctl-row"><dt>12 V.22bis<span class="rng">1984, 60 Hz - 3.4 kHz</span></dt><dd>2400 bit/s modem: all it holds is 2 bits, 1200 times a second. 2-bit ADPCM, 2400 bit/s, 600 baud QAM. V.22bis: 2400 bit/s, 600 baud QAM, carriers 1200 and 2400 Hz. The choice of coder is Claude&#x27;s.</dd></div>
+<div class="ctl-row"><dt>13 Cordless<span class="rng">1992, 300 Hz - 3.4 kHz</span></dt><dd>Digital cordless handset wandering out of range. 4-bit ADPCM, 32 kbit/s, 8 kHz. G.721/G.726 ADPCM 32 kbit/s at 8 kHz; DECT era Claude&#x27;s label.</dd></div>
+<div class="ctl-row"><dt>14 GSM<span class="rng">1991, 200 Hz - 3.4 kHz</span></dt><dd>2G mobile: 20 ms frames, repeats the last one when lost. RPE-LTP, 13 kbit/s, 20 ms frames. GSM 06.10 Full Rate: RPE-LTP, 13 kbit/s, 160-sample 20 ms frames, order 8, 8 kHz. Simplified here (no weighting filter). The 217 Hz buzz is from memory.</dd></div>
+<div class="ctl-row"><dt>15 V.34<span class="rng">1994, 60 Hz - 3.4 kHz</span></dt><dd>28.8k modem: 4 bits, 7200 times a second, retrains. 4-bit ADPCM, 28.8 kbit/s, trellis QAM. V.34, 1994: up to 28800 bit/s, 2400-3429 baud. The choice of coder is Claude&#x27;s.</dd></div>
+<div class="ctl-row"><dt>16 VoIP<span class="rng">2004, 200 Hz - 3.4 kHz</span></dt><dd>Internet call: 20 ms packets that arrive, or do not. G.711 PCM, 64 kbit/s, 20 ms packets. G.711: 64 kbit/s PCM at 8 kHz, A-law in Europe; lost packets hidden by repeating the last one (G.711 Appendix I). Loss rate and silence gate Claude&#x27;s settings.</dd></div>
+<div class="ctl-row"><dt>17 HF Digital<span class="rng">2005, 100 Hz - 3.6 kHz</span></dt><dd>600 bit/s voice over shortwave: 90 ms at a time. LPC vocoder, 600 bit/s, 90 ms frames. MELPe 600 bit/s (2005) uses 90 ms payload intervals. This is plain LPC with frames that long, not MELP itself.</dd></div>
+<div class="ctl-row"><dt>18 Conference<span class="rng">2020, 80 Hz - 7 kHz</span></dt><dd>Video call: noise gate, automatic gain, lost chunks. wideband, 16 kHz, gate + AGC. All figures are Claude&#x27;s settings.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">74.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">call</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">System</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Distance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Errors</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Drops</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Bleed</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Output</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Drop</span>
+<span class="btn">Hold Line</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Drop</b> (button 2), <b>Hold Line</b> (3), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">line</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Echo</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Echo Time</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Drift</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Fade</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Weather</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Crackle</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Hum</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Clip</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Drop</span>
+<span class="btn">Hold Line</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">coder</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bits</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Burst</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Voice</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Monotone</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Band</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tone</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Low Keep</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Drop</span>
+<span class="btn">Hold Line</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">handset</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Carbon</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Compander</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Drop Length</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Drop Sync</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Drop Fill</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Drop Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Drop</span>
+<span class="btn">Hold Line</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Drop</span>
+<span class="btn">Hold Line</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">74.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">the path</h3><p>Handset (Drive, Carbon, Compander), band limit, the <b>coder</b> at its own sample rate, <b>errors</b> on the coded numbers, the decoder, the <b>line</b> (noise, hum, crackle, bleed, pitch drift, fading, echo), <b>dropouts</b>, Tone, out. The call is mono, as a telephone line is.</p>
+<h3 class="sub">the coders</h3><p>Analogue systems have none. T1, VoIP and Conference are companded PCM. Bell 103 and Tactical CVSD send one bit per sample. V.22bis, Cordless and V.34 are ADPCM at the modem&#x27;s or handset&#x27;s bit rate. Secure LPC-10 and HF Digital are vocoders that send only pitch, loudness and filter numbers. GSM is a simplified RPE-LTP with 20 ms frames. Group 3 Fax turns the sound into black and white dots, and an error spoils the rest of that scan line.</p>
+<h3 class="sub">drops</h3><p>Each system drops in its own way and fills the gap with what it really gave you: silence, noise, the last frame repeated, or carrier. Drop Fill overrides that, Drop Level trims it, and Drop Length and Drop Sync set how long and when. The screen names the failure: NO CARRIER, SEARCHING, PACKET LOSS, RECONNECTING.</p>
+<h3 class="sub">things to try</h3><p>Hold a 2600 Hz note into Trunk Carrier and the call drops, the fault that blue boxes exploited. Bell 103 with Rate at 3 % is the true 300 bit/s. Secure LPC-10 with Voice on Monotone over drums. GSM with Drops up and Drop Sync at 1/16. Low Keep at 120 Hz keeps a kick drum whole while the rest goes down the line.</p>
+<h3 class="sub">push 3 screen</h3><p>A moving picture of the apparatus on the left, the system&#x27;s name, year and figures, the last second of the line as a trace with error ticks and hatched gaps, and four lamps (Link, Error or Click, Loss, Talk). The bottom strip shows the eight encoders of the current bank. The same picture is on the Live face.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">74.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The call is mono. Stereo comes back only through Mix.</li><li>GSM, Secure LPC-10 and HF Digital come out one frame late (20 to 90 ms) and that delay is not reported to Live.</li><li>Drops at 0 does not mean no drops: a high Distance still brings the system&#x27;s own. Set Drop Fill to Off for none at all.</li><li>Drop Sync needs the transport running.</li><li>Trunk Carrier hangs up on a strong, steady 2600 Hz. Drop Fill Off stops that too.</li><li>The coders behave and fail like the real ones but are not bit-for-bit copies, and the modems do not carry the audio as data: the carrier you hear is made at the real frequencies.</li><li>The CPU figure is the whole Set&#x27;s, not Trunk Call&#x27;s alone.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">74.6</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>Trunk Call, Wrong Number, Ocean Floor, Shortwave Home, Bird Echo, Handshake, True 300 Baud, Fax Me, Car Phone 84, Robot Clerk, Whisper Line, Underwater, 8-Bit Trunk, No Bars, Stutter Call, Field Radio, Dead Channel, Frozen Meeting.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">74.7</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_trunkcall.py</code> in the sources folder (needs the Push Screen Kit and late70s-shared beside it). Tests: <code>node tests/test_engine.js</code> (84 checks), <code>node tests/test_ctl.js</code> (17 checks). <code>node tests/icon_sheet.js</code> draws all eighteen pictures.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">74.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Read on 18 Dec 2026: Tapechild&#x27;s Telecom product page; Bell 103 tones; Reeve, Voiceband Modem Standards (V.22bis, V.29, V.34); the Columbia codec table (G.711, G.726, GSM 06.10, LPC-10); and reference articles on TASI, CVSD, the T-carrier, GSM Full Rate, LPC-10, AMPS, single-frequency signalling, echo suppressors, MELPe and packet loss concealment. Links are in the READ ME in the sources folder.</li><li>Not re-checked and marked so in the READ ME: the D1 channel bank&#x27;s mu of 100, the 217 Hz GSM buzz, a fax repeating the line above after an error, and the AMPS compander details.</li><li>v0.1 (18 Dec) the eighteen systems; v0.2 drop fills follow the call, Drop Level, Drop Fill Off; v0.3 and v0.4 the pictures: casings that stand out from the panel, and every system animated.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="capstan.html"><span>previous</span>capstan</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-18</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

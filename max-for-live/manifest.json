@@ -885,6 +885,18 @@
     "kind": "Audio Effect",
     "author": "Claude"
    }
+  },
+  {
+   "num": "74",
+   "slug": "trunk-call",
+   "name": "Trunk Call",
+   "tagline": "Your sound sent down one of eighteen telephone systems, from a 1955 carbon-microphone line to a 2020 video call.",
+   "url": "devices/trunk-call.html",
+   "image": "images/trunk-call.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
   }
  ]
 }
