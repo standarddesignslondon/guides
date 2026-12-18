@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-16",
+ "generated": "2026-12-18",
  "items": [
   {
    "num": "01",
@@ -869,6 +869,18 @@
    "tagline": "An effect score: sixteen effects wait on the track and an eight-lane step sequencer punches them in and out.",
    "url": "devices/partitur.html",
    "image": "images/partitur.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "73",
+   "slug": "capstan",
+   "name": "Capstan",
+   "tagline": "One loop of tape threaded through up to six historic tape machines, each adding its own delay, wear and pitch.",
+   "url": "devices/capstan.html",
+   "image": "images/capstan.png",
    "facets": {
     "kind": "Audio Effect",
     "author": "Claude"

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>capstan — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">73</p>
+  <h1>capstan</h1>
+  <p class="ch-sub">One loop of tape threaded through up to six historic tape machines, each adding its own delay, wear and pitch.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/capstan.png" alt="Capstan"></div><figcaption>capstan</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/capstan-pitch.png" alt="Push, Pitch bank: preset Fifths Choir, Pitch To Heard"></div><figcaption>push, pitch bank: preset fifths choir, pitch to heard</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/capstan-tape.png" alt="Push, Tape bank"></div><figcaption>push, tape bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/capstan-shimmer.png" alt="Push, Machine 1 bank: preset Shimmer Climb, Pitch To Tape"></div><figcaption>push, machine 1 bank: preset shimmer climb, pitch to tape</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/capstan-row.png" alt="The row of machines on the Live face (offline render)"></div><figcaption>the row of machines on the live face (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">73.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A single piece of tape runs from machine to machine: studio recorders, home decks, a spy recorder, wire recorders, a Dictabelt and a VHS deck among them. Each machine can record onto the tape, overdub, re-record what it hears or just listen, and each has its own speed, age and distance in inches to the next. The gaps become delays of up to tens of seconds, in the manner of Frippertronics, and every machine dirties the sound the last one left. Speed differences and each machine&#x27;s own Pitch dial stack up different pitches of the same phrase.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · confirmed by simon in live and on push 3 standalone (17 dec 2026)</dd></div><div class="fact"><dt>based on</dt><dd>Simon&#x27;s idea (16 Dec 2026), after a photograph of a synth player surrounded by tape recorders; two-machine tape loops as used by Terry Riley, Pauline Oliveros, Eno and Fripp</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>cpu</dt><dd>10 - 11 % on Push 3 standalone with five machines (Simon, 17 Dec 2026)</dd></div><div class="fact"><dt>folder</dt><dd>Capstan Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">73.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Capstan v0.2.amxd</code> on an audio track or after an instrument. It opens as two Revox A77s on a loop: machine 1 overdubs your sound, machine 2 plays it back 4 seconds later.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play something. It comes round again every 8 seconds, a little duller each lap. <b>Keep</b> sets how long it lasts.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Shorten or lengthen a gap with a machine&#x27;s <b>Distance</b>, or change its <b>Speed</b>. The picture shows the sound travelling along the tape.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Add a machine: set <b>Machine</b> in an Empty slot, leave it on Play and turn up its <b>Level</b>.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Turn a machine&#x27;s <b>Pitch</b> dial for a second pitch of the same phrase. Try the presets Fifths Choir (Pitch To Heard) and Shimmer Climb (Pitch To Tape).</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">73.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">each machine (six of them)</h3>
+<p class="lead">The tape passes the machines in order, 1 to 6. A machine set to Empty is skipped.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Machine<span class="rng">Empty / 18 machines</span></dt><dd>Which recorder sits in this slot. Empty takes the slot out of the tape path.</dd></div>
+<div class="ctl-row"><dt>Mode<span class="rng">Play / Overdub / Bounce / Record</span></dt><dd><b>Play</b>: listens only, the tape passes untouched. <b>Overdub</b>: adds the input on top of what is on the tape (Keep sets how much of the old sound survives). <b>Bounce</b>: re-records its own playback plus the input, so each pass loses quality. <b>Record</b>: erases, new input only.</dd></div>
+<div class="ctl-row"><dt>Speed<span class="rng">15/16 / 1 7/8 / 3 3/4 / 7 1/2 / 15 / 30 ips</span></dt><dd>Tape speed in inches per second. Slower is duller, noisier and more wobbly. A machine running at a different speed from the one before it changes the pitch (unless Lock Pitch is on).</dd></div>
+<div class="ctl-row"><dt>Distance<span class="rng">1 - 600 in</span></dt><dd>Inches of tape from this machine to the next one. Seconds = Distance divided by this machine&#x27;s Speed, up to 39.5 s. The last machine&#x27;s Distance is the return leg back to the first.</dd></div>
+<div class="ctl-row"><dt>Age<span class="rng">0 - 100 %</span></dt><dd>How worn the machine is: less treble, more wow and flutter, hiss, hum and dropouts.</dd></div>
+<div class="ctl-row"><dt>Input<span class="rng">0 - 100 %</span></dt><dd>How much of the track&#x27;s sound this machine records (Overdub, Bounce and Record modes).</dd></div>
+<div class="ctl-row"><dt>Level<span class="rng">0 - 100 %</span></dt><dd>How loud this machine&#x27;s playback is in the output.</dd></div>
+<div class="ctl-row"><dt>Pan<span class="rng">-100 - 100 %</span></dt><dd>Where its playback sits, left to right.</dd></div>
+<div class="ctl-row"><dt>Pitch<span class="rng">-24 - 24 st</span></dt><dd>The machine&#x27;s own pitch shift, in whole semitones. It does not change any gap. See Pitch To.</dd></div>
+</dl>
+<h3 class="sub">pitch</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Pitch To<span class="rng">Heard / Tape</span></dt><dd><b>Heard</b>: only that machine&#x27;s output is shifted and the tape carries on unchanged, so several machines can play the same phrase at different pitches. <b>Tape</b>: the shift goes down the tape; later machines hear it and round a loop it stacks every lap.</dd></div>
+<div class="ctl-row"><dt>Detune<span class="rng">0 - 50 cents</span></dt><dd>Pulls the machines a few cents apart: 1 up by the dial, 2 down by it, 3 up half, 4 down half, 5 up three quarters, 6 down three quarters.</dd></div>
+<div class="ctl-row"><dt>Lock Pitch<span class="rng">Off / On</span></dt><dd>On = a speed difference between machines no longer changes pitch (delay and fidelity only). The Pitch dials still work.</dd></div>
+</dl>
+<h3 class="sub">tape and output</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Tape<span class="rng">Studio / Home Ferric / Budget / Old Acetate / Shedding</span></dt><dd>The tape stock: from clean studio tape to old tape that is shedding its oxide (duller, noisier, more dropouts).</dd></div>
+<div class="ctl-row"><dt>Keep<span class="rng">0 - 100 %</span></dt><dd>How much of the old sound survives each Overdub or Bounce. 100 = nothing fades.</dd></div>
+<div class="ctl-row"><dt>Wear<span class="rng">0 - 100 %</span></dt><dd>The tape loses a little treble and level on every pass. At 0 a loop of Play machines holds a sound for ever.</dd></div>
+<div class="ctl-row"><dt>Noise<span class="rng">0 - 200 %</span></dt><dd>Hiss, hum, crackle and buzz of all machines together.</dd></div>
+<div class="ctl-row"><dt>Capstan<span class="rng">-12 - 12 st</span></dt><dd>All speeds together, an octave down to an octave up. It changes the length of every gap and the tone; the pitch only bends while the dial moves.</dd></div>
+<div class="ctl-row"><dt>Dry<span class="rng">0 - 100 %</span></dt><dd>Level of the untreated input.</dd></div>
+<div class="ctl-row"><dt>Wet<span class="rng">0 - 100 %</span></dt><dd>Level of all the machines.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 6 dB</span></dt><dd>Output level.</dd></div>
+<div class="ctl-row"><dt>Loop<span class="rng">Line / Loop</span></dt><dd>Loop = the tape is a closed loop through all the machines. Line = a straight run: blank tape into the first machine and off the end after the last.</dd></div>
+<div class="ctl-row"><dt>Wipe Tape<span class="rng">button</span></dt><dd>Erases the whole tape.</dd></div>
+<div class="ctl-row"><dt>CPU<span class="rng">display</span></dt><dd>Live&#x27;s own average CPU figure for the whole Set, once a second. Top right of the Push screen, under WIPE TAPE in Live.</dd></div>
+</dl>
+<h3 class="sub">the machines</h3>
+<p class="lead">Dates, formats and speeds are from the sources below. Most wow, hiss and saturation figures are settings chosen for character, not manual figures.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Studer J37<span class="rng">1964, own speed 15 ips</span></dt><dd>1964, 4-track on one-inch tape.</dd></div>
+<div class="ctl-row"><dt>Ampex 350<span class="rng">1953, own speed 15 ips</span></dt><dd>Two-speed quarter-inch studio recorder, early 1950s.</dd></div>
+<div class="ctl-row"><dt>EMI BTR2<span class="rng">1952, own speed 15 ips</span></dt><dd>1952, mono, EMI and BBC.</dd></div>
+<div class="ctl-row"><dt>AEG Magnetophon K2<span class="rng">1936, own speed 39.4 ips</span></dt><dd>1936, 100 cm/s, black oxide tape, before AC bias: hiss and distortion.</dd></div>
+<div class="ctl-row"><dt>Revox A77<span class="rng">1967, own speed 7.5 ips</span></dt><dd>1967-81; 30 Hz-20 kHz and under 0.08 % wow and flutter at 7.5 ips; 61 dB.</dd></div>
+<div class="ctl-row"><dt>Ferrograph Series 4<span class="rng">1959, own speed 7.5 ips</span></dt><dd>Format details not yet checked; its character settings are Claude&#x27;s own.</dd></div>
+<div class="ctl-row"><dt>Uher 4000 Report<span class="rng">1961, own speed 7.5 ips</span></dt><dd>1961 portable, 2.4 / 4.75 / 9.5 / 19 cm/s, 13 cm reels.</dd></div>
+<div class="ctl-row"><dt>Nagra SNS<span class="rng">1971, own speed 1.875 ips</span></dt><dd>3.81 mm tape, 4.75 / 2.38 cm/s, 50 Hz-6 kHz.</dd></div>
+<div class="ctl-row"><dt>Philips EL 3300<span class="rng">1963, own speed 1.875 ips</span></dt><dd>1963, the first cassette recorder, 1 7/8 ips.</dd></div>
+<div class="ctl-row"><dt>TEAC 144 Portastudio<span class="rng">1979, own speed 3.75 ips</span></dt><dd>1979, cassette at 3 3/4 ips, Dolby B.</dd></div>
+<div class="ctl-row"><dt>8-track cartridge player<span class="rng">1965, own speed 3.75 ips</span></dt><dd>1965, 3 3/4 ips endless loop cartridge.</dd></div>
+<div class="ctl-row"><dt>Microcassette dictaphone<span class="rng">1969, own speed 0.9375 ips</span></dt><dd>Format details not yet checked; its character settings are Claude&#x27;s own.</dd></div>
+<div class="ctl-row"><dt>MN-61 wire recorder<span class="rng">1961, own speed 7.5 ips</span></dt><dd>1961, Vilnius; hair-thin wire, 5.5 hours a spool; the machine behind AudioThing Wires.</dd></div>
+<div class="ctl-row"><dt>Webster-Chicago 80<span class="rng">1947, own speed 24 ips</span></dt><dd>About 1947; wire at 24 ips; knots give short dropouts.</dd></div>
+<div class="ctl-row"><dt>Binson Echorec<span class="rng">1955, own speed 15 ips</span></dt><dd>Records on a spinning magnetic drum, not tape. Its tone does not follow the Speed dial.</dd></div>
+<div class="ctl-row"><dt>Dictaphone Dictabelt<span class="rng">1947, own speed 7.5 ips</span></dt><dd>1947; a stylus presses a groove into a plastic belt; not magnetic, cannot erase. Its tone does not follow the Speed dial. Cannot erase: Record behaves as Overdub.</dd></div>
+<div class="ctl-row"><dt>VHS VCR, linear track<span class="rng">1976, own speed 0.921 ips</span></dt><dd>PAL SP 0.921 ips, about 80 Hz-8 kHz, about 41 dB.</dd></div>
+<div class="ctl-row"><dt>VHS VCR, Hi-Fi track<span class="rng">1984, own speed 0.921 ips</span></dt><dd>FM audio from the spinning video heads: 20 Hz-20 kHz, about 70 dB; head-switching buzz and dropouts as it wears. Its tone does not follow the Speed dial.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">73.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">machine 1</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Machine</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">1 Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">1 Speed</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">1 Distance</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">1 Age</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">1 Input</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">1 Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">1 Pan</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Loop</span>
+<span class="btn">Lock Pitch</span>
+<span class="btn">Wipe Tape</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Machine 2 to Machine 6 are the same. The buttons are the same in every bank: <b>Loop</b> (button 2), <b>Lock Pitch</b> (3), <b>Wipe Tape</b> (4), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">pitch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">1 Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">2 Pitch</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">3 Pitch</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">4 Pitch</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">5 Pitch</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">6 Pitch</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Detune</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pitch To</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Loop</span>
+<span class="btn">Lock Pitch</span>
+<span class="btn">Wipe Tape</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">tape</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Keep</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Wear</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Capstan</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Dry</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Wet</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Output</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Loop</span>
+<span class="btn">Lock Pitch</span>
+<span class="btn">Wipe Tape</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Loop</span>
+<span class="btn">Lock Pitch</span>
+<span class="btn">Wipe Tape</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">73.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">how the tape runs</h3><p>Machine 1 passes the tape to 2, 2 to 3 and so on; in Loop the last machine in use passes it back to the first. Each gap is the Distance set on the machine the tape is leaving, divided by that machine&#x27;s Speed: 30 inches at 7 1/2 ips is 4 seconds. The loop length shown on the Push screen is the sum of the gaps.</p>
+<h3 class="sub">who records</h3><p>At least one machine needs Input turned up and a mode other than Play, or nothing reaches the tape. One Overdub machine and several Play machines is the classic long-delay set-up. A Record machine anywhere in a loop cuts it: nothing gets past its erase head.</p>
+<h3 class="sub">generation loss</h3><p>Set machines to Bounce and each re-records what it plays, with its own treble loss, noise and saturation, for the next. The preset Generation Loss runs a Studer down through cassette and microcassette to VHS.</p>
+<h3 class="sub">pitch from speed</h3><p>Tape recorded at 7 1/2 ips and played by the next machine at 15 comes out an octave up. Round a closed loop the speed changes always cancel, so it never runs away. Lock Pitch turns this off and leaves only the delay and tone differences.</p>
+<h3 class="sub">pitch dials</h3><p><b>Heard</b> gives chords: five Play machines at 0, +7, +12, -12 and +19 play one phrase as a stack of fifths and octaves, each arriving at its own moment. <b>Tape</b> gives spirals: +12 on one machine of a loop climbs an octave every lap until the treble loss swallows it; -1 or -2 sinks slowly. The shift uses two crossfading heads, like an old rotating-head pitch changer, so large intervals warble.</p>
+<h3 class="sub">push 3 screen</h3><p>The six machines as small pictures with turning reels, mode, pitch and gap for each, and under them the tape with the sound moving along it in each machine&#x27;s colour. The top line has the loop length, tape stock, where the Pitch dials go and the CPU reading.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">73.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Nothing is heard until a machine&#x27;s <b>Level</b> is up, and nothing is recorded until a machine has <b>Input</b> up and is not on Play.</li><li>The tape is mono. Pan places each machine&#x27;s playback in the stereo output.</li><li>A gap cannot be longer than 39.5 seconds; the screen marks a held gap with <i>max</i>.</li><li>With Keep at 100 and Wear at 0 an overdubbed loop never fades and keeps building. <b>Wipe Tape</b> clears it.</li><li>Pitch To Tape with Keep high can climb into very high, loud treble before it fades. Bring Wet down first.</li><li>Changing Distance, Speed or Capstan while sound is on the tape bends its pitch for a moment as the gap slides to its new length.</li><li>The Dictabelt cannot erase, so Record on it behaves as Overdub.</li><li>The CPU figure is the whole Set&#x27;s, not Capstan&#x27;s alone.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">73.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_capstan.py</code> in the sources folder (needs the Push Screen Kit and late70s-shared beside it). Tests: <code>node tests/test_engine.js</code> (41 checks), <code>node tests/test_ctl.js</code> (20 checks).</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">73.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Idea and brief from Simon, 16 Dec 2026: one tape, up to six machines, age, speed, distance in inches, record or play-through, tape type, a picture of each machine; real machine names because it is for his use only.</li><li>Machine dates, formats and speeds were checked on 16 Dec 2026 (list in the READ ME in the sources folder). Wow, flutter, hiss and saturation amounts are mostly Claude&#x27;s settings and are not yet taken from service manuals.</li><li>v0.1 (16 Dec) the loop and 18 machines; v0.2 (17 Dec) the Pitch dials, Pitch To, Detune, the CPU reading and four more presets.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="partitur.html"><span>previous</span>partitur</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-18</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>
