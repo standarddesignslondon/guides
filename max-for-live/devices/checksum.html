@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checksum — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">76</p>
+  <h1>checksum</h1>
+  <p class="ch-sub">Catches your sound a beat at a time and plays it back bent: corrupted wavelets, shuffled wavesets, crushed bits and a starved spectrum.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/checksum.png" alt="Checksum"></div><figcaption>checksum</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/checksum-spectral.png" alt="Push, Spectral bank: preset Frozen (Spectral Freeze)"></div><figcaption>push, spectral bank: preset frozen (spectral freeze)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/checksum-presets.png" alt="Push, Presets bank: the thirty presets"></div><figcaption>push, presets bank: the thirty presets</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/checksum-face.png" alt="The picture panel on the Live face (offline render)"></div><figcaption>the picture panel on the live face (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">76.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A live version of the data-bending editor DATABEND by Spacekid Labs. Databend works on a selection of a sound file; Checksum does the same to whatever is playing, one tempo-synced chunk at a time, and returns each chunk exactly one chunk late so it stays in time. Four slots in a row (Wavelet, Time, Degrade, Spectral) each hold one of 47 processors or nothing. Chance decides which chunks are bent, Roulette swaps processors at random, and Hold keeps bending the same chunk.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · runs, and stays on the beat (simon, 19 dec 2026); still being tested</dd></div><div class="fact"><dt>based on</dt><dd>DATABEND 2.1.0 by Spacekid Labs (ISC licence), which Simon found on 18 Dec 2026; the processors, their ranges and defaults are Databend&#x27;s, rewritten for gen~ and live use</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>processors</dt><dd>47</dd></div><div class="fact"><dt>presets</dt><dd>30</dd></div><div class="fact"><dt>folder</dt><dd>Checksum Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">76.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Checksum v0.2.amxd</code> on an audio track or after an instrument and start the transport. It opens on Chaos Engine with quarter-note chunks.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn <b>Wavelet</b>, <b>Time</b>, <b>Degrade</b> and <b>Spectral</b> to choose a processor for each slot, or Off.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Go to the Shape, Grit and Spectral banks for each processor&#x27;s three dials. 0 is Databend&#x27;s default.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Lower <b>Chance</b> so only some chunks are bent. Raise <b>Roulette</b> for a different processor now and then.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Try the presets: Bad Sector, Shred 16, Vowel Mill, Frozen, Dial-Up, JPEG 5, Smear, All Four.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">76.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">bend</h3>
+<p class="lead">The sound is cut into chunks on the beat. Each chunk is played back one chunk later, bent by up to four processors in a row.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Chunk<span class="rng">1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars</span></dt><dd>How long a chunk is. The bent sound comes out exactly one chunk late, so it stays in time. Needs the transport running.</dd></div>
+<div class="ctl-row"><dt>Chance<span class="rng">0 - 100 %</span></dt><dd>How likely each chunk is to be bent. The others pass as chosen by Between.</dd></div>
+<div class="ctl-row"><dt>Wavelet<span class="rng">Off + 8 processors</span></dt><dd>Slot 1. Splits the chunk into scales, coarse to fine, and corrupts the numbers.</dd></div>
+<div class="ctl-row"><dt>Time<span class="rng">Off + 17 processors</span></dt><dd>Slot 2. Re-reads the chunk: backwards, by waveset, in rolls, grains or at another speed.</dd></div>
+<div class="ctl-row"><dt>Degrade<span class="rng">Off + 13 processors</span></dt><dd>Slot 3. Works on the stream: crushers, folders, a ring modulator, a comb, a plucked string, vowels.</dd></div>
+<div class="ctl-row"><dt>Roulette<span class="rng">0 - 100 %</span></dt><dd>Chance, per chunk, that each slot in use picks another processor of its own family at random.</dd></div>
+<div class="ctl-row"><dt>Mix<span class="rng">0 - 100 %</span></dt><dd>Dry to wet.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 12 dB</span></dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">shape and grit</h3>
+<p class="lead">Each slot has three dials. A dial is an offset: 0 is Databend&#x27;s own default for that control, -100 its lowest value, +100 its highest. So changing processor never leaves a dial in a silly place. The screens show the control&#x27;s real name and value.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Wavelet 1 - 3<span class="rng">-100 - 100</span></dt><dd>The three controls of the Wavelet processor.</dd></div>
+<div class="ctl-row"><dt>Time 1 - 3<span class="rng">-100 - 100</span></dt><dd>The three controls of the Time processor.</dd></div>
+<div class="ctl-row"><dt>Degrade 1 - 3<span class="rng">-100 - 100</span></dt><dd>The three controls of the Degrade processor.</dd></div>
+<div class="ctl-row"><dt>Seed<span class="rng">New / Fixed</span></dt><dd><b>New</b> draws fresh random numbers for every chunk. <b>Fixed</b> repeats the same bend until Reroll is pressed.</dd></div>
+<div class="ctl-row"><dt>Between<span class="rng">Live / Late</span></dt><dd>What plays when a chunk is not bent: the live input, or the clean chunk one chunk late (so bent and clean chunks line up).</dd></div>
+<div class="ctl-row"><dt>Level Match<span class="rng">Off / On</span></dt><dd>Brings the bent chunk to the loudness of what went in, by at most 4 times, then limits. As Databend does.</dd></div>
+<div class="ctl-row"><dt>Edges<span class="rng">Soft / Hard</span></dt><dd>2 ms fades at the chunk edges, or hard cuts.</dd></div>
+<div class="ctl-row"><dt>Hold<span class="rng">Off / On</span></dt><dd>Keeps re-bending the chunk it holds, with the input ignored.</dd></div>
+<div class="ctl-row"><dt>Reroll<span class="rng">button</span></dt><dd>New random numbers now.</dd></div>
+</dl>
+<h3 class="sub">spectral (v0.2)</h3>
+<p class="lead">Slot 4 works on the spectrum, frame by frame. It comes last in the row.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Spectral<span class="rng">Off + 9 processors</span></dt><dd>Which spectral processor.</dd></div>
+<div class="ctl-row"><dt>Spectral 1 - 3<span class="rng">-100 - 100</span></dt><dd>Its three controls, as offsets.</dd></div>
+<div class="ctl-row"><dt>Frame Size<span class="rng">Auto / 512 / 1024 / 2048 / 4096</span></dt><dd>Auto uses the frame Databend uses for that processor. Larger frames are finer in pitch and blurrier in time.</dd></div>
+<div class="ctl-row"><dt>Blend<span class="rng">0 - 100 %</span></dt><dd>How much of the spectral result replaces what the first three slots made.</dd></div>
+</dl>
+<h3 class="sub">wavelet processors</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Chaos Engine<span class="rng">Dropout 0 to 1, default 0.1; Phase 0 to 1, default 0.2; Shuffle 0 to 1, default 0.5</span></dt><dd>Coefficients dropped and flipped at random; Shuffle is the chance the scales swap places.</dd></div>
+<div class="ctl-row"><dt>Scale Corruptor<span class="rng">Dropout 0 to 1, default 0.1; Quantize 1 to 16 bit, default 6; Jitter 0 to 1, default 0.2</span></dt><dd>Whole scales dropped or coarsened, and slid sideways in time.</dd></div>
+<div class="ctl-row"><dt>Tree Disruptor<span class="rng">Prune 0 to 1, default 0.05; Smear 0 to 1, default 0.5</span></dt><dd>Small coefficients cut away; scales smeared along themselves.</dd></div>
+<div class="ctl-row"><dt>Chrono-Split<span class="rng">Level 1 to 8, default 1; Mix 0 to 1, default 1</span></dt><dd>One scale of the sound runs backwards while the rest runs forwards.</dd></div>
+<div class="ctl-row"><dt>Resolution Split<span class="rng">Target (Lows / Highs); Bits 2 to 16 bit, default 2</span></dt><dd>Only the fine scales, or only the coarse ones, are crushed.</dd></div>
+<div class="ctl-row"><dt>Entropy Injector<span class="rng">Flip 0 to 1, default 0.3; Entropy 0 to 1, default 0.02</span></dt><dd>Signs flipped and noise written into the coefficients.</dd></div>
+<div class="ctl-row"><dt>Wavelet Hold<span class="rng">Levels 1 to 8, default 5; Hold 2 to 256, default 64</span></dt><dd>Each scale freezes in blocks, its sign alternating.</dd></div>
+<div class="ctl-row"><dt>Sign Crush<span class="rng">Levels 1 to 8, default 6; Window 8 to 256, default 32; Floor 0 to 1, default 0.15</span></dt><dd>Detail keeps only its sign; what is quiet goes.</dd></div>
+</dl>
+<h3 class="sub">time processors</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Reverse<span class="rng">no dials</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Ws Repeat<span class="rng">Repeats 1 to 16, default 3</span></dt><dd>Every waveset played several times.</dd></div>
+<div class="ctl-row"><dt>Ws Reverse<span class="rng">Group 1 to 64, default 15</span></dt><dd>Groups of wavesets played backwards (Databend: always 15).</dd></div>
+<div class="ctl-row"><dt>Ws Multiply<span class="rng">Factor 2 to 16, default 3</span></dt><dd>The start of each waveset, several times over.</dd></div>
+<div class="ctl-row"><dt>Ws Divide<span class="rng">Factor 2 to 16, default 2</span></dt><dd>One waveset stretched over the room of several.</dd></div>
+<div class="ctl-row"><dt>Ws Average<span class="rng">Group 2 to 4, default 2</span></dt><dd>Neighbouring wavesets averaged (2 to 4 here; Databend to 16).</dd></div>
+<div class="ctl-row"><dt>Shredder<span class="rng">Slices 4 to 64 /bar, default 16; Reps 1 to 16, default 4; Chance 0 to 1, default 0.5</span></dt><dd>Slices that stick on their first grain (slices per bar in Checksum; per second in Databend).</dd></div>
+<div class="ctl-row"><dt>Beat Roll<span class="rng">Step (1/8 / 1/16 / 1/4); Chance 0 to 1, default 0.3; Decay 0 to 1, default 0.4</span></dt><dd>Steps that roll in halves, quarters or eighths.</dd></div>
+<div class="ctl-row"><dt>Stutter<span class="rng">Division 2 to 32, default 8</span></dt><dd>The first piece of the chunk, over and over (Databend: always an eighth).</dd></div>
+<div class="ctl-row"><dt>Tape Stop<span class="rng">Length 10 to 100 %, default 100; Curve 0.2 to 5, default 2</span></dt><dd>The chunk slows to a halt (length is a share of the chunk here; seconds in Databend).</dd></div>
+<div class="ctl-row"><dt>Granular Freeze<span class="rng">Size 10 to 500 ms, default 100; Jitter 0 to 100 %, default 15</span></dt><dd>One moment of the chunk, held in grains.</dd></div>
+<div class="ctl-row"><dt>Granular Pitch<span class="rng">Pitch -24 to 24 st, default -12; Grain 10 to 200 ms, default 50</span></dt><dd>Grains read faster or slower.</dd></div>
+<div class="ctl-row"><dt>Granular Stretch<span class="rng">Stretch 1.5 to 10 x, default 2; Grain 10 to 200 ms, default 50</span></dt><dd>The start of the chunk, stretched over all of it.</dd></div>
+<div class="ctl-row"><dt>Self-FM<span class="rng">Index 0.1 to 20, default 1.5; Feedback 0 to 1, default 0.2; Slope (Slope / Direct)</span></dt><dd>The sound moves its own playback position.</dd></div>
+<div class="ctl-row"><dt>Doppler<span class="rng">Speed 5 to 100 m/s, default 30; Closest 0.5 to 20 m, default 2.5</span></dt><dd>The chunk drives past, left to right.</dd></div>
+<div class="ctl-row"><dt>Half Speed<span class="rng">no dials</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Double Speed<span class="rng">no dials</span></dt><dd>As in Databend.</dd></div>
+</dl>
+<h3 class="sub">degrade processors</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>BitCrush<span class="rng">Bits 1 to 16 bit, default 4</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Fold<span class="rng">Gain 1 to 50 x, default 10; Folds 1 to 20, default 5</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Bit Warp<span class="rng">Warp 1 to 20, default 10; Mix 0 to 1, default 1</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>mu-Law Glitch<span class="rng">Bitmask 0 to 255, default 42; Chance 0 to 1, default 0.25</span></dt><dd>8-bit telephone code with some of its bits flipped.</dd></div>
+<div class="ctl-row"><dt>Chebyshev<span class="rng">Order 2 to 32, default 8; Mix 0 to 1, default 0.5</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Rate Crush<span class="rng">Divide 2 to 32, default 8; Jitter 0 to 1, default 0.35</span></dt><dd>Sample and hold on a wandering clock.</dd></div>
+<div class="ctl-row"><dt>Slew Rubber<span class="rng">Slew 0.001 to 0.2, default 0.012; Mix 0 to 1, default 1</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Logistic Chaos<span class="rng">r 3.5 to 4, default 3.8; Iterations 1 to 8, default 3; Mix 0 to 1, default 0.5</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Ring Mod<span class="rng">Freq 20 to 5000 Hz, default 440; Depth 0 to 1, default 0.5; Rate 0.1 to 20 Hz, default 2</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Feedback<span class="rng">Freq 30 to 4000 Hz, default 150; Feedback 0.1 to 0.99, default 0.85; Mix 0 to 1, default 0.5</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Karplus-Strong<span class="rng">Pitch 40 to 1000 Hz, default 110; Decay 0.5 to 0.99, default 0.95; Mix 0 to 1, default 0.6</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Phase Scramble<span class="rng">Stages 2 to 12, default 6; Gain 0.05 to 0.95, default 0.65; Stretch 1 to 10, default 4</span></dt><dd>As in Databend.</dd></div>
+<div class="ctl-row"><dt>Formant Vowel<span class="rng">Vowel (A / E / I / O / U); Resonance 2 to 25, default 16; Mix 0 to 1, default 1</span></dt><dd>As in Databend.</dd></div>
+</dl>
+<h3 class="sub">spectral processors</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Spectral Freeze<span class="rng">Hold 20 to 5000 ms, default 400; Jitter 0 to 1, default 0.05</span></dt><dd>The spectrum is held and released every Hold; Jitter loosens the phases. Frame 2048 on Auto.</dd></div>
+<div class="ctl-row"><dt>Spectral Blur<span class="rng">Time 0 to 2000 ms, default 200; Bins 0 to 64, default 2</span></dt><dd>Each frequency&#x27;s power smeared over time and over its neighbours. Frame 2048 on Auto.</dd></div>
+<div class="ctl-row"><dt>Spectral Gate<span class="rng">Threshold -80 to -1 dB, default -30; Keep (Loud / Quiet)</span></dt><dd>Only the loud frequencies, or only the quiet ones. Frame 2048 on Auto.</dd></div>
+<div class="ctl-row"><dt>Partial Swap<span class="rng">Partials 2 to 64, default 40; Change 0 to 1, default 0.15</span></dt><dd>The strongest partials trade places. Frame 1024 on Auto.</dd></div>
+<div class="ctl-row"><dt>Codec Starve<span class="rng">Bands 1 to 24, default 5; Levels 1 to 16, default 4; Bandwidth 2 to 20 kHz, default 14</span></dt><dd>A codec at an absurd bitrate: the loudest bands only, coarse levels, no top end. Frame 1024 on Auto.</dd></div>
+<div class="ctl-row"><dt>Harmonic Snap<span class="rng">Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 5, default 2</span></dt><dd>Every partial moved onto the nearest harmonic of the root. Frame 4096 on Auto.</dd></div>
+<div class="ctl-row"><dt>Saw Vocoder<span class="rng">Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 4, default 1; Chord (Power / Minor / Major / Octaves)</span></dt><dd>A chord of saw waves, shaped by the sound&#x27;s spectrum. Frame 1024 on Auto.</dd></div>
+<div class="ctl-row"><dt>JPEG Spectrogram<span class="rng">Quality 1 to 100, default 50</span></dt><dd>The spectrogram compressed as a picture, 8 x 8 blocks of frames and bins. Frame 1024 on Auto.</dd></div>
+<div class="ctl-row"><dt>Block Smear<span class="rng">Jitter 0 to 1, default 0.5</span></dt><dd>Blocks cut in eight, each piece slid about. Frame 1024 on Auto.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">76.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">bend</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Chunk</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Chance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Wavelet</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Time</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Degrade</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Roulette</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Output</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Reroll</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Hold</b> (button 2), <b>Reroll</b> (3), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">shape</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Wavelet 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wavelet 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Wavelet 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Time 1</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Time 2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Time 3</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Seed</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Between</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Reroll</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">grit</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Degrade 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Degrade 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Degrade 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Level Match</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Edges</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Reroll</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">spectral</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Spectral</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Spectral 1</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Spectral 2</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Spectral 3</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Frame Size</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Blend</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Reroll</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Reroll</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">76.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">the path</h3><p>Capture a chunk on the beat. During the next chunk, play it back through <b>Wavelet</b> (the chunk rebuilt from corrupted Haar coefficients), <b>Time</b> (re-read through up to four taps), <b>Degrade</b> (on the stream) and <b>Spectral</b> (a short-time Fourier transform done inside gen~). Then Level Match, Mix and Output.</p>
+<h3 class="sub">staying on the beat</h3><p>The spectral slot needs time to work: one frame and a quarter (27 to 107 ms), or more for JPEG Spectrogram. Checksum does not report that to Live. Instead it hands each chunk to the spectral slot early by exactly that much, so the result still lands on the grid. The cost is that the last 27 to 107 ms of each chunk skips Wavelet and Time. If the chunk is too short for the frame, the frame is halved, and if that is not enough the slot is switched off and the screen says CHUNK TOO SHORT.</p>
+<h3 class="sub">what was left out</h3><p>Of Databend&#x27;s 51 processors, the delays, reverbs, echoes and filter are left out because Simon has those elsewhere, and Waveset K-Means is not built. Wavelets are Haar only (Databend also has db4, db8 and a sine packet).</p>
+<h3 class="sub">push 3 screen</h3><p>The four slots side by side, each in its own colour with the processor&#x27;s name and its three controls by their real names and values, the captured chunk and the bent result as traces with a playhead, and the bottom strip for the current bank. The Presets bank shows the list of thirty.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">76.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Nothing is bent until the transport runs: chunks are cut on Live&#x27;s beat.</li><li>The bent sound is one chunk late by design. With Between on Live, clean chunks are not late, so the two can overlap or leave a gap at a change; Late lines them up.</li><li>JPEG Spectrogram takes no part in Roulette, and Roulette is ignored for the spectral slot while it is chosen (its delay is longer than the others&#x27;).</li><li>Formant Vowel is very quiet, as it is in Databend. Chaos Engine&#x27;s Shuffle can be about 12 dB louder with Level Match off.</li><li>Level Match corrects less at the very start of a chunk.</li><li>Spectral Gate measures against the loudest frequency so far in the chunk; Databend uses the whole selection.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">76.6</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>Checksum, Bad Sector, Backmask, Wave Stutter, Octave Under, Insect, Chrono Split, Crushed Highs, Block Hold, Sign Only, Entropy, Shred 16, Roll Call, Halt, Frozen Grain, Drive By, Self Aware, Vowel Mill, Plucked, Roulette, Frozen, Fog, Loud Only, Partial Swap, Dial-Up, Snap To A, Saw Choir, JPEG 5, Smear, All Four.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">76.7</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 make_spectral.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_checksum.py</code> in the sources folder (needs the Push Screen Kit and late70s-shared beside it). Tests: <code>node tests/test_engine.js</code> (76 checks), <code>node tests/test_spectral.js</code> (46), <code>node tests/test_chain.js</code> (35), <code>node tests/test_ctl.js</code> (32). Most compare the engine with line-by-line ports of Databend&#x27;s Rust code.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">76.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>DATABEND 2.1.0 by Spacekid Labs: https://databend.spacekidlabs.com/ and its source at https://github.com/SpacekidLabs/data-bend (read 18 and 19 Dec 2026). Published under the ISC licence, Copyright (c) 2026 DATABEND Lab; the full notice is in the READ ME beside the device.</li><li>v0.1 (18 Dec 2026) Wavelet, Time and Degrade slots; v0.2 (19 Dec) the Spectral slot, after a small probe device showed the transform costs about one CPU point.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="reverse-clip.html"><span>previous</span>reverse clip</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="parity.html"><span>next</span>parity</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-22</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

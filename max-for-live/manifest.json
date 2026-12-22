@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-18",
+ "generated": "2026-12-22",
  "items": [
   {
    "num": "01",
@@ -890,7 +890,7 @@
    "num": "74",
    "slug": "trunk-call",
    "name": "Trunk Call",
-   "tagline": "Your sound sent down one of eighteen telephone systems, from a 1955 carbon-microphone line to a 2020 video call.",
+   "tagline": "Your sound sent down one of twenty-one telephone systems, from a 1955 carbon-microphone line to a 2020 video call.",
    "url": "devices/trunk-call.html",
    "image": "images/trunk-call.png",
    "facets": {
@@ -907,6 +907,42 @@
    "image": "images/reverse-clip.png",
    "facets": {
     "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "76",
+   "slug": "checksum",
+   "name": "Checksum",
+   "tagline": "Catches your sound a beat at a time and plays it back bent: corrupted wavelets, shuffled wavesets, crushed bits and a starved spectrum.",
+   "url": "devices/checksum.html",
+   "image": "images/checksum.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "77",
+   "slug": "parity",
+   "name": "Parity",
+   "tagline": "Load a sample, bend any slice of it with one of 51 data-bending processors, undo, keep the result, play it from the pads.",
+   "url": "devices/parity.html",
+   "image": "images/parity.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "78",
+   "slug": "relais",
+   "name": "Relais",
+   "tagline": "A 1950s-studio event network: clocks, a word generator, tone generators and logic set each other off through pins you place on the pads.",
+   "url": "devices/relais.html",
+   "image": "images/relais.png",
+   "facets": {
+    "kind": "Instrument",
     "author": "Claude"
    }
   }

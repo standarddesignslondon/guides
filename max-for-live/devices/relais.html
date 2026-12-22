@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>relais — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">78</p>
+  <h1>relais</h1>
+  <p class="ch-sub">A 1950s-studio event network: clocks, a word generator, tone generators and logic set each other off through pins you place on the pads.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/relais.png" alt="Relais"></div><figcaption>relais</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/relais-patch.png" alt="Push, Patch bank with Patch on: arcs for every pin and the mini grid in Grid Colours Rows"></div><figcaption>push, patch bank with patch on: arcs for every pin and the mini grid in grid colours rows</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/relais-chain.png" alt="Push: the Kettenreaktion preset, a chain of arcs"></div><figcaption>push: the kettenreaktion preset, a chain of arcs</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/relais-logic.png" alt="Push, Logic bank (Zufall and Zaehler in focus)"></div><figcaption>push, logic bank (zufall and zaehler in focus)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/relais-face.png" alt="The Live face: grid (click a cell for a pin, drag for chance) and the arcs (offline render)"></div><figcaption>the live face: grid (click a cell for a pin, drag for chance) and the arcs (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">78.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">One thing triggers another. Eight modules, after the test equipment of the 1950s electronic studios, pass events to each other through an 8 x 8 pin grid that you patch on Push&#x27;s pads. Each event carries a value that can retune what it reaches, and each module waits its own Delay before passing it on, so short chains of pins make rhythms, arpeggios and chain reactions in the bleep-and-blip style of the Cologne studio.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4 · pad patching works on push 3 (simon, 21 dec 2026); v0.3/v0.4 screen and pad colours untested</dd></div><div class="fact"><dt>based on</dt><dd>the idea of the 1950s studios (NWDR Cologne): pulse and sine generators, noise, relays and counters wired together; the Studie II scale (5^(1/25), from Stockhausen&#x27;s Studie II, 1954)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.4</dd></div><div class="fact"><dt>modules</dt><dd>8</dd></div><div class="fact"><dt>pins</dt><dd>64 (one per pad)</dd></div><div class="fact"><dt>presets</dt><dd>14</dd></div><div class="fact"><dt>folder</dt><dd>Relais Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">78.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Relais v0.4.amxd</code> on a MIDI track. Erste Studie plays straight away.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Press <b>Patch</b> (button 3). The pads are now the grid: <b>rows send</b>, <b>columns receive</b>, in the order Takt A, Takt B, Wort, Sinus, Puls, Rauschen, Zufall, Zaehler.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Choose <b>Pin Kind</b> and <b>Pin Chance</b> on the Patch bank, then tap a pad to place a pin. Tap it again to remove it; hold it and turn an encoder to change it.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Load <b>Leer</b> (the empty preset) and try <b>Takt A -&gt; Sinus, Fire</b> with A Rate 1/4: a four-to-the-floor kick.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Everything stopped? Press <b>Restart</b> (button 5).</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">78.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">buttons</h3>
+<p class="lead">The same in every bank.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Run<span class="rng">button 2</span></dt><dd>Starts and stops both clocks.</dd></div>
+<div class="ctl-row"><dt>Patch<span class="rng">button 3</span></dt><dd>Turns the 64 pads into the patch grid (Relais must be the selected device). The screen shows PADS = PATCH GRID.</dd></div>
+<div class="ctl-row"><dt>Kick<span class="rng">button 4</span></dt><dd>Sets off the Kick To module once, by hand.</dd></div>
+<div class="ctl-row"><dt>Restart<span class="rng">button 5</span></dt><dd>Everything stopped? Opens every module, puts pitches, word, counter and clock speeds back to the start and fires both clocks. Pins are kept.</dd></div>
+<div class="ctl-row"><dt>Clear<span class="rng">button 7</span></dt><dd>Removes every pin. Only works while Patch is on.</dd></div>
+<div class="ctl-row"><dt>Screen<span class="rng">button 8</span></dt><dd>The custom Push screen on or off.</dd></div>
+</dl>
+<h3 class="sub">network</h3>
+<p class="lead">The whole network: scale, density, echo, hall, output.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Scale<span class="rng">Free / Semitone / Whole Tone / Studie II / Harmonic</span></dt><dd>The steps that Range counts in. <b>Free</b>: smooth, semitone-sized but not rounded. <b>Semitone</b>. <b>Whole Tone</b>. <b>Studie II</b>: 5^(1/25), about 1.11 semitones, the scale of Stockhausen&#x27;s Studie II (1954). <b>Harmonic</b>: the harmonic series above each voice&#x27;s Pitch.</dd></div>
+<div class="ctl-row"><dt>Density<span class="rng">0 - 100 %</span></dt><dd>Scales every pin&#x27;s chance at once. Lower = sparser network.</dd></div>
+<div class="ctl-row"><dt>Echo Time<span class="rng">1/16 ... 1 Bar (7 choices)</span></dt><dd>Ping-pong tape echo time, in beats.</dd></div>
+<div class="ctl-row"><dt>Echo Feedback<span class="rng">0 - 95 %</span></dt><dd>How long the echoes last.</dd></div>
+<div class="ctl-row"><dt>Echo Mix<span class="rng">0 - 100 %</span></dt><dd>Echo level.</dd></div>
+<div class="ctl-row"><dt>Hall<span class="rng">0 - 100 %</span></dt><dd>Hall reverb level.</dd></div>
+<div class="ctl-row"><dt>Hall Size<span class="rng">0 - 100 %</span></dt><dd>Hall size and length.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 6 dB</span></dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">patch</h3>
+<p class="lead">Pins and how the pads behave.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Pin Kind<span class="rng">Fire / Play / Pitch / Gate / Reset</span></dt><dd>The kind new pins get: <b>Fire</b> (set it off), <b>Play</b> (retune with the sender&#x27;s value, then set off), <b>Pitch</b> (retune only; on a clock: speed x1/4 to x4; on Zufall: its chance; on Zaehler: N), <b>Gate</b> (shut it, or open it again; a shut module shows AUS), <b>Reset</b> (back to its start, and open).</dd></div>
+<div class="ctl-row"><dt>Pin Chance<span class="rng">0 - 100 %</span></dt><dd>The chance new pins get. Hold a lit pad and turn Pin Kind or Pin Chance to change just that pin.</dd></div>
+<div class="ctl-row"><dt>Kick To<span class="rng">Takt A ... Zaehler (8 choices)</span></dt><dd>The module the Kick button sets off.</dd></div>
+<div class="ctl-row"><dt>Keys<span class="rng">Off / Fire / Play Word / Play Sine / Play Pulse / Play Noise</span></dt><dd>With Patch off, what the pads do. <b>Off</b>. <b>Fire</b>: white keys set off modules 1 to 8. <b>Play Word / Sine / Pulse / Noise</b>: notes play that voice at their pitch and start its chain.</dd></div>
+<div class="ctl-row"><dt>Grid Colours<span class="rng">Off / Rows / Columns</span></dt><dd>Dull module colours on the empty pads and the screen grid, so rows and columns are easy to find (Takt yellow, Wort red, Sinus orange, Puls green, Rauschen blue, Zufall violet, Zaehler pink). <b>Rows</b>: by sender. <b>Columns</b>: by receiver. <b>Off</b>: dark pads. Not stored in presets.</dd></div>
+</dl>
+<h3 class="sub">clocks</h3>
+<p class="lead">Takt A and Takt B, the two clocks (TAKT = clock).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>A Rate<span class="rng">4 Bars ... 5/8 (15 choices)</span></dt><dd>Takt A&#x27;s tick rate, following Live&#x27;s tempo. Its first tick comes at once.</dd></div>
+<div class="ctl-row"><dt>A Jitter<span class="rng">0 - 100 %</span></dt><dd>Loosens Takt A&#x27;s timing.</dd></div>
+<div class="ctl-row"><dt>A Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long Takt A waits before passing its tick on.</dd></div>
+<div class="ctl-row"><dt>B Rate<span class="rng">4 Bars ... 5/8 (15 choices)</span></dt><dd>Takt B&#x27;s tick rate, including odd divisions (3/16, 5/16, 7/16, 5/8) for cross-rhythms.</dd></div>
+<div class="ctl-row"><dt>B Jitter<span class="rng">0 - 100 %</span></dt><dd>Loosens Takt B&#x27;s timing.</dd></div>
+<div class="ctl-row"><dt>B Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long Takt B waits before passing its tick on.</dd></div>
+</dl>
+<h3 class="sub">word</h3>
+<p class="lead">Wort, the word generator: a 16-bit pattern that is also a rhythm.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Bits 1-4<span class="rng">.... ... XXXX (16 choices)</span></dt><dd>Four bits of the 16-bit word (X = 1, dot = 0). Each Fire steps one bit; only a 1 sounds and passes the event on.</dd></div>
+<div class="ctl-row"><dt>Bits 5-8<span class="rng">.... ... XXXX (16 choices)</span></dt><dd>The next four bits.</dd></div>
+<div class="ctl-row"><dt>Bits 9-12<span class="rng">.... ... XXXX (16 choices)</span></dt><dd>The next four bits.</dd></div>
+<div class="ctl-row"><dt>Bits 13-16<span class="rng">.... ... XXXX (16 choices)</span></dt><dd>The last four bits.</dd></div>
+<div class="ctl-row"><dt>Word Length<span class="rng">1 - 16</span></dt><dd>How many bits the word uses before it starts again.</dd></div>
+<div class="ctl-row"><dt>Word Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long Wort waits before passing an event on.</dd></div>
+</dl>
+<h3 class="sub">word tone</h3>
+<p class="lead">How Wort sounds when a 1 bit plays.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Word Pitch<span class="rng">20 - 8000 Hz</span></dt><dd>The voice&#x27;s base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here.</dd></div>
+<div class="ctl-row"><dt>Word Range<span class="rng">0 - 24 steps</span></dt><dd>How many Scale steps an incoming value of 1 retunes the voice by. Takt A&#x27;s 8-step staircase with Range 7 = one step per tick.</dd></div>
+<div class="ctl-row"><dt>Word Decay<span class="rng">5 - 4000 ms</span></dt><dd>How long each blip rings.</dd></div>
+<div class="ctl-row"><dt>Word Level<span class="rng">0 - 100 %</span></dt><dd>Voice level.</dd></div>
+<div class="ctl-row"><dt>Word Pan<span class="rng">L100 - R100</span></dt><dd>Stereo position.</dd></div>
+</dl>
+<h3 class="sub">sine</h3>
+<p class="lead">Sinus, the sine voice.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Sine Pitch<span class="rng">20 - 8000 Hz</span></dt><dd>The voice&#x27;s base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here.</dd></div>
+<div class="ctl-row"><dt>Sine Range<span class="rng">0 - 24 steps</span></dt><dd>How many Scale steps an incoming value of 1 retunes the voice by. Takt A&#x27;s 8-step staircase with Range 7 = one step per tick.</dd></div>
+<div class="ctl-row"><dt>Sine Decay<span class="rng">5 - 4000 ms</span></dt><dd>How long each blip rings.</dd></div>
+<div class="ctl-row"><dt>Tube<span class="rng">0 - 100 %</span></dt><dd>Tube-style warmth on the sine.</dd></div>
+<div class="ctl-row"><dt>Glide<span class="rng">0 - 1000 ms</span></dt><dd>Glide time between pitches.</dd></div>
+<div class="ctl-row"><dt>Sine Level<span class="rng">0 - 100 %</span></dt><dd>Voice level.</dd></div>
+<div class="ctl-row"><dt>Sine Pan<span class="rng">L100 - R100</span></dt><dd>Stereo position.</dd></div>
+<div class="ctl-row"><dt>Sine Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long the voice waits after sounding before passing the event on.</dd></div>
+</dl>
+<h3 class="sub">pulse</h3>
+<p class="lead">Puls, the pulse voice.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Pulse Pitch<span class="rng">20 - 8000 Hz</span></dt><dd>The voice&#x27;s base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here.</dd></div>
+<div class="ctl-row"><dt>Pulse Range<span class="rng">0 - 24 steps</span></dt><dd>How many Scale steps an incoming value of 1 retunes the voice by. Takt A&#x27;s 8-step staircase with Range 7 = one step per tick.</dd></div>
+<div class="ctl-row"><dt>Pulse Decay<span class="rng">5 - 4000 ms</span></dt><dd>How long each blip rings.</dd></div>
+<div class="ctl-row"><dt>Width<span class="rng">3 - 50 %</span></dt><dd>Pulse width.</dd></div>
+<div class="ctl-row"><dt>Ring<span class="rng">0 - 100 %</span></dt><dd>Ring-modulates the pulse by the sine.</dd></div>
+<div class="ctl-row"><dt>Pulse Level<span class="rng">0 - 100 %</span></dt><dd>Voice level.</dd></div>
+<div class="ctl-row"><dt>Pulse Pan<span class="rng">L100 - R100</span></dt><dd>Stereo position.</dd></div>
+<div class="ctl-row"><dt>Pulse Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long the voice waits after sounding before passing the event on.</dd></div>
+</dl>
+<h3 class="sub">noise</h3>
+<p class="lead">Rauschen, noise through a band filter.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Noise Pitch<span class="rng">20 - 8000 Hz</span></dt><dd>The voice&#x27;s base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here.</dd></div>
+<div class="ctl-row"><dt>Noise Range<span class="rng">0 - 24 steps</span></dt><dd>How many Scale steps an incoming value of 1 retunes the voice by. Takt A&#x27;s 8-step staircase with Range 7 = one step per tick.</dd></div>
+<div class="ctl-row"><dt>Noise Decay<span class="rng">5 - 4000 ms</span></dt><dd>How long each blip rings.</dd></div>
+<div class="ctl-row"><dt>Band<span class="rng">0 - 100 %</span></dt><dd>How narrow the noise band is (higher = more pitched).</dd></div>
+<div class="ctl-row"><dt>Noise Level<span class="rng">0 - 100 %</span></dt><dd>Voice level.</dd></div>
+<div class="ctl-row"><dt>Noise Pan<span class="rng">L100 - R100</span></dt><dd>Stereo position.</dd></div>
+<div class="ctl-row"><dt>Noise Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long the voice waits after sounding before passing the event on.</dd></div>
+</dl>
+<h3 class="sub">logic</h3>
+<p class="lead">Zufall (random relay) and Zaehler (counter).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Random Chance<span class="rng">0 - 100 %</span></dt><dd>How often Zufall passes an event on. It sends a fresh random value each time.</dd></div>
+<div class="ctl-row"><dt>Random Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long Zufall waits before passing an event on.</dd></div>
+<div class="ctl-row"><dt>Count Steps<span class="rng">1 - 16</span></dt><dd>Zaehler (counter) passes on every Nth event; this is N.</dd></div>
+<div class="ctl-row"><dt>Count Delay<span class="rng">1 - 2000 ms</span></dt><dd>How long Zaehler waits before passing an event on.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">78.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">network</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Scale</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Density</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Echo Time</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Echo Feedback</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Echo Mix</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Hall</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Hall Size</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Output</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Run</b> (button 2), <b>Patch</b> (3), <b>Kick</b> (4), <b>Restart</b> (5), <b>Clear</b> (7), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">patch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pin Kind</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Pin Chance</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Kick To</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Keys</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Grid Colours</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">clocks</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">A Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">A Jitter</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">A Delay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">B Rate</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">B Jitter</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">B Delay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">word</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Bits 1-4</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bits 5-8</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Bits 9-12</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bits 13-16</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Word Length</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Word Delay</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">word tone</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Word Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Word Range</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Word Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Word Level</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Word Pan</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sine</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Sine Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sine Range</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sine Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tube</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Sine Level</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sine Pan</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Sine Delay</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pulse</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pulse Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Pulse Range</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Pulse Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ring</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Pulse Level</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pulse Pan</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pulse Delay</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">noise</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Noise Pitch</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Noise Range</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Noise Decay</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Band</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Noise Level</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Noise Pan</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Noise Delay</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">logic</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Random Chance</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Random Delay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Count Steps</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Count Delay</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Run</span>
+<span class="btn">Patch</span>
+<span class="btn">Kick</span>
+<span class="btn">Restart</span>
+<span class="btn">-</span>
+<span class="btn">Clear</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">78.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">modules</h3><p><b>TAKT A / TAKT B</b> (clock): tick at their Rate and send a staircase 0 to 1 in 8 steps. <b>WORT</b> (word): a 16-bit word; each Fire steps a bit, only a 1 sounds and passes on, so the word is a rhythm; it sends its next 3 bits as a value. <b>SINUS</b> (sine), <b>PULS</b> (pulse), <b>RAUSCHEN</b> (noise): voices that sound when set off and send their own pitch on. <b>ZUFALL</b> (random): passes on at Random Chance with a fresh random value. <b>ZAEHLER</b> (counter): passes on every Nth event.</p>
+<h3 class="sub">pins</h3><p>One pin per pad, with a kind and a chance. <b>Fire</b> red, <b>Play</b> orange, <b>Pitch</b> blue, <b>Gate</b> green, <b>Reset</b> violet: the same colours on the pads, the screen grid and the arcs. A pad flashes when its row fires.</p>
+<h3 class="sub">retuning</h3><p>A Play or Pitch pin moves the receiver up by value x Range steps of the Scale, rounded to whole steps (except Free). Range belongs to the receiving voice, so every pin into it shares it.</p>
+<h3 class="sub">push 3 screen</h3><p>The eight modules as boxes (German name, English word, icon), every pin drawn as an arc coloured by kind, flashing as events pass, AUS on a shut module, a mini grid mirroring the pads, and the values of the current bank.</p>
+<h3 class="sub">presets</h3><p>Erste Studie, Kettenreaktion, Zaehlwerk, Impulse, Studie II, Rueckkopplung, Telegraf, Gatter, Funkenflug, Elektronenhirn, Echokammer, Morsezeichen, Obertoene, Leer. Each one sets all 64 pins. Leer is empty, for patching from scratch.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">78.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Patch only takes the pads while Relais is the selected device; select another device and the pads go back to notes.</li><li>With Patch on, the track gets no notes from the pads.</li><li>A Gate pin can shut a whole chain down (AUS). Restart opens everything again.</li><li>Grid Colours uses dull entries from Push&#x27;s fixed pad palette, picked from a photo; how dim they look on the pads is untested.</li><li>Pins are saved with the Set and in Push device presets, and every built-in preset replaces all 64.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">78.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_relais.py</code> in the sources folder (needs the Push Screen Kit and late70s-shared beside it). Tests: <code>node tests/test_engine.js</code> (48) and <code>node tests/test_ctl.js</code> (35).</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">78.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Studie II scale: Wikipedia, &quot;Studie II&quot; (81 pitches from 100 Hz, ratio 5^(1/25)).</li><li>v0.1 (21 Dec 2026) first build; v0.2 Restart; v0.3 Grid Colours; v0.4 English words and icons on the module boxes. All asked for by Simon after trying it on Push. An illustrated A4 patching guide (PDF) is beside the device.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="parity.html"><span>previous</span>parity</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-22</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

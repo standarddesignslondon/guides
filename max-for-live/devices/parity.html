@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parity — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">77</p>
+  <h1>parity</h1>
+  <p class="ch-sub">Load a sample, bend any slice of it with one of 51 data-bending processors, undo, keep the result, play it from the pads.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/parity.png" alt="Parity"></div><figcaption>parity</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/parity-more.png" alt="Push, More bank: an audition playing (Hear Mode on Auto, Keep Length on)"></div><figcaption>push, more bank: an audition playing (hear mode on auto, keep length on)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/parity-play.png" alt="Push, Play bank, after Save"></div><figcaption>push, play bank, after save</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/parity-transients.png" alt="Push: Grid on Transients"></div><figcaption>push: grid on transients</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/parity-face.png" alt="The picture panel on the Live face (offline render)"></div><figcaption>the picture panel on the live face (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">77.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">The editor to Checksum&#x27;s live effect. Parity runs the data-bending editor DATABEND by Spacekid Labs inside a Push instrument: its own code, unchanged, so all 51 processors sound exactly as they do in Databend. Slice a sample, pick a slice from the pads, audition a bend, apply it, undo it, roll the dice, and save the result as a new WAV into the library and the current project.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · works on push 3 standalone (simon, 20 dec 2026)</dd></div><div class="fact"><dt>based on</dt><dd>DATABEND 2.1.0 by Spacekid Labs (ISC licence); its Rust library compiled unchanged to WebAssembly and run inside the device, checked bit for bit against the native build</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>processors</dt><dd>51</dd></div><div class="fact"><dt>voices</dt><dd>8</dd></div><div class="fact"><dt>loads</dt><dd>WAV and AIFF, up to 10 minutes</dd></div><div class="fact"><dt>folder</dt><dd>Parity Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">77.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Parity v0.2.amxd</code> on a MIDI track. In Live, drop a WAV or AIFF on the Sample box. On Push: Swap, lower-left button to Sample, pick a file.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play the pads from C1: each is a slice. The last pad played is the selection. <b>Grid</b> (More bank) changes how many slices there are.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Processor</b>, then the <b>Ctl</b> dials. Set <b>Hear Mode</b> to Auto to hear each change, or press <b>Hear</b> on Bent.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Apply</b>. Don&#x27;t like it: <b>Undo</b>. Feeling lucky: <b>Dice</b>.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Press <b>Save</b>. The file appears under Samples &gt; Parity on Push at once.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">77.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">bend</h3>
+<p class="lead">Load a sample, choose a slice, choose a processor, press Apply. Everything can be undone.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Slice<span class="rng">1 - 64</span></dt><dd>Which slice is selected. With Pads on Slices and Pad Selects on, the last pad you played becomes the selection.</dd></div>
+<div class="ctl-row"><dt>Span<span class="rng">1 - 64</span></dt><dd>How many slices the selection covers, from Slice onwards.</dd></div>
+<div class="ctl-row"><dt>Processor<span class="rng">51 processors</span></dt><dd>One of Databend&#x27;s processors, in its four families: Degrade, Time, Spectral, Wavelet.</dd></div>
+<div class="ctl-row"><dt>Ctl 1 - 6<span class="rng">0 - 100 %</span></dt><dd>The chosen processor&#x27;s own controls. The screens show each control&#x27;s real name and value. A dial covers the whole range Databend allows. Each processor remembers its settings. (Ctl 5 and 6 are on the More bank.)</dd></div>
+<div class="ctl-row"><dt>Scope<span class="rng">Selection / Each Slice / Each Varied / Each Random</span></dt><dd>What Apply covers. <b>Selection</b>: the selected slices. <b>Each Slice</b>: every slice by itself, same settings. <b>Each Varied</b>: every slice, new random settings each. <b>Each Random</b>: every slice, a different random processor each.</dd></div>
+<div class="ctl-row"><dt>Apply<span class="rng">button</span></dt><dd>Bends the sound. One undo step.</dd></div>
+<div class="ctl-row"><dt>Undo / Redo<span class="rng">buttons</span></dt><dd>Databend&#x27;s history, up to 100 steps. Slices travel with the sound.</dd></div>
+<div class="ctl-row"><dt>Dice<span class="rng">button</span></dt><dd>Bends the selection with a random processor and random settings.</dd></div>
+<div class="ctl-row"><dt>Hear<span class="rng">button</span></dt><dd>Plays the selection, or the bend you are about to apply (see Hear Mode).</dd></div>
+<div class="ctl-row"><dt>Save<span class="rng">button</span></dt><dd>Writes the whole sound as a 24-bit WAV named <code>&lt;sample&gt; bent 01.wav</code>, 02 and so on.</dd></div>
+</dl>
+<h3 class="sub">more and setup</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Grid<span class="rng">Off / 2 / 4 / 8 / 16 / 32 / 64 / Transients</span></dt><dd>Cuts the sample into equal slices, or at detected hits (Transients, at most 64).</dd></div>
+<div class="ctl-row"><dt>Dice From<span class="rng">Any / Degrade / Time / Spectral / Wavelet</span></dt><dd>Limits Dice to one family.</dd></div>
+<div class="ctl-row"><dt>Hear Mode<span class="rng">As Is / Bent / Auto</span></dt><dd>What the Hear button plays. <b>As Is</b>: the selection as it stands. <b>Bent</b>: the selection through the current processor, with nothing changed and no undo step. <b>Auto</b>: the same, by itself, a third of a second after you stop turning a Ctl dial or change processor. Apply then gives exactly what you heard.</dd></div>
+<div class="ctl-row"><dt>Keep Length<span class="rng">Off / On</span></dt><dd>Some processors return more or less sound than they were given, which moves everything after the selection off the grid. On, a bend is cut or padded to the length it replaces, so no slice moves.</dd></div>
+<div class="ctl-row"><dt>Stereo<span class="rng">Linked / Split</span></dt><dd>Linked makes the same random choices for both channels; Split lets them differ.</dd></div>
+<div class="ctl-row"><dt>Edges<span class="rng">Faded / Hard</span></dt><dd>A short fade on the joins of a bend, or the clicks left in.</dd></div>
+<div class="ctl-row"><dt>Pad Selects<span class="rng">Off / On</span></dt><dd>Whether playing a pad also selects its slice.</dd></div>
+<div class="ctl-row"><dt>Save To<span class="rng">Library / Project / Both</span></dt><dd>Library is <code>Samples/Parity</code> in the User Library. Project is <code>Samples/Parity</code> in the current Set&#x27;s project, once the Set has been saved. With Both, the Set remembers the project&#x27;s copy.</dd></div>
+</dl>
+<h3 class="sub">play</h3>
+<p class="lead">Eight voices play the sample from the pads.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Pads<span class="rng">Slices / Chromatic</span></dt><dd>Slices: C1 is slice 1 and so on up. Chromatic: the selection, pitched, with C3 the original pitch.</dd></div>
+<div class="ctl-row"><dt>Transpose<span class="rng">-24 - 24 st</span></dt><dd>Pitch in semitones.</dd></div>
+<div class="ctl-row"><dt>Fine<span class="rng">-50 - 50 ct</span></dt><dd>Pitch in cents.</dd></div>
+<div class="ctl-row"><dt>Attack<span class="rng">0 - 2000 ms</span></dt><dd>Fade in.</dd></div>
+<div class="ctl-row"><dt>Release<span class="rng">2 - 5000 ms</span></dt><dd>Fade out after the pad is let go (Gate and Loop).</dd></div>
+<div class="ctl-row"><dt>Mode<span class="rng">One Shot / Gate / Loop</span></dt><dd>Play to the end, play while held, or loop while held.</dd></div>
+<div class="ctl-row"><dt>Velocity<span class="rng">0 - 100 %</span></dt><dd>How much velocity changes the level. 0: every hit at full level.</dd></div>
+<div class="ctl-row"><dt>Volume<span class="rng">-36 - 6 dB</span></dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">degrade processors (14)</h3>
+<p class="lead">Controls, with the range and default Databend gives them.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>BitCrush<span class="rng">1 control</span></dt><dd>Bit Depth 1 to 16, default 4.</dd></div>
+<div class="ctl-row"><dt>Fold<span class="rng">2 controls</span></dt><dd>Gain 1 to 50, default 10; Folds 1 to 20, default 5.</dd></div>
+<div class="ctl-row"><dt>Bit Warp<span class="rng">2 controls</span></dt><dd>Warp 1.0 to 20.0, default 10.0; Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Shredder<span class="rng">3 controls</span></dt><dd>Slice Divisor 4 to 64, default 16; Repetitions 1 to 16, default 4; Chance 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>mu-Law Glitch<span class="rng">2 controls</span></dt><dd>Bitmask (XOR) 0 to 255, default 42; Glitch Chance 0.00 to 1.00, default 0.25.</dd></div>
+<div class="ctl-row"><dt>Chebyshev<span class="rng">2 controls</span></dt><dd>Order 2 to 32, default 8; Mix 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Ws Repeat<span class="rng">1 control</span></dt><dd>Repeats 1 to 16, default 3.</dd></div>
+<div class="ctl-row"><dt>Ws Reverse<span class="rng">none</span></dt><dd>Nothing to set.</dd></div>
+<div class="ctl-row"><dt>Ws Multiply<span class="rng">1 control</span></dt><dd>Multiply Factor 2 to 16, default 3.</dd></div>
+<div class="ctl-row"><dt>Ws Divide<span class="rng">1 control</span></dt><dd>Divide Factor 2 to 16, default 2.</dd></div>
+<div class="ctl-row"><dt>Ws Average<span class="rng">1 control</span></dt><dd>Group Size 2 to 16, default 2.</dd></div>
+<div class="ctl-row"><dt>Codec Starve<span class="rng">4 controls</span></dt><dd>Bands Kept 1 to 24, default 5; Levels 1 to 16, default 4; Bandwidth (kHz) 2.0 to 20.0, default 14.0; Frame Size (1024 / 512 / 2048).</dd></div>
+<div class="ctl-row"><dt>Rate Crush<span class="rng">2 controls</span></dt><dd>Rate Divide 2 to 32, default 8; Clock Jitter 0.00 to 1.00, default 0.35.</dd></div>
+<div class="ctl-row"><dt>Slew Rubber<span class="rng">2 controls</span></dt><dd>Max Slew 0.001 to 0.200, default 0.012; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+</dl>
+<h3 class="sub">time processors (18)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Reverse<span class="rng">none</span></dt><dd>Nothing to set.</dd></div>
+<div class="ctl-row"><dt>Ring Mod<span class="rng">3 controls</span></dt><dd>Freq (Hz) 20 to 5000, default 440; Mod Depth 0.00 to 1.00, default 0.50; Mod Rate (Hz) 0.1 to 20.0, default 2.0.</dd></div>
+<div class="ctl-row"><dt>Feedback<span class="rng">3 controls</span></dt><dd>Freq (Hz) 30 to 4000, default 150; Feedback 0.10 to 0.99, default 0.85; Mix 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Tape Stop<span class="rng">2 controls</span></dt><dd>Duration (s) 0.1 to 5.0, default 1.0; Curve 0.2 to 5.0, default 2.0.</dd></div>
+<div class="ctl-row"><dt>Delay<span class="rng">3 controls</span></dt><dd>Time (ms) 10 to 2000, default 250; Feedback 0.00 to 0.90, default 0.50; Mix 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Reverb<span class="rng">2 controls</span></dt><dd>Room Size 0.10 to 0.99, default 0.70; Mix 0.00 to 1.00, default 0.40.</dd></div>
+<div class="ctl-row"><dt>Shimmer Delay<span class="rng">4 controls</span></dt><dd>Delay Time (ms) 50 to 1000, default 190; Pitch Shift (Semitones) -12 to 12, default -12; Feedback 0.00 to 0.95, default 0.85; Dry/Wet Mix 0.00 to 1.00, default 0.60.</dd></div>
+<div class="ctl-row"><dt>Phase Scramble<span class="rng">3 controls</span></dt><dd>Filter Cascade Stages 2 to 12, default 6; Feedback Gain (g) 0.05 to 0.95, default 0.65; Delay Line Multiplier 1 to 10, default 4.</dd></div>
+<div class="ctl-row"><dt>Self-FM Mod<span class="rng">3 controls</span></dt><dd>Modulation Index 0.1 to 20.0, default 1.5; Feedback Amount 0.00 to 1.00, default 0.20; Slope Modulate (Slope (High pass) / Direct Amplitude).</dd></div>
+<div class="ctl-row"><dt>Logistic Chaos<span class="rng">3 controls</span></dt><dd>Chaos (r) 3.50 to 4.00, default 3.80; Iterations 1 to 8, default 3; Dry/Wet Mix 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Karplus-Strong<span class="rng">3 controls</span></dt><dd>Pitch (Hz) 40 to 1000, default 110; Resonance / Decay 0.50 to 0.99, default 0.95; Dry/Wet Mix 0.00 to 1.00, default 0.60.</dd></div>
+<div class="ctl-row"><dt>Granular Stretch<span class="rng">2 controls</span></dt><dd>Stretch Factor 1.5 to 10.0, default 2.0; Grain Size (ms) 10 to 200, default 50.</dd></div>
+<div class="ctl-row"><dt>Granular Pitch<span class="rng">2 controls</span></dt><dd>Pitch (Semitones) -24 to 24, default -12; Grain Size (ms) 10 to 200, default 50.</dd></div>
+<div class="ctl-row"><dt>Granular Freeze<span class="rng">2 controls</span></dt><dd>Freeze Size (ms) 10 to 500, default 100; Jitter (%) 0 to 100, default 15.</dd></div>
+<div class="ctl-row"><dt>Beat Roll<span class="rng">4 controls</span></dt><dd>Tempo (BPM) 40 to 300, default 120; Step (1/8 / 1/16 / 1/4); Chance 0.00 to 1.00, default 0.30; Roll Decay 0.00 to 1.00, default 0.40.</dd></div>
+<div class="ctl-row"><dt>Tape Echo<span class="rng">6 controls</span></dt><dd>Tempo (BPM) 40 to 300, default 120; Echo Time (3/16 (dotted 1/8) / 1/8 / 1/4 / 1/16 / 3/8); Feedback 0.00 to 0.95, default 0.72; Tone 0.05 to 1.00, default 0.45; Wobble 0.00 to 1.00, default 1.00; Dry/Wet Mix 0.00 to 1.00, default 0.60.</dd></div>
+<div class="ctl-row"><dt>Ping-Pong<span class="rng">4 controls</span></dt><dd>Tempo (BPM) 40 to 300, default 120; Echo Time (1/8 / 3/16 (dotted 1/8) / 1/4 / 1/16); Feedback 0.00 to 0.95, default 0.62; Dry/Wet Mix 0.00 to 1.00, default 0.80.</dd></div>
+<div class="ctl-row"><dt>Doppler<span class="rng">2 controls</span></dt><dd>Speed (m/s) 5 to 100, default 30; Closest (m) 0.5 to 20.0, default 2.5.</dd></div>
+</dl>
+<h3 class="sub">spectral processors (9)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Block Smear<span class="rng">3 controls</span></dt><dd>Window Size 256 to 4096, default 1024; Jitter 0.00 to 1.00, default 0.50; Mix 0.00 to 1.00, default 0.70.</dd></div>
+<div class="ctl-row"><dt>Filter<span class="rng">3 controls</span></dt><dd>Type (1=LP,-1=HP) -1 to 1, default 1; Freq (Hz) 50 to 15000, default 2000; Q 0.1 to 30.0, default 1.0.</dd></div>
+<div class="ctl-row"><dt>Formant Vowel<span class="rng">3 controls</span></dt><dd>Vowel Formant (A (Father) / E (Red) / I (See) / O (Over) / U (Blue)); Filter Resonance (Q) 2 to 25, default 16; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Spectral Freeze<span class="rng">4 controls</span></dt><dd>Window Size (2048 / 512 / 1024 / 4096 / 8192); Hold (ms) 20 to 5000, default 400; Phase Jitter 0.00 to 1.00, default 0.05; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Spectral Blur<span class="rng">4 controls</span></dt><dd>Window Size (2048 / 512 / 1024 / 4096 / 8192); Time (ms) 0 to 2000, default 200; Frequency (bins) 0 to 64, default 2; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Spectral Gate<span class="rng">4 controls</span></dt><dd>Window Size (2048 / 512 / 1024 / 4096 / 8192); Threshold (dB) -80 to -1, default -30; Keep (Loud Bins / Quiet Bins); Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Partial Swap<span class="rng">4 controls</span></dt><dd>Window Size (2048 / 512 / 1024 / 4096 / 8192); Partials 2 to 64, default 40; Reshuffle Chance 0.00 to 1.00, default 0.15; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Harmonic Snap<span class="rng">4 controls</span></dt><dd>Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 5, default 2; Dry/Wet Mix 0.00 to 1.00, default 1.00; Frame Size (4096 / 2048 / 8192).</dd></div>
+<div class="ctl-row"><dt>Saw Vocoder<span class="rng">5 controls</span></dt><dd>Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 4, default 1; Chord (Power (1 5 8) / Minor / Major / Octaves); Smoothing (bins) 1 to 24, default 6; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+</dl>
+<h3 class="sub">wavelet processors (10)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Chaos Engine<span class="rng">4 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Dropout 0.00 to 1.00, default 0.10; Phase Corruption 0.00 to 1.00, default 0.20; Packet Shuffle 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Scale Corruptor<span class="rng">4 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Subband Dropout 0.00 to 1.00, default 0.10; Quantize Bits 1 to 16, default 6; Scale Jitter 0.00 to 1.00, default 0.20.</dd></div>
+<div class="ctl-row"><dt>Tree Disruptor<span class="rng">3 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Pruning Threshold 0.00 to 1.00, default 0.05; Coefficient Smear 0.00 to 1.00, default 0.50.</dd></div>
+<div class="ctl-row"><dt>Chrono-Split<span class="rng">3 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Target Level 1 to 8, default 1; Dry/Wet Mix 0.00 to 1.00, default 1.00.</dd></div>
+<div class="ctl-row"><dt>Resolution Split<span class="rng">3 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Target Band (1=Highs, 0=Lows) 0 to 1, default 1; Bit Depth 2 to 16, default 2.</dd></div>
+<div class="ctl-row"><dt>Entropy Injector<span class="rng">3 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Coefficient Flip 0.00 to 1.00, default 0.30; Entropy Injection 0.00 to 1.00, default 0.02.</dd></div>
+<div class="ctl-row"><dt>Waveset K-Means<span class="rng">4 controls</span></dt><dd>Segmentation (Wavesets (Zero-Crossings) / FFT Windows / Wavelet Windows); Clustering Algorithm (K-Means++ / Fuzzy C-Means / BIRCH (Fast) / OPTICS (Density) / Spectral Approximation); Clusters per Sec 1 to 20, default 8; Feature Weight 0.0 to 2.0, default 1.0.</dd></div>
+<div class="ctl-row"><dt>JPEG Spectrogram<span class="rng">2 controls</span></dt><dd>JPEG Quality 1 to 100, default 50; Frame Size (1024 / 512 / 2048).</dd></div>
+<div class="ctl-row"><dt>Wavelet Hold<span class="rng">3 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Levels Held 1 to 8, default 5; Hold (coefficients) 2 to 256, default 64.</dd></div>
+<div class="ctl-row"><dt>Sign Crush<span class="rng">4 controls</span></dt><dd>Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Levels 1 to 8, default 6; Window 8 to 256, default 32; Floor 0.00 to 1.00, default 0.15.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">77.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">bend</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Slice</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Span</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Processor</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ctl 1</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Ctl 2</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Ctl 3</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Ctl 4</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Scope</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Apply</span>
+<span class="btn">Undo</span>
+<span class="btn">Redo</span>
+<span class="btn">Dice</span>
+<span class="btn">Save</span>
+<span class="btn">Hear</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Apply</b> (button 2), <b>Undo</b> (3), <b>Redo</b> (4), <b>Dice</b> (5), <b>Save</b> (6), <b>Hear</b> (7), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">more</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Ctl 5</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Ctl 6</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Grid</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Dice From</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Hear Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Keep Length</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Stereo</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Edges</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Apply</span>
+<span class="btn">Undo</span>
+<span class="btn">Redo</span>
+<span class="btn">Dice</span>
+<span class="btn">Save</span>
+<span class="btn">Hear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">play</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pads</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Transpose</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Velocity</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Apply</span>
+<span class="btn">Undo</span>
+<span class="btn">Redo</span>
+<span class="btn">Dice</span>
+<span class="btn">Save</span>
+<span class="btn">Hear</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">setup</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pad Selects</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Save To</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Apply</span>
+<span class="btn">Undo</span>
+<span class="btn">Redo</span>
+<span class="btn">Dice</span>
+<span class="btn">Save</span>
+<span class="btn">Hear</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">77.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">how it is built</h3><p>A Node script inside the device holds the sound and the undo history and runs Databend&#x27;s library. After every change it writes a work file, which the pads&#x27; sampler (a small gen~ engine) loads. Pad notes go straight to the sampler, not through the script, so timing does not depend on the editor.</p>
+<h3 class="sub">audition</h3><p>The bent selection is rendered into a second small buffer with its own voice, so it neither disturbs the pads nor waits for the sample to reload. The audition and the Apply that follows use the same random choices, so what you heard is what you get.</p>
+<h3 class="sub">off the grid</h3><p>Four processors can change the length of what they are given: Ws Repeat and Granular Stretch (longer), Ws Average and Waveset K-Means (slightly shorter). Others keep the length but move the hits inside the selection (Reverse, Shredder, Beat Roll, Tape Stop, the delays and the granular ones). Keep Length deals with the first kind; the second is the processor doing its job.</p>
+<h3 class="sub">push 3 screen</h3><p>The sample with its slices and the selection in the colour of the processor&#x27;s family, playheads for the pads and the audition, the processor with its six controls by their real names and values, what was last done, SAVED or UNSAVED, the undo step, and the bottom strip for the current bank.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">77.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Bends you have not saved are lost when the Set is closed. The screen shows UNSAVED in amber until you save.</li><li>Save To Project needs the Set to have been saved first; until then the file goes to the library and the screen says so.</li><li>On Push the project&#x27;s copy is written (Live&#x27;s browser on a computer shows it) but does not appear in Push&#x27;s own Current Project browser (20 Dec 2026). The library copy does.</li><li>Parity has no warping: it plays and saves the sample at its own speed.</li><li>MP3 is refused. AIFF with compression is refused, apart from the plain kinds.</li><li>Long samples take memory: every undo step of a long stereo file is large. A 10 minute file used 1.6 GB in an offline test.</li><li>The audition is always of the selection, whatever Scope says.</li><li>After swapping in a new version on Push, restart Push or use a fresh track.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">77.6</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 build_parity.py</code> in the sources folder (needs the Push Screen Kit beside it). The WebAssembly core: <code>cargo build --release --target wasm32-unknown-unknown</code> in <code>wasm/</code>, with Databend 2.1.0&#x27;s source. Tests: <code>node tests/test_node.js</code> (155 checks), <code>test_restart.js</code> (6), <code>test_ctl.js</code> (54), <code>test_engine.js</code> (38), and <code>native_cmp.js</code> (all 51 processors bit for bit against the native build).</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">77.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>DATABEND 2.1.0 by Spacekid Labs: https://databend.spacekidlabs.com/ and its source at https://github.com/SpacekidLabs/data-bend (read 18 to 20 Dec 2026). Published under the ISC licence, Copyright (c) 2026 DATABEND Lab; the full notice is in the READ ME beside the device.</li><li>v0.1 (20 Dec 2026) the editor and the pads; v0.2 (20 Dec) audition before Apply, Keep Length and Save To, all asked for by Simon after trying v0.1 on Push.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="checksum.html"><span>previous</span>checksum</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="relais.html"><span>next</span>relais</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-22</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

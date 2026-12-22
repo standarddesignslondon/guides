@@ -7798,42 +7798,47 @@ ITEMS.append({'slug': 'capstan',
                         'presets.']}]})
 
 
-# Appended to site_data.py on 18 Dec 2026: Trunk Call v0.4 (device 74).
+# Appended to site_data.py on 18 Dec 2026, replaced 19 Dec 2026: Trunk Call v0.5 (device 74).
 # Banks, ranges and the system list are generated from tc_params.py, which also writes them into the .amxd.
 ITEMS.append({'slug': 'trunk-call',
  'name': 'Trunk Call',
  'kind': 'Audio Effect',
  'author': 'Claude',
- 'status': 'v0.4 · runs in Live and on Push 3 standalone (Simon, 18 Dec 2026); still being tested',
+ 'status': 'v0.5 · systems 19 to 21 are new and untested (19 Dec 2026); v0.4 with the first 18 ran in Live and on Push 3 standalone (Simon, 18 Dec '
+           '2026)',
  'folder': 'Trunk Call Device',
- 'tagline': 'Your sound sent down one of eighteen telephone systems, from a 1955 carbon-microphone line to a 2020 video call.',
+ 'tagline': 'Your sound sent down one of twenty-one telephone systems, from a 1955 carbon-microphone line to a 2020 video call.',
  'blurb': "The sound is coded the way a real telephone system coded it, sent down a line with that system's faults, and decoded at the far end. "
           'There are undersea cables that lend your pauses to other callers, shortwave links, the first digital trunks, satellite hops, modems, a '
-          "fax machine, field radios, scrambler phones, car phones, GSM, internet calls and a conference call with someone's bad connection. One "
-          'Distance dial takes each system from its best day to barely hanging on. Dropouts can run free or lock to the tempo.',
+          "fax machine, field radios, scrambler phones, car phones, GSM, internet calls and a conference call with someone's bad connection. Since "
+          'v0.5 there are also three that code the spectrum: a starved MP3 radio stream, a Bluetooth earpiece and a low-quality JPEG of the sound. '
+          'One Distance dial takes each system from its best day to barely hanging on. Dropouts can run free or lock to the tempo.',
  'facts': {'based on': "the idea of Tapechild's Telecom plug-in, which Simon saw on 17 Dec 2026; an original device, with the systems researched "
                        'from standards and histories',
            'push screen': 'custom (Live 13 / Max 9.2)',
-           'version': '0.4',
-           'systems': '18',
-           'presets': '18'},
- 'quickstart': ['Put `Trunk Call v0.4.amxd` on an audio track or after an instrument. It opens on Trunk Carrier at Distance 25.',
-                'Turn **System** to walk through the eighteen systems. The picture and colours change with the era.',
+           'version': '0.5',
+           'systems': '21',
+           'presets': '24'},
+ 'quickstart': ['Put `Trunk Call v0.5.amxd` on an audio track or after an instrument. It opens on Trunk Carrier at Distance 25.',
+                'Turn **System** to walk through the twenty-one systems. The picture and colours change with the era.',
                 "Turn **Distance** up to make the line worse in that system's own way.",
                 'Press **Drop** for one dropout, or turn **Drops** up for more. Set **Drop Sync** to a note value and start the transport to put '
                 'them on the grid.',
                 'Try the presets: Robot Clerk (LPC-10 on one note), Stutter Call (GSM repeating frames in time), Handshake (Bell 103 with carrier), '
-                'Frozen Meeting.'],
+                'Frozen Meeting, and the new Three Bands Left and Bad Scan.'],
  'controls': [{'title': 'Call',
                'intro': 'Distance is the main dial. Every other dial adds to what Distance gives, so they all start at 0.',
                'rows': [['System',
-                         '18 systems',
+                         '21 systems',
                          'Which telephone system carries the call. Each has its own coder, band, noise, echo and way of failing.'],
                         ['Distance',
                          '0 - 100 %',
                          "0 is that system on its best day, 100 is barely hanging on. It moves the system's own noise, errors, dropouts, fading, "
                          'echo and clipping together.'],
-                        ['Errors', '0 - 100 %', 'Extra bit errors on the coded numbers. On the analogue systems it makes clicks.'],
+                        ['Errors',
+                         '0 - 100 %',
+                         "Extra bit errors on the coded numbers. On the analogue systems it makes clicks. On Net Radio and Bluetooth a band's level "
+                         "arrives wrong; on Web JPEG a block's brightness does."],
                         ['Drops',
                          '0 - 100 %',
                          "How often you make the line go, free-running or on the grid (see Drop Sync). At 0 only the system's own drops remain."],
@@ -7854,12 +7859,15 @@ ITEMS.append({'slug': 'trunk-call',
                         ['Clip', '0 - 100 %', 'Cuts the start of each phrase after a pause, as TASI did on the Atlantic cable.']]},
               {'title': 'Coder',
                'rows': [['Rate', '3 - 400 %', "The coder's sample rate as a percentage of the real one. Bell 103 at 3 % is the true 300 bit/s."],
-                        ['Bits', '-6 - 6 bits', 'Fewer or more bits. On the vocoders, coarser or finer filter numbers.'],
+                        ['Bits',
+                         '-6 - 6 bits',
+                         'Fewer or more bits. On the vocoders, coarser or finer filter numbers. On Net Radio and Bluetooth, the number of levels (1 '
+                         'to 128). On Web JPEG, the picture quality.'],
                         ['Burst', '0 - 100 %', 'Errors spread evenly (0) or in clumps (100).'],
                         ['Voice',
                          'Tracked / Monotone / Whisper',
-                         'Vocoder systems only. **Tracked** follows the pitch of the input, **Monotone** speaks on one note, **Whisper** uses noise '
-                         'only.'],
+                         'Secure LPC-10 and HF Digital only. **Tracked** follows the pitch of the input, **Monotone** speaks on one note, '
+                         '**Whisper** uses noise only.'],
                         ['Monotone', '40 - 400 Hz', 'The note for Monotone.'],
                         ['Band', '50 - 300 %', "Channel width as a percentage of the system's own."],
                         ['Tone', '-100 - 100', 'Darker or brighter earpiece.'],
@@ -7884,7 +7892,7 @@ ITEMS.append({'slug': 'trunk-call',
                         ['Drop', 'button', 'One dropout now.'],
                         ['Hold Line', 'Off / On', 'Loops the last moment until released. With Drop Sync on a note value the loop is that length.'],
                         ['CPU', 'display', "Live's own average CPU figure for the whole Set, once a second."]]},
-              {'title': 'The 18 systems',
+              {'title': 'The 21 systems',
                'intro': 'Year and audio band, then what it is and where the figures come from. Anything not credited to a source is a setting chosen '
                         'for character.',
                'rows': [['1 Local Loop',
@@ -7964,7 +7972,24 @@ ITEMS.append({'slug': 'trunk-call',
                          'payload intervals. This is plain LPC with frames that long, not MELP itself.'],
                         ['18 Conference',
                          '2020, 80 Hz - 7 kHz',
-                         "Video call: noise gate, automatic gain, lost chunks. wideband, 16 kHz, gate + AGC. All figures are Claude's settings."]]}],
+                         "Video call: noise gate, automatic gain, lost chunks. wideband, 16 kHz, gate + AGC. All figures are Claude's settings."],
+                        ['19 Net Radio',
+                         '1998, 40 Hz - 5.5 kHz',
+                         'MP3 station down a dial-up line: only the loudest bands fit. band coder, MP3 stream, 22 kHz. SHOUTcast (Nullsoft, 1998) '
+                         'streamed MP3; MP3 at 16 to 24 kHz sampling is MPEG-2 Layer III; an MP3 frame is 1152 samples and up to 576 spectral lines. '
+                         "The coder here is Databend's Codec Starve (24 equal bands, the loudest kept), NOT an MP3 coder; bands kept, levels and "
+                         "band limits Claude's settings."],
+                        ['20 Bluetooth',
+                         '2000s, 20 Hz - 14 kHz',
+                         'Wireless earpiece: the sound in bands, the bits shared out. band coder, subbands, 32 kHz. SBC, the codec every Bluetooth '
+                         "A2DP device must have: 4 or 8 subbands, adaptive bit allocation, sampling rates 16 to 48 kHz. The coder here is Databend's "
+                         "Codec Starve with 24 bands, not SBC itself; all figures are Claude's settings."],
+                        ['21 Web JPEG',
+                         '1992, 60 Hz - 7 kHz',
+                         'Your sound saved as a low-quality picture of its spectrum. JPEG picture, 8 x 8 blocks, 16 kHz. JPEG (ITU-T T.81, September '
+                         '1992): pictures coded as 8 x 8 blocks through a cosine transform, then coarsened. Nobody sent telephone calls this way: it '
+                         "is Databend's JPEG Spectrogram, the picture being the spectrum over time (8 frames by 8 frequency bins a block). Quality "
+                         "and rates Claude's settings."]]}],
  'banks': [{'name': 'Call',
             'encoders': ['System', 'Distance', 'Errors', 'Drops', 'Noise', 'Bleed', 'Mix', 'Output'],
             'buttons': ['Drop', 'Hold Line', 'Screen'],
@@ -7988,6 +8013,12 @@ ITEMS.append({'slug': 'trunk-call',
                        "V.22bis, Cordless and V.34 are ADPCM at the modem's or handset's bit rate. Secure LPC-10 and HF Digital are vocoders that "
                        'send only pitch, loudness and filter numbers. GSM is a simplified RPE-LTP with 20 ms frames. Group 3 Fax turns the sound '
                        'into black and white dots, and an error spoils the rest of that scan line.'},
+              {'title': 'the spectrum coders (v0.5)',
+               'text': 'Net Radio and Bluetooth split each moment of sound into 24 bands and send only the loudest, with coarse levels and no top '
+                       'end. Distance takes Net Radio from 9 bands to 3 and Bluetooth from 22 to 5. Web JPEG treats the spectrum over time as a '
+                       'picture and coarsens it in 8 x 8 blocks, as a JPEG does; Distance takes its quality from 40 to 4. Both coders are Databend '
+                       "2.1.0's (Codec Starve and JPEG Spectrogram, ISC licence), run inside the call so that noise, echo, drops and Hold Line still "
+                       'follow them. They are not MP3 or SBC coders, and nobody sent calls as JPEGs.'},
               {'title': 'drops',
                'text': 'Each system drops in its own way and fills the gap with what it really gave you: silence, noise, the last frame repeated, or '
                        'carrier. Drop Fill overrides that, Drop Level trims it, and Drop Length and Drop Sync set how long and when. The screen '
@@ -8001,14 +8032,19 @@ ITEMS.append({'slug': 'trunk-call',
                        'with error ticks and hatched gaps, and four lamps (Link, Error or Click, Loss, Talk). The bottom strip shows the eight '
                        'encoders of the current bank. The same picture is on the Live face.'}],
  'gotchas': ['The call is mono. Stereo comes back only through Mix.',
-             'GSM, Secure LPC-10 and HF Digital come out one frame late (20 to 90 ms) and that delay is not reported to Live.',
+             'GSM, Secure LPC-10 and HF Digital come out one frame late (20 to 90 ms), Net Radio about 58 ms, Bluetooth 20 ms and Web JPEG 112 ms '
+             'late. That delay is not reported to Live.',
+             'The three v0.5 systems cost about twice what GSM does in the offline simulator. Not yet measured on Push.',
              "Drops at 0 does not mean no drops: a high Distance still brings the system's own. Set Drop Fill to Off for none at all.",
              'Drop Sync needs the transport running.',
              'Trunk Carrier hangs up on a strong, steady 2600 Hz. Drop Fill Off stops that too.',
              'The coders behave and fail like the real ones but are not bit-for-bit copies, and the modems do not carry the audio as data: the '
              'carrier you hear is made at the real frequencies.',
              "The CPU figure is the whole Set's, not Trunk Call's alone."],
- 'extra_images': [{'file': 'trunk-call-systems', 'caption': 'The eighteen system pictures, each at two moments (offline render)'},
+ 'extra_images': [{'file': 'trunk-call-systems', 'caption': 'The twenty-one system pictures, each at two moments (offline render)'},
+                  {'file': 'trunk-call-spectrum',
+                   'caption': 'Push, v0.5: presets Dial-Up Radio (Net Radio), Out Of Pocket (Bluetooth), Bad Scan (Web JPEG, Coder bank) and the '
+                              'preset list'},
                   {'file': 'trunk-call-handshake', 'caption': 'Push, Call bank: preset Handshake (Bell 103)'},
                   {'file': 'trunk-call-gsm', 'caption': 'Push, Call bank: preset No Bars (GSM)'},
                   {'file': 'trunk-call-conference', 'caption': 'Push, Call bank: preset Frozen Meeting (Conference)'},
@@ -8019,12 +8055,14 @@ ITEMS.append({'slug': 'trunk-call',
  'sections': [{'label': 'presets',
                'type': 'plain',
                'data': ['Trunk Call, Wrong Number, Ocean Floor, Shortwave Home, Bird Echo, Handshake, True 300 Baud, Fax Me, Car Phone 84, Robot '
-                        'Clerk, Whisper Line, Underwater, 8-Bit Trunk, No Bars, Stutter Call, Field Radio, Dead Channel, Frozen Meeting.']},
+                        'Clerk, Whisper Line, Underwater, 8-Bit Trunk, No Bars, Stutter Call, Field Radio, Dead Channel, Frozen Meeting, Dial-Up '
+                        'Radio, Buffering, Three Bands Left, Out Of Pocket, Bad Scan, Corrupt File.']},
               {'label': 'rebuilding',
                'type': 'notes',
                'data': ['`python3 make_engine.py && python3 make_presets.py && python3 build_trunkcall.py` in the sources folder (needs the Push '
-                        'Screen Kit and late70s-shared beside it). Tests: `node tests/test_engine.js` (84 checks), `node tests/test_ctl.js` (17 '
-                        'checks). `node tests/icon_sheet.js` draws all eighteen pictures.']},
+                        'Screen Kit and late70s-shared beside it). Tests: `node tests/test_engine.js` (90 checks), `node tests/test_xform.js` (31 '
+                        "checks, the spectrum coders against ports of Databend's code), `node tests/test_ctl.js` (21 checks). `node "
+                        'tests/icon_sheet.js` draws all the pictures.']},
               {'label': 'sources',
                'type': 'plain',
                'data': ["Read on 18 Dec 2026: Tapechild's Telecom product page; Bell 103 tones; Reeve, Voiceband Modem Standards (V.22bis, V.29, "
@@ -8033,8 +8071,11 @@ ITEMS.append({'slug': 'trunk-call',
                         'READ ME in the sources folder.',
                         "Not re-checked and marked so in the READ ME: the D1 channel bank's mu of 100, the 217 Hz GSM buzz, a fax repeating the line "
                         'above after an error, and the AMPS compander details.',
+                        "Read on 19 Dec 2026 for v0.5: Databend 2.1.0's source (frames.rs, stft.rs); SHOUTcast (Nullsoft, 1998); MP3 frame and "
+                        'sampling-rate facts (Hydrogenaudio); SBC (Bluetooth A2DP); JPEG, ITU-T T.81 (September 1992). Databend is ISC-licensed, '
+                        'Copyright (c) 2026 DATABEND Lab; the notice is in the READ ME.',
                         'v0.1 (18 Dec) the eighteen systems; v0.2 drop fills follow the call, Drop Level, Drop Fill Off; v0.3 and v0.4 the pictures: '
-                        'casings that stand out from the panel, and every system animated.']}]})
+                        'casings that stand out from the panel, and every system animated; v0.5 (19 Dec) Net Radio, Bluetooth and Web JPEG.']}]})
 
 # Appended to site_data.py on 18 Dec 2026: Reverse Clip v1.0 (device 75).
 # Bank and buttons read from the .amxd built by build_rev.py.
@@ -8090,6 +8131,742 @@ ITEMS.append({'slug': 'reverse-clip',
                         'Proven first with Reverse Clip Probe v0.1b on Push 3 standalone, which also tested a route through Simpler\'s own Reverse.']},
               {'label': 'rebuilding', 'type': 'plain',
                'data': ['`python3 build_rev.py` in the device folder rebuilds the .amxd. `node tests/test_ctl.js` runs 26 checks against a fake Live Set.']}]})
+
+# Appended to site_data.py on 19 Dec 2026: Checksum v0.2 (device 76).
+# Banks, processors and ranges are generated from ck_params.py, which also writes them into the .amxd.
+ITEMS.append({'slug': 'checksum',
+ 'name': 'Checksum',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.2 · runs, and stays on the beat (Simon, 19 Dec 2026); still being tested',
+ 'folder': 'Checksum Device',
+ 'tagline': 'Catches your sound a beat at a time and plays it back bent: corrupted wavelets, shuffled wavesets, crushed bits and a starved spectrum.',
+ 'blurb': 'A live version of the data-bending editor DATABEND by Spacekid Labs. Databend works on a selection of a sound file; Checksum does the '
+          'same to whatever is playing, one tempo-synced chunk at a time, and returns each chunk exactly one chunk late so it stays in time. Four '
+          'slots in a row (Wavelet, Time, Degrade, Spectral) each hold one of 47 processors or nothing. Chance decides which chunks are bent, '
+          'Roulette swaps processors at random, and Hold keeps bending the same chunk.',
+ 'facts': {'based on': 'DATABEND 2.1.0 by Spacekid Labs (ISC licence), which Simon found on 18 Dec 2026; the processors, their ranges and defaults '
+                       "are Databend's, rewritten for gen~ and live use",
+           'push screen': 'custom (Live 13 / Max 9.2)',
+           'version': '0.2',
+           'processors': '47',
+           'presets': '30'},
+ 'quickstart': ['Put `Checksum v0.2.amxd` on an audio track or after an instrument and start the transport. It opens on Chaos Engine with '
+                'quarter-note chunks.',
+                'Turn **Wavelet**, **Time**, **Degrade** and **Spectral** to choose a processor for each slot, or Off.',
+                "Go to the Shape, Grit and Spectral banks for each processor's three dials. 0 is Databend's default.",
+                'Lower **Chance** so only some chunks are bent. Raise **Roulette** for a different processor now and then.',
+                'Try the presets: Bad Sector, Shred 16, Vowel Mill, Frozen, Dial-Up, JPEG 5, Smear, All Four.'],
+ 'controls': [{'title': 'Bend',
+               'intro': 'The sound is cut into chunks on the beat. Each chunk is played back one chunk later, bent by up to four processors in a '
+                        'row.',
+               'rows': [['Chunk',
+                         '1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars',
+                         'How long a chunk is. The bent sound comes out exactly one chunk late, so it stays in time. Needs the transport running.'],
+                        ['Chance', '0 - 100 %', 'How likely each chunk is to be bent. The others pass as chosen by Between.'],
+                        ['Wavelet', 'Off + 8 processors', 'Slot 1. Splits the chunk into scales, coarse to fine, and corrupts the numbers.'],
+                        ['Time', 'Off + 17 processors', 'Slot 2. Re-reads the chunk: backwards, by waveset, in rolls, grains or at another speed.'],
+                        ['Degrade',
+                         'Off + 13 processors',
+                         'Slot 3. Works on the stream: crushers, folders, a ring modulator, a comb, a plucked string, vowels.'],
+                        ['Roulette', '0 - 100 %', 'Chance, per chunk, that each slot in use picks another processor of its own family at random.'],
+                        ['Mix', '0 - 100 %', 'Dry to wet.'],
+                        ['Output', '-24 - 12 dB', 'Output level.']]},
+              {'title': 'Shape and Grit',
+               'intro': "Each slot has three dials. A dial is an offset: 0 is Databend's own default for that control, -100 its lowest value, +100 "
+                        "its highest. So changing processor never leaves a dial in a silly place. The screens show the control's real name and "
+                        'value.',
+               'rows': [['Wavelet 1 - 3', '-100 - 100', 'The three controls of the Wavelet processor.'],
+                        ['Time 1 - 3', '-100 - 100', 'The three controls of the Time processor.'],
+                        ['Degrade 1 - 3', '-100 - 100', 'The three controls of the Degrade processor.'],
+                        ['Seed',
+                         'New / Fixed',
+                         '**New** draws fresh random numbers for every chunk. **Fixed** repeats the same bend until Reroll is pressed.'],
+                        ['Between',
+                         'Live / Late',
+                         'What plays when a chunk is not bent: the live input, or the clean chunk one chunk late (so bent and clean chunks line '
+                         'up).'],
+                        ['Level Match',
+                         'Off / On',
+                         'Brings the bent chunk to the loudness of what went in, by at most 4 times, then limits. As Databend does.'],
+                        ['Edges', 'Soft / Hard', '2 ms fades at the chunk edges, or hard cuts.'],
+                        ['Hold', 'Off / On', 'Keeps re-bending the chunk it holds, with the input ignored.'],
+                        ['Reroll', 'button', 'New random numbers now.']]},
+              {'title': 'Spectral (v0.2)',
+               'intro': 'Slot 4 works on the spectrum, frame by frame. It comes last in the row.',
+               'rows': [['Spectral', 'Off + 9 processors', 'Which spectral processor.'],
+                        ['Spectral 1 - 3', '-100 - 100', 'Its three controls, as offsets.'],
+                        ['Frame Size',
+                         'Auto / 512 / 1024 / 2048 / 4096',
+                         'Auto uses the frame Databend uses for that processor. Larger frames are finer in pitch and blurrier in time.'],
+                        ['Blend', '0 - 100 %', 'How much of the spectral result replaces what the first three slots made.']]},
+              {'title': 'Wavelet processors',
+               'rows': [['Chaos Engine',
+                         'Dropout 0 to 1, default 0.1; Phase 0 to 1, default 0.2; Shuffle 0 to 1, default 0.5',
+                         'Coefficients dropped and flipped at random; Shuffle is the chance the scales swap places.'],
+                        ['Scale Corruptor',
+                         'Dropout 0 to 1, default 0.1; Quantize 1 to 16 bit, default 6; Jitter 0 to 1, default 0.2',
+                         'Whole scales dropped or coarsened, and slid sideways in time.'],
+                        ['Tree Disruptor',
+                         'Prune 0 to 1, default 0.05; Smear 0 to 1, default 0.5',
+                         'Small coefficients cut away; scales smeared along themselves.'],
+                        ['Chrono-Split',
+                         'Level 1 to 8, default 1; Mix 0 to 1, default 1',
+                         'One scale of the sound runs backwards while the rest runs forwards.'],
+                        ['Resolution Split',
+                         'Target (Lows / Highs); Bits 2 to 16 bit, default 2',
+                         'Only the fine scales, or only the coarse ones, are crushed.'],
+                        ['Entropy Injector',
+                         'Flip 0 to 1, default 0.3; Entropy 0 to 1, default 0.02',
+                         'Signs flipped and noise written into the coefficients.'],
+                        ['Wavelet Hold',
+                         'Levels 1 to 8, default 5; Hold 2 to 256, default 64',
+                         'Each scale freezes in blocks, its sign alternating.'],
+                        ['Sign Crush',
+                         'Levels 1 to 8, default 6; Window 8 to 256, default 32; Floor 0 to 1, default 0.15',
+                         'Detail keeps only its sign; what is quiet goes.']]},
+              {'title': 'Time processors',
+               'rows': [['Reverse', 'no dials', 'As in Databend.'],
+                        ['Ws Repeat', 'Repeats 1 to 16, default 3', 'Every waveset played several times.'],
+                        ['Ws Reverse', 'Group 1 to 64, default 15', 'Groups of wavesets played backwards (Databend: always 15).'],
+                        ['Ws Multiply', 'Factor 2 to 16, default 3', 'The start of each waveset, several times over.'],
+                        ['Ws Divide', 'Factor 2 to 16, default 2', 'One waveset stretched over the room of several.'],
+                        ['Ws Average', 'Group 2 to 4, default 2', 'Neighbouring wavesets averaged (2 to 4 here; Databend to 16).'],
+                        ['Shredder',
+                         'Slices 4 to 64 /bar, default 16; Reps 1 to 16, default 4; Chance 0 to 1, default 0.5',
+                         'Slices that stick on their first grain (slices per bar in Checksum; per second in Databend).'],
+                        ['Beat Roll',
+                         'Step (1/8 / 1/16 / 1/4); Chance 0 to 1, default 0.3; Decay 0 to 1, default 0.4',
+                         'Steps that roll in halves, quarters or eighths.'],
+                        ['Stutter', 'Division 2 to 32, default 8', 'The first piece of the chunk, over and over (Databend: always an eighth).'],
+                        ['Tape Stop',
+                         'Length 10 to 100 %, default 100; Curve 0.2 to 5, default 2',
+                         'The chunk slows to a halt (length is a share of the chunk here; seconds in Databend).'],
+                        ['Granular Freeze',
+                         'Size 10 to 500 ms, default 100; Jitter 0 to 100 %, default 15',
+                         'One moment of the chunk, held in grains.'],
+                        ['Granular Pitch', 'Pitch -24 to 24 st, default -12; Grain 10 to 200 ms, default 50', 'Grains read faster or slower.'],
+                        ['Granular Stretch',
+                         'Stretch 1.5 to 10 x, default 2; Grain 10 to 200 ms, default 50',
+                         'The start of the chunk, stretched over all of it.'],
+                        ['Self-FM',
+                         'Index 0.1 to 20, default 1.5; Feedback 0 to 1, default 0.2; Slope (Slope / Direct)',
+                         'The sound moves its own playback position.'],
+                        ['Doppler', 'Speed 5 to 100 m/s, default 30; Closest 0.5 to 20 m, default 2.5', 'The chunk drives past, left to right.'],
+                        ['Half Speed', 'no dials', 'As in Databend.'],
+                        ['Double Speed', 'no dials', 'As in Databend.']]},
+              {'title': 'Degrade processors',
+               'rows': [['BitCrush', 'Bits 1 to 16 bit, default 4', 'As in Databend.'],
+                        ['Fold', 'Gain 1 to 50 x, default 10; Folds 1 to 20, default 5', 'As in Databend.'],
+                        ['Bit Warp', 'Warp 1 to 20, default 10; Mix 0 to 1, default 1', 'As in Databend.'],
+                        ['mu-Law Glitch',
+                         'Bitmask 0 to 255, default 42; Chance 0 to 1, default 0.25',
+                         '8-bit telephone code with some of its bits flipped.'],
+                        ['Chebyshev', 'Order 2 to 32, default 8; Mix 0 to 1, default 0.5', 'As in Databend.'],
+                        ['Rate Crush', 'Divide 2 to 32, default 8; Jitter 0 to 1, default 0.35', 'Sample and hold on a wandering clock.'],
+                        ['Slew Rubber', 'Slew 0.001 to 0.2, default 0.012; Mix 0 to 1, default 1', 'As in Databend.'],
+                        ['Logistic Chaos', 'r 3.5 to 4, default 3.8; Iterations 1 to 8, default 3; Mix 0 to 1, default 0.5', 'As in Databend.'],
+                        ['Ring Mod', 'Freq 20 to 5000 Hz, default 440; Depth 0 to 1, default 0.5; Rate 0.1 to 20 Hz, default 2', 'As in Databend.'],
+                        ['Feedback',
+                         'Freq 30 to 4000 Hz, default 150; Feedback 0.1 to 0.99, default 0.85; Mix 0 to 1, default 0.5',
+                         'As in Databend.'],
+                        ['Karplus-Strong',
+                         'Pitch 40 to 1000 Hz, default 110; Decay 0.5 to 0.99, default 0.95; Mix 0 to 1, default 0.6',
+                         'As in Databend.'],
+                        ['Phase Scramble',
+                         'Stages 2 to 12, default 6; Gain 0.05 to 0.95, default 0.65; Stretch 1 to 10, default 4',
+                         'As in Databend.'],
+                        ['Formant Vowel', 'Vowel (A / E / I / O / U); Resonance 2 to 25, default 16; Mix 0 to 1, default 1', 'As in Databend.']]},
+              {'title': 'Spectral processors',
+               'rows': [['Spectral Freeze',
+                         'Hold 20 to 5000 ms, default 400; Jitter 0 to 1, default 0.05',
+                         'The spectrum is held and released every Hold; Jitter loosens the phases. Frame 2048 on Auto.'],
+                        ['Spectral Blur',
+                         'Time 0 to 2000 ms, default 200; Bins 0 to 64, default 2',
+                         "Each frequency's power smeared over time and over its neighbours. Frame 2048 on Auto."],
+                        ['Spectral Gate',
+                         'Threshold -80 to -1 dB, default -30; Keep (Loud / Quiet)',
+                         'Only the loud frequencies, or only the quiet ones. Frame 2048 on Auto.'],
+                        ['Partial Swap',
+                         'Partials 2 to 64, default 40; Change 0 to 1, default 0.15',
+                         'The strongest partials trade places. Frame 1024 on Auto.'],
+                        ['Codec Starve',
+                         'Bands 1 to 24, default 5; Levels 1 to 16, default 4; Bandwidth 2 to 20 kHz, default 14',
+                         'A codec at an absurd bitrate: the loudest bands only, coarse levels, no top end. Frame 1024 on Auto.'],
+                        ['Harmonic Snap',
+                         'Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 5, default 2',
+                         'Every partial moved onto the nearest harmonic of the root. Frame 4096 on Auto.'],
+                        ['Saw Vocoder',
+                         'Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 4, default 1; Chord (Power / Minor / Major / '
+                         'Octaves)',
+                         "A chord of saw waves, shaped by the sound's spectrum. Frame 1024 on Auto."],
+                        ['JPEG Spectrogram',
+                         'Quality 1 to 100, default 50',
+                         'The spectrogram compressed as a picture, 8 x 8 blocks of frames and bins. Frame 1024 on Auto.'],
+                        ['Block Smear', 'Jitter 0 to 1, default 0.5', 'Blocks cut in eight, each piece slid about. Frame 1024 on Auto.']]}],
+ 'banks': [{'name': 'Bend',
+            'encoders': ['Chunk', 'Chance', 'Wavelet', 'Time', 'Degrade', 'Roulette', 'Mix', 'Output'],
+            'buttons': ['Hold', 'Reroll', 'Screen'],
+            'note': 'The buttons are the same in every bank: **Hold** (button 2), **Reroll** (3), **Screen** (8).'},
+           {'name': 'Shape',
+            'encoders': ['Wavelet 1', 'Wavelet 2', 'Wavelet 3', 'Time 1', 'Time 2', 'Time 3', 'Seed', 'Between'],
+            'buttons': ['Hold', 'Reroll', 'Screen']},
+           {'name': 'Grit',
+            'encoders': ['Degrade 1', 'Degrade 2', 'Degrade 3', 'Level Match', 'Edges', '-', '-', '-'],
+            'buttons': ['Hold', 'Reroll', 'Screen']},
+           {'name': 'Spectral',
+            'encoders': ['Spectral', 'Spectral 1', 'Spectral 2', 'Spectral 3', 'Frame Size', 'Blend', '-', '-'],
+            'buttons': ['Hold', 'Reroll', 'Screen']},
+           {'name': 'Presets', 'encoders': ['Preset'], 'buttons': ['Hold', 'Reroll', 'Screen']}],
+ 'workflow': [{'title': 'the path',
+               'text': 'Capture a chunk on the beat. During the next chunk, play it back through **Wavelet** (the chunk rebuilt from corrupted Haar '
+                       'coefficients), **Time** (re-read through up to four taps), **Degrade** (on the stream) and **Spectral** (a short-time '
+                       'Fourier transform done inside gen~). Then Level Match, Mix and Output.'},
+              {'title': 'staying on the beat',
+               'text': 'The spectral slot needs time to work: one frame and a quarter (27 to 107 ms), or more for JPEG Spectrogram. Checksum does '
+                       'not report that to Live. Instead it hands each chunk to the spectral slot early by exactly that much, so the result still '
+                       'lands on the grid. The cost is that the last 27 to 107 ms of each chunk skips Wavelet and Time. If the chunk is too short '
+                       'for the frame, the frame is halved, and if that is not enough the slot is switched off and the screen says CHUNK TOO SHORT.'},
+              {'title': 'what was left out',
+               'text': "Of Databend's 51 processors, the delays, reverbs, echoes and filter are left out because Simon has those elsewhere, and "
+                       'Waveset K-Means is not built. Wavelets are Haar only (Databend also has db4, db8 and a sine packet).'},
+              {'title': 'push 3 screen',
+               'text': "The four slots side by side, each in its own colour with the processor's name and its three controls by their real names and "
+                       'values, the captured chunk and the bent result as traces with a playhead, and the bottom strip for the current bank. The '
+                       'Presets bank shows the list of thirty.'}],
+ 'gotchas': ["Nothing is bent until the transport runs: chunks are cut on Live's beat.",
+             'The bent sound is one chunk late by design. With Between on Live, clean chunks are not late, so the two can overlap or leave a gap at '
+             'a change; Late lines them up.',
+             'JPEG Spectrogram takes no part in Roulette, and Roulette is ignored for the spectral slot while it is chosen (its delay is longer than '
+             "the others').",
+             "Formant Vowel is very quiet, as it is in Databend. Chaos Engine's Shuffle can be about 12 dB louder with Level Match off.",
+             'Level Match corrects less at the very start of a chunk.',
+             'Spectral Gate measures against the loudest frequency so far in the chunk; Databend uses the whole selection.'],
+ 'extra_images': [{'file': 'checksum-spectral', 'caption': 'Push, Spectral bank: preset Frozen (Spectral Freeze)'},
+                  {'file': 'checksum-presets', 'caption': 'Push, Presets bank: the thirty presets'},
+                  {'file': 'checksum-face', 'caption': 'The picture panel on the Live face (offline render)'}],
+ 'sections': [{'label': 'presets',
+               'type': 'plain',
+               'data': ['Checksum, Bad Sector, Backmask, Wave Stutter, Octave Under, Insect, Chrono Split, Crushed Highs, Block Hold, Sign Only, '
+                        'Entropy, Shred 16, Roll Call, Halt, Frozen Grain, Drive By, Self Aware, Vowel Mill, Plucked, Roulette, Frozen, Fog, Loud '
+                        'Only, Partial Swap, Dial-Up, Snap To A, Saw Choir, JPEG 5, Smear, All Four.']},
+              {'label': 'rebuilding',
+               'type': 'notes',
+               'data': ['`python3 make_engine.py && python3 make_spectral.py && python3 make_presets.py && python3 build_checksum.py` in the sources '
+                        'folder (needs the Push Screen Kit and late70s-shared beside it). Tests: `node tests/test_engine.js` (76 checks), `node '
+                        'tests/test_spectral.js` (46), `node tests/test_chain.js` (35), `node tests/test_ctl.js` (32). Most compare the engine with '
+                        "line-by-line ports of Databend's Rust code."]},
+              {'label': 'sources',
+               'type': 'plain',
+               'data': ['DATABEND 2.1.0 by Spacekid Labs: https://databend.spacekidlabs.com/ and its source at '
+                        'https://github.com/SpacekidLabs/data-bend (read 18 and 19 Dec 2026). Published under the ISC licence, Copyright (c) 2026 '
+                        'DATABEND Lab; the full notice is in the READ ME beside the device.',
+                        'v0.1 (18 Dec 2026) Wavelet, Time and Degrade slots; v0.2 (19 Dec) the Spectral slot, after a small probe device showed the '
+                        'transform costs about one CPU point.']}]})
+
+# Appended to site_data.py on 20 Dec 2026: Parity v0.2 (device 77).
+# Banks come from py_params.py (which also writes them into the .amxd); processors and ranges from Databend's own catalogue inside the device.
+ITEMS.append({'slug': 'parity',
+ 'name': 'Parity',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.2 · works on Push 3 standalone (Simon, 20 Dec 2026)',
+ 'folder': 'Parity Device',
+ 'tagline': 'Load a sample, bend any slice of it with one of 51 data-bending processors, undo, keep the result, play it from the pads.',
+ 'blurb': "The editor to Checksum's live effect. Parity runs the data-bending editor DATABEND by Spacekid Labs inside a Push instrument: its own "
+          'code, unchanged, so all 51 processors sound exactly as they do in Databend. Slice a sample, pick a slice from the pads, audition a bend, '
+          'apply it, undo it, roll the dice, and save the result as a new WAV into the library and the current project.',
+ 'facts': {'based on': 'DATABEND 2.1.0 by Spacekid Labs (ISC licence); its Rust library compiled unchanged to WebAssembly and run inside the device, '
+                       'checked bit for bit against the native build',
+           'push screen': 'custom (Live 13 / Max 9.2)',
+           'version': '0.2',
+           'processors': '51',
+           'voices': '8',
+           'loads': 'WAV and AIFF, up to 10 minutes'},
+ 'quickstart': ['Put `Parity v0.2.amxd` on a MIDI track. In Live, drop a WAV or AIFF on the Sample box. On Push: Swap, lower-left button to Sample, '
+                'pick a file.',
+                'Play the pads from C1: each is a slice. The last pad played is the selection. **Grid** (More bank) changes how many slices there '
+                'are.',
+                'Turn **Processor**, then the **Ctl** dials. Set **Hear Mode** to Auto to hear each change, or press **Hear** on Bent.',
+                "Press **Apply**. Don't like it: **Undo**. Feeling lucky: **Dice**.",
+                'Press **Save**. The file appears under Samples > Parity on Push at once.'],
+ 'controls': [{'title': 'Bend',
+               'intro': 'Load a sample, choose a slice, choose a processor, press Apply. Everything can be undone.',
+               'rows': [['Slice',
+                         '1 - 64',
+                         'Which slice is selected. With Pads on Slices and Pad Selects on, the last pad you played becomes the selection.'],
+                        ['Span', '1 - 64', 'How many slices the selection covers, from Slice onwards.'],
+                        ['Processor', '51 processors', "One of Databend's processors, in its four families: Degrade, Time, Spectral, Wavelet."],
+                        ['Ctl 1 - 6',
+                         '0 - 100 %',
+                         "The chosen processor's own controls. The screens show each control's real name and value. A dial covers the whole range "
+                         'Databend allows. Each processor remembers its settings. (Ctl 5 and 6 are on the More bank.)'],
+                        ['Scope',
+                         'Selection / Each Slice / Each Varied / Each Random',
+                         'What Apply covers. **Selection**: the selected slices. **Each Slice**: every slice by itself, same settings. **Each '
+                         'Varied**: every slice, new random settings each. **Each Random**: every slice, a different random processor each.'],
+                        ['Apply', 'button', 'Bends the sound. One undo step.'],
+                        ['Undo / Redo', 'buttons', "Databend's history, up to 100 steps. Slices travel with the sound."],
+                        ['Dice', 'button', 'Bends the selection with a random processor and random settings.'],
+                        ['Hear', 'button', 'Plays the selection, or the bend you are about to apply (see Hear Mode).'],
+                        ['Save', 'button', 'Writes the whole sound as a 24-bit WAV named `<sample> bent 01.wav`, 02 and so on.']]},
+              {'title': 'More and Setup',
+               'rows': [['Grid',
+                         'Off / 2 / 4 / 8 / 16 / 32 / 64 / Transients',
+                         'Cuts the sample into equal slices, or at detected hits (Transients, at most 64).'],
+                        ['Dice From', 'Any / Degrade / Time / Spectral / Wavelet', 'Limits Dice to one family.'],
+                        ['Hear Mode',
+                         'As Is / Bent / Auto',
+                         'What the Hear button plays. **As Is**: the selection as it stands. **Bent**: the selection through the current processor, '
+                         'with nothing changed and no undo step. **Auto**: the same, by itself, a third of a second after you stop turning a Ctl '
+                         'dial or change processor. Apply then gives exactly what you heard.'],
+                        ['Keep Length',
+                         'Off / On',
+                         'Some processors return more or less sound than they were given, which moves everything after the selection off the grid. '
+                         'On, a bend is cut or padded to the length it replaces, so no slice moves.'],
+                        ['Stereo', 'Linked / Split', 'Linked makes the same random choices for both channels; Split lets them differ.'],
+                        ['Edges', 'Faded / Hard', 'A short fade on the joins of a bend, or the clicks left in.'],
+                        ['Pad Selects', 'Off / On', 'Whether playing a pad also selects its slice.'],
+                        ['Save To',
+                         'Library / Project / Both',
+                         "Library is `Samples/Parity` in the User Library. Project is `Samples/Parity` in the current Set's project, once the Set "
+                         "has been saved. With Both, the Set remembers the project's copy."]]},
+              {'title': 'Play',
+               'intro': 'Eight voices play the sample from the pads.',
+               'rows': [['Pads',
+                         'Slices / Chromatic',
+                         'Slices: C1 is slice 1 and so on up. Chromatic: the selection, pitched, with C3 the original pitch.'],
+                        ['Transpose', '-24 - 24 st', 'Pitch in semitones.'],
+                        ['Fine', '-50 - 50 ct', 'Pitch in cents.'],
+                        ['Attack', '0 - 2000 ms', 'Fade in.'],
+                        ['Release', '2 - 5000 ms', 'Fade out after the pad is let go (Gate and Loop).'],
+                        ['Mode', 'One Shot / Gate / Loop', 'Play to the end, play while held, or loop while held.'],
+                        ['Velocity', '0 - 100 %', 'How much velocity changes the level. 0: every hit at full level.'],
+                        ['Volume', '-36 - 6 dB', 'Output level.']]},
+              {'title': 'Degrade processors (14)',
+               'intro': 'Controls, with the range and default Databend gives them.',
+               'rows': [['BitCrush', '1 control', 'Bit Depth 1 to 16, default 4.'],
+                        ['Fold', '2 controls', 'Gain 1 to 50, default 10; Folds 1 to 20, default 5.'],
+                        ['Bit Warp', '2 controls', 'Warp 1.0 to 20.0, default 10.0; Mix 0.00 to 1.00, default 1.00.'],
+                        ['Shredder',
+                         '3 controls',
+                         'Slice Divisor 4 to 64, default 16; Repetitions 1 to 16, default 4; Chance 0.00 to 1.00, default 0.50.'],
+                        ['mu-Law Glitch', '2 controls', 'Bitmask (XOR) 0 to 255, default 42; Glitch Chance 0.00 to 1.00, default 0.25.'],
+                        ['Chebyshev', '2 controls', 'Order 2 to 32, default 8; Mix 0.00 to 1.00, default 0.50.'],
+                        ['Ws Repeat', '1 control', 'Repeats 1 to 16, default 3.'],
+                        ['Ws Reverse', 'none', 'Nothing to set.'],
+                        ['Ws Multiply', '1 control', 'Multiply Factor 2 to 16, default 3.'],
+                        ['Ws Divide', '1 control', 'Divide Factor 2 to 16, default 2.'],
+                        ['Ws Average', '1 control', 'Group Size 2 to 16, default 2.'],
+                        ['Codec Starve',
+                         '4 controls',
+                         'Bands Kept 1 to 24, default 5; Levels 1 to 16, default 4; Bandwidth (kHz) 2.0 to 20.0, default 14.0; Frame Size (1024 / '
+                         '512 / 2048).'],
+                        ['Rate Crush', '2 controls', 'Rate Divide 2 to 32, default 8; Clock Jitter 0.00 to 1.00, default 0.35.'],
+                        ['Slew Rubber', '2 controls', 'Max Slew 0.001 to 0.200, default 0.012; Dry/Wet Mix 0.00 to 1.00, default 1.00.']]},
+              {'title': 'Time processors (18)',
+               'rows': [['Reverse', 'none', 'Nothing to set.'],
+                        ['Ring Mod',
+                         '3 controls',
+                         'Freq (Hz) 20 to 5000, default 440; Mod Depth 0.00 to 1.00, default 0.50; Mod Rate (Hz) 0.1 to 20.0, default 2.0.'],
+                        ['Feedback',
+                         '3 controls',
+                         'Freq (Hz) 30 to 4000, default 150; Feedback 0.10 to 0.99, default 0.85; Mix 0.00 to 1.00, default 0.50.'],
+                        ['Tape Stop', '2 controls', 'Duration (s) 0.1 to 5.0, default 1.0; Curve 0.2 to 5.0, default 2.0.'],
+                        ['Delay',
+                         '3 controls',
+                         'Time (ms) 10 to 2000, default 250; Feedback 0.00 to 0.90, default 0.50; Mix 0.00 to 1.00, default 0.50.'],
+                        ['Reverb', '2 controls', 'Room Size 0.10 to 0.99, default 0.70; Mix 0.00 to 1.00, default 0.40.'],
+                        ['Shimmer Delay',
+                         '4 controls',
+                         'Delay Time (ms) 50 to 1000, default 190; Pitch Shift (Semitones) -12 to 12, default -12; Feedback 0.00 to 0.95, default '
+                         '0.85; Dry/Wet Mix 0.00 to 1.00, default 0.60.'],
+                        ['Phase Scramble',
+                         '3 controls',
+                         'Filter Cascade Stages 2 to 12, default 6; Feedback Gain (g) 0.05 to 0.95, default 0.65; Delay Line Multiplier 1 to 10, '
+                         'default 4.'],
+                        ['Self-FM Mod',
+                         '3 controls',
+                         'Modulation Index 0.1 to 20.0, default 1.5; Feedback Amount 0.00 to 1.00, default 0.20; Slope Modulate (Slope (High pass) / '
+                         'Direct Amplitude).'],
+                        ['Logistic Chaos',
+                         '3 controls',
+                         'Chaos (r) 3.50 to 4.00, default 3.80; Iterations 1 to 8, default 3; Dry/Wet Mix 0.00 to 1.00, default 0.50.'],
+                        ['Karplus-Strong',
+                         '3 controls',
+                         'Pitch (Hz) 40 to 1000, default 110; Resonance / Decay 0.50 to 0.99, default 0.95; Dry/Wet Mix 0.00 to 1.00, default 0.60.'],
+                        ['Granular Stretch', '2 controls', 'Stretch Factor 1.5 to 10.0, default 2.0; Grain Size (ms) 10 to 200, default 50.'],
+                        ['Granular Pitch', '2 controls', 'Pitch (Semitones) -24 to 24, default -12; Grain Size (ms) 10 to 200, default 50.'],
+                        ['Granular Freeze', '2 controls', 'Freeze Size (ms) 10 to 500, default 100; Jitter (%) 0 to 100, default 15.'],
+                        ['Beat Roll',
+                         '4 controls',
+                         'Tempo (BPM) 40 to 300, default 120; Step (1/8 / 1/16 / 1/4); Chance 0.00 to 1.00, default 0.30; Roll Decay 0.00 to 1.00, '
+                         'default 0.40.'],
+                        ['Tape Echo',
+                         '6 controls',
+                         'Tempo (BPM) 40 to 300, default 120; Echo Time (3/16 (dotted 1/8) / 1/8 / 1/4 / 1/16 / 3/8); Feedback 0.00 to 0.95, default '
+                         '0.72; Tone 0.05 to 1.00, default 0.45; Wobble 0.00 to 1.00, default 1.00; Dry/Wet Mix 0.00 to 1.00, default 0.60.'],
+                        ['Ping-Pong',
+                         '4 controls',
+                         'Tempo (BPM) 40 to 300, default 120; Echo Time (1/8 / 3/16 (dotted 1/8) / 1/4 / 1/16); Feedback 0.00 to 0.95, default 0.62; '
+                         'Dry/Wet Mix 0.00 to 1.00, default 0.80.'],
+                        ['Doppler', '2 controls', 'Speed (m/s) 5 to 100, default 30; Closest (m) 0.5 to 20.0, default 2.5.']]},
+              {'title': 'Spectral processors (9)',
+               'rows': [['Block Smear',
+                         '3 controls',
+                         'Window Size 256 to 4096, default 1024; Jitter 0.00 to 1.00, default 0.50; Mix 0.00 to 1.00, default 0.70.'],
+                        ['Filter',
+                         '3 controls',
+                         'Type (1=LP,-1=HP) -1 to 1, default 1; Freq (Hz) 50 to 15000, default 2000; Q 0.1 to 30.0, default 1.0.'],
+                        ['Formant Vowel',
+                         '3 controls',
+                         'Vowel Formant (A (Father) / E (Red) / I (See) / O (Over) / U (Blue)); Filter Resonance (Q) 2 to 25, default 16; Dry/Wet '
+                         'Mix 0.00 to 1.00, default 1.00.'],
+                        ['Spectral Freeze',
+                         '4 controls',
+                         'Window Size (2048 / 512 / 1024 / 4096 / 8192); Hold (ms) 20 to 5000, default 400; Phase Jitter 0.00 to 1.00, default 0.05; '
+                         'Dry/Wet Mix 0.00 to 1.00, default 1.00.'],
+                        ['Spectral Blur',
+                         '4 controls',
+                         'Window Size (2048 / 512 / 1024 / 4096 / 8192); Time (ms) 0 to 2000, default 200; Frequency (bins) 0 to 64, default 2; '
+                         'Dry/Wet Mix 0.00 to 1.00, default 1.00.'],
+                        ['Spectral Gate',
+                         '4 controls',
+                         'Window Size (2048 / 512 / 1024 / 4096 / 8192); Threshold (dB) -80 to -1, default -30; Keep (Loud Bins / Quiet Bins); '
+                         'Dry/Wet Mix 0.00 to 1.00, default 1.00.'],
+                        ['Partial Swap',
+                         '4 controls',
+                         'Window Size (2048 / 512 / 1024 / 4096 / 8192); Partials 2 to 64, default 40; Reshuffle Chance 0.00 to 1.00, default 0.15; '
+                         'Dry/Wet Mix 0.00 to 1.00, default 1.00.'],
+                        ['Harmonic Snap',
+                         '4 controls',
+                         'Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 5, default 2; Dry/Wet Mix 0.00 to 1.00, default '
+                         '1.00; Frame Size (4096 / 2048 / 8192).'],
+                        ['Saw Vocoder',
+                         '5 controls',
+                         'Root (C / C# / D / D# / E / F / F# / G / G# / A / A# / B); Octave 0 to 4, default 1; Chord (Power (1 5 8) / Minor / Major '
+                         '/ Octaves); Smoothing (bins) 1 to 24, default 6; Dry/Wet Mix 0.00 to 1.00, default 1.00.']]},
+              {'title': 'Wavelet processors (10)',
+               'rows': [['Chaos Engine',
+                         '4 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Dropout 0.00 to 1.00, default 0.10; '
+                         'Phase Corruption 0.00 to 1.00, default 0.20; Packet Shuffle 0.00 to 1.00, default 0.50.'],
+                        ['Scale Corruptor',
+                         '4 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Subband Dropout 0.00 to 1.00, default '
+                         '0.10; Quantize Bits 1 to 16, default 6; Scale Jitter 0.00 to 1.00, default 0.20.'],
+                        ['Tree Disruptor',
+                         '3 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Pruning Threshold 0.00 to 1.00, default '
+                         '0.05; Coefficient Smear 0.00 to 1.00, default 0.50.'],
+                        ['Chrono-Split',
+                         '3 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Target Level 1 to 8, default 1; Dry/Wet '
+                         'Mix 0.00 to 1.00, default 1.00.'],
+                        ['Resolution Split',
+                         '3 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Target Band (1=Highs, 0=Lows) 0 to 1, '
+                         'default 1; Bit Depth 2 to 16, default 2.'],
+                        ['Entropy Injector',
+                         '3 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Coefficient Flip 0.00 to 1.00, default '
+                         '0.30; Entropy Injection 0.00 to 1.00, default 0.02.'],
+                        ['Waveset K-Means',
+                         '4 controls',
+                         'Segmentation (Wavesets (Zero-Crossings) / FFT Windows / Wavelet Windows); Clustering Algorithm (K-Means++ / Fuzzy C-Means '
+                         '/ BIRCH (Fast) / OPTICS (Density) / Spectral Approximation); Clusters per Sec 1 to 20, default 8; Feature Weight 0.0 to '
+                         '2.0, default 1.0.'],
+                        ['JPEG Spectrogram', '2 controls', 'JPEG Quality 1 to 100, default 50; Frame Size (1024 / 512 / 2048).'],
+                        ['Wavelet Hold',
+                         '3 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Levels Held 1 to 8, default 5; Hold '
+                         '(coefficients) 2 to 256, default 64.'],
+                        ['Sign Crush',
+                         '4 controls',
+                         'Wavelet Basis (Haar (Blocky) / Daubechies-4 / Daubechies-8 / Sine-Basis (Tonal)); Levels 1 to 8, default 6; Window 8 to '
+                         '256, default 32; Floor 0.00 to 1.00, default 0.15.']]}],
+ 'banks': [{'name': 'Bend',
+            'encoders': ['Slice', 'Span', 'Processor', 'Ctl 1', 'Ctl 2', 'Ctl 3', 'Ctl 4', 'Scope'],
+            'buttons': ['Apply', 'Undo', 'Redo', 'Dice', 'Save', 'Hear', 'Screen'],
+            'note': 'The buttons are the same in every bank: **Apply** (button 2), **Undo** (3), **Redo** (4), **Dice** (5), **Save** (6), **Hear** '
+                    '(7), **Screen** (8).'},
+           {'name': 'More',
+            'encoders': ['Ctl 5', 'Ctl 6', 'Grid', 'Dice From', 'Hear Mode', 'Keep Length', 'Stereo', 'Edges'],
+            'buttons': ['Apply', 'Undo', 'Redo', 'Dice', 'Save', 'Hear', 'Screen']},
+           {'name': 'Play',
+            'encoders': ['Pads', 'Transpose', 'Fine', 'Attack', 'Release', 'Mode', 'Velocity', 'Volume'],
+            'buttons': ['Apply', 'Undo', 'Redo', 'Dice', 'Save', 'Hear', 'Screen']},
+           {'name': 'Setup',
+            'encoders': ['Pad Selects', 'Save To', '-', '-', '-', '-', '-', '-'],
+            'buttons': ['Apply', 'Undo', 'Redo', 'Dice', 'Save', 'Hear', 'Screen']}],
+ 'workflow': [{'title': 'how it is built',
+               'text': "A Node script inside the device holds the sound and the undo history and runs Databend's library. After every change it "
+                       "writes a work file, which the pads' sampler (a small gen~ engine) loads. Pad notes go straight to the sampler, not through "
+                       'the script, so timing does not depend on the editor.'},
+              {'title': 'audition',
+               'text': 'The bent selection is rendered into a second small buffer with its own voice, so it neither disturbs the pads nor waits for '
+                       'the sample to reload. The audition and the Apply that follows use the same random choices, so what you heard is what you '
+                       'get.'},
+              {'title': 'off the grid',
+               'text': 'Four processors can change the length of what they are given: Ws Repeat and Granular Stretch (longer), Ws Average and '
+                       'Waveset K-Means (slightly shorter). Others keep the length but move the hits inside the selection (Reverse, Shredder, Beat '
+                       'Roll, Tape Stop, the delays and the granular ones). Keep Length deals with the first kind; the second is the processor doing '
+                       'its job.'},
+              {'title': 'push 3 screen',
+               'text': "The sample with its slices and the selection in the colour of the processor's family, playheads for the pads and the "
+                       'audition, the processor with its six controls by their real names and values, what was last done, SAVED or UNSAVED, the undo '
+                       'step, and the bottom strip for the current bank.'}],
+ 'gotchas': ['Bends you have not saved are lost when the Set is closed. The screen shows UNSAVED in amber until you save.',
+             'Save To Project needs the Set to have been saved first; until then the file goes to the library and the screen says so.',
+             "On Push the project's copy is written (Live's browser on a computer shows it) but does not appear in Push's own Current Project "
+             'browser (20 Dec 2026). The library copy does.',
+             'Parity has no warping: it plays and saves the sample at its own speed.',
+             'MP3 is refused. AIFF with compression is refused, apart from the plain kinds.',
+             'Long samples take memory: every undo step of a long stereo file is large. A 10 minute file used 1.6 GB in an offline test.',
+             'The audition is always of the selection, whatever Scope says.',
+             'After swapping in a new version on Push, restart Push or use a fresh track.'],
+ 'extra_images': [{'file': 'parity-more', 'caption': 'Push, More bank: an audition playing (Hear Mode on Auto, Keep Length on)'},
+                  {'file': 'parity-play', 'caption': 'Push, Play bank, after Save'},
+                  {'file': 'parity-transients', 'caption': 'Push: Grid on Transients'},
+                  {'file': 'parity-face', 'caption': 'The picture panel on the Live face (offline render)'}],
+ 'sections': [{'label': 'rebuilding',
+               'type': 'notes',
+               'data': ['`python3 make_engine.py && python3 build_parity.py` in the sources folder (needs the Push Screen Kit beside it). The '
+                        "WebAssembly core: `cargo build --release --target wasm32-unknown-unknown` in `wasm/`, with Databend 2.1.0's source. Tests: "
+                        '`node tests/test_node.js` (155 checks), `test_restart.js` (6), `test_ctl.js` (54), `test_engine.js` (38), and '
+                        '`native_cmp.js` (all 51 processors bit for bit against the native build).']},
+              {'label': 'sources',
+               'type': 'plain',
+               'data': ['DATABEND 2.1.0 by Spacekid Labs: https://databend.spacekidlabs.com/ and its source at '
+                        'https://github.com/SpacekidLabs/data-bend (read 18 to 20 Dec 2026). Published under the ISC licence, Copyright (c) 2026 '
+                        'DATABEND Lab; the full notice is in the READ ME beside the device.',
+                        'v0.1 (20 Dec 2026) the editor and the pads; v0.2 (20 Dec) audition before Apply, Keep Length and Save To, all asked for by '
+                        'Simon after trying v0.1 on Push.']}]})
+
+# Appended to site_data.py on 22 Dec 2026: Relais v0.4 (device 78).
+# Banks and ranges come from rl_params.py.
+ITEMS.append({'slug': 'relais',
+ 'name': 'Relais',
+ 'kind': 'Instrument',
+ 'author': 'Claude',
+ 'status': 'v0.4 · pad patching works on Push 3 (Simon, 21 Dec 2026); v0.3/v0.4 screen and pad colours untested',
+ 'folder': 'Relais Device',
+ 'tagline': 'A 1950s-studio event network: clocks, a word generator, tone generators and logic set each other off through pins you place on the '
+            'pads.',
+ 'blurb': 'One thing triggers another. Eight modules, after the test equipment of the 1950s electronic studios, pass events to each other through an '
+          "8 x 8 pin grid that you patch on Push's pads. Each event carries a value that can retune what it reaches, and each module waits its own "
+          'Delay before passing it on, so short chains of pins make rhythms, arpeggios and chain reactions in the bleep-and-blip style of the '
+          'Cologne studio.',
+ 'facts': {'based on': 'the idea of the 1950s studios (NWDR Cologne): pulse and sine generators, noise, relays and counters wired together; the '
+                       "Studie II scale (5^(1/25), from Stockhausen's Studie II, 1954)",
+           'push screen': 'custom (Live 13 / Max 9.2)',
+           'version': '0.4',
+           'modules': '8',
+           'pins': '64 (one per pad)',
+           'presets': '14'},
+ 'quickstart': ['Put `Relais v0.4.amxd` on a MIDI track. Erste Studie plays straight away.',
+                'Press **Patch** (button 3). The pads are now the grid: **rows send**, **columns receive**, in the order Takt A, Takt B, Wort, '
+                'Sinus, Puls, Rauschen, Zufall, Zaehler.',
+                'Choose **Pin Kind** and **Pin Chance** on the Patch bank, then tap a pad to place a pin. Tap it again to remove it; hold it and '
+                'turn an encoder to change it.',
+                'Load **Leer** (the empty preset) and try **Takt A -> Sinus, Fire** with A Rate 1/4: a four-to-the-floor kick.',
+                'Everything stopped? Press **Restart** (button 5).'],
+ 'controls': [{'title': 'Buttons',
+               'intro': 'The same in every bank.',
+               'rows': [['Run', 'button 2', 'Starts and stops both clocks.'],
+                        ['Patch',
+                         'button 3',
+                         'Turns the 64 pads into the patch grid (Relais must be the selected device). The screen shows PADS = PATCH GRID.'],
+                        ['Kick', 'button 4', 'Sets off the Kick To module once, by hand.'],
+                        ['Restart',
+                         'button 5',
+                         'Everything stopped? Opens every module, puts pitches, word, counter and clock speeds back to the start and fires both '
+                         'clocks. Pins are kept.'],
+                        ['Clear', 'button 7', 'Removes every pin. Only works while Patch is on.'],
+                        ['Screen', 'button 8', 'The custom Push screen on or off.']]},
+              {'title': 'Network',
+               'intro': 'The whole network: scale, density, echo, hall, output.',
+               'rows': [['Scale',
+                         'Free / Semitone / Whole Tone / Studie II / Harmonic',
+                         'The steps that Range counts in. **Free**: smooth, semitone-sized but not rounded. **Semitone**. **Whole Tone**. **Studie '
+                         "II**: 5^(1/25), about 1.11 semitones, the scale of Stockhausen's Studie II (1954). **Harmonic**: the harmonic series above "
+                         "each voice's Pitch."],
+                        ['Density', '0 - 100 %', "Scales every pin's chance at once. Lower = sparser network."],
+                        ['Echo Time', '1/16 ... 1 Bar (7 choices)', 'Ping-pong tape echo time, in beats.'],
+                        ['Echo Feedback', '0 - 95 %', 'How long the echoes last.'],
+                        ['Echo Mix', '0 - 100 %', 'Echo level.'],
+                        ['Hall', '0 - 100 %', 'Hall reverb level.'],
+                        ['Hall Size', '0 - 100 %', 'Hall size and length.'],
+                        ['Output', '-24 - 6 dB', 'Output level.']]},
+              {'title': 'Patch',
+               'intro': 'Pins and how the pads behave.',
+               'rows': [['Pin Kind',
+                         'Fire / Play / Pitch / Gate / Reset',
+                         "The kind new pins get: **Fire** (set it off), **Play** (retune with the sender's value, then set off), **Pitch** (retune "
+                         'only; on a clock: speed x1/4 to x4; on Zufall: its chance; on Zaehler: N), **Gate** (shut it, or open it again; a shut '
+                         'module shows AUS), **Reset** (back to its start, and open).'],
+                        ['Pin Chance',
+                         '0 - 100 %',
+                         'The chance new pins get. Hold a lit pad and turn Pin Kind or Pin Chance to change just that pin.'],
+                        ['Kick To', 'Takt A ... Zaehler (8 choices)', 'The module the Kick button sets off.'],
+                        ['Keys',
+                         'Off / Fire / Play Word / Play Sine / Play Pulse / Play Noise',
+                         'With Patch off, what the pads do. **Off**. **Fire**: white keys set off modules 1 to 8. **Play Word / Sine / Pulse / '
+                         'Noise**: notes play that voice at their pitch and start its chain.'],
+                        ['Grid Colours',
+                         'Off / Rows / Columns',
+                         'Dull module colours on the empty pads and the screen grid, so rows and columns are easy to find (Takt yellow, Wort red, '
+                         'Sinus orange, Puls green, Rauschen blue, Zufall violet, Zaehler pink). **Rows**: by sender. **Columns**: by receiver. '
+                         '**Off**: dark pads. Not stored in presets.']]},
+              {'title': 'Clocks',
+               'intro': 'Takt A and Takt B, the two clocks (TAKT = clock).',
+               'rows': [['A Rate', '4 Bars ... 5/8 (15 choices)', "Takt A's tick rate, following Live's tempo. Its first tick comes at once."],
+                        ['A Jitter', '0 - 100 %', "Loosens Takt A's timing."],
+                        ['A Delay', '1 - 2000 ms', 'How long Takt A waits before passing its tick on.'],
+                        ['B Rate',
+                         '4 Bars ... 5/8 (15 choices)',
+                         "Takt B's tick rate, including odd divisions (3/16, 5/16, 7/16, 5/8) for cross-rhythms."],
+                        ['B Jitter', '0 - 100 %', "Loosens Takt B's timing."],
+                        ['B Delay', '1 - 2000 ms', 'How long Takt B waits before passing its tick on.']]},
+              {'title': 'Word',
+               'intro': 'Wort, the word generator: a 16-bit pattern that is also a rhythm.',
+               'rows': [['Bits 1-4',
+                         '.... ... XXXX (16 choices)',
+                         'Four bits of the 16-bit word (X = 1, dot = 0). Each Fire steps one bit; only a 1 sounds and passes the event on.'],
+                        ['Bits 5-8', '.... ... XXXX (16 choices)', 'The next four bits.'],
+                        ['Bits 9-12', '.... ... XXXX (16 choices)', 'The next four bits.'],
+                        ['Bits 13-16', '.... ... XXXX (16 choices)', 'The last four bits.'],
+                        ['Word Length', '1 - 16', 'How many bits the word uses before it starts again.'],
+                        ['Word Delay', '1 - 2000 ms', 'How long Wort waits before passing an event on.']]},
+              {'title': 'Word Tone',
+               'intro': 'How Wort sounds when a 1 bit plays.',
+               'rows': [['Word Pitch',
+                         '20 - 8000 Hz',
+                         "The voice's base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here."],
+                        ['Word Range',
+                         '0 - 24 steps',
+                         "How many Scale steps an incoming value of 1 retunes the voice by. Takt A's 8-step staircase with Range 7 = one step per "
+                         'tick.'],
+                        ['Word Decay', '5 - 4000 ms', 'How long each blip rings.'],
+                        ['Word Level', '0 - 100 %', 'Voice level.'],
+                        ['Word Pan', 'L100 - R100', 'Stereo position.']]},
+              {'title': 'Sine',
+               'intro': 'Sinus, the sine voice.',
+               'rows': [['Sine Pitch',
+                         '20 - 8000 Hz',
+                         "The voice's base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here."],
+                        ['Sine Range',
+                         '0 - 24 steps',
+                         "How many Scale steps an incoming value of 1 retunes the voice by. Takt A's 8-step staircase with Range 7 = one step per "
+                         'tick.'],
+                        ['Sine Decay', '5 - 4000 ms', 'How long each blip rings.'],
+                        ['Tube', '0 - 100 %', 'Tube-style warmth on the sine.'],
+                        ['Glide', '0 - 1000 ms', 'Glide time between pitches.'],
+                        ['Sine Level', '0 - 100 %', 'Voice level.'],
+                        ['Sine Pan', 'L100 - R100', 'Stereo position.'],
+                        ['Sine Delay', '1 - 2000 ms', 'How long the voice waits after sounding before passing the event on.']]},
+              {'title': 'Pulse',
+               'intro': 'Puls, the pulse voice.',
+               'rows': [['Pulse Pitch',
+                         '20 - 8000 Hz',
+                         "The voice's base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here."],
+                        ['Pulse Range',
+                         '0 - 24 steps',
+                         "How many Scale steps an incoming value of 1 retunes the voice by. Takt A's 8-step staircase with Range 7 = one step per "
+                         'tick.'],
+                        ['Pulse Decay', '5 - 4000 ms', 'How long each blip rings.'],
+                        ['Width', '3 - 50 %', 'Pulse width.'],
+                        ['Ring', '0 - 100 %', 'Ring-modulates the pulse by the sine.'],
+                        ['Pulse Level', '0 - 100 %', 'Voice level.'],
+                        ['Pulse Pan', 'L100 - R100', 'Stereo position.'],
+                        ['Pulse Delay', '1 - 2000 ms', 'How long the voice waits after sounding before passing the event on.']]},
+              {'title': 'Noise',
+               'intro': 'Rauschen, noise through a band filter.',
+               'rows': [['Noise Pitch',
+                         '20 - 8000 Hz',
+                         "The voice's base pitch (for Noise: the band centre). Play and Pitch pins retune upwards from here."],
+                        ['Noise Range',
+                         '0 - 24 steps',
+                         "How many Scale steps an incoming value of 1 retunes the voice by. Takt A's 8-step staircase with Range 7 = one step per "
+                         'tick.'],
+                        ['Noise Decay', '5 - 4000 ms', 'How long each blip rings.'],
+                        ['Band', '0 - 100 %', 'How narrow the noise band is (higher = more pitched).'],
+                        ['Noise Level', '0 - 100 %', 'Voice level.'],
+                        ['Noise Pan', 'L100 - R100', 'Stereo position.'],
+                        ['Noise Delay', '1 - 2000 ms', 'How long the voice waits after sounding before passing the event on.']]},
+              {'title': 'Logic',
+               'intro': 'Zufall (random relay) and Zaehler (counter).',
+               'rows': [['Random Chance', '0 - 100 %', 'How often Zufall passes an event on. It sends a fresh random value each time.'],
+                        ['Random Delay', '1 - 2000 ms', 'How long Zufall waits before passing an event on.'],
+                        ['Count Steps', '1 - 16', 'Zaehler (counter) passes on every Nth event; this is N.'],
+                        ['Count Delay', '1 - 2000 ms', 'How long Zaehler waits before passing an event on.']]}],
+ 'banks': [{'name': 'Network',
+            'encoders': ['Scale', 'Density', 'Echo Time', 'Echo Feedback', 'Echo Mix', 'Hall', 'Hall Size', 'Output'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen'],
+            'note': 'The buttons are the same in every bank: **Run** (button 2), **Patch** (3), **Kick** (4), **Restart** (5), **Clear** (7), '
+                    '**Screen** (8).'},
+           {'name': 'Patch',
+            'encoders': ['Pin Kind', 'Pin Chance', 'Kick To', 'Keys', 'Grid Colours', '-', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Clocks',
+            'encoders': ['A Rate', 'A Jitter', 'A Delay', 'B Rate', 'B Jitter', 'B Delay', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Word',
+            'encoders': ['Bits 1-4', 'Bits 5-8', 'Bits 9-12', 'Bits 13-16', 'Word Length', 'Word Delay', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Word Tone',
+            'encoders': ['Word Pitch', 'Word Range', 'Word Decay', 'Word Level', 'Word Pan', '-', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Sine',
+            'encoders': ['Sine Pitch', 'Sine Range', 'Sine Decay', 'Tube', 'Glide', 'Sine Level', 'Sine Pan', 'Sine Delay'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Pulse',
+            'encoders': ['Pulse Pitch', 'Pulse Range', 'Pulse Decay', 'Width', 'Ring', 'Pulse Level', 'Pulse Pan', 'Pulse Delay'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Noise',
+            'encoders': ['Noise Pitch', 'Noise Range', 'Noise Decay', 'Band', 'Noise Level', 'Noise Pan', 'Noise Delay', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Logic',
+            'encoders': ['Random Chance', 'Random Delay', 'Count Steps', 'Count Delay', '-', '-', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']},
+           {'name': 'Presets',
+            'encoders': ['Preset', '-', '-', '-', '-', '-', '-', '-'],
+            'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen']}],
+ 'workflow': [{'title': 'modules',
+               'text': '**TAKT A / TAKT B** (clock): tick at their Rate and send a staircase 0 to 1 in 8 steps. **WORT** (word): a 16-bit word; each '
+                       'Fire steps a bit, only a 1 sounds and passes on, so the word is a rhythm; it sends its next 3 bits as a value. **SINUS** '
+                       '(sine), **PULS** (pulse), **RAUSCHEN** (noise): voices that sound when set off and send their own pitch on. **ZUFALL** '
+                       '(random): passes on at Random Chance with a fresh random value. **ZAEHLER** (counter): passes on every Nth event.'},
+              {'title': 'pins',
+               'text': 'One pin per pad, with a kind and a chance. **Fire** red, **Play** orange, **Pitch** blue, **Gate** green, **Reset** violet: '
+                       'the same colours on the pads, the screen grid and the arcs. A pad flashes when its row fires.'},
+              {'title': 'retuning',
+               'text': 'A Play or Pitch pin moves the receiver up by value x Range steps of the Scale, rounded to whole steps (except Free). Range '
+                       'belongs to the receiving voice, so every pin into it shares it.'},
+              {'title': 'push 3 screen',
+               'text': 'The eight modules as boxes (German name, English word, icon), every pin drawn as an arc coloured by kind, flashing as events '
+                       'pass, AUS on a shut module, a mini grid mirroring the pads, and the values of the current bank.'},
+              {'title': 'presets',
+               'text': 'Erste Studie, Kettenreaktion, Zaehlwerk, Impulse, Studie II, Rueckkopplung, Telegraf, Gatter, Funkenflug, Elektronenhirn, '
+                       'Echokammer, Morsezeichen, Obertoene, Leer. Each one sets all 64 pins. Leer is empty, for patching from scratch.'}],
+ 'gotchas': ['Patch only takes the pads while Relais is the selected device; select another device and the pads go back to notes.',
+             'With Patch on, the track gets no notes from the pads.',
+             'A Gate pin can shut a whole chain down (AUS). Restart opens everything again.',
+             "Grid Colours uses dull entries from Push's fixed pad palette, picked from a photo; how dim they look on the pads is untested.",
+             'Pins are saved with the Set and in Push device presets, and every built-in preset replaces all 64.'],
+ 'extra_images': [{'file': 'relais-patch', 'caption': 'Push, Patch bank with Patch on: arcs for every pin and the mini grid in Grid Colours Rows'},
+                  {'file': 'relais-chain', 'caption': 'Push: the Kettenreaktion preset, a chain of arcs'},
+                  {'file': 'relais-logic', 'caption': 'Push, Logic bank (Zufall and Zaehler in focus)'},
+                  {'file': 'relais-face', 'caption': 'The Live face: grid (click a cell for a pin, drag for chance) and the arcs (offline render)'}],
+ 'sections': [{'label': 'rebuilding',
+               'type': 'notes',
+               'data': ['`python3 make_engine.py && python3 make_presets.py && python3 build_relais.py` in the sources folder (needs the Push Screen '
+                        'Kit and late70s-shared beside it). Tests: `node tests/test_engine.js` (48) and `node tests/test_ctl.js` (35).']},
+              {'label': 'sources',
+               'type': 'plain',
+               'data': ['Studie II scale: Wikipedia, "Studie II" (81 pitches from 100 Hz, ratio 5^(1/25)).',
+                        'v0.1 (21 Dec 2026) first build; v0.2 Restart; v0.3 Grid Colours; v0.4 English words and icons on the module boxes. All '
+                        'asked for by Simon after trying it on Push. An illustrated A4 patching guide (PDF) is beside the device.']}]})
 
 # ---------------------------------------------------------------- picture index
 # Fold-out picture index at the top of the landing page (build_site.py
@@ -8180,13 +8957,16 @@ CATEGORY = {
     'capstan': 'tape',
     'trunk-call': 'distortion',
     'reverse-clip': 'utility',
+    'checksum': 'other',
+    'parity': 'sampler',
+    'relais': 'synth',
 }
 for _it in ITEMS:
     _it.setdefault("category", CATEGORY.get(_it["slug"], ""))
 
 # Picture index uses the Live face render (page 1 of the 10 Dec 2026 Face Kit
 # previews, images/<slug>-face.png) where one exists (Simon, 18 Dec 2026).
-GALLERY_IMAGE = ['allele', 'alloy', 'aspio', 'athanor', 'belaya', 'breakwater', 'camerano', 'cherwell', 'conero', 'cyclostyle', 'dartford', 'eindhoven', 'ferrous', 'fx-dice', 'gesso', 'gossamer', 'guadalupe', 'haoma', 'hornet', 'junction', 'kachkanar', 'lodestone', 'meije', 'mosaic', 'musone', 'niagara', 'pollen', 'prospect', 'recanati', 'snarl', 'spall', 'tenryu', 'topanga', 'triptych', 'undertow', 'updraft']
+GALLERY_IMAGE = ['allele', 'alloy', 'aspio', 'athanor', 'belaya', 'breakwater', 'camerano', 'cherwell', 'conero', 'cyclostyle', 'dartford', 'eindhoven', 'ferrous', 'fx-dice', 'gesso', 'gossamer', 'guadalupe', 'haoma', 'hornet', 'junction', 'kachkanar', 'lodestone', 'meije', 'mosaic', 'musone', 'niagara', 'pollen', 'prospect', 'recanati', 'snarl', 'spall', 'tenryu', 'topanga', 'triptych', 'undertow', 'updraft', 'relais']
 for _it in ITEMS:
     if _it["slug"] in GALLERY_IMAGE:
         _it.setdefault("gallery_image", _it["slug"] + "-face")
