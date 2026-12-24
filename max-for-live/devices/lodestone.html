@@ -14,19 +14,19 @@
   <h1>lodestone</h1>
   <p class="ch-sub">A Minimoog Model D-style synth, mono or up to 8-voice poly, from Moog&#x27;s own service manual.</p>
 </header>
-<figure class="shot"><div class="shot-frame"><img src="../images/lodestone.png" alt="Lodestone"></div><figcaption>lodestone</figcaption></figure>
+<figure class="shot"><div class="shot-frame"><img src="../images/lodestone.png" alt="Lodestone"></div><figcaption>lodestone</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/lodestone-memories.png" alt="Push, Memories bank (offline render)"></div><figcaption>push, memories bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/lodestone-memories-live.png" alt="Live, memories page (offline render)"></div><figcaption>live, memories page (offline render)</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">41.0</span><h2>about</h2></div>
   <div class="block-body">
     <p class="lead">Three oscillators, the mixer with noise and feedback, the ladder-style filter and two contours, laid out in the Model D&#x27;s sections. Every figure comes from Moog&#x27;s 204D service manual (specs, circuit descriptions, calibration, schematics); which are my readings is in <code>MINIMOOG MANUAL vs LODESTONE.md</code>. v0.2 adds <b>Poly</b> with up to 8 voices.</p>
-    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · confirmed on push 3 standalone (4 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>based on</dt><dd>Moog Minimoog Model D</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Lodestone Device</dd></div></dl>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.4c · confirmed in live and on push 3 standalone (22 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.4c</dd></div><div class="fact"><dt>based on</dt><dd>Moog Minimoog Model D</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>folder</dt><dd>Lodestone Device</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
   <div class="block-label"><span class="bl-num">41.1</span>
   <h2>quick start</h2></div>
   <div class="block-body"><ol class="steps">
-<li><span class="step-n">01</span><span class="step-t">Drop <code>Lodestone v0.2.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Lodestone v0.4c.amxd</code> on a MIDI track.</span></li>
 <li><span class="step-n">02</span><span class="step-t">Voices bank: <b>Mode</b> Mono or Poly, <b>Voices</b> 1-8 (default 6).</span></li>
 <li><span class="step-n">03</span><span class="step-t">Filter Whistle preset: Emphasis above 8 with KB Ctrl Full plays the filter in tune as a sine.</span></li>
 </ol></div>
@@ -147,6 +147,26 @@
 <span class="btn">Screen</span>
 </div>
 <p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div>
+<div class="bank">
+<div class="bank-head">memories</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Number</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall</span>
+<span class="btn">Store</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
 </div></div>
 </section>
 <section class="block" id="workflow">
@@ -158,10 +178,20 @@
 <section class="block" id="gotchas">
   <div class="block-label"><span class="bl-num">41.4</span>
   <h2>gotchas</h2></div>
-  <div class="block-body"><ul class="gotchas"><li>Mono is lowest-note priority with single trigger, as on the original.</li></ul></div>
+  <div class="block-body"><ul class="gotchas"><li>Mono is lowest-note priority with single trigger, as on the original.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">41.5</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. There are no names: a sound lives in a place, such as C3.</p>
+<h3 class="sub">on push</h3><p>Open the last bank, <b>Memories</b>. Turn <b>Group</b> and <b>Number</b> to choose a place; this doesn&#x27;t change what you hear. <b>Store</b> (button 4) writes the current sound there in one press, over whatever was in it. <b>Recall</b> (button 2) loads it. <b>Undo</b> (button 6) takes back the last Store or Recall; press it again to redo.</p>
+<h3 class="sub">reading the map</h3><p>A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash under a number marks the memory you are playing, with <i>edited</i> at the right once you move a dial.</p>
+<h3 class="sub">in live</h3><p>The same map is on the <b>MEMORIES</b> page. Click a cell to choose it, then press RECALL, STORE or UNDO.</p>
+<h3 class="sub">what is stored</h3><p>Every dial of the sound, at its exact value, except <b>Tune</b> (it belongs to the instrument, not the sound). Which built-in preset you started from isn&#x27;t kept, only what the dials were set to.</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Lodestone.json</code>, shared by every Lodestone in every Set on that machine, so memories survive deleting the device. The version before the last Store sits beside it as <code>Lodestone.bak.json</code>. A Set still saves its own sound, so overwriting a memory never changes an old Set.</p></div>
 </section>
 <section class="block" id="sources">
-  <div class="block-label"><span class="bl-num">41.5</span>
+  <div class="block-label"><span class="bl-num">41.6</span>
   <h2>sources</h2></div>
   <div class="block-body"><ul class="plain"><li>Moog Minimoog Model 204D service manual (Norlin era), incl. Section 9 schematics.</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
 </section>
@@ -170,7 +200,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-22</span>
+  <div class="sf-col"><span>generated 2026-12-24</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

@@ -1196,7 +1196,8 @@ ITEMS.append({
     "name": "Ondes Martenot",
     "kind": "Instrument",
     "author": "Claude",
-    "status": "Complete (frozen build)",
+    "status": "v0.2 · confirmed by Simon (23 Dec 2026)",
+    "facts": {"version": "0.2", "push screen": "custom (Live 13 / Max 9.2)"},
     "folder": "Ondes Device",
     "tagline": "Monophonic MPE Ondes voice for Push 3 pads — pressure is the "
                "envelope.",
@@ -1205,9 +1206,17 @@ ITEMS.append({
         "Ondes sound like the Ondes: combinable timbre stops from drifting "
         "\"tube\" oscillators, the *touche d'intensité* (**pressure is the "
         "envelope** — there is no fixed one), and the *diffuseurs*, the "
-        "resonating speakers: spring, gong, and sympathetic strings.",
+        "resonating speakers: spring, gong, and sympathetic strings. v0.2 adds "
+        "an Art Deco Push screen and 256 patch memories; the sound is unchanged.",
+    "extra_images": [
+        {"file": "ondes-martenot-push", "caption": "Push, Timbre bank (offline render)"},
+        {"file": "ondes-martenot-diffuseurs", "caption": "Push, Diffuseurs + Jeu bank (offline render)"},
+        {"file": "ondes-martenot-fond", "caption": "Push, Fond + Bend bank (offline render)"},
+    ],
     "quickstart": [
-        "Drop `Ondes Martenot.amxd` on a MIDI track.",
+        "Drop `Ondes Martenot v0.2.amxd` on a **fresh** MIDI track.",
+        "On Push, choose MPE in Setup > Expression (the default). Any scale or "
+        "layout works; Chromatic with 4ths gives every semitone.",
         "Play Push 3 pads. **Per-pad pressure = volume** — press harder to "
         "swell, release to fade. Notes are silent without pressure.",
         "**Slide up/down on a pad** (CC74) changes brightness.",
@@ -1258,29 +1267,30 @@ ITEMS.append({
         },
     ],
     "banks": [
-        {"name": "Timbre stops",
-         "encoders": ["Onde", "Creux", "Gambé", "Nasal", "Octave", "Souffle",
-                      "Drift", "Warmth"],
-         "note": "These banks come from the parameters ordering alphabetically "
-                 "by long name (a1…c2) rather than from named banks."},
-        {"name": "Diffuseurs & jeu",
-         "encoders": ["Princip", "Spring", "Metal", "Palme", "Glide", "Touche",
-                      "Vibrato", "Volume"]},
-        {"name": "Extras",
-         "encoders": ["Bend rg", "Fond"],
-         "note": "Banks 1 and 2 are full at eight encoders each, so Fond lives "
-                 "here rather than with the other timbre stops."},
+        {"name": "Timbre",
+         "encoders": ["Onde", "Creux", "Gambe", "Nasillard", "Octaviant",
+                      "Souffle", "Drift", "Warmth"],
+         "buttons": ["Screen"]},
+        {"name": "Diffuseurs + Jeu",
+         "encoders": ["D1 Principal", "D2 Resonance", "D3 Metallique",
+                      "D4 Palme", "Glide", "Touche", "Vibrato", "Volume"],
+         "buttons": ["Screen"]},
+        {"name": "Fond + Bend",
+         "encoders": ["Fond", "Bend Range"],
+         "buttons": ["Screen"],
+         "note": "**Screen** (button 8) switches between the device's own "
+                 "picture and Push's normal view."},
     ],
     "workflow": [
-        {"title": "The ribbon — two ways, and one of them is better",
+        {"title": "The ribbon — two ways",
          "text": "**Portamento (recommended):** take the Push pads *out* of MPE "
                  "(Setup → Expression → Mono or Poly Aftertouch). Moving across "
                  "pads then plays stepped notes on one channel, and turning up "
                  "**Glide** slurs the mono voice between them — the *au ruban* "
                  "feel. Keep aftertouch on so the touche still works. **MPE "
-                 "on** gives true per-note bend, but Push's pads only emit "
-                 "continuous bend *within* a pad — sliding across pads "
-                 "retriggers notes. So MPE = per-pad vibrato, not long sweeps."},
+                 "on** gives true per-note bend and finger vibrato. If sliding "
+                 "sideways plays new notes instead of bending, set **Note Pitch "
+                 "Bend** to On in Setup → Expression."},
         {"title": "Starting points",
          "text": "*Messiaen*: Onde 0.9, Octave 0.2, Drift 0.35, Spring 0.3, "
                  "Palme 0.5, Glide 80 ms, slow pressure swells. "
@@ -1299,7 +1309,36 @@ ITEMS.append({
         "patcher JSON the *first* box draws frontmost. The build script appends "
         "the panel last.",
     ],
+    "sections": [
+        {"label": "push 3 screen", "type": "notes", "data": [
+            "Drawn after Maurice Martenot's early instruments, in particular "
+            "the 1929 model with its seven-octave keyboard: pale maple, black "
+            "lacquer, ivory and brass.",
+            {"title": "middle", "text": "The player's ring on its wire, above "
+             "the keyboard. It follows bends and vibrato and travels at the "
+             "speed of **Glide**. The sunburst loudspeaker cabinet behind it "
+             "glows with the volume."},
+            {"title": "left", "text": "The left hand's drawer. Ivory tabs O C "
+             "G N 8 S F are Onde, Creux, Gambe, Nasillard, Octaviant, Souffle "
+             "and Fond, and slide with their level. The valve glows with "
+             "**Warmth** and flickers with **Drift**. The *touche d'intensité* "
+             "sinks as you press harder."},
+            {"title": "right", "text": "The four diffuseurs, D1 Principal, D2 "
+             "Résonance, D3 Métallique (the gong) and D4 Palme (the strings), "
+             "which brighten as you turn them up."},
+        ]},
+        {"label": "sources", "type": "plain", "data": [
+            "120 Years of Electronic Music, the Ondes-Martenot (photos of the "
+            "early models): "
+            "https://120years.net/the-ondes-martenotmaurice-martenotfrance1928/",
+            "Thomas Bloch, ondes Martenot: "
+            "https://www.thomasbloch.net/en_ondes-martenot.html",
+        ]},
+    ],
     "rebuild": [
+        "v0.2 = the June device plus the Push banks and screen "
+        "(`build_ondes_v02.py`), then the memories (`addmem.py`). Neither "
+        "touches the engine or the voice script.",
         "`python3 build_ondes.py` writes a frozen `.amxd` with the current "
         "`ondes_voice.js` embedded. Run `python3 sim_test.py` first after any "
         "DSP change to catch instabilities.",
@@ -4868,8 +4907,8 @@ ITEMS.append({'slug': 'hornet',
  'name': 'Hornet',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · not yet tried in Live or on Push',
- 'facts': {'version': '0.4', 'based on': 'EDP Wasp (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6', 'based on': 'EDP Wasp (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Hornet Device',
  'tagline': 'A Wasp-style mono synth: gritty digital oscillators, a multimode filter that never screams, and '
             'envelopes that repeat on their own.',
@@ -4877,7 +4916,7 @@ ITEMS.append({'slug': 'hornet',
           'Push standalone. v0.4 follows the Wasp service manual: a self-cycling **Repeat** that re-attacks '
           'at about a quarter of full level, a linear control (filter) envelope, 1-bit digital noise, uneven '
           "CMOS-style drive and an optional **Wasp** tuning table with the original's divider errors.",
- 'quickstart': ['Drop `Hornet v0.4.amxd` on a **fresh** MIDI track (Push reads the banks only when a device '
+ 'quickstart': ['Drop `Hornet v0.6.amxd` on a **fresh** MIDI track (Push reads the banks only when a device '
                 'is added).',
                 'Play the pads: highest note wins, and a new note after silence restarts both envelopes.',
                 'Try **Repeat** with Attack 1 ms and Decay 20-50 ms for an audio-rate buzz (preset 17 Repeat '
@@ -4928,8 +4967,8 @@ ITEMS.append({'slug': 'alloy',
  'name': 'Alloy',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · not yet tried in Live or on Push',
- 'facts': {'version': '0.4',
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6',
            'based on': 'Roland SH-09 (1979-81)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Alloy Device',
@@ -4939,7 +4978,7 @@ ITEMS.append({'slug': 'alloy',
           'Mar 1980): a triangle-core LFO, a four-stage OTA-style filter that saturates gently and whistles '
           'at full Resonance, Key Follow at 100 % by default, audio-taper levels where Roland used log pots, '
           'and a 3-way Sub Osc switch (-1 Sq, -2 Sq, -2 Pulse).',
- 'quickstart': ['Drop `Alloy v0.4.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Alloy v0.6.amxd` on a fresh MIDI track.',
                 'Play: mono, highest note wins; Porta slides every note change.',
                 "Push the VCF bank's Reso up to 100 to hear the filter whistle, even with a low cutoff."],
  'banks': [{'name': 'VCO + Mixer',
@@ -4977,8 +5016,8 @@ ITEMS.append({'slug': 'updraft',
  'name': 'Updraft',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · not yet tried in Live or on Push',
- 'facts': {'version': '0.4',
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6',
            'based on': 'Powertran Transcendent 2000 (1978)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Updraft Device',
@@ -4988,7 +5027,7 @@ ITEMS.append({'slug': 'updraft',
           'oscillator whose **Shape** leans a ramp into a triangle or narrows a square into a pulse, noise, '
           'a pitch-control section (S&H, ADSR, LFO sine and square), a 2-pole LP/BP filter that whistles at '
           'the top of Resonance, a separate VCF AD envelope, and an ADSR with Repeat and Bypass.',
- 'quickstart': ['Drop `Updraft v0.4.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Updraft v0.6.amxd` on a fresh MIDI track.',
                 'Play: highest note wins, as on the original keyboard.',
                 'Open the **KB** bank: Pitch NPD (default) re-triggers the envelopes on every pitch change, '
                 'Norm only from silence.'],
@@ -5030,8 +5069,8 @@ ITEMS.append({'slug': 'gossamer',
  'name': 'Gossamer',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4c · not yet tried in Live or on Push',
- 'facts': {'version': '0.4c',
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6',
            'based on': 'Solina String Ensemble (1974)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Gossamer Device',
@@ -5041,7 +5080,7 @@ ITEMS.append({'slug': 'gossamer',
           'differentiated-and-clipped waveform, keys that fade on their own, Trumpet and Horn from the '
           'formant circuit, a round dark Cello/Contrabass section with its own fixed envelope, and an '
           'ensemble modelled on the three TCA350 boards (about 3 ms centre delay).',
- 'quickstart': ['Drop `Gossamer v0.4c.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Gossamer v0.6.amxd` on a fresh MIDI track.',
                 'Hold a chord; turn up Violin, Viola, Trumpet or Horn in the Voices bank.',
                 'Keys below the **Split** play the Cello and Contrabass section.'],
  'banks': [{'name': 'Voices',
@@ -5077,15 +5116,15 @@ ITEMS.append({'slug': 'triptych',
  'name': 'Triptych',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4b · not yet tried in Live or on Push',
- 'facts': {'version': '0.4b', 'based on': 'ARP Omni-2 (1977)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6', 'based on': 'ARP Omni-2 (1977)', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Triptych Device',
  'tagline': 'An Omni-2-style three-section keyboard: Strings, Synth and Bass Voice, all playable at once.',
  'blurb': "Strings (Violin, Viola, Cello, Bass), a synth with 8' and 4' footages, a 24 dB low-pass, ADSR and "
           'LFO, and a monophonic Bass Voice below the split. v0.4 follows the Omni-2 service manual: one '
           'differentiated-square waveform for everything, a per-key release, Hollow acting on the whole '
           'instrument, and a three-line chorus phaser.',
- 'quickstart': ['Drop `Triptych v0.4b.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Triptych v0.6.amxd` on a fresh MIDI track.',
                 'Play chords: the strings and synth are fully polyphonic.',
                 "Turn on **Bass 16'** or **Bass 8'** (Bass Voice + Keys bank) for the bass below the "
                 "**Split**; it's off by default."],
@@ -5125,8 +5164,8 @@ ITEMS.append({'slug': 'snarl',
  'name': 'Snarl',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · not yet tried in Live or on Push',
- 'facts': {'version': '0.4', 'based on': 'Korg MS-20 (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6', 'based on': 'Korg MS-20 (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Snarl Device',
  'tagline': 'A simplified MS-20: two VCOs, KORG35-style high-pass and low-pass in series, two envelopes and '
             'the MG, with the usual patches fixed in place.',
@@ -5134,7 +5173,7 @@ ITEMS.append({'slug': 'snarl',
           "the most common patches. v0.4 follows Korg's service manual: KORG35-style filters that stay mild "
           'up to about 7 then scream into bounded self-oscillation at Peak 10, cutoffs 50 Hz-15 kHz, '
           'log-taper amounts, and longer envelopes.',
- 'quickstart': ['Drop `Snarl v0.4.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Snarl v0.6.amxd` on a fresh MIDI track.',
                 'Sweep **LP Cutoff** and push **LP Peak** past 7 to hear the scream.',
                 'Use **Pitch MG** and **Pitch EG1** in the MG + Pitch bank for vibrato and pitch sweeps.'],
  'banks': [{'name': 'VCO',
@@ -5187,8 +5226,8 @@ ITEMS.append({'slug': 'undertow',
  'name': 'Undertow',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · not yet tried in Live or on Push',
- 'facts': {'version': '0.4',
+ 'status': 'v0.6 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.6',
            'based on': 'Make Noise 0-Coast (2016)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Undertow Device',
@@ -5198,7 +5237,7 @@ ITEMS.append({'slug': 'undertow',
           'normals are already wired in, so it sounds straight away. v0.4 follows the 0-Coast manual: '
           'AC-coupled Lin FM, Balance CV that works the original way, clock-synced glide, and the 0-Coast '
           'arpeggiator (Order and Latch).',
- 'quickstart': ['Drop `Undertow v0.4.amxd` on a fresh MIDI track.',
+ 'quickstart': ['Drop `Undertow v0.6.amxd` on a fresh MIDI track.',
                 'Play: preset 17 Default Sound is the plain triangle; turn **Overtone** and **Multiply** to '
                 'add harmonics.',
                 'Set **Cycle** on in the Slope bank to make the Slope an LFO.'],
@@ -5260,8 +5299,8 @@ ITEMS.append({'slug': 'lodestone',
  'name': 'Lodestone',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.2 · confirmed on Push 3 standalone (4 Dec 2026)',
- 'facts': {'version': '0.2',
+ 'status': 'v0.4c · confirmed in Live and on Push 3 standalone (22 Dec 2026)',
+ 'facts': {'version': '0.4c',
            'based on': 'Moog Minimoog Model D',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Lodestone Device',
@@ -5270,7 +5309,7 @@ ITEMS.append({'slug': 'lodestone',
           "laid out in the Model D's sections. Every figure comes from Moog's 204D service manual (specs, "
           'circuit descriptions, calibration, schematics); which are my readings is in `MINIMOOG MANUAL vs '
           'LODESTONE.md`. v0.2 adds **Poly** with up to 8 voices.',
- 'quickstart': ['Drop `Lodestone v0.2.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Lodestone v0.4c.amxd` on a MIDI track.',
                 'Voices bank: **Mode** Mono or Poly, **Voices** 1-8 (default 6).',
                 'Filter Whistle preset: Emphasis above 8 with KB Ctrl Full plays the filter in tune as a '
                 'sine.'],
@@ -5325,8 +5364,8 @@ ITEMS.append({'slug': 'junction',
  'name': 'Junction',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'ARP 2600', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'ARP 2600', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Junction Device',
  'tagline': 'An ARP 2600-style semi-modular synth: every module and prewired normal, plus eight patch cords '
             'on Push banks.',
@@ -5334,7 +5373,7 @@ ITEMS.append({'slug': 'junction',
           "just as a plug does on the real jacks. Out of the box it plays the 2600's own prewired patch: "
           'VCO-1 square, VCO-2 pulse and VCO-3 saw into the filter, the ADSR on the filter and VCA, then '
           'mixer, pan and spring-style reverb.',
- 'quickstart': ['Drop `Junction v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Junction v0.3.amxd` on a MIDI track.',
                 'Play: mono like the 3604 keyboard, the pitch follows the **lowest** key held.',
                 'Open **Cables 1-4** and pick a From and a To to patch a cord; try the Lag Melody preset '
                 '(S/H > Lag > both VCOs).'],
@@ -5411,8 +5450,8 @@ ITEMS.append({'slug': 'niagara',
  'name': 'Niagara',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Moog Memorymoog (1982)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Niagara Device',
@@ -5421,7 +5460,7 @@ ITEMS.append({'slug': 'niagara',
  'blurb': "Built from Moog's Memorymoog owners manual (1982): the control reference, keyboard modes and "
           'examples. There were no schematics, so the circuit values are mine; `MEMORYMOOG MANUAL vs '
           'NIAGARA.md` lists every control and which figures are my own.',
- 'quickstart': ['Drop `Niagara v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Niagara v0.3.amxd` on a MIDI track.',
                 'Keyboard bank: **Mono** On with Voices 6 puts all 18 oscillators on one key; **Detune** '
                 '(Perform) spreads them.',
                 'Try the Sync Sweep preset.'],
@@ -5504,15 +5543,15 @@ ITEMS.append({'slug': 'conero',
  'name': 'Conero',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Elka Synthex', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Elka Synthex', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Conero Device',
  'tagline': 'A Synthex-style 8-voice synth: digital oscillators with ring mod and cross-PWM, a multimode '
             'filter, two LFOs and the chorus.',
  'blurb': "Built from the Elka Synthex owner's manual (29 pp) and service manual (25 pp). Each oscillator "
           'plays one wave: Triangle, Sawtooth, Square, Pulse, cross-PWM from the other oscillator at audio '
           'rate, or the digital **Ring Mod**. Volumes work in 16 steps, as the service manual shows.',
- 'quickstart': ['Drop `Conero v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Conero v0.3.amxd` on a MIDI track.',
                 'Play chords (8 voices).',
                 "Glide/Joy bank: the mod wheel (CC 1) is the joystick's sideways push into LFO 2."],
  'banks': [{'name': 'Osc 1',
@@ -5587,8 +5626,8 @@ ITEMS.append({'slug': 'tenryu',
  'name': 'Tenryu',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Roland Jupiter-4 (1978)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Tenryu Device',
@@ -5597,7 +5636,7 @@ ITEMS.append({'slug': 'tenryu',
  'blurb': "Built mainly from Roland's JP-4 Service Notes (2nd edition), with Dave Crombie's *Sound "
           'International* review (Feb 1979) and the 2022 PLUG-OUT manual for the assign modes. As on the '
           'original, a fifth key does not sound and nothing is stolen.',
- 'quickstart': ['Drop `Tenryu v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Tenryu v0.3.amxd` on a MIDI track.',
                 'Trigger/Arp bank: **Assign** Poly 2 (default), Poly 1, Unison 1 or Unison 2.',
                 'Turn **Arpeggio** on and hold a chord; the Trigger clock (or a tempo division) steps it.'],
  'banks': [{'name': 'VCO',
@@ -5670,8 +5709,8 @@ ITEMS.append({'slug': 'guadalupe',
  'name': 'Guadalupe',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Sequential Prophet-5 (Rev 3)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Guadalupe Device',
@@ -5680,7 +5719,7 @@ ITEMS.append({'slug': 'guadalupe',
  'blurb': 'Built from the Prophet-5 Technical Manual (Revs 3.0-3.2) and Operation Manual Rev 3.3. Voices are '
           "taken in order, then the earliest-used voice takes each new note. As on the original, the LFO's "
           'saw and square only go upwards from zero.',
- 'quickstart': ['Drop `Guadalupe v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Guadalupe v0.3.amxd` on a MIDI track.',
                 'For sync sweeps: **Sync** on, Osc A higher than Osc B, and Poly-Mod **PM Env** to Freq A.',
                 '**Mod Wheel** dial (or CC 1) sets the Wheel-Mod amount.'],
  'banks': [{'name': 'Osc A/Mixer',
@@ -5742,15 +5781,15 @@ ITEMS.append({'slug': 'cherwell',
  'name': 'Cherwell',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'OSC OSCar', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'OSC OSCar', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Cherwell Device',
  'tagline': 'An OSCar-style mono/duo synth: two digital oscillators, two filters with Separation, repeats, '
             'the arpeggiator and additive custom waves.',
  'blurb': 'Built from the OSCar Operating Manual, the 2-page Technical Details and the hand-drawn '
           'schematics. **Duo** gives each oscillator its own key; filter 1 then filter 2, each low or high '
           'pass, and **Separation** with BP and high Q gives the two-peak vocal sounds the manual mentions.',
- 'quickstart': ['Drop `Cherwell v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Cherwell v0.3.amxd` on a MIDI track.',
                 'Trigger + Arp bank: **Triggering** Single (legato) or Multiple; the repeats Rpt 1 and Rpt '
                 '2.',
                 'Custom Wave bank: build a wave from harmonics (try Ring Bells: harmonics 5, 6, 7, no '
@@ -5817,8 +5856,8 @@ ITEMS.append({'slug': 'gesso',
  'name': 'Gesso',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Buchla Music Easel', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Buchla Music Easel', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Gesso Device',
  'tagline': 'A Music Easel-style west coast voice: complex and modulation oscillators, two lopass gates, '
             'envelope, pulser, random and the 5-step sequencer.',
@@ -5826,7 +5865,7 @@ ITEMS.append({'slug': 'gesso',
           '**processing** slider: Gesso gives each processed input an **In** menu (the cord) and a **Proc** '
           'slider, and one output can feed any number of inputs, like stackable banana plugs. Figures come '
           'from the panel scales printed in the directive.',
- 'quickstart': ['Drop `Gesso v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Gesso v0.3.amxd` on a MIDI track.',
                 "The basic voice is the manual's own: the envelope on Level 1 with Gate 1 on **Combination** "
                 'for the plucked Easel sound.',
                 'Patch **Key Pitch** into Pitch with processing to play it from the pads.'],
@@ -5931,15 +5970,15 @@ ITEMS.append({'slug': 'topanga',
  'name': 'Topanga',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Oberheim OB-X', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Oberheim OB-X', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Topanga Device',
  'tagline': 'An OB-X-style polysynth: up to 8 voices spread in stereo, sync, X-Mod, polyphonic portamento, '
             'Hold and Chord.',
  'blurb': "Built from the OB-X owner's manual (2nd ed., June 1980, full archive.org scan) and the 1979 "
           'service manual, whose calibration pages give the LFO and portamento figures. **Pan Spread** '
           "spreads the voices left and right like the OB-X's internal pan pots.",
- 'quickstart': ['Drop `Topanga v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Topanga v0.3.amxd` on a MIDI track.',
                 'Play chords; **Voices** (PW Mod/Control bank) sets how many.',
                 'Chord: play or Hold a chord, switch **Chord** on, and each key plays it transposed from '
                 'bottom C (MIDI 36).'],
@@ -6006,15 +6045,15 @@ ITEMS.append({'slug': 'recanati',
  'name': 'Recanati',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'EKO Ekosynth (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'EKO Ekosynth (1978)', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Recanati Device',
  'tagline': 'An Ekosynth-style monosynth: one oscillator, a 4-pole filter, two ADSRs and a fast modulating '
             'oscillator for vibrato, wah and tremolo.',
  'blurb': "Built from EKO's 1978 schematic (drawing 788, five sheets) and Simon's panel photos. With no "
           "owner's manual, some figures are mine (listed in `EKO SCHEMATIC vs RECANATI.md`). Single trigger "
           'with note memory, so the release sounds at the right pitch.',
- 'quickstart': ['Drop `Recanati v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Recanati v0.3.amxd` on a MIDI track.',
                 'Turn up **Amount VCA**: at 0 you hear nothing.',
                 'Try the Growle preset (fast modulating oscillator).'],
  'banks': [{'name': 'Audio Osc',
@@ -6066,15 +6105,15 @@ ITEMS.append({'slug': 'belaya',
  'name': 'Belaya',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Formanta Polivoks', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Formanta Polivoks', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Belaya Device',
  'tagline': 'A Polivoks-style duophonic synth: two generators, a harsh 2-pole LP/BP filter and repeating '
             'envelopes.',
  'blurb': "Built from Simon's scans of the Russian Polivoks manual, the Polivoks schematics (filter board "
           "U4, modulator board U7) and Sound On Sound's 2010 retro review. The filter is two op-amp "
           'integrators, 12 dB/octave LP or BP, and overdrives harshly when the mixer is pushed.',
- 'quickstart': ['Drop `Belaya v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Belaya v0.3.amxd` on a MIDI track.',
                 '**Voices** 2-Voice: generator I plays the lowest key held, generator II the highest (my '
                 'reading).',
                 "Set an envelope's **Mode** to Repeat and give filter and amp different times for "
@@ -6125,14 +6164,14 @@ ITEMS.append({'slug': 'kachkanar',
  'name': 'Kachkanar',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Formanta EMS-01', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Formanta EMS-01', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Kachkanar Device',
  'tagline': 'An EMS-01-style mono synth plus a divide-down organ and a shared phaser, on one Push keyboard.',
  'blurb': 'Built from the 21 Russian EMS-01 schematic sheets, with ranges from the Museum of Soviet Synths '
           'text. The synth has a Polivoks-type 2-pole LP/BP filter; the organ is divide-down with six '
           'timbres (Harpsichord, Vibraphone, Piano, Organ, Ensemble 1 and 2).',
- 'quickstart': ['Drop `Kachkanar v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Kachkanar v0.3.amxd` on a MIDI track.',
                 'Organ bank: **Keyboard** Synth, Organ, Split (organ below the Split point) or Both.',
                 'Phaser: **Ph Synth** and **Ph Organ** send each part through the phaser.'],
  'banks': [{'name': 'Modulator',
@@ -6215,8 +6254,8 @@ ITEMS.append({'slug': 'haoma',
  'name': 'Haoma',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.2 · working in Live and on Push (Simon, 5 Dec 2026)',
- 'facts': {'version': '0.2', 'based on': 'SOMA Lyra-8', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.4 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.4', 'based on': 'SOMA Lyra-8', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Haoma Device',
  'tagline': 'A Lyra-8-style organismic synth: eight voices played by touching pads, tuned freely by eight '
             'knobs, with a Scale Guide to cling to.',
@@ -6225,7 +6264,7 @@ ITEMS.append({'slug': 'haoma',
           'knobs glow green near a scale note and light fully within 5 cents of it, with the nearest note '
           'and cents shown on screen. Nothing snaps. No schematics exist, so every Hz, second and dB range '
           'is my own choice.',
- 'quickstart': ['Drop `Haoma v0.2.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Haoma v0.4.amxd` on a MIDI track.',
                 "Set Push's layout to **Sequential, In Key, C Major**: every pad row is sensors 1-8.",
                 "Touch pads to open voices; turn **Tune 1-8** to set each voice's pitch.",
                 "Guide / Setup bank: **Guide** Off, Live's Scale or Own (then **Key** and **Scale**)."],
@@ -6292,8 +6331,8 @@ ITEMS.append({'slug': 'dartford',
  'name': 'Dartford',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Vox Continental (V301E)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Dartford Device',
@@ -6302,7 +6341,7 @@ ITEMS.append({'slug': 'dartford',
  'blurb': 'Built from the JMI service drawings: generator and divider board, key wiring chart, drawbar, tone '
           'filter, pre-amp, swell and vibrato. The drawbar steps, the two tone paths and the swell range '
           'come from the component values.',
- 'quickstart': ['Drop `Dartford v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Dartford v0.3.amxd` on a MIDI track.',
                 'Pull out drawbars in the Drawbars bank; 49 keys from C, MIDI 36 = bottom key (Octave moves '
                 'it).',
                 'CC 64 holds keys, CC 11 is the swell pedal.'],
@@ -6332,8 +6371,8 @@ ITEMS.append({'slug': 'camerano',
  'name': 'Camerano',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Farfisa Professional 222',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Camerano Device',
@@ -6342,7 +6381,7 @@ ITEMS.append({'slug': 'camerano',
  'blurb': 'Built from the Professional 222 service manual: footages, key groups, filter frequencies, '
           "breakback, the 16' solo divider and the clarinet, sharp and kinura networks come from its "
           'drawings. 61 keys, fully polyphonic.',
- 'quickstart': ['Drop `Camerano v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Camerano v0.3.amxd` on a MIDI track.',
                 'Flute, Clarinet and Percussion banks are the tab rows; set their levels in Volumes.',
                 'CC 64 holds keys, CC 11 is the swell pedal.'],
  'banks': [{'name': 'Flute',
@@ -6407,8 +6446,8 @@ ITEMS.append({'slug': 'eindhoven',
  'name': 'Eindhoven',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Philips Philicorda GM751',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Eindhoven Device',
@@ -6417,7 +6456,7 @@ ITEMS.append({'slug': 'eindhoven',
  'blurb': 'Built from the Philicorda GM751 user manual and Philips service manual: sawtooth generators, '
           'couplers, the five VOX filter networks, the bass filter, the 17-key split and chord table, and '
           'the reverb.',
- 'quickstart': ['Drop `Eindhoven v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Eindhoven v0.3.amxd` on a MIDI track.',
                 "Press a coupler (8', 4', 2') and a VOX colour; a coupler must be on for I, II, IV and V to "
                 'sound.',
                 'Knobs bank: **Keyboard** Full, Split (17 bass keys) or Chords.'],
@@ -6466,8 +6505,8 @@ ITEMS.append({'slug': 'aspio',
  'name': 'Aspio',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3',
            'based on': 'Farfisa Compact Deluxe',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Aspio Device',
@@ -6476,7 +6515,7 @@ ITEMS.append({'slug': 'aspio',
  'blurb': 'Built from Farfisa drawing SM/70 (five sheets). The Compact **Duo** operating manual was used '
           "only where the Deluxe's tab rail matches. 61 keys: the lowest 12 are always bass, and **Grey "
           'Keys** gives the next 12 to the bass or the treble.',
- 'quickstart': ['Drop `Aspio v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Aspio v0.3.amxd` on a MIDI track.',
                 'Key 0 is C1 (MIDI 36); Octave moves it ±2 octaves.',
                 'Voices bank for the tabs; **MT Booster** and the knee lever in 2 2/3 + Booster and '
                 'Effects.'],
@@ -6534,14 +6573,14 @@ ITEMS.append({'slug': 'meije',
  'name': 'Meije',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Eminent 310 Unique', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Eminent 310 Unique', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Meije Device',
  'tagline': 'An Eminent 310-style organ: upper and lower manuals, pedal, sustain voices, strings ensemble '
             'and the Orbitone.',
  'blurb': 'Two manuals, a 13-note-style pedal, solo and sustain voices, a strings ensemble and the Orbitone '
           'chorus/tremolo, all from one Push keyboard. All gen~, no samples.',
- 'quickstart': ['Drop `Meije v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Meije v0.3.amxd` on a MIDI track.',
                 'Lower bank: **Keyboard** Upper, Split, Split+Ped or Pedal Keys; **Split** point default C3.',
                 'CC 64 holds keys, CC 11 is the swell pedal.'],
  'banks': [{'name': 'Upper',
@@ -6635,14 +6674,14 @@ ITEMS.append({'slug': 'musone',
  'name': 'Musone',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1 · not yet tried in Live or on Push',
- 'facts': {'version': '0.1', 'based on': 'Crumar Multiman', 'push screen': 'custom (Live 13 / Max 9.2)'},
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Crumar Multiman', 'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Musone Device',
  'tagline': 'A Multiman-style string machine: Cello and Violin through an ensemble, filtered Brass, Piano '
             'and Clavichord, and a left-hand bass.',
  'blurb': 'Built from the 1975 Multiman schematic set. 61 keys F to F, split into an **A** half and a **B** '
           'half, with a volume per half for every section, so cello can sit left and violin right.',
- 'quickstart': ['Drop `Musone v0.1.amxd` on a MIDI track.',
+ 'quickstart': ['Drop `Musone v0.3.amxd` on a MIDI track.',
                 'Set **Split** (Piano + Bass bank, default C3).',
                 'Turn **Bass** on: the lowest key held in the A half also plays a bass note.'],
  'banks': [{'name': 'Strings',
@@ -7006,8 +7045,8 @@ ITEMS.append({'slug': 'ferrous',
  'name': 'Ferrous',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1b · confirmed by Simon in Live and on Push 3 standalone (10 Dec 2026)',
- 'facts': {'version': '0.1b', 'based on': 'Sophie 0.6.0, a Pung/Schwung module (MIT, Matt Estela + digisophie)',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Sophie 0.6.0, a Pung/Schwung module (MIT, Matt Estela + digisophie)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Ferrous Device',
  'tagline': 'Metallic FM percussion, one sound per device, made to sit on Drum Rack pads.',
@@ -7015,7 +7054,7 @@ ITEMS.append({'slug': 'ferrous',
           'Shard, Pipe, Boom), a crusher, drive, a multimode filter and a comb "ring". Sophie is one instrument '
           'with 16 pads; Ferrous is one sound per device, so it fits a Drum Rack and Push edits whichever pad is '
           'selected with its normal controls. The **Sound** menu offers Sophie\'s 16 factory pads.',
- 'quickstart': ['Drop `Ferrous v0.1b.amxd` on a Drum Rack pad (or a MIDI track to try one sound).',
+ 'quickstart': ['Drop `Ferrous v0.3.amxd` on a Drum Rack pad (or a MIDI track to try one sound).',
                 'Pick a starting point with **Sound** (Sound bank, encoder 8): Kick, Snare, hats, cymbals, bells and so on.',
                 'Shape it with **Model**, **Color**, **Metal**, **Feedback**, **Decay** and **Sweep**.',
                 'Repeat on other pads to build a kit, then save the Drum Rack and send it to Push with Ferrous.'],
@@ -7046,8 +7085,8 @@ ITEMS.append({'slug': 'ferrous',
                'text': 'Header with sound name, model and a hit lamp; operators (ratios + a feedback curl), envelope with '
                        'a playhead after each hit, tone (crush steps, drive curve, filter shape) and the ring echoes. The '
                        'section being edited is lit.'}],
- 'gotchas': ['Use v0.1b: in v0.1 notes went through the slow js queue, so 16 Ferrous in one rack made hits ~3 s late and Live sluggish.',
-             'A Drum Rack preset refers to the .amxd by its path in the User Library: keep Ferrous v0.1b in `_Makers/Claude/1 Devices` on both the Mac and Push.'],
+ 'gotchas': ['Use v0.1b or later: in v0.1 notes went through the slow js queue, so 16 Ferrous in one rack made hits ~3 s late and Live sluggish.',
+             'A Drum Rack preset refers to the .amxd by its path in the User Library: the three Ferrous Kits use v0.1b, so keep that in `_Makers/Claude/1 Devices` on both the Mac and Push.'],
  'sections': [{'label': 'sources', 'type': 'plain',
                'data': ['Sophie 0.6.0 source (Pung/Schwung module, MIT): engine checked against the compiled C, 26/26 cases.']}]})
 
@@ -7115,8 +7154,8 @@ ITEMS.append({'slug': 'mosaic',
  'name': 'Mosaic',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.1h · sound confirmed by Simon in Live; Push screen seen on Push (10 Dec 2026)',
- 'facts': {'version': '0.1h', 'based on': 'Amino 1.2.1.1, a Pung/Schwung module (MIT, klaine)',
+ 'status': 'v0.3 · complete (Simon, 23 Dec 2026)',
+ 'facts': {'version': '0.3', 'based on': 'Amino 1.2.1.1, a Pung/Schwung module (MIT, klaine)',
            'push screen': 'custom (Live 13 / Max 9.2)'},
  'folder': 'Mosaic Device',
  'tagline': 'An 8-bit wavetable synth with Amino\'s 74 tables and 324 factory sounds.',
@@ -7124,7 +7163,7 @@ ITEMS.append({'slug': 'mosaic',
           'X-Mod, Dirt and Drive, a multimode filter, three envelopes, two LFOs, a 3-slot mod matrix, and Chorus, '
           'Delay and Reverb. Six voices. The wavetables are built into the device, so it needs no samples. '
           '**Category** and **Sound** load Amino\'s factory sounds.',
- 'quickstart': ['Drop `Mosaic v0.1h.amxd` on a MIDI track, in Live or on Push.',
+ 'quickstart': ['Drop `Mosaic v0.3.amxd` on a MIDI track, in Live or on Push.',
                 'Pick **Category** and **Sound** on the Main bank.',
                 'Move **Osc 1 Wave** and **Osc 1 Wave Env** for the wavetable sweep, then **Cutoff** in the Filter bank.',
                 'Edits are saved with the Set; a sound only reloads when Category or Sound changes.'],
@@ -7165,7 +7204,7 @@ ITEMS.append({'slug': 'mosaic',
              'Flanger, Phaser, Tremolo, Drive, Comp, EQ and Trance Gate effects. 179 of 324 factory sounds are complete; '
              '145 lose an effect, a layer or a chord.',
              'The largest gen~ code of any device so far: it can take a few seconds to compile when it loads.',
-             'v0.1 to v0.1f were silent or test builds; use v0.1h.'],
+             'v0.1 to v0.1f were silent or test builds; use v0.1h or later.'],
  'sections': [{'label': 'sources', 'type': 'plain',
                'data': ['Amino 1.2.1.1 source (Pung/Schwung module, MIT): 168 of 179 complete sounds match the compiled C within 3 dB / 3 semitones.']}]})
 
@@ -8649,7 +8688,7 @@ ITEMS.append({'slug': 'relais',
  'name': 'Relais',
  'kind': 'Instrument',
  'author': 'Claude',
- 'status': 'v0.4 · pad patching works on Push 3 (Simon, 21 Dec 2026); v0.3/v0.4 screen and pad colours untested',
+ 'status': 'v0.5 · complete (Simon, 23 Dec 2026)',
  'folder': 'Relais Device',
  'tagline': 'A 1950s-studio event network: clocks, a word generator, tone generators and logic set each other off through pins you place on the '
             'pads.',
@@ -8660,11 +8699,11 @@ ITEMS.append({'slug': 'relais',
  'facts': {'based on': 'the idea of the 1950s studios (NWDR Cologne): pulse and sine generators, noise, relays and counters wired together; the '
                        "Studie II scale (5^(1/25), from Stockhausen's Studie II, 1954)",
            'push screen': 'custom (Live 13 / Max 9.2)',
-           'version': '0.4',
+           'version': '0.5',
            'modules': '8',
            'pins': '64 (one per pad)',
            'presets': '14'},
- 'quickstart': ['Put `Relais v0.4.amxd` on a MIDI track. Erste Studie plays straight away.',
+ 'quickstart': ['Put `Relais v0.5.amxd` on a MIDI track. Erste Studie plays straight away.',
                 'Press **Patch** (button 3). The pads are now the grid: **rows send**, **columns receive**, in the order Takt A, Takt B, Wort, '
                 'Sinus, Puls, Rauschen, Zufall, Zaehler.',
                 'Choose **Pin Kind** and **Pin Chance** on the Patch bank, then tap a pad to place a pin. Tap it again to remove it; hold it and '
@@ -8672,7 +8711,7 @@ ITEMS.append({'slug': 'relais',
                 'Load **Leer** (the empty preset) and try **Takt A -> Sinus, Fire** with A Rate 1/4: a four-to-the-floor kick.',
                 'Everything stopped? Press **Restart** (button 5).'],
  'controls': [{'title': 'Buttons',
-               'intro': 'The same in every bank.',
+               'intro': 'The same in every bank except Memories.',
                'rows': [['Run', 'button 2', 'Starts and stops both clocks.'],
                         ['Patch',
                          'button 3',
@@ -8803,7 +8842,7 @@ ITEMS.append({'slug': 'relais',
  'banks': [{'name': 'Network',
             'encoders': ['Scale', 'Density', 'Echo Time', 'Echo Feedback', 'Echo Mix', 'Hall', 'Hall Size', 'Output'],
             'buttons': ['Run', 'Patch', 'Kick', 'Restart', '-', 'Clear', 'Screen'],
-            'note': 'The buttons are the same in every bank: **Run** (button 2), **Patch** (3), **Kick** (4), **Restart** (5), **Clear** (7), '
+            'note': 'The buttons are the same in every bank except Memories: **Run** (button 2), **Patch** (3), **Kick** (4), **Restart** (5), **Clear** (7), '
                     '**Screen** (8).'},
            {'name': 'Patch',
             'encoders': ['Pin Kind', 'Pin Chance', 'Kick To', 'Keys', 'Grid Colours', '-', '-', '-'],
@@ -8865,8 +8904,346 @@ ITEMS.append({'slug': 'relais',
               {'label': 'sources',
                'type': 'plain',
                'data': ['Studie II scale: Wikipedia, "Studie II" (81 pitches from 100 Hz, ratio 5^(1/25)).',
-                        'v0.1 (21 Dec 2026) first build; v0.2 Restart; v0.3 Grid Colours; v0.4 English words and icons on the module boxes. All '
+                        'v0.1 (21 Dec 2026) first build; v0.2 Restart; v0.3 Grid Colours; v0.4 English words and icons on the module boxes; v0.5 patch memories. All '
                         'asked for by Simon after trying it on Push. An illustrated A4 patching guide (PDF) is beside the device.']}]})
+
+# Appended to site_data.py on 22 Dec 2026: Messwand v0.2 (device 79).
+# Banks and ranges come from mw_params.py.
+ITEMS.append({'slug': 'messwand',
+ 'name': 'Messwand',
+ 'kind': 'Audio Effect',
+ 'author': 'Claude',
+ 'status': 'v0.2 · played by Simon (Dec 2026); the v0.2 Loop step is untested',
+ 'folder': 'Messwand Device',
+ 'tagline': "Hainbach's wall of test equipment as one effect: sine and word generators, a scanner, tube amp, stepped filters, lock-in and event "
+            'recorder, with feedback round the lot.',
+ 'blurb': '"Messwand" means measuring wall. Hainbach makes music from old laboratory and broadcast test equipment patched together with BNC cables. '
+          'Messwand puts eight of those units in one fixed patch with a feedback cable round the whole wall, because on Push the fun is in the '
+          'connections and the feedback between them. The Scanner is the patch bay: its 8 steps pick which source plays, in time with Live.',
+ 'facts': {'based on': "the units on Hainbach's test-equipment wall, as he describes them in interviews and video notes (see sources); all internal "
+                       'numbers are my settings, no manuals were found',
+           'push screen': 'custom (Live 13 / Max 9.2)',
+           'version': '0.2',
+           'units': '8',
+           'presets': '24',
+           'in / out': 'mono in, stereo out'},
+ 'quickstart': ['Put `Messwand v0.2.amxd` on an audio track. **Clean Wall** passes audio through unchanged.',
+                'Raise **Sine** on the Wall bank to hear the Tone Generator (440 Hz).',
+                'Try the presets: **Self Oscillation**, **Octave Pings** (press **Ping**), **Lock-in Beats** (Lissajous figures on the scope), '
+                '**Scanner Steps** (with the transport running).',
+                'Set **Scan** and the eight Scanner channels to build your own patch; turn on units with their On switches.',
+                'Keep your monitors down when Feedback and Amp gain are both high.'],
+ 'controls': [{'title': 'Buttons',
+               'intro': 'The same in every bank.',
+               'rows': [['Ping', 'button 2', 'Sends a short click into the wall, which makes the filters ring.'],
+                        ['Hold', 'button 3', "Freezes the Event Recorder's memory."],
+                        ['Screen', 'button 8', 'The custom Push screen on or off.']]},
+              {'title': 'Wall',
+               'intro': 'The sources, the Scanner speed, the feedback loop and the output.',
+               'rows': [['Input', '0 - 100 %', "Level of the track's audio into the wall."],
+                        ['Sine Level', '0 - 100 %', 'Level of the Tone Generator.'],
+                        ['Words Level', '0 - 100 %', 'Level of the Word Generator.'],
+                        ['Noise Level', '0 - 100 %', 'Level of the noise source.'],
+                        ['Scan Rate',
+                         'Off / 1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars',
+                         "How long each Scanner step lasts, locked to Live's beat (free-running when the transport stops). **Off**: no scanning, all "
+                         'four sources are mixed at their levels.'],
+                        ['Feedback',
+                         '0 - 110 %',
+                         "How much of the wall's output goes back into the start (the blue cable). Above 100 % on purpose. Loud with the Amp: watch "
+                         'your monitors.'],
+                        ['Mix', '0 - 100 %', 'Dry / wet.'],
+                        ['Output', '-24 - 12 dB', 'Output level.']]},
+              {'title': 'Sine',
+               'intro': 'Tone Generator (tube sine generator).',
+               'rows': [['Sine Mode',
+                         'Fixed / Beat / Wobble',
+                         '**Fixed**. **Beat**: beat-frequency-oscillator style, six times the drift, and below 60 Hz the waveform bends. **Wobble**: '
+                         'swept up and back in time with Live.'],
+                        ['Frequency', '10 - 20000 Hz', 'Tone Generator pitch.'],
+                        ['Fine', '-100 - 100', 'Fine tune.'],
+                        ['Drift', '0 - 100 %', 'Slow tube-style pitch drift.'],
+                        ['Tube', '0 - 100 %', 'Tube warmth.'],
+                        ['Sweep Range', '0 - 10', 'How far Wobble sweeps.'],
+                        ['Sweep Rate', '1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars / 4 Bars / 8 Bars', 'How fast Wobble sweeps, in time with Live.'],
+                        ['Square', '0 - 100 %', 'Blends towards a square wave.']]},
+              {'title': 'Words',
+               'intro': 'Word Generator (HP 8006A style).',
+               'rows': [['Bits 1-4', '16 patterns (.... to XXXX)', 'Four bits of the 16-bit word (X = on).'],
+                        ['Bits 5-8', '16 patterns (.... to XXXX)', 'The next four bits.'],
+                        ['Bits 9-12', '16 patterns (.... to XXXX)', 'The next four bits.'],
+                        ['Bits 13-16', '16 patterns (.... to XXXX)', 'The last four bits.'],
+                        ['Word Length', '1 - 16', 'How many bits before the word repeats.'],
+                        ['Clock',
+                         '1/64 ... 10 kHz (14)',
+                         'Bit rate: note values synced to Live, or audio rates (20 Hz to 10 kHz) where the word becomes a buzzy pitched tone.'],
+                        ['Pulse Width', '2 - 100 %', 'Width of each pulse.'],
+                        ['Pulse Mode', 'RZ / NRZ / Bipolar', '**RZ** (return to zero), **NRZ** (held), **Bipolar** (+ and -).']]},
+              {'title': 'Scanner',
+               'intro': 'The 8-step multiplexer: the patch bay of the wall.',
+               'rows': [['Channel 1', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 1.'],
+                        ['Channel 2', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 2.'],
+                        ['Channel 3', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 3.'],
+                        ['Channel 4', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 4.'],
+                        ['Channel 5', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 5.'],
+                        ['Channel 6', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 6.'],
+                        ['Channel 7', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 7.'],
+                        ['Channel 8', 'Skip / Off / Input / Sine / Words / Noise / Mix / Loop', 'What plays on step 8.'],
+                        ['Choices',
+                         '',
+                         '**Skip** removes the step (shorter pattern). **Off**: a silent step. **Input / Sine / Words / Noise**: that source at its '
+                         "Wall level (a source at 0 % is silent). **Mix**: all four. **Loop**: the wall's own output back in at full strength, so "
+                         'the previous step carries on and the Amp, filters and Recorder keep reworking it.']]},
+              {'title': 'Amp',
+               'intro': 'Tube Selective Amplifier.',
+               'rows': [['Amp', 'Off / On', 'Selective Amplifier on / off.'],
+                        ['Amp Gain', '0 - 60 dB', 'Up to +60 dB.'],
+                        ['Amp Freq', '20 - 16000 Hz', 'Centre or corner frequency.'],
+                        ['Resonance', '0 - 100 %', 'Push it high and the amp self-oscillates; the UEBERSTEUERT (overload) lamp lights.'],
+                        ['Amp Mode', 'Band / Low / High', 'Band, low or high pass.'],
+                        ['Amp Tube', '0 - 100 %', 'Tube overdrive.'],
+                        ['Amp Level', '-24 - 12 dB', 'Level after the amp.']]},
+              {'title': 'Octaves',
+               'intro': 'Octave Filter set (B&K 1613 style).',
+               'rows': [['Octaves', 'Off / On', 'Octave Filter on / off.'],
+                        ['Band', '31.5 ... 16k (10)', 'The octave band, 31.5 Hz to 16 kHz.'],
+                        ['Impedance', '0 - 100 %', 'How sharply the band rings.'],
+                        ['Clicks', '0 - 100 %', 'Level of the switch clicks when the band changes.'],
+                        ['Band Step',
+                         'Hold / Up / Down / Random / Bounce',
+                         '**Hold**, or step the band **Up**, **Down**, **Random** or **Bounce** in time with Live.'],
+                        ['Step Rate', '1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar', 'How often Band Step moves.'],
+                        ['Octave Level', '-24 - 24 dB', 'Level after the filter.']]},
+              {'title': 'Filters',
+               'intro': 'Stepped High / Low Pass (Wandel & Goltermann style).',
+               'rows': [['Filters', 'Off / On', 'High / Low Pass on / off.'],
+                        ['Highpass', '20 ... 20k (31)', 'Stepped in 31 third-octave steps, 20 Hz to 20 kHz.'],
+                        ['Lowpass', '20 ... 20k (31)', 'The same steps.'],
+                        ['Ring', '0 - 100 %', 'How much the dials ring at their pitch.'],
+                        ['Slope', '12 dB / 24 dB / 48 dB', '12, 24 or 48 dB per octave.']]},
+              {'title': 'Lock-in',
+               'intro': 'Lock-in Amplifier.',
+               'rows': [['Lock-in', 'Off / On', 'Lock-in Amplifier on / off.'],
+                        ['Reference',
+                         'Internal / Sine Gen / Words',
+                         'What the signal is multiplied by: **Internal** oscillator, the **Sine Gen**, or the **Words**.'],
+                        ['Ref Freq',
+                         '0.1 - 16000 Hz',
+                         'Internal reference frequency. 0.1 to 5 Hz gives a barber-pole drift with Shift; above about 50 Hz it turns clangorous.'],
+                        ['Phase', '0 - 360', 'Reference phase.'],
+                        ['Time Constant',
+                         '0.01 - 1000 ms',
+                         'How much the output is smoothed. Short (0.1 to 1 ms) for choppy effects, long for slow sweeps.'],
+                        ['Lock Output',
+                         'X / Y / Magnitude / Phase / Shift Up / Shift Down',
+                         '**X / Y** (stereo, draws Lissajous figures), **Magnitude**, **Phase**, **Shift Up** or **Shift Down** (frequency '
+                         'shifting).'],
+                        ['Sensitivity', '0 - 40 dB', 'Input gain into the lock-in.'],
+                        ['Lock Mix', '0 - 100 %', 'Lock-in dry / wet.']]},
+              {'title': 'Recorder',
+               'intro': 'Event Recorder (B&K 7502 style).',
+               'rows': [['Recorder', 'Off / On', 'Event Recorder on / off.'],
+                        ['Rec Time', '1/32 ... 4 s (16)', 'Delay time: synced note values or 50 ms to 4 s.'],
+                        ['Rec Feedback', '0 - 100 %', 'Echo repeats.'],
+                        ['Rec Pitch', '-24 - 24 st', 'Pitch heads, plus or minus 24 semitones.'],
+                        ['Sample Rate', '1000 - 48000 Hz', '1 to 48 kHz.'],
+                        ['Rec Bits', '2 - 16', '2 to 16 bits.'],
+                        ['Rec Mix', '0 - 100 %', 'Recorder level.']]}],
+ 'banks': [{'name': 'Wall',
+            'encoders': ['Input', 'Sine Level', 'Words Level', 'Noise Level', 'Scan Rate', 'Feedback', 'Mix', 'Output'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen'],
+            'note': 'The buttons are the same in every bank: **Ping** (button 2), **Hold** (3), **Screen** (8).'},
+           {'name': 'Sine',
+            'encoders': ['Sine Mode', 'Frequency', 'Fine', 'Drift', 'Tube', 'Sweep Range', 'Sweep Rate', 'Square'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Words',
+            'encoders': ['Bits 1-4', 'Bits 5-8', 'Bits 9-12', 'Bits 13-16', 'Word Length', 'Clock', 'Pulse Width', 'Pulse Mode'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Scanner',
+            'encoders': ['Channel 1', 'Channel 2', 'Channel 3', 'Channel 4', 'Channel 5', 'Channel 6', 'Channel 7', 'Channel 8'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Amp',
+            'encoders': ['Amp', 'Amp Gain', 'Amp Freq', 'Resonance', 'Amp Mode', 'Amp Tube', 'Amp Level', '-'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Octaves',
+            'encoders': ['Octaves', 'Band', 'Impedance', 'Clicks', 'Band Step', 'Step Rate', 'Octave Level', '-'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Filters',
+            'encoders': ['Filters', 'Highpass', 'Lowpass', 'Ring', 'Slope', '-', '-', '-'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Lock-in',
+            'encoders': ['Lock-in', 'Reference', 'Ref Freq', 'Phase', 'Time Constant', 'Lock Output', 'Sensitivity', 'Lock Mix'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Recorder',
+            'encoders': ['Recorder', 'Rec Time', 'Rec Feedback', 'Rec Pitch', 'Sample Rate', 'Rec Bits', 'Rec Mix', '-'],
+            'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']},
+           {'name': 'Presets', 'encoders': ['Preset', '-', '-', '-', '-', '-', '-', '-'], 'buttons': ['Ping', 'Hold', '-', '-', '-', '-', 'Screen']}],
+ 'workflow': [{'title': 'signal path',
+               'text': 'Input, Tone Generator, Word Generator and Noise -> Scanner (8 steps) -> Selective Amp -> Octave Filter -> High / Low Pass -> '
+                       'Lock-in -> Event Recorder -> out, with Feedback from the end back to the start. Every unit after the Scanner has its own On '
+                       'switch.'},
+              {'title': 'the units',
+               'text': "**Tone Generator**: after the Rohde & Schwarz-style tube sine generator (Hainbach's first purchase) · **Word Generator**: "
+                       'after the HP 8006A word generator · **Scanner**: after the Brüel & Kjær 2811 multiplexer · **Selective Amplifier**: after '
+                       'the Rohde & Schwarz tube measuring amplifiers (his "crown jewels") · **Octave Filter**: after the Brüel & Kjær 1613 octave '
+                       'filter set · **High / Low Pass**: after the Wandel & Goltermann Hoch/Tiefpass filters · **Lock-in Amplifier**: after the '
+                       'cyclotron-lab lock-in behind Joranalogue x Hainbach Collide 4 · **Event Recorder**: after the Brüel & Kjær 7502 digital '
+                       'event recorder.'},
+              {'title': 'push 3 screen',
+               'text': 'Page 1 shows the whole wall (eight units with BNC cables and moving dots, the blue feedback cable) and a green oscilloscope. '
+                       'Pages 2-9 show one unit large with the scope: sine dial and readout, 16 bit switches with LEDs, VU meter with overload lamp, '
+                       'rotary band selector, red LED recorder display. Page 10 is the preset list. In X / Y mode the lock-in draws Lissajous '
+                       'figures.'},
+              {'title': 'presets',
+               'text': 'Clean Wall, Warm-Up Sine, Beat Frequency, Wobble Sweep, Word Rhythm, Microsound, Octave Pings, Ringing Dials, Lock-in Beats, '
+                       'Shift Up, Barber Down, Magnitude Fuzz, Nuclear Hum, Scanner Steps, Feedback Tones, Self Oscillation, Event Echo, Pitch Echo '
+                       'Up, Tape Of Dots, Noise Bands, Telemetry, Chopper Lock, Cyclotron, Totem.'}],
+ 'gotchas': ['High Feedback with high Amp gain is loud on purpose (held under about +9 dB by saturation). Watch your monitor level.',
+             'A Scanner step plays its source at the Wall-bank level: if Sine is at 0 %, a Sine step is silent.',
+             'Feedback is added on every Scanner step, not only on Loop steps.',
+             'When the transport stops, the Scanner and synced units keep going on a free-running clock.',
+             "Mono in, stereo out (the lock-in's X / Y gives the stereo)."],
+ 'extra_images': [{'file': 'messwand-scanner', 'caption': 'Push, Scanner bank'},
+                  {'file': 'messwand-words', 'caption': 'Push, Words bank (preset Word Rhythm)'},
+                  {'file': 'messwand-octaves', 'caption': 'Push, Octaves bank (preset Octave Pings)'},
+                  {'file': 'messwand-lockin', 'caption': 'Push, Lock-in bank: X / Y Lissajous on the scope'},
+                  {'file': 'messwand-recorder', 'caption': 'Push, Recorder bank (preset Event Echo)'},
+                  {'file': 'messwand-face', 'caption': 'The Live face: the wall with live cables and the oscilloscope (offline render)'}],
+ 'sections': [{'label': 'recipes',
+               'type': 'notes',
+               'data': ['**Gate sequencer.** Scan 1/16, Input 100 %. Ch 1 Input, Ch 2 Off, Ch 3 Input, Ch 4 Input, Ch 5 Off, Ch 6 Input, Ch 7-8 '
+                        'Skip: a 6-step chopper, 3 against 4.',
+                        '**Tone and hiss.** Sine and Noise about 60 %. Ch 1 Sine, Ch 2 Noise, rest Skip, Scan 1/8. Amp on: Band, Reso 85-95 %, Gain '
+                        '+20 dB, Freq a fifth above the sine. The noise steps make the amp ring its own note.',
+                        '**Random octave pings.** Ch 1 Noise, Ch 2-4 Off, Scan 1/8. Octaves on, Band Step Random, Step Rate 1/16, Impedance high. '
+                        'Add Filters Ring for more.',
+                        '**Lock-in chopper.** Scanner Off, Input up. Lock-in on, Ref Words, Output X / Y, Time Constant 0.1-1 ms. Words like X.X. / '
+                        "XX.. at Clock 1/16: the bits flip your audio's polarity in rhythm, a hard stereo chop.",
+                        '**Frequency-shifted drums.** Lock-in on, Ref Internal, Output Shift Up or Down. Ref Freq 0.1-5 Hz: barber-pole drift; above '
+                        'about 50 Hz: clangorous, like ring mod with a pitch offset.',
+                        '**Kicked self-oscillation.** Feedback 60-80 %, Amp Gain about +30 dB, Reso about 95 % (it sings by itself). Input on one '
+                        'step in four, Off on the others; Octaves Band Step Up. Monitors down.',
+                        '**Data tones.** Words 70 %, Clock at an audio rate (200 Hz-2 kHz): the bits become a pitched buzz. Alternate Words and Sine '
+                        'steps at 1/4.',
+                        '**Frozen echo.** Recorder on: Time 1 Bar, Pitch +12, Rate 6 kHz, Bits 8. Let a bar in, press Hold: it loops at double speed '
+                        'and 8-bit while the Scanner keeps going.',
+                        '**Climbing echoes (Loop).** Ch 1 Input, Ch 2 Loop, rest Skip, Scan 1/4. Recorder on, Time 1/8, Pitch +12: every second beat '
+                        'is a re-pitched echo of the one before.']},
+              {'label': 'rebuilding',
+               'type': 'notes',
+               'data': ['`python3 make_engine.py && python3 make_presets.py && python3 build_messwand.py` in the sources folder (needs the Push '
+                        'Screen Kit beside it). Tests: `cd tests && node test_engine.js` (29).']},
+              {'label': 'sources',
+               'type': 'plain',
+               'data': ["Engadget, How Hainbach tackled 'the Dark Souls of synthesis': "
+                        'https://www.engadget.com/hainbach-interview-landfill-totems-dark-souls-synthesis-test-equipment-music-130025985.html',
+                        'MusicRadar, Hainbach interview: '
+                        'https://musicradar.com/news/hainbach-i-feel-i-make-better-music-when-i-have-to-struggle-with-an-instrument',
+                        'Perfect Circuit, Collide 4: an Interview with Joranalogue + Hainbach: '
+                        'https://www.perfectcircuit.com/signal/joranalogue-hainbach-collide-4-interview',
+                        'Collide 4 manual (lock-in, quadrature, frequency shifting): '
+                        'https://analoguehaven.com/joranalogue-audio-design/collide-4/manual.pdf',
+                        "matrixsynth (Hainbach's video notes): B&K 2811 "
+                        'https://www.matrixsynth.com/2020/01/bruel-kjaer-multiplexer-from-esa-makes.html · W&G filters '
+                        'https://www.matrixsynth.com/2021/04/the-surprising-musicality-of-vintage.html · B&K 7502 '
+                        'https://www.matrixsynth.com/2025/10/the-new-king-of-lofi-sampling-by-bruel.html',
+                        'AudioThing Octaves (B&K 1613-style, with Hainbach): https://www.audiothing.net/effects/Octaves/',
+                        "v0.1 (20 Dec 2026) first build overnight; v0.2 (20 Dec) the Scanner's Loop step works (in v0.1 it was silent like Off)."]}]})
+
+# --------------------------------------------------------------------------
+# HADAL (23 Dec 2026). Text from HADAL v0.1 - READ ME.md; banks from the .amxd.
+# --------------------------------------------------------------------------
+ITEMS.append({
+    "slug": "hadal",
+    "name": "Hadal",
+    "kind": "Instrument",
+    "author": "Claude",
+    "status": "v0.2 · complete (Simon, 23 Dec 2026)",
+    "facts": {"version": "0.2", "based on": "Arturia Pure SUB (signal flow, from its manual)",
+              "push screen": "custom (Live 13 / Max 9.2)", "presets": "16"},
+    "folder": "Hadal Device",
+    "tagline": "A Pure SUB-style mono bass synth: a clean sub, a harmonics engine, texture, nine filter types and a Sub "
+               "Processor.",
+    "blurb": "A bass synth that follows the signal flow in Arturia's Pure SUB manual. A sine **Sub** carries the weight, an "
+             "engine adds harmonics above it (additive **Pressure** or detuned **Reese**), **Texture** adds noise or grit, "
+             "then come the filter, the amp envelope, the **Sub Processor** and a maximizer. All gen~, no samples, so it "
+             "runs on Push standalone. The waveforms, tables, noises and processor modes are my own designs, not Arturia's.",
+    "extra_images": [
+        {"file": "hadal-engine", "caption": "Push, Engine bank: the Pressure engine's harmonics (offline render)"},
+        {"file": "hadal-filter", "caption": "Push, Filter bank (offline render)"},
+        {"file": "hadal-processor", "caption": "Push, Sub Processor bank (offline render)"},
+    ],
+    "quickstart": [
+        "Drop `Hadal v0.2.amxd` on a **fresh** MIDI track, in Live or on Push.",
+        "Play low notes. It is monophonic, and the last note played wins.",
+        "Pick a starting point in the **Presets** bank: 808 Boom, Reese Classic, Wobble and Dub Weight show the range.",
+        "In the **Engine** bank choose **Mode**: Pressure uses **Wave**, Reese uses **Table**. **Morph** moves through either.",
+    ],
+    "banks": [
+        {"name": "Sub", "encoders": ["Sub", "Sub Oct", "Regen", "Regen Lvl", "Phase Md", "Phase", "Eng Out", "Volume"],
+         "buttons": ["Screen"]},
+        {"name": "Engine", "encoders": ["Mode", "Wave", "Table", "Morph", "Detune", "Det Mode", "Width", "Harm Lvl"],
+         "buttons": ["Screen"]},
+        {"name": "Pitch", "encoders": ["Octave", "Coarse", "Fine", "Pitch Env", "Decay 1", "Level", "Decay 2", "Curve"],
+         "buttons": ["Screen"]},
+        {"name": "Texture", "encoders": ["Tex Mode", "Noise", "Tex Lvl", "Tex Pitch", "Tex Key", "Rnd Start", "Shaper", "Shape Amt"],
+         "buttons": ["Screen"]},
+        {"name": "Corroder", "encoders": ["Corr Mod", "Corrode", "Bandwidth", "Corr Freq", "Corr Key", "Tex Width", "Tex EQ Lo", "Tex EQ Hi"],
+         "buttons": ["Screen"]},
+        {"name": "Filter", "encoders": ["Type", "Variation", "Cutoff", "Reso", "Drive", "Character", "Key Track", "Press>Cut"],
+         "buttons": ["Screen"]},
+        {"name": "Routing", "encoders": ["Filt Sub", "Filt Harm", "Filt Tex", "Eng EQ Lo", "Eng EQ Hi", "Velocity", "Voicing", "Bend"],
+         "buttons": ["Screen"]},
+        {"name": "Sub Processor", "encoders": ["SP Mode", "Amount", "Drive", "Frequency", "Color", "Width", "Presence", "Space"],
+         "buttons": ["Screen"]},
+        {"name": "Amp Env", "encoders": ["Attack", "Decay", "Sustain", "Release", "Amp Mode", "Curve", "Maximizer", "Max Gain"],
+         "buttons": ["Screen"]},
+        {"name": "Mod Env", "encoders": ["Attack", "Decay", "Sustain", "Release", "Mod Mode", "> Cutoff", "> Morph", "> Texture"],
+         "buttons": ["Screen"]},
+        {"name": "LFO", "encoders": ["Shape", "Rate", "Sync", "Retrig", "> Cutoff", "> Morph", "> Pitch", "> Amp"],
+         "buttons": ["Screen"]},
+        {"name": "Perform", "encoders": ["Glide", "Gl Mode", "Gl Legato", "Vibrato", "Vib Rate", "Vib Dest", "Vib Fade", "Whl>Vib"],
+         "buttons": ["Screen"]},
+        {"name": "Presets", "encoders": ["Preset"],
+         "buttons": ["Screen"], "note": "**Screen** (button 8) is the same in every bank."},
+    ],
+    "workflow": [
+        {"title": "signal flow",
+         "text": "**Sub** + **Harmonics** engine > Engine EQ > **Engine Out**, plus **Texture** > **Filter** > **Amp Env** > "
+                 "**Sub Processor** > **Maximizer** > Volume. The Routing bank chooses which of Sub, Harmonics and Texture "
+                 "go through the filter; the S, H and T lamps on the screen show it."},
+        {"title": "keeping the low end clean",
+         "text": "**Regen** (Sub bank) puts a clean, in-phase copy of the Sub back in after the filter (Post Filter), after "
+                 "the Sub Processor (Post Proc) or at the very end (Post FX), so heavy filtering or drive doesn't thin out "
+                 "the bass. **Regen Lvl** trims it by up to 12 dB either way."},
+        {"title": "808 pitch drop",
+         "text": "Pitch bank: **Pitch Env** sets how far the pitch starts above the note (up to 72 semitones), **Decay 1** is "
+                 "the fast click, **Level** is where it hands over, and **Decay 2** is the slower fall."},
+        {"title": "texture and corroder",
+         "text": "**Tex Mode** Noise adds one of eight noises. **Corroder** roughens the engine's own signal instead: a very "
+                 "short delay whose time is shaken by noise, a sine, a saw or a square."},
+        {"title": "filter character",
+         "text": "**Variation** picks the slope or mode, and the screen names it. **Character** means something different for "
+                 "each type: Shape for Classic and Analog, Rage for Rage, Spread for Surgeon and Cluster, Mix for Phaser, "
+                 "Dry for Ripple, Damping for Reverb, Jitter for Lofi."},
+        {"title": "sub processor",
+         "text": "Eight modes: Weight, Valve, Grind, Fold, Octaver, Pump, Talkbox and Dub Space. All use the same six dials "
+                 "(Drive, Frequency, Color, Width, Presence, Space), and **Amount** brings the effect in. The lows stay mono "
+                 "whatever Width is set to."},
+    ],
+    "gotchas": [
+        "Pure SUB's effects rack, assignable modulators, macros, waveform editor and MPE are left out. Put Live's own effects "
+        "after Hadal, and use a Rack for macros.",
+        "v0.1 was silent on Push. Use v0.2.",
+    ],
+    "sections": [
+        {"label": "sources", "type": "plain", "data": [
+            "Arturia Pure SUB User Manual v1.0.0 (27 Aug 2026).",
+            "Where the manual doesn't say what is inside (the Sub Processor chains, for example), the design is my own; the "
+            "read-me in the device folder lists each case.",
+        ]},
+    ],
+})
 
 # ---------------------------------------------------------------- picture index
 # Fold-out picture index at the top of the landing page (build_site.py
@@ -8960,13 +9337,105 @@ CATEGORY = {
     'checksum': 'other',
     'parity': 'sampler',
     'relais': 'synth',
+    'messwand': 'other',
+    'hadal': 'synth',
 }
 for _it in ITEMS:
     _it.setdefault("category", CATEGORY.get(_it["slug"], ""))
 
 # Picture index uses the Live face render (page 1 of the 10 Dec 2026 Face Kit
 # previews, images/<slug>-face.png) where one exists (Simon, 18 Dec 2026).
-GALLERY_IMAGE = ['allele', 'alloy', 'aspio', 'athanor', 'belaya', 'breakwater', 'camerano', 'cherwell', 'conero', 'cyclostyle', 'dartford', 'eindhoven', 'ferrous', 'fx-dice', 'gesso', 'gossamer', 'guadalupe', 'haoma', 'hornet', 'junction', 'kachkanar', 'lodestone', 'meije', 'mosaic', 'musone', 'niagara', 'pollen', 'prospect', 'recanati', 'snarl', 'spall', 'tenryu', 'topanga', 'triptych', 'undertow', 'updraft', 'relais']
+GALLERY_IMAGE = ['allele', 'alloy', 'aspio', 'athanor', 'belaya', 'breakwater', 'camerano', 'cherwell', 'conero', 'cyclostyle', 'dartford', 'eindhoven', 'ferrous', 'fx-dice', 'gesso', 'gossamer', 'guadalupe', 'haoma', 'hornet', 'junction', 'kachkanar', 'lodestone', 'meije', 'mosaic', 'musone', 'niagara', 'pollen', 'prospect', 'recanati', 'snarl', 'spall', 'tenryu', 'topanga', 'triptych', 'undertow', 'updraft', 'relais', 'messwand']
 for _it in ITEMS:
     if _it["slug"] in GALLERY_IMAGE:
         _it.setdefault("gallery_image", _it["slug"] + "-face")
+
+# ------------------------------------------------------------ patch memories
+# 23 Dec 2026: every synth below has the same 256 memories (Patch Memory kit),
+# so the Memories bank, the "patch memories" section, its two pictures and the
+# fact are written once here and added to each page. A new synth with memories
+# needs one line: slug -> (device name, where it is in Live, what a memory leaves out,
+# any extra note).
+_PAGE, _MEM, _END = "the **MEMORIES** page", "the **MEM** page", "the memory panel at the right-hand end of the device"
+_TUNE = "**Tune** (it belongs to the instrument, not the sound)"
+MEMORIES = {
+    "alloy": ("Alloy", _PAGE, _TUNE, None),
+    "updraft": ("Updraft", _PAGE, _TUNE, None),
+    "gossamer": ("Gossamer", _MEM, _TUNE, None),
+    "triptych": ("Triptych", _PAGE, _TUNE, None),
+    "snarl": ("Snarl", _PAGE, _TUNE, None),
+    "undertow": ("Undertow", _PAGE, None, None),
+    "hornet": ("Hornet", _MEM, _TUNE, None),
+    "haoma": ("Haoma", _PAGE, None, {"title": "more than a preset", "text": "A memory also stores Touch, Pad Map, Hold Gate and the Scale Guide settings, which the presets leave alone, and all eight Tune dials."}),
+    "lodestone": ("Lodestone", _PAGE, _TUNE, None),
+    "ferrous": ("Ferrous", _PAGE, None, {"title": "on a drum rack", "text": "Every pad's Ferrous shares the same 256 memories, so a drum stored on one pad can be recalled on any other. **Tune** is stored too, because it is the drum's pitch."}),
+    "mosaic": ("Mosaic", _MEM, None, {"title": "category and sound", "text": "These two only load factory sounds, so after a Recall they still show whichever factory sound you picked last."}),
+    "relais": ("Relais", _END, "**Pin Kind**, **Pin Chance** and **Grid Colours** (they set how you work, not the sound)", {"title": "pins", "text": "A memory holds the whole network: all 64 pins with their kinds and chances, as well as every module's dials."}),
+    "junction": ("Junction", _PAGE, _TUNE, None),
+    "dartford": ("Dartford", _PAGE, _TUNE, None),
+    "camerano": ("Camerano", _PAGE, _TUNE, None),
+    "eindhoven": ("Eindhoven", _PAGE, _TUNE, None),
+    "niagara": ("Niagara", _PAGE, _TUNE, None),
+    "conero": ("Conero", _MEM, _TUNE, None),
+    "tenryu": ("Tenryu", _MEM, "**Tuning** (it belongs to the instrument, not the sound)", None),
+    "guadalupe": ("Guadalupe", _PAGE, _TUNE, {"title": "more than a preset", "text": "A memory also stores Volume, LFO Sync and the Mod Wheel dial, which the presets leave alone."}),
+    "cherwell": ("Cherwell", _PAGE, "**Fine Tune** (it tunes the instrument, not the sound)", None),
+    "gesso": ("Gesso", _MEM, None, None),
+    "meije": ("Meije", _PAGE, _TUNE, None),
+    "musone": ("Musone", _PAGE, _TUNE, None),
+    "topanga": ("Topanga", _MEM, _TUNE, {"title": "more than a preset", "text": "A memory also stores what the presets leave alone: Hold, Chord, the lever settings, Transpose, Volume, LFO Sync, Voices and Pan Spread."}),
+    "recanati": ("Recanati", _MEM, "**Pitch** (it tunes the instrument, not the sound)", None),
+    "belaya": ("Belaya", _PAGE, _TUNE, None),
+    "kachkanar": ("Kachkanar", _MEM, _TUNE, None),
+    "aspio": ("Aspio", _PAGE, _TUNE, None),
+    "ondes-martenot": ("Ondes Martenot", _END, "**Bend Range** (it has to match your pads, not the sound)", None),
+    "hadal": ("Hadal", _END, None, None),
+}
+
+
+def _memory_section(name, where, left_out, extra):
+    live = where != _END
+    out = [
+        {"title": "256 memories",
+         "text": "Sixteen groups, **A** to **P**, of sixteen numbers, all empty to begin with. There are no names: a sound "
+                 "lives in a place, such as C3."},
+        {"title": "on push",
+         "text": "Open the last bank, **Memories**. Turn **Group** and **Number** to choose a place; this doesn't change what "
+                 "you hear. **Store** (button 4) writes the current sound there in one press, over whatever was in it. "
+                 "**Recall** (button 2) loads it. **Undo** (button 6) takes back the last Store or Recall; press it again to redo."},
+        {"title": "reading the map",
+         "text": "A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash "
+                 "under a number marks the memory you are playing, with *edited* at the right once you move a dial."},
+        {"title": "in live",
+         "text": "The same map is on " + where + ". Click a cell to choose it, then press RECALL, STORE or UNDO."},
+        {"title": "what is stored",
+         "text": "Every dial of the sound, at its exact value" + (", except " + left_out if left_out else "")
+                 + ". Which built-in " + ("sound" if name in ("Mosaic", "Ferrous") else "preset")
+                 + " you started from isn't kept, only what the dials were set to." if name != "Ondes Martenot" else
+                 "Every dial of the sound, at its exact value, except " + left_out + "."},
+        {"title": "where they are kept",
+         "text": "In `User Library/Patch Memories/" + name + ".json`, shared by every " + name + " in every Set on that machine, "
+                 "so memories survive deleting the device. The version before the last Store sits beside it as `" + name
+                 + ".bak.json`. A Set still saves its own sound, so overwriting a memory never changes an old Set."},
+    ]
+    if extra:
+        out.insert(5, extra)
+    return {"label": "patch memories", "type": "notes", "data": out}
+
+
+for _it in ITEMS:
+    if _it["slug"] in MEMORIES:
+        _n, _where, _out, _extra = MEMORIES[_it["slug"]]
+        _it.setdefault("facts", {})["patch memories"] = "256"
+        _it["banks"].append({
+            "name": "Memories", "encoders": ["Group", "Number"], "buttons": ["Recall", "Store", "Undo", "Screen"],
+            "note": "**Recall** is button 2, **Store** 4, **Undo** 6 and **Screen** 8."})
+        _secs = _it.setdefault("sections", [])
+        _secs.insert(0, _memory_section(_n, _where, _out, _extra))
+        _pics = _it.setdefault("extra_images", [])
+        _pics.append({"file": _it["slug"] + "-memories", "caption": "Push, Memories bank (offline render)"})
+        if _where != _END:
+            _pics.append({"file": _it["slug"] + "-memories-live", "caption": "Live, memories page (offline render)"})
+        if not any("own memories" in g for g in _it.get("gotchas", [])):
+            _it.setdefault("gotchas", []).append(
+                "The Mac and Push each keep their own memories; there is no copying between them yet.")

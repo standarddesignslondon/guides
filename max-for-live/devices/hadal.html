@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hadal — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">80</p>
+  <h1>hadal</h1>
+  <p class="ch-sub">A Pure SUB-style mono bass synth: a clean sub, a harmonics engine, texture, nine filter types and a Sub Processor.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/hadal.png" alt="Hadal"></div><figcaption>hadal</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/hadal-engine.png" alt="Push, Engine bank: the Pressure engine&#x27;s harmonics (offline render)"></div><figcaption>push, engine bank: the pressure engine&#x27;s harmonics (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/hadal-filter.png" alt="Push, Filter bank (offline render)"></div><figcaption>push, filter bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/hadal-processor.png" alt="Push, Sub Processor bank (offline render)"></div><figcaption>push, sub processor bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/hadal-memories.png" alt="Push, Memories bank (offline render)"></div><figcaption>push, memories bank (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">80.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">A bass synth that follows the signal flow in Arturia&#x27;s Pure SUB manual. A sine <b>Sub</b> carries the weight, an engine adds harmonics above it (additive <b>Pressure</b> or detuned <b>Reese</b>), <b>Texture</b> adds noise or grit, then come the filter, the amp envelope, the <b>Sub Processor</b> and a maximizer. All gen~, no samples, so it runs on Push standalone. The waveforms, tables, noises and processor modes are my own designs, not Arturia&#x27;s.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · complete (simon, 23 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>based on</dt><dd>Arturia Pure SUB (signal flow, from its manual)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>presets</dt><dd>16</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>folder</dt><dd>Hadal Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">80.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Hadal v0.2.amxd</code> on a <b>fresh</b> MIDI track, in Live or on Push.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Play low notes. It is monophonic, and the last note played wins.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Pick a starting point in the <b>Presets</b> bank: 808 Boom, Reese Classic, Wobble and Dub Weight show the range.</span></li>
+<li><span class="step-n">04</span><span class="step-t">In the <b>Engine</b> bank choose <b>Mode</b>: Pressure uses <b>Wave</b>, Reese uses <b>Table</b>. <b>Morph</b> moves through either.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">80.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">sub</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Sub</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sub Oct</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Regen</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Regen Lvl</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Phase Md</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Phase</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Eng Out</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">engine</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wave</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Table</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Morph</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Detune</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Det Mode</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Harm Lvl</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">pitch</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Octave</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Coarse</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Pitch Env</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Decay 1</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Level</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Decay 2</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Curve</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">texture</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tex Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Noise</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Tex Lvl</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tex Pitch</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Tex Key</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Rnd Start</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Shaper</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Shape Amt</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">corroder</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Corr Mod</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Corrode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Bandwidth</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Corr Freq</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Corr Key</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Tex Width</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tex EQ Lo</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tex EQ Hi</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filter</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Type</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Variation</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Cutoff</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Reso</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Character</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Key Track</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Press&gt;Cut</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">routing</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Filt Sub</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Filt Harm</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Filt Tex</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Eng EQ Lo</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Eng EQ Hi</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Velocity</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Voicing</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Bend</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">sub processor</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">SP Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Amount</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Drive</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Color</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Presence</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Space</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amp env</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Amp Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Curve</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Maximizer</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Max Gain</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">mod env</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Attack</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Decay</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sustain</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Release</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mod Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">&gt; Cutoff</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">&gt; Morph</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">&gt; Texture</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lfo</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Shape</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Rate</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Sync</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Retrig</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">&gt; Cutoff</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">&gt; Morph</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">&gt; Pitch</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">&gt; Amp</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">perform</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Glide</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Gl Mode</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Gl Legato</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Vibrato</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Vib Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Vib Dest</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Vib Fade</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Whl&gt;Vib</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc empty"><span class="enc-n">2</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Screen</b> (button 8) is the same in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">memories</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Number</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall</span>
+<span class="btn">Store</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">80.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">signal flow</h3><p><b>Sub</b> + <b>Harmonics</b> engine &gt; Engine EQ &gt; <b>Engine Out</b>, plus <b>Texture</b> &gt; <b>Filter</b> &gt; <b>Amp Env</b> &gt; <b>Sub Processor</b> &gt; <b>Maximizer</b> &gt; Volume. The Routing bank chooses which of Sub, Harmonics and Texture go through the filter; the S, H and T lamps on the screen show it.</p>
+<h3 class="sub">keeping the low end clean</h3><p><b>Regen</b> (Sub bank) puts a clean, in-phase copy of the Sub back in after the filter (Post Filter), after the Sub Processor (Post Proc) or at the very end (Post FX), so heavy filtering or drive doesn&#x27;t thin out the bass. <b>Regen Lvl</b> trims it by up to 12 dB either way.</p>
+<h3 class="sub">808 pitch drop</h3><p>Pitch bank: <b>Pitch Env</b> sets how far the pitch starts above the note (up to 72 semitones), <b>Decay 1</b> is the fast click, <b>Level</b> is where it hands over, and <b>Decay 2</b> is the slower fall.</p>
+<h3 class="sub">texture and corroder</h3><p><b>Tex Mode</b> Noise adds one of eight noises. <b>Corroder</b> roughens the engine&#x27;s own signal instead: a very short delay whose time is shaken by noise, a sine, a saw or a square.</p>
+<h3 class="sub">filter character</h3><p><b>Variation</b> picks the slope or mode, and the screen names it. <b>Character</b> means something different for each type: Shape for Classic and Analog, Rage for Rage, Spread for Surgeon and Cluster, Mix for Phaser, Dry for Ripple, Damping for Reverb, Jitter for Lofi.</p>
+<h3 class="sub">sub processor</h3><p>Eight modes: Weight, Valve, Grind, Fold, Octaver, Pump, Talkbox and Dub Space. All use the same six dials (Drive, Frequency, Color, Width, Presence, Space), and <b>Amount</b> brings the effect in. The lows stay mono whatever Width is set to.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">80.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Pure SUB&#x27;s effects rack, assignable modulators, macros, waveform editor and MPE are left out. Put Live&#x27;s own effects after Hadal, and use a Rack for macros.</li><li>v0.1 was silent on Push. Use v0.2.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">80.5</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. There are no names: a sound lives in a place, such as C3.</p>
+<h3 class="sub">on push</h3><p>Open the last bank, <b>Memories</b>. Turn <b>Group</b> and <b>Number</b> to choose a place; this doesn&#x27;t change what you hear. <b>Store</b> (button 4) writes the current sound there in one press, over whatever was in it. <b>Recall</b> (button 2) loads it. <b>Undo</b> (button 6) takes back the last Store or Recall; press it again to redo.</p>
+<h3 class="sub">reading the map</h3><p>A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash under a number marks the memory you are playing, with <i>edited</i> at the right once you move a dial.</p>
+<h3 class="sub">in live</h3><p>The same map is on the memory panel at the right-hand end of the device. Click a cell to choose it, then press RECALL, STORE or UNDO.</p>
+<h3 class="sub">what is stored</h3><p>Every dial of the sound, at its exact value. Which built-in preset you started from isn&#x27;t kept, only what the dials were set to.</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Hadal.json</code>, shared by every Hadal in every Set on that machine, so memories survive deleting the device. The version before the last Store sits beside it as <code>Hadal.bak.json</code>. A Set still saves its own sound, so overwriting a memory never changes an old Set.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">80.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Arturia Pure SUB User Manual v1.0.0 (27 Aug 2026).</li><li>Where the manual doesn&#x27;t say what is inside (the Sub Processor chains, for example), the design is my own; the read-me in the device folder lists each case.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="messwand.html"><span>previous</span>messwand</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-24</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

@@ -14,19 +14,19 @@
   <h1>ferrous</h1>
   <p class="ch-sub">Metallic FM percussion, one sound per device, made to sit on Drum Rack pads.</p>
 </header>
-<figure class="shot"><div class="shot-frame"><img src="../images/ferrous.png" alt="Ferrous"></div><figcaption>ferrous</figcaption></figure>
+<figure class="shot"><div class="shot-frame"><img src="../images/ferrous.png" alt="Ferrous"></div><figcaption>ferrous</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/ferrous-memories.png" alt="Push, Memories bank (offline render)"></div><figcaption>push, memories bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/ferrous-memories-live.png" alt="Live, memories page (offline render)"></div><figcaption>live, memories page (offline render)</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">66.0</span><h2>about</h2></div>
   <div class="block-body">
     <p class="lead">A gen~ rebuild of Sophie&#x27;s C sound engine: FM metal percussion with six models (Fuse, Stack, Split, Shard, Pipe, Boom), a crusher, drive, a multimode filter and a comb &quot;ring&quot;. Sophie is one instrument with 16 pads; Ferrous is one sound per device, so it fits a Drum Rack and Push edits whichever pad is selected with its normal controls. The <b>Sound</b> menu offers Sophie&#x27;s 16 factory pads.</p>
-    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1b · confirmed by simon in live and on push 3 standalone (10 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1b</dd></div><div class="fact"><dt>based on</dt><dd>Sophie 0.6.0, a Pung/Schwung module (MIT, Matt Estela + digisophie)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Ferrous Device</dd></div></dl>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.3 · complete (simon, 23 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.3</dd></div><div class="fact"><dt>based on</dt><dd>Sophie 0.6.0, a Pung/Schwung module (MIT, Matt Estela + digisophie)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>folder</dt><dd>Ferrous Device</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
   <div class="block-label"><span class="bl-num">66.1</span>
   <h2>quick start</h2></div>
   <div class="block-body"><ol class="steps">
-<li><span class="step-n">01</span><span class="step-t">Drop <code>Ferrous v0.1b.amxd</code> on a Drum Rack pad (or a MIDI track to try one sound).</span></li>
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Ferrous v0.3.amxd</code> on a Drum Rack pad (or a MIDI track to try one sound).</span></li>
 <li><span class="step-n">02</span><span class="step-t">Pick a starting point with <b>Sound</b> (Sound bank, encoder 8): Kick, Snare, hats, cymbals, bells and so on.</span></li>
 <li><span class="step-n">03</span><span class="step-t">Shape it with <b>Model</b>, <b>Color</b>, <b>Metal</b>, <b>Feedback</b>, <b>Decay</b> and <b>Sweep</b>.</span></li>
 <li><span class="step-n">04</span><span class="step-t">Repeat on other pads to build a kit, then save the Drum Rack and send it to Push with Ferrous.</span></li>
@@ -125,6 +125,26 @@
 <span class="btn">Screen</span>
 </div>
 <p class="bank-note">Hit (button 2) auditions the sound.</p>
+</div>
+<div class="bank">
+<div class="bank-head">memories</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Number</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall</span>
+<span class="btn">Store</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
 </div></div>
 </section>
 <section class="block" id="workflow">
@@ -136,10 +156,21 @@
 <section class="block" id="gotchas">
   <div class="block-label"><span class="bl-num">66.5</span>
   <h2>gotchas</h2></div>
-  <div class="block-body"><ul class="gotchas"><li>Use v0.1b: in v0.1 notes went through the slow js queue, so 16 Ferrous in one rack made hits ~3 s late and Live sluggish.</li><li>A Drum Rack preset refers to the .amxd by its path in the User Library: keep Ferrous v0.1b in <code>_Makers/Claude/1 Devices</code> on both the Mac and Push.</li></ul></div>
+  <div class="block-body"><ul class="gotchas"><li>Use v0.1b or later: in v0.1 notes went through the slow js queue, so 16 Ferrous in one rack made hits ~3 s late and Live sluggish.</li><li>A Drum Rack preset refers to the .amxd by its path in the User Library: the three Ferrous Kits use v0.1b, so keep that in <code>_Makers/Claude/1 Devices</code> on both the Mac and Push.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">66.6</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. There are no names: a sound lives in a place, such as C3.</p>
+<h3 class="sub">on push</h3><p>Open the last bank, <b>Memories</b>. Turn <b>Group</b> and <b>Number</b> to choose a place; this doesn&#x27;t change what you hear. <b>Store</b> (button 4) writes the current sound there in one press, over whatever was in it. <b>Recall</b> (button 2) loads it. <b>Undo</b> (button 6) takes back the last Store or Recall; press it again to redo.</p>
+<h3 class="sub">reading the map</h3><p>A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash under a number marks the memory you are playing, with <i>edited</i> at the right once you move a dial.</p>
+<h3 class="sub">in live</h3><p>The same map is on the <b>MEMORIES</b> page. Click a cell to choose it, then press RECALL, STORE or UNDO.</p>
+<h3 class="sub">what is stored</h3><p>Every dial of the sound, at its exact value. Which built-in sound you started from isn&#x27;t kept, only what the dials were set to.</p>
+<h3 class="sub">on a drum rack</h3><p>Every pad&#x27;s Ferrous shares the same 256 memories, so a drum stored on one pad can be recalled on any other. <b>Tune</b> is stored too, because it is the drum&#x27;s pitch.</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Ferrous.json</code>, shared by every Ferrous in every Set on that machine, so memories survive deleting the device. The version before the last Store sits beside it as <code>Ferrous.bak.json</code>. A Set still saves its own sound, so overwriting a memory never changes an old Set.</p></div>
 </section>
 <section class="block" id="sources">
-  <div class="block-label"><span class="bl-num">66.6</span>
+  <div class="block-label"><span class="bl-num">66.7</span>
   <h2>sources</h2></div>
   <div class="block-body"><ul class="plain"><li>Sophie 0.6.0 source (Pung/Schwung module, MIT): engine checked against the compiled C, 26/26 cases.</li></ul></div>
 </section>
@@ -148,7 +179,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-22</span>
+  <div class="sf-col"><span>generated 2026-12-24</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

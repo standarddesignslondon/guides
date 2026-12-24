@@ -14,19 +14,19 @@
   <h1>mosaic</h1>
   <p class="ch-sub">An 8-bit wavetable synth with Amino&#x27;s 74 tables and 324 factory sounds.</p>
 </header>
-<figure class="shot"><div class="shot-frame"><img src="../images/mosaic.png" alt="Mosaic"></div><figcaption>mosaic</figcaption></figure>
+<figure class="shot"><div class="shot-frame"><img src="../images/mosaic.png" alt="Mosaic"></div><figcaption>mosaic</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/mosaic-memories.png" alt="Push, Memories bank (offline render)"></div><figcaption>push, memories bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/mosaic-memories-live.png" alt="Live, memories page (offline render)"></div><figcaption>live, memories page (offline render)</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">68.0</span><h2>about</h2></div>
   <div class="block-body">
     <p class="lead">A gen~ rebuild of one layer of Amino&#x27;s voice: two 8-bit wavetable oscillators (74 tables of 64 waves), X-Mod, Dirt and Drive, a multimode filter, three envelopes, two LFOs, a 3-slot mod matrix, and Chorus, Delay and Reverb. Six voices. The wavetables are built into the device, so it needs no samples. <b>Category</b> and <b>Sound</b> load Amino&#x27;s factory sounds.</p>
-    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1h · sound confirmed by simon in live; push screen seen on push (10 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1h</dd></div><div class="fact"><dt>based on</dt><dd>Amino 1.2.1.1, a Pung/Schwung module (MIT, klaine)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Mosaic Device</dd></div></dl>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.3 · complete (simon, 23 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.3</dd></div><div class="fact"><dt>based on</dt><dd>Amino 1.2.1.1, a Pung/Schwung module (MIT, klaine)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>folder</dt><dd>Mosaic Device</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
   <div class="block-label"><span class="bl-num">68.1</span>
   <h2>quick start</h2></div>
   <div class="block-body"><ol class="steps">
-<li><span class="step-n">01</span><span class="step-t">Drop <code>Mosaic v0.1h.amxd</code> on a MIDI track, in Live or on Push.</span></li>
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Mosaic v0.3.amxd</code> on a MIDI track, in Live or on Push.</span></li>
 <li><span class="step-n">02</span><span class="step-t">Pick <b>Category</b> and <b>Sound</b> on the Main bank.</span></li>
 <li><span class="step-n">03</span><span class="step-t">Move <b>Osc 1 Wave</b> and <b>Osc 1 Wave Env</b> for the wavetable sweep, then <b>Cutoff</b> in the Filter bank.</span></li>
 <li><span class="step-n">04</span><span class="step-t">Edits are saved with the Set; a sound only reloads when Category or Sound changes.</span></li>
@@ -247,6 +247,26 @@
 <div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
 </div>
 <p class="bank-note">Button 8 is Screen in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">memories</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Number</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall</span>
+<span class="btn">Store</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
 </div></div>
 </section>
 <section class="block" id="workflow">
@@ -258,10 +278,21 @@
 <section class="block" id="gotchas">
   <div class="block-label"><span class="bl-num">68.5</span>
   <h2>gotchas</h2></div>
-  <div class="block-body"><ul class="gotchas"><li>Left out from Amino: layers 2-4, chords, scale quantise, the Aux envelope, matrix slots 4-8 and Via, and the Flanger, Phaser, Tremolo, Drive, Comp, EQ and Trance Gate effects. 179 of 324 factory sounds are complete; 145 lose an effect, a layer or a chord.</li><li>The largest gen~ code of any device so far: it can take a few seconds to compile when it loads.</li><li>v0.1 to v0.1f were silent or test builds; use v0.1h.</li></ul></div>
+  <div class="block-body"><ul class="gotchas"><li>Left out from Amino: layers 2-4, chords, scale quantise, the Aux envelope, matrix slots 4-8 and Via, and the Flanger, Phaser, Tremolo, Drive, Comp, EQ and Trance Gate effects. 179 of 324 factory sounds are complete; 145 lose an effect, a layer or a chord.</li><li>The largest gen~ code of any device so far: it can take a few seconds to compile when it loads.</li><li>v0.1 to v0.1f were silent or test builds; use v0.1h or later.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">68.6</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. There are no names: a sound lives in a place, such as C3.</p>
+<h3 class="sub">on push</h3><p>Open the last bank, <b>Memories</b>. Turn <b>Group</b> and <b>Number</b> to choose a place; this doesn&#x27;t change what you hear. <b>Store</b> (button 4) writes the current sound there in one press, over whatever was in it. <b>Recall</b> (button 2) loads it. <b>Undo</b> (button 6) takes back the last Store or Recall; press it again to redo.</p>
+<h3 class="sub">reading the map</h3><p>A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash under a number marks the memory you are playing, with <i>edited</i> at the right once you move a dial.</p>
+<h3 class="sub">in live</h3><p>The same map is on the <b>MEM</b> page. Click a cell to choose it, then press RECALL, STORE or UNDO.</p>
+<h3 class="sub">what is stored</h3><p>Every dial of the sound, at its exact value. Which built-in sound you started from isn&#x27;t kept, only what the dials were set to.</p>
+<h3 class="sub">category and sound</h3><p>These two only load factory sounds, so after a Recall they still show whichever factory sound you picked last.</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Mosaic.json</code>, shared by every Mosaic in every Set on that machine, so memories survive deleting the device. The version before the last Store sits beside it as <code>Mosaic.bak.json</code>. A Set still saves its own sound, so overwriting a memory never changes an old Set.</p></div>
 </section>
 <section class="block" id="sources">
-  <div class="block-label"><span class="bl-num">68.6</span>
+  <div class="block-label"><span class="bl-num">68.7</span>
   <h2>sources</h2></div>
   <div class="block-body"><ul class="plain"><li>Amino 1.2.1.1 source (Pung/Schwung module, MIT): 168 of 179 complete sounds match the compiled C within 3 dB / 3 semitones.</li></ul></div>
 </section>
@@ -270,7 +301,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-22</span>
+  <div class="sf-col"><span>generated 2026-12-24</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

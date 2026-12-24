@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>messwand — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">79</p>
+  <h1>messwand</h1>
+  <p class="ch-sub">Hainbach&#x27;s wall of test equipment as one effect: sine and word generators, a scanner, tube amp, stepped filters, lock-in and event recorder, with feedback round the lot.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/messwand.png" alt="Messwand"></div><figcaption>messwand</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-scanner.png" alt="Push, Scanner bank"></div><figcaption>push, scanner bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-words.png" alt="Push, Words bank (preset Word Rhythm)"></div><figcaption>push, words bank (preset word rhythm)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-octaves.png" alt="Push, Octaves bank (preset Octave Pings)"></div><figcaption>push, octaves bank (preset octave pings)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-lockin.png" alt="Push, Lock-in bank: X / Y Lissajous on the scope"></div><figcaption>push, lock-in bank: x / y lissajous on the scope</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-recorder.png" alt="Push, Recorder bank (preset Event Echo)"></div><figcaption>push, recorder bank (preset event echo)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/messwand-face.png" alt="The Live face: the wall with live cables and the oscilloscope (offline render)"></div><figcaption>the live face: the wall with live cables and the oscilloscope (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">79.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">&quot;Messwand&quot; means measuring wall. Hainbach makes music from old laboratory and broadcast test equipment patched together with BNC cables. Messwand puts eight of those units in one fixed patch with a feedback cable round the whole wall, because on Push the fun is in the connections and the feedback between them. The Scanner is the patch bay: its 8 steps pick which source plays, in time with Live.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · played by simon (dec 2026); the v0.2 loop step is untested</dd></div><div class="fact"><dt>based on</dt><dd>the units on Hainbach&#x27;s test-equipment wall, as he describes them in interviews and video notes (see sources); all internal numbers are my settings, no manuals were found</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>units</dt><dd>8</dd></div><div class="fact"><dt>presets</dt><dd>24</dd></div><div class="fact"><dt>in / out</dt><dd>mono in, stereo out</dd></div><div class="fact"><dt>folder</dt><dd>Messwand Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">79.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Messwand v0.2.amxd</code> on an audio track. <b>Clean Wall</b> passes audio through unchanged.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Raise <b>Sine</b> on the Wall bank to hear the Tone Generator (440 Hz).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Try the presets: <b>Self Oscillation</b>, <b>Octave Pings</b> (press <b>Ping</b>), <b>Lock-in Beats</b> (Lissajous figures on the scope), <b>Scanner Steps</b> (with the transport running).</span></li>
+<li><span class="step-n">04</span><span class="step-t">Set <b>Scan</b> and the eight Scanner channels to build your own patch; turn on units with their On switches.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Keep your monitors down when Feedback and Amp gain are both high.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">79.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">buttons</h3>
+<p class="lead">The same in every bank.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Ping<span class="rng">button 2</span></dt><dd>Sends a short click into the wall, which makes the filters ring.</dd></div>
+<div class="ctl-row"><dt>Hold<span class="rng">button 3</span></dt><dd>Freezes the Event Recorder&#x27;s memory.</dd></div>
+<div class="ctl-row"><dt>Screen<span class="rng">button 8</span></dt><dd>The custom Push screen on or off.</dd></div>
+</dl>
+<h3 class="sub">wall</h3>
+<p class="lead">The sources, the Scanner speed, the feedback loop and the output.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Input<span class="rng">0 - 100 %</span></dt><dd>Level of the track&#x27;s audio into the wall.</dd></div>
+<div class="ctl-row"><dt>Sine Level<span class="rng">0 - 100 %</span></dt><dd>Level of the Tone Generator.</dd></div>
+<div class="ctl-row"><dt>Words Level<span class="rng">0 - 100 %</span></dt><dd>Level of the Word Generator.</dd></div>
+<div class="ctl-row"><dt>Noise Level<span class="rng">0 - 100 %</span></dt><dd>Level of the noise source.</dd></div>
+<div class="ctl-row"><dt>Scan Rate<span class="rng">Off / 1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars</span></dt><dd>How long each Scanner step lasts, locked to Live&#x27;s beat (free-running when the transport stops). <b>Off</b>: no scanning, all four sources are mixed at their levels.</dd></div>
+<div class="ctl-row"><dt>Feedback<span class="rng">0 - 110 %</span></dt><dd>How much of the wall&#x27;s output goes back into the start (the blue cable). Above 100 % on purpose. Loud with the Amp: watch your monitors.</dd></div>
+<div class="ctl-row"><dt>Mix<span class="rng">0 - 100 %</span></dt><dd>Dry / wet.</dd></div>
+<div class="ctl-row"><dt>Output<span class="rng">-24 - 12 dB</span></dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">sine</h3>
+<p class="lead">Tone Generator (tube sine generator).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Sine Mode<span class="rng">Fixed / Beat / Wobble</span></dt><dd><b>Fixed</b>. <b>Beat</b>: beat-frequency-oscillator style, six times the drift, and below 60 Hz the waveform bends. <b>Wobble</b>: swept up and back in time with Live.</dd></div>
+<div class="ctl-row"><dt>Frequency<span class="rng">10 - 20000 Hz</span></dt><dd>Tone Generator pitch.</dd></div>
+<div class="ctl-row"><dt>Fine<span class="rng">-100 - 100</span></dt><dd>Fine tune.</dd></div>
+<div class="ctl-row"><dt>Drift<span class="rng">0 - 100 %</span></dt><dd>Slow tube-style pitch drift.</dd></div>
+<div class="ctl-row"><dt>Tube<span class="rng">0 - 100 %</span></dt><dd>Tube warmth.</dd></div>
+<div class="ctl-row"><dt>Sweep Range<span class="rng">0 - 10</span></dt><dd>How far Wobble sweeps.</dd></div>
+<div class="ctl-row"><dt>Sweep Rate<span class="rng">1/16 / 1/8 / 1/4 / 1/2 / 1 Bar / 2 Bars / 4 Bars / 8 Bars</span></dt><dd>How fast Wobble sweeps, in time with Live.</dd></div>
+<div class="ctl-row"><dt>Square<span class="rng">0 - 100 %</span></dt><dd>Blends towards a square wave.</dd></div>
+</dl>
+<h3 class="sub">words</h3>
+<p class="lead">Word Generator (HP 8006A style).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Bits 1-4<span class="rng">16 patterns (.... to XXXX)</span></dt><dd>Four bits of the 16-bit word (X = on).</dd></div>
+<div class="ctl-row"><dt>Bits 5-8<span class="rng">16 patterns (.... to XXXX)</span></dt><dd>The next four bits.</dd></div>
+<div class="ctl-row"><dt>Bits 9-12<span class="rng">16 patterns (.... to XXXX)</span></dt><dd>The next four bits.</dd></div>
+<div class="ctl-row"><dt>Bits 13-16<span class="rng">16 patterns (.... to XXXX)</span></dt><dd>The last four bits.</dd></div>
+<div class="ctl-row"><dt>Word Length<span class="rng">1 - 16</span></dt><dd>How many bits before the word repeats.</dd></div>
+<div class="ctl-row"><dt>Clock<span class="rng">1/64 ... 10 kHz (14)</span></dt><dd>Bit rate: note values synced to Live, or audio rates (20 Hz to 10 kHz) where the word becomes a buzzy pitched tone.</dd></div>
+<div class="ctl-row"><dt>Pulse Width<span class="rng">2 - 100 %</span></dt><dd>Width of each pulse.</dd></div>
+<div class="ctl-row"><dt>Pulse Mode<span class="rng">RZ / NRZ / Bipolar</span></dt><dd><b>RZ</b> (return to zero), <b>NRZ</b> (held), <b>Bipolar</b> (+ and -).</dd></div>
+</dl>
+<h3 class="sub">scanner</h3>
+<p class="lead">The 8-step multiplexer: the patch bay of the wall.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Channel 1<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 1.</dd></div>
+<div class="ctl-row"><dt>Channel 2<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 2.</dd></div>
+<div class="ctl-row"><dt>Channel 3<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 3.</dd></div>
+<div class="ctl-row"><dt>Channel 4<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 4.</dd></div>
+<div class="ctl-row"><dt>Channel 5<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 5.</dd></div>
+<div class="ctl-row"><dt>Channel 6<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 6.</dd></div>
+<div class="ctl-row"><dt>Channel 7<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 7.</dd></div>
+<div class="ctl-row"><dt>Channel 8<span class="rng">Skip / Off / Input / Sine / Words / Noise / Mix / Loop</span></dt><dd>What plays on step 8.</dd></div>
+<div class="ctl-row"><dt>Choices</dt><dd><b>Skip</b> removes the step (shorter pattern). <b>Off</b>: a silent step. <b>Input / Sine / Words / Noise</b>: that source at its Wall level (a source at 0 % is silent). <b>Mix</b>: all four. <b>Loop</b>: the wall&#x27;s own output back in at full strength, so the previous step carries on and the Amp, filters and Recorder keep reworking it.</dd></div>
+</dl>
+<h3 class="sub">amp</h3>
+<p class="lead">Tube Selective Amplifier.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Amp<span class="rng">Off / On</span></dt><dd>Selective Amplifier on / off.</dd></div>
+<div class="ctl-row"><dt>Amp Gain<span class="rng">0 - 60 dB</span></dt><dd>Up to +60 dB.</dd></div>
+<div class="ctl-row"><dt>Amp Freq<span class="rng">20 - 16000 Hz</span></dt><dd>Centre or corner frequency.</dd></div>
+<div class="ctl-row"><dt>Resonance<span class="rng">0 - 100 %</span></dt><dd>Push it high and the amp self-oscillates; the UEBERSTEUERT (overload) lamp lights.</dd></div>
+<div class="ctl-row"><dt>Amp Mode<span class="rng">Band / Low / High</span></dt><dd>Band, low or high pass.</dd></div>
+<div class="ctl-row"><dt>Amp Tube<span class="rng">0 - 100 %</span></dt><dd>Tube overdrive.</dd></div>
+<div class="ctl-row"><dt>Amp Level<span class="rng">-24 - 12 dB</span></dt><dd>Level after the amp.</dd></div>
+</dl>
+<h3 class="sub">octaves</h3>
+<p class="lead">Octave Filter set (B&amp;K 1613 style).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Octaves<span class="rng">Off / On</span></dt><dd>Octave Filter on / off.</dd></div>
+<div class="ctl-row"><dt>Band<span class="rng">31.5 ... 16k (10)</span></dt><dd>The octave band, 31.5 Hz to 16 kHz.</dd></div>
+<div class="ctl-row"><dt>Impedance<span class="rng">0 - 100 %</span></dt><dd>How sharply the band rings.</dd></div>
+<div class="ctl-row"><dt>Clicks<span class="rng">0 - 100 %</span></dt><dd>Level of the switch clicks when the band changes.</dd></div>
+<div class="ctl-row"><dt>Band Step<span class="rng">Hold / Up / Down / Random / Bounce</span></dt><dd><b>Hold</b>, or step the band <b>Up</b>, <b>Down</b>, <b>Random</b> or <b>Bounce</b> in time with Live.</dd></div>
+<div class="ctl-row"><dt>Step Rate<span class="rng">1/32 / 1/16 / 1/8 / 1/4 / 1/2 / 1 Bar</span></dt><dd>How often Band Step moves.</dd></div>
+<div class="ctl-row"><dt>Octave Level<span class="rng">-24 - 24 dB</span></dt><dd>Level after the filter.</dd></div>
+</dl>
+<h3 class="sub">filters</h3>
+<p class="lead">Stepped High / Low Pass (Wandel &amp; Goltermann style).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Filters<span class="rng">Off / On</span></dt><dd>High / Low Pass on / off.</dd></div>
+<div class="ctl-row"><dt>Highpass<span class="rng">20 ... 20k (31)</span></dt><dd>Stepped in 31 third-octave steps, 20 Hz to 20 kHz.</dd></div>
+<div class="ctl-row"><dt>Lowpass<span class="rng">20 ... 20k (31)</span></dt><dd>The same steps.</dd></div>
+<div class="ctl-row"><dt>Ring<span class="rng">0 - 100 %</span></dt><dd>How much the dials ring at their pitch.</dd></div>
+<div class="ctl-row"><dt>Slope<span class="rng">12 dB / 24 dB / 48 dB</span></dt><dd>12, 24 or 48 dB per octave.</dd></div>
+</dl>
+<h3 class="sub">lock-in</h3>
+<p class="lead">Lock-in Amplifier.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Lock-in<span class="rng">Off / On</span></dt><dd>Lock-in Amplifier on / off.</dd></div>
+<div class="ctl-row"><dt>Reference<span class="rng">Internal / Sine Gen / Words</span></dt><dd>What the signal is multiplied by: <b>Internal</b> oscillator, the <b>Sine Gen</b>, or the <b>Words</b>.</dd></div>
+<div class="ctl-row"><dt>Ref Freq<span class="rng">0.1 - 16000 Hz</span></dt><dd>Internal reference frequency. 0.1 to 5 Hz gives a barber-pole drift with Shift; above about 50 Hz it turns clangorous.</dd></div>
+<div class="ctl-row"><dt>Phase<span class="rng">0 - 360</span></dt><dd>Reference phase.</dd></div>
+<div class="ctl-row"><dt>Time Constant<span class="rng">0.01 - 1000 ms</span></dt><dd>How much the output is smoothed. Short (0.1 to 1 ms) for choppy effects, long for slow sweeps.</dd></div>
+<div class="ctl-row"><dt>Lock Output<span class="rng">X / Y / Magnitude / Phase / Shift Up / Shift Down</span></dt><dd><b>X / Y</b> (stereo, draws Lissajous figures), <b>Magnitude</b>, <b>Phase</b>, <b>Shift Up</b> or <b>Shift Down</b> (frequency shifting).</dd></div>
+<div class="ctl-row"><dt>Sensitivity<span class="rng">0 - 40 dB</span></dt><dd>Input gain into the lock-in.</dd></div>
+<div class="ctl-row"><dt>Lock Mix<span class="rng">0 - 100 %</span></dt><dd>Lock-in dry / wet.</dd></div>
+</dl>
+<h3 class="sub">recorder</h3>
+<p class="lead">Event Recorder (B&amp;K 7502 style).</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Recorder<span class="rng">Off / On</span></dt><dd>Event Recorder on / off.</dd></div>
+<div class="ctl-row"><dt>Rec Time<span class="rng">1/32 ... 4 s (16)</span></dt><dd>Delay time: synced note values or 50 ms to 4 s.</dd></div>
+<div class="ctl-row"><dt>Rec Feedback<span class="rng">0 - 100 %</span></dt><dd>Echo repeats.</dd></div>
+<div class="ctl-row"><dt>Rec Pitch<span class="rng">-24 - 24 st</span></dt><dd>Pitch heads, plus or minus 24 semitones.</dd></div>
+<div class="ctl-row"><dt>Sample Rate<span class="rng">1000 - 48000 Hz</span></dt><dd>1 to 48 kHz.</dd></div>
+<div class="ctl-row"><dt>Rec Bits<span class="rng">2 - 16</span></dt><dd>2 to 16 bits.</dd></div>
+<div class="ctl-row"><dt>Rec Mix<span class="rng">0 - 100 %</span></dt><dd>Recorder level.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">79.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">wall</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Input</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Sine Level</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Words Level</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Noise Level</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Scan Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Feedback</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Output</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The buttons are the same in every bank: <b>Ping</b> (button 2), <b>Hold</b> (3), <b>Screen</b> (8).</p>
+</div>
+<div class="bank">
+<div class="bank-head">sine</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Sine Mode</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Frequency</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Fine</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Drift</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Tube</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Sweep Range</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sweep Rate</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Square</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">words</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Bits 1-4</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Bits 5-8</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Bits 9-12</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bits 13-16</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Word Length</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Clock</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Pulse Width</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Pulse Mode</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">scanner</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Channel 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Channel 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Channel 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Channel 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Channel 5</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Channel 6</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Channel 7</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Channel 8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">amp</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Amp</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Amp Gain</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Amp Freq</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Resonance</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Amp Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Amp Tube</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Amp Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">octaves</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Octaves</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Band</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Impedance</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Clicks</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Band Step</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Step Rate</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Octave Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">filters</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Filters</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Highpass</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Lowpass</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ring</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Slope</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">lock-in</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Lock-in</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Reference</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Ref Freq</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Phase</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Time Constant</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Lock Output</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Sensitivity</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Lock Mix</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">recorder</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Recorder</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Rec Time</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Rec Feedback</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Rec Pitch</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Sample Rate</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Rec Bits</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Rec Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Ping</span>
+<span class="btn">Hold</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">79.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">signal path</h3><p>Input, Tone Generator, Word Generator and Noise -&gt; Scanner (8 steps) -&gt; Selective Amp -&gt; Octave Filter -&gt; High / Low Pass -&gt; Lock-in -&gt; Event Recorder -&gt; out, with Feedback from the end back to the start. Every unit after the Scanner has its own On switch.</p>
+<h3 class="sub">the units</h3><p><b>Tone Generator</b>: after the Rohde &amp; Schwarz-style tube sine generator (Hainbach&#x27;s first purchase) · <b>Word Generator</b>: after the HP 8006A word generator · <b>Scanner</b>: after the Brüel &amp; Kjær 2811 multiplexer · <b>Selective Amplifier</b>: after the Rohde &amp; Schwarz tube measuring amplifiers (his &quot;crown jewels&quot;) · <b>Octave Filter</b>: after the Brüel &amp; Kjær 1613 octave filter set · <b>High / Low Pass</b>: after the Wandel &amp; Goltermann Hoch/Tiefpass filters · <b>Lock-in Amplifier</b>: after the cyclotron-lab lock-in behind Joranalogue x Hainbach Collide 4 · <b>Event Recorder</b>: after the Brüel &amp; Kjær 7502 digital event recorder.</p>
+<h3 class="sub">push 3 screen</h3><p>Page 1 shows the whole wall (eight units with BNC cables and moving dots, the blue feedback cable) and a green oscilloscope. Pages 2-9 show one unit large with the scope: sine dial and readout, 16 bit switches with LEDs, VU meter with overload lamp, rotary band selector, red LED recorder display. Page 10 is the preset list. In X / Y mode the lock-in draws Lissajous figures.</p>
+<h3 class="sub">presets</h3><p>Clean Wall, Warm-Up Sine, Beat Frequency, Wobble Sweep, Word Rhythm, Microsound, Octave Pings, Ringing Dials, Lock-in Beats, Shift Up, Barber Down, Magnitude Fuzz, Nuclear Hum, Scanner Steps, Feedback Tones, Self Oscillation, Event Echo, Pitch Echo Up, Tape Of Dots, Noise Bands, Telemetry, Chopper Lock, Cyclotron, Totem.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">79.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>High Feedback with high Amp gain is loud on purpose (held under about +9 dB by saturation). Watch your monitor level.</li><li>A Scanner step plays its source at the Wall-bank level: if Sine is at 0 %, a Sine step is silent.</li><li>Feedback is added on every Scanner step, not only on Loop steps.</li><li>When the transport stops, the Scanner and synced units keep going on a free-running clock.</li><li>Mono in, stereo out (the lock-in&#x27;s X / Y gives the stereo).</li></ul></div>
+</section>
+<section class="block" id="recipes">
+  <div class="block-label"><span class="bl-num">79.6</span>
+  <h2>recipes</h2></div>
+  <div class="block-body"><p><b>Gate sequencer.</b> Scan 1/16, Input 100 %. Ch 1 Input, Ch 2 Off, Ch 3 Input, Ch 4 Input, Ch 5 Off, Ch 6 Input, Ch 7-8 Skip: a 6-step chopper, 3 against 4.</p>
+<p><b>Tone and hiss.</b> Sine and Noise about 60 %. Ch 1 Sine, Ch 2 Noise, rest Skip, Scan 1/8. Amp on: Band, Reso 85-95 %, Gain +20 dB, Freq a fifth above the sine. The noise steps make the amp ring its own note.</p>
+<p><b>Random octave pings.</b> Ch 1 Noise, Ch 2-4 Off, Scan 1/8. Octaves on, Band Step Random, Step Rate 1/16, Impedance high. Add Filters Ring for more.</p>
+<p><b>Lock-in chopper.</b> Scanner Off, Input up. Lock-in on, Ref Words, Output X / Y, Time Constant 0.1-1 ms. Words like X.X. / XX.. at Clock 1/16: the bits flip your audio&#x27;s polarity in rhythm, a hard stereo chop.</p>
+<p><b>Frequency-shifted drums.</b> Lock-in on, Ref Internal, Output Shift Up or Down. Ref Freq 0.1-5 Hz: barber-pole drift; above about 50 Hz: clangorous, like ring mod with a pitch offset.</p>
+<p><b>Kicked self-oscillation.</b> Feedback 60-80 %, Amp Gain about +30 dB, Reso about 95 % (it sings by itself). Input on one step in four, Off on the others; Octaves Band Step Up. Monitors down.</p>
+<p><b>Data tones.</b> Words 70 %, Clock at an audio rate (200 Hz-2 kHz): the bits become a pitched buzz. Alternate Words and Sine steps at 1/4.</p>
+<p><b>Frozen echo.</b> Recorder on: Time 1 Bar, Pitch +12, Rate 6 kHz, Bits 8. Let a bar in, press Hold: it loops at double speed and 8-bit while the Scanner keeps going.</p>
+<p><b>Climbing echoes (Loop).</b> Ch 1 Input, Ch 2 Loop, rest Skip, Scan 1/4. Recorder on, Time 1/8, Pitch +12: every second beat is a re-pitched echo of the one before.</p></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">79.7</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><p><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_messwand.py</code> in the sources folder (needs the Push Screen Kit beside it). Tests: <code>cd tests &amp;&amp; node test_engine.js</code> (29).</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">79.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Engadget, How Hainbach tackled &#x27;the Dark Souls of synthesis&#x27;: https://www.engadget.com/hainbach-interview-landfill-totems-dark-souls-synthesis-test-equipment-music-130025985.html</li><li>MusicRadar, Hainbach interview: https://musicradar.com/news/hainbach-i-feel-i-make-better-music-when-i-have-to-struggle-with-an-instrument</li><li>Perfect Circuit, Collide 4: an Interview with Joranalogue + Hainbach: https://www.perfectcircuit.com/signal/joranalogue-hainbach-collide-4-interview</li><li>Collide 4 manual (lock-in, quadrature, frequency shifting): https://analoguehaven.com/joranalogue-audio-design/collide-4/manual.pdf</li><li>matrixsynth (Hainbach&#x27;s video notes): B&amp;K 2811 https://www.matrixsynth.com/2020/01/bruel-kjaer-multiplexer-from-esa-makes.html · W&amp;G filters https://www.matrixsynth.com/2021/04/the-surprising-musicality-of-vintage.html · B&amp;K 7502 https://www.matrixsynth.com/2025/10/the-new-king-of-lofi-sampling-by-bruel.html</li><li>AudioThing Octaves (B&amp;K 1613-style, with Hainbach): https://www.audiothing.net/effects/Octaves/</li><li>v0.1 (20 Dec 2026) first build overnight; v0.2 (20 Dec) the Scanner&#x27;s Loop step works (in v0.1 it was silent like Off).</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="relais.html"><span>previous</span>relais</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="hadal.html"><span>next</span>hadal</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-24</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

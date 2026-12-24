@@ -14,19 +14,19 @@
   <h1>junction</h1>
   <p class="ch-sub">An ARP 2600-style semi-modular synth: every module and prewired normal, plus eight patch cords on Push banks.</p>
 </header>
-<figure class="shot"><div class="shot-frame"><img src="../images/junction.png" alt="Junction"></div><figcaption>junction</figcaption></figure>
+<figure class="shot"><div class="shot-frame"><img src="../images/junction.png" alt="Junction"></div><figcaption>junction</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/junction-memories.png" alt="Push, Memories bank (offline render)"></div><figcaption>push, memories bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/junction-memories-live.png" alt="Live, memories page (offline render)"></div><figcaption>live, memories page (offline render)</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">42.0</span><h2>about</h2></div>
   <div class="block-body">
     <p class="lead">Every module and normalled connection follows the 2600&#x27;s panel, and patch cords break the normals just as a plug does on the real jacks. Out of the box it plays the 2600&#x27;s own prewired patch: VCO-1 square, VCO-2 pulse and VCO-3 saw into the filter, the ADSR on the filter and VCA, then mixer, pan and spring-style reverb.</p>
-    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · not yet tried in live or on push</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>based on</dt><dd>ARP 2600</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>folder</dt><dd>Junction Device</dd></div></dl>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.3 · complete (simon, 23 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.3</dd></div><div class="fact"><dt>based on</dt><dd>ARP 2600</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>folder</dt><dd>Junction Device</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
   <div class="block-label"><span class="bl-num">42.1</span>
   <h2>quick start</h2></div>
   <div class="block-body"><ol class="steps">
-<li><span class="step-n">01</span><span class="step-t">Drop <code>Junction v0.1.amxd</code> on a MIDI track.</span></li>
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Junction v0.3.amxd</code> on a MIDI track.</span></li>
 <li><span class="step-n">02</span><span class="step-t">Play: mono like the 3604 keyboard, the pitch follows the <b>lowest</b> key held.</span></li>
 <li><span class="step-n">03</span><span class="step-t">Open <b>Cables 1-4</b> and pick a From and a To to patch a cord; try the Lag Melody preset (S/H &gt; Lag &gt; both VCOs).</span></li>
 </ol></div>
@@ -211,6 +211,26 @@
 <span class="btn">Screen</span>
 </div>
 <p class="bank-note"><b>Screen</b> is the button above the display in every bank: it switches between the device&#x27;s own picture and Push&#x27;s normal view.</p>
+</div>
+<div class="bank">
+<div class="bank-head">memories</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Number</span></div>
+<div class="enc empty"><span class="enc-n">3</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">4</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">5</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">6</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">7</span><span class="enc-l">&ndash;</span></div>
+<div class="enc empty"><span class="enc-n">8</span><span class="enc-l">&ndash;</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall</span>
+<span class="btn">Store</span>
+<span class="btn">Undo</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
 </div></div>
 </section>
 <section class="block" id="workflow">
@@ -221,10 +241,20 @@
 <section class="block" id="gotchas">
   <div class="block-label"><span class="bl-num">42.4</span>
   <h2>gotchas</h2></div>
-  <div class="block-body"><ul class="gotchas"><li>The mic preamp, envelope follower and external input are left out (no audio in on an instrument); Left In and Right In are there as patch points.</li><li>Mono only, like the 2600.</li></ul></div>
+  <div class="block-body"><ul class="gotchas"><li>The mic preamp, envelope follower and external input are left out (no audio in on an instrument); Left In and Right In are there as patch points.</li><li>Mono only, like the 2600.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">42.5</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. There are no names: a sound lives in a place, such as C3.</p>
+<h3 class="sub">on push</h3><p>Open the last bank, <b>Memories</b>. Turn <b>Group</b> and <b>Number</b> to choose a place; this doesn&#x27;t change what you hear. <b>Store</b> (button 4) writes the current sound there in one press, over whatever was in it. <b>Recall</b> (button 2) loads it. <b>Undo</b> (button 6) takes back the last Store or Recall; press it again to redo.</p>
+<h3 class="sub">reading the map</h3><p>A coloured cell holds a sound. The bar under each letter shows how full that group is, and the small dash under a number marks the memory you are playing, with <i>edited</i> at the right once you move a dial.</p>
+<h3 class="sub">in live</h3><p>The same map is on the <b>MEMORIES</b> page. Click a cell to choose it, then press RECALL, STORE or UNDO.</p>
+<h3 class="sub">what is stored</h3><p>Every dial of the sound, at its exact value, except <b>Tune</b> (it belongs to the instrument, not the sound). Which built-in preset you started from isn&#x27;t kept, only what the dials were set to.</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Junction.json</code>, shared by every Junction in every Set on that machine, so memories survive deleting the device. The version before the last Store sits beside it as <code>Junction.bak.json</code>. A Set still saves its own sound, so overwriting a memory never changes an old Set.</p></div>
 </section>
 <section class="block" id="sources">
-  <div class="block-label"><span class="bl-num">42.5</span>
+  <div class="block-label"><span class="bl-num">42.6</span>
   <h2>sources</h2></div>
   <div class="block-body"><ul class="plain"><li>ARP 2600 owner&#x27;s manual, Models 2600-2606 service manual, normals chart (comparison in <code>ARP 2600 MANUAL vs JUNCTION.md</code>).</li><li>Original name not used. Figures the sources don&#x27;t give are my own and are marked in the comparison file in the device folder.</li></ul></div>
 </section>
@@ -233,7 +263,7 @@
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-22</span>
+  <div class="sf-col"><span>generated 2026-12-24</span>
   <span>build_site.py</span></div>
 </footer>
 </body>
