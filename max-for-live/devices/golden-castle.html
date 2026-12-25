@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>golden castle — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">81</p>
+  <h1>golden castle</h1>
+  <p class="ch-sub">A two-engine Pigments-style polysynth where the Push pads are a map of the whole synth: hold a source, turn a knob, and it&#x27;s patched.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/golden-castle.png" alt="Golden Castle"></div><figcaption>golden castle</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-pads.png" alt="Push pads on the Castle bank: the map (top six rows) and a one-octave keyboard"></div><figcaption>push pads on the castle bank: the map (top six rows) and a one-octave keyboard</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-hold.png" alt="Push, holding LFO 1: the amounts it moves each control are shown in its colour (offline render)"></div><figcaption>push, holding lfo 1: the amounts it moves each control are shown in its colour (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-mods.png" alt="Push, the Mods list of every routing (offline render)"></div><figcaption>push, the mods list of every routing (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-wavetable.png" alt="Push, Wavetable engine, Table page (offline render)"></div><figcaption>push, wavetable engine, table page (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-modal.png" alt="Push, Modal engine, Collision page (offline render)"></div><figcaption>push, modal engine, collision page (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-filter.png" alt="Push, Filter 1 (offline render)"></div><figcaption>push, filter 1 (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-perform.png" alt="Push, Perform bank (offline render)"></div><figcaption>push, perform bank (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-sound.png" alt="Push, Sound bank: presets, user samples and memories (offline render)"></div><figcaption>push, sound bank: presets, user samples and memories (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-face.png" alt="Live face: the map on the left, the sound side in the middle, modulators on the right (offline render)"></div><figcaption>live face: the map on the left, the sound side in the middle, modulators on the right (offline render)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/golden-castle-face-armed.png" alt="Live face with LFO 1 armed: drag on any knob to set its depth (offline render)"></div><figcaption>live face with lfo 1 armed: drag on any knob to set its depth (offline render)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">81.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Two engines, each <b>Analog</b>, <b>Wavetable</b>, <b>Sample</b>, <b>Harmonic</b> or <b>Modal</b>, plus a <b>Utility</b> section (two noise or sample sources and an oscillator), two filters from parallel to series, three envelopes, three LFOs, three random functions, four macros and one MPE source. There are no effects and no sequencer. Instead of dozens of banks, the Push pads become the <b>castle</b>: eight coloured columns (Engine A, Engine B, Utility, Filters, Envelopes, LFOs, Random, Controls). Tap a cell to put its eight controls on the encoders. To modulate something, <b>hold a source pad and turn the control you want it to move</b>. There is no matrix to fill in. The sound engine started out as Orpiment&#x27;s, an earlier attempt at the same brief, and everything you touch was redesigned.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>instrument</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1c · works very well (simon, 25 dec 2026)</dd></div><div class="fact"><dt>version</dt><dd>0.1c</dd></div><div class="fact"><dt>based on</dt><dd>the layout of Arturia Pigments (two engines, utility, two filters, modulators; from its manual)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>engines</dt><dd>2 (Analog, Wavetable, Sample, Harmonic or Modal each)</dd></div><div class="fact"><dt>voices</dt><dd>up to 8</dd></div><div class="fact"><dt>presets</dt><dd>20</dd></div><div class="fact"><dt>patch memories</dt><dd>256</dd></div><div class="fact"><dt>user samples</dt><dd>6 slots</dd></div><div class="fact"><dt>manual</dt><dd>22-page A4 PDF in the device folder</dd></div><div class="fact"><dt>folder</dt><dd>Golden Castle Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">81.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Drop <code>Golden Castle v0.1c.amxd</code> on a <b>fresh</b> MIDI track, in Live or on Push. Give it a few seconds to build its built-in sounds and tables.</span></li>
+<li><span class="step-n">02</span><span class="step-t">On Push, stay on the <b>Castle</b> bank. Tap pads in the top six rows to put a panel on the encoders. Play the bottom two rows as a keyboard.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Hold <b>LFO 1</b> (LFOs column, top pad) and turn an encoder: LFO 1 now moves that control, by as much as you turned.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Mods</b> to see and edit every routing. Use the <b>Sound</b> bank for presets, memories and user samples.</span></li>
+</ol></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">81.2</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">castle</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Castle 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Castle 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Castle 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Castle 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Castle 5</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Castle 6</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Castle 7</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Castle 8</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Pads</span>
+<span class="btn">Mods</span>
+<span class="btn">Clear</span>
+<span class="btn">Prev Page</span>
+<span class="btn">Next Page</span>
+<span class="btn">Copy Engine</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">The eight encoders control whichever panel you picked on the pads. The screen names each one. In Mods they become Select, Amount, Via and Source.</p>
+</div>
+<div class="bank">
+<div class="bank-head">perform</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Macro 1</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Macro 2</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Macro 3</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Macro 4</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">F1 Cutoff</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">F2 Cutoff</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">A Volume</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">B Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Real Live parameters, so Push can record their automation. The pads play normally here.</p>
+</div>
+<div class="bank">
+<div class="bank-head">sound</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Load Slot</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Group</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Number</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Recall Memory</span>
+<span class="btn">Store Memory</span>
+<span class="btn">Undo Memory</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Recall</b> is button 2, <b>Store</b> 4, <b>Undo</b> 6 and <b>Screen</b> 8.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">81.3</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">the castle map</h3><p>Columns, left to right: <b>Engine A</b> and <b>Engine B</b> (Main, then the engine&#x27;s own 4 or 5 pages), <b>Utility</b> (Noise 1, Noise 2, Osc), <b>Filters</b> (Filter 1, Filter 2, Routing), <b>Envelopes</b> (Amp Env, Env 2, Env 3, Velocity, Key, Wheel), <b>LFOs</b> (LFO 1-3, Note Random, Bend), <b>Random</b> (Random 1-3) and <b>Controls</b> (Macro 1-4, MPE, Play). The panel you&#x27;re on lights white. <b>Prev/Next Page</b> step through every panel.</p>
+<h3 class="sub">hold a source, turn a knob</h3><p>Hold any source pad (an envelope, LFO, random, Velocity, Key, Wheel, Note Random, Bend, a macro or MPE) and turn an encoder. The turn sets how far that source moves the control, from -100 % to +100 %. Hold two sources to set both at once. A tap without turning opens the source&#x27;s own panel instead. <b>Clear</b> while holding removes that source&#x27;s routings on the panel shown. Routings turned back to 0 % disappear. There are 32 routings in all.</p>
+<h3 class="sub">mods list</h3><p><b>Mods</b> lists every routing in its source&#x27;s colour. Encoder 1 selects, 2 sets the amount, 3 sets <b>Via</b> (a second source that scales the amount, for example the mod wheel fading an LFO in) and 4 changes the source. Clear deletes the selected routing.</p>
+<h3 class="sub">engines and cross-modulation</h3><p>Each engine&#x27;s <b>Main</b> panel holds Engine type, On, Coarse, Fine, Volume, Filter Mix, Key Track and <b>Mod Source</b>. Set Mod Source to Other Engine and the other engine becomes the FM, phase or ring modulator. Each type remembers its own page settings when you switch away and back. <b>Copy Engine</b> copies the shown engine onto the other one.</p>
+<h3 class="sub">filters</h3><p>16 types (Classic, Cluster, Phaser, Formant, Surgeon, Ripple, Reverb, Rage, LoFi, Comb and six analogue-style models). Each source&#x27;s <b>Filter Mix</b> sends it to Filter 1, Filter 2 or both, and <b>Routing</b> slides from Parallel to Series.</p>
+<h3 class="sub">mpe</h3><p>One MPE source, set on the MPE panel to Pressure, Slide or Note Bend, with Curve and Smooth. Hold the MPE pad and turn to route it. The pad map has no pressure, so play MPE with <b>Pads</b> Off or from the Perform bank.</p>
+<h3 class="sub">on the live face</h3><p>Click a map cell to show a panel. Sound panels appear in the middle, modulators on the right. Alt-click a source cell, or click it in the source strip, to arm it, then drag on knobs to set depths. MODS and MEMORY swap the right-hand side for the routing list or the memories and sample slots.</p>
+<h3 class="sub">user samples</h3><p>On Push: choose <b>Load Slot</b>, press Swap, switch the lower-left display button from Device to Sample and load a WAV or AIFF. In Live: MEMORY, click a slot, then drop a file on DROP SAMPLE. Then pick User 1-6 in a Sample engine, on Noise 1/2 or as a Wavetable&#x27;s table.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">81.4</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Castle-bank encoders work through hidden proxy controls. v0.1 and v0.1b stuck partway, and v0.1b could lock the device up. Use v0.1c.</li><li>It hasn&#x27;t been checked whether Castle-bank turns record as automation on Push. Use the Perform bank for automation.</li><li>The Mac and Push each keep their own memories; there is no copying between them yet.</li></ul></div>
+</section>
+<section class="block" id="patch-memories">
+  <div class="block-label"><span class="bl-num">81.5</span>
+  <h2>patch memories</h2></div>
+  <div class="block-body"><h3 class="sub">256 memories</h3><p>Sixteen groups, <b>A</b> to <b>P</b>, of sixteen numbers, all empty to begin with. On Push they are on the <b>Sound</b> bank: turn <b>Group</b> and <b>Number</b>, then <b>Store</b> (button 4), <b>Recall</b> (button 2) or <b>Undo</b> (button 6, and again to redo). In Live they are on the MEMORY page.</p>
+<h3 class="sub">what is stored</h3><p>Every control and all 32 routings, except <b>Tune</b> (it belongs to the instrument, not the sound).</p>
+<h3 class="sub">where they are kept</h3><p>In <code>User Library/Patch Memories/Golden Castle.json</code>, shared by every Golden Castle on that machine.</p></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">81.6</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Arturia Pigments user manual (engines, utility, filters and modulators, used for the feature list and control names).</li><li>The castle map, hold-to-modulate, the screens and the face are my own design. The sounds, tables and filter models are my own approximations, not Arturia&#x27;s.</li><li>Full manual: <code>Golden Castle v0.1c Manual.pdf</code> in the device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="hadal.html"><span>previous</span>hadal</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-25</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

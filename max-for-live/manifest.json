@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "items": [
   {
    "num": "01",
@@ -965,6 +965,18 @@
    "tagline": "A Pure SUB-style mono bass synth: a clean sub, a harmonics engine, texture, nine filter types and a Sub Processor.",
    "url": "devices/hadal.html",
    "image": "images/hadal.png",
+   "facets": {
+    "kind": "Instrument",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "81",
+   "slug": "golden-castle",
+   "name": "Golden Castle",
+   "tagline": "A two-engine Pigments-style polysynth where the Push pads are a map of the whole synth: hold a source, turn a knob, and it's patched.",
+   "url": "devices/golden-castle.html",
+   "image": "images/golden-castle.png",
    "facets": {
     "kind": "Instrument",
     "author": "Claude"
