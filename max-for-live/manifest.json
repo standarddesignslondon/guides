@@ -993,6 +993,18 @@
     "kind": "Audio Effect",
     "author": "Claude"
    }
+  },
+  {
+   "num": "83",
+   "slug": "seam",
+   "name": "Seam",
+   "tagline": "Joins MIDI clips end to end into one new clip, on the Push or in Live.",
+   "url": "devices/seam.html",
+   "image": "images/seam.png",
+   "facets": {
+    "kind": "MIDI Effect",
+    "author": "Claude"
+   }
   }
  ]
 }

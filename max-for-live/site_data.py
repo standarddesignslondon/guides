@@ -9417,6 +9417,57 @@ ITEMS.append({'slug': 'deal',
               {'label': 'rebuilding', 'type': 'plain',
                'data': ['`python3 build_deal.py` in the device folder rebuilds the .amxd. `python3 tests/test_deal.py` (40 checks) and `node tests/test_lom.js` (15) run offline.']}]})
 
+# Appended to site_data.py on 25 Dec 2026: Seam v0.1 (device 83).
+# Banks and buttons read from the .amxd built by build_seam.py.
+ITEMS.append({'slug': 'seam',
+ 'name': 'Seam',
+ 'kind': 'MIDI Effect',
+ 'author': 'Claude',
+ 'status': 'v0.1 · working (Simon, 25 Dec 2026: "fantastic and useful")',
+ 'folder': 'Seam Device',
+ 'tagline': 'Joins MIDI clips end to end into one new clip, on the Push or in Live.',
+ 'blurb': 'Push has no command for joining clips. Seam does it: pick the clips you want in order, choose where the result goes, '
+          'press Join, and you get one new clip with all their notes laid end to end. The originals are left alone. '
+          'It works in Live and on Push 3 standalone, and the list is saved with the Set.',
+ 'facts': {'push screen': 'custom (Live 13 / Max 9.2)', 'version': '0.1', 'joins': 'MIDI clips only'},
+ 'quickstart': ['Put `Seam v0.1.amxd` on the MIDI track that holds the clips. MIDI passes straight through.',
+                'Turn **Cell** to a clip (the screen shows its name and length) and press **Add** (button 2). Repeat for each clip, in order. A clip can go in more than once.',
+                'Turn **Dest** to a cell number, or leave it on **Next Empty**.',
+                'Press **Join** (button 5). The new clip is named after its parts ("Intro + Verse + Verse") and takes the first clip\'s colour.',
+                '**Remove** (button 3) takes off the last one added; **Clear** (button 4) starts over.'],
+ 'controls': [{'title': 'Seam',
+               'rows': [['Cell', '1-128', 'The cell on this track that Add will add (when Pick is Cell).'],
+                        ['Dest', 'Next Empty / 1-64', 'Where the joined clip goes. Next Empty = first empty cell on the track (adds a scene if all are full). Seam never overwrites a clip: a full cell is refused.'],
+                        ['Pick', 'Cell / Selected', 'Cell = use the Cell encoder. Selected = Add takes whichever clip Live has highlighted, also on another track (shown as "T2 3" = track 2, cell 3).'],
+                        ['Add', 'button 2', 'Adds the clip to the end of the list (up to 64). Empty cells and audio clips are refused.'],
+                        ['Remove', 'button 3', 'Takes off the last clip added.'],
+                        ['Clear', 'button 4', 'Empties the list.'],
+                        ['Join', 'button 5', 'Makes the new clip.']]}],
+ 'banks': [{'name': 'Seam',
+            'encoders': ['Cell', 'Dest', 'Pick', '-', 'Add', 'Remove', 'Clear', 'Join'],
+            'buttons': ['Add', 'Remove', 'Clear', 'Join', '-', '-', 'Screen'],
+            'note': '**Add** is button 2, **Remove** 3, **Clear** 4, **Join** 5, **Screen** 8.'}],
+ 'workflow': [{'title': 'what gets joined',
+               'text': 'Each clip\'s playing part: its loop if Loop is on, otherwise start marker to end marker. Notes that start inside it are copied, '
+                       'and a note that runs past the end is cut there. The parts are laid one after another, so 1 bar + 2 bars + 1 bar makes a 4-bar clip.'},
+              {'title': 'adding to a joined chain',
+               'text': 'After a Join the list stays, so you can Add more and Join again for a longer version, or Clear and start a new one.'},
+              {'title': 'saved with the Set',
+               'text': 'The list comes back when the Set is reopened. If a clip in it has gone by then, Join skips it and says so.'}],
+ 'gotchas': ['With Pick on **Selected**, pressing a clip pad on Push may launch it without changing Live\'s highlighted clip, so Add keeps adding the same clip. Use Pick **Cell** on Push.',
+             'Clip automation (envelopes) and groove aren\'t copied: the Live API can\'t read clip envelopes.',
+             'Audio clips can\'t be joined this way.'],
+ 'sections': [{'label': 'push 3 screen', 'type': 'plain',
+               'data': ['Top line: the clip under the Cell encoder and where the join will go. Below: the list as a row of tiles '
+                        '(cell number and clip name; empty or audio cells greyed out; "+N" when more are in the list than fit), then the total length and a status line.']},
+              {'label': 'sources', 'type': 'plain',
+               'data': ["Live Object Model (Cycling '74): ClipSlot.create_clip, Clip.get_all_notes_extended / add_new_notes, Song.create_scene.",
+                        'Note reading and writing is the code from Spall and Dilate (confirmed in Live and on Push 3 standalone).',
+                        'Simon\'s request: record a destination cell and a sequence of cells to join, with the ability to start over.']},
+              {'label': 'rebuilding', 'type': 'plain',
+               'data': ['`python3 build_seam.py` in the device folder rebuilds the .amxd. `node tests/test_seam.js` (34 checks) runs offline.']}]})
+
+
 # ---------------------------------------------------------------- picture index
 # Fold-out picture index at the top of the landing page (build_site.py
 # gallery_html). Categories match the library's types; add a new device's
@@ -9507,6 +9558,7 @@ CATEGORY = {
     'trunk-call': 'distortion',
     'reverse-clip': 'utility',
     'deal': 'other',
+    'seam': 'utility',
     'checksum': 'other',
     'parity': 'sampler',
     'relais': 'synth',

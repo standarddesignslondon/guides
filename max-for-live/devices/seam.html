@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seam — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">83</p>
+  <h1>seam</h1>
+  <p class="ch-sub">Joins MIDI clips end to end into one new clip, on the Push or in Live.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/seam.png" alt="Seam"></div><figcaption>seam</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">83.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Push has no command for joining clips. Seam does it: pick the clips you want in order, choose where the result goes, press Join, and you get one new clip with all their notes laid end to end. The originals are left alone. It works in Live and on Push 3 standalone, and the list is saved with the Set.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · working (simon, 25 dec 2026: &quot;fantastic and useful&quot;)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>joins</dt><dd>MIDI clips only</dd></div><div class="fact"><dt>folder</dt><dd>Seam Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">83.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Seam v0.1.amxd</code> on the MIDI track that holds the clips. MIDI passes straight through.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn <b>Cell</b> to a clip (the screen shows its name and length) and press <b>Add</b> (button 2). Repeat for each clip, in order. A clip can go in more than once.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Dest</b> to a cell number, or leave it on <b>Next Empty</b>.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Join</b> (button 5). The new clip is named after its parts (&quot;Intro + Verse + Verse&quot;) and takes the first clip&#x27;s colour.</span></li>
+<li><span class="step-n">05</span><span class="step-t"><b>Remove</b> (button 3) takes off the last one added; <b>Clear</b> (button 4) starts over.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">83.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">seam</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Cell<span class="rng">1-128</span></dt><dd>The cell on this track that Add will add (when Pick is Cell).</dd></div>
+<div class="ctl-row"><dt>Dest<span class="rng">Next Empty / 1-64</span></dt><dd>Where the joined clip goes. Next Empty = first empty cell on the track (adds a scene if all are full). Seam never overwrites a clip: a full cell is refused.</dd></div>
+<div class="ctl-row"><dt>Pick<span class="rng">Cell / Selected</span></dt><dd>Cell = use the Cell encoder. Selected = Add takes whichever clip Live has highlighted, also on another track (shown as &quot;T2 3&quot; = track 2, cell 3).</dd></div>
+<div class="ctl-row"><dt>Add<span class="rng">button 2</span></dt><dd>Adds the clip to the end of the list (up to 64). Empty cells and audio clips are refused.</dd></div>
+<div class="ctl-row"><dt>Remove<span class="rng">button 3</span></dt><dd>Takes off the last clip added.</dd></div>
+<div class="ctl-row"><dt>Clear<span class="rng">button 4</span></dt><dd>Empties the list.</dd></div>
+<div class="ctl-row"><dt>Join<span class="rng">button 5</span></dt><dd>Makes the new clip.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">83.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">seam</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Cell</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Dest</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Pick</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Add</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Remove</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Clear</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Join</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Add</span>
+<span class="btn">Remove</span>
+<span class="btn">Clear</span>
+<span class="btn">Join</span>
+<span class="btn">-</span>
+<span class="btn">-</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Add</b> is button 2, <b>Remove</b> 3, <b>Clear</b> 4, <b>Join</b> 5, <b>Screen</b> 8.</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">83.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">what gets joined</h3><p>Each clip&#x27;s playing part: its loop if Loop is on, otherwise start marker to end marker. Notes that start inside it are copied, and a note that runs past the end is cut there. The parts are laid one after another, so 1 bar + 2 bars + 1 bar makes a 4-bar clip.</p>
+<h3 class="sub">adding to a joined chain</h3><p>After a Join the list stays, so you can Add more and Join again for a longer version, or Clear and start a new one.</p>
+<h3 class="sub">saved with the set</h3><p>The list comes back when the Set is reopened. If a clip in it has gone by then, Join skips it and says so.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">83.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>With Pick on <b>Selected</b>, pressing a clip pad on Push may launch it without changing Live&#x27;s highlighted clip, so Add keeps adding the same clip. Use Pick <b>Cell</b> on Push.</li><li>Clip automation (envelopes) and groove aren&#x27;t copied: the Live API can&#x27;t read clip envelopes.</li><li>Audio clips can&#x27;t be joined this way.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">83.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>Top line: the clip under the Cell encoder and where the join will go. Below: the list as a row of tiles (cell number and clip name; empty or audio cells greyed out; &quot;+N&quot; when more are in the list than fit), then the total length and a status line.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">83.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Live Object Model (Cycling &#x27;74): ClipSlot.create_clip, Clip.get_all_notes_extended / add_new_notes, Song.create_scene.</li><li>Note reading and writing is the code from Spall and Dilate (confirmed in Live and on Push 3 standalone).</li><li>Simon&#x27;s request: record a destination cell and a sequence of cells to join, with the ability to start over.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">83.8</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 build_seam.py</code> in the device folder rebuilds the .amxd. <code>node tests/test_seam.js</code> (34 checks) runs offline.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="deal.html"><span>previous</span>deal</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-25</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>
