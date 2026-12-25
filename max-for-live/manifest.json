@@ -981,6 +981,18 @@
     "kind": "Instrument",
     "author": "Claude"
    }
+  },
+  {
+   "num": "82",
+   "slug": "deal",
+   "name": "Deal",
+   "tagline": "Deals three of your devices and two random samples to start a piece from.",
+   "url": "devices/deal.html",
+   "image": "images/deal.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
   }
  ]
 }

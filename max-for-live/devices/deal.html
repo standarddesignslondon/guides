@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deal — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">82</p>
+  <h1>deal</h1>
+  <p class="ch-sub">Deals three of your devices and two random samples to start a piece from.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/deal.png" alt="Deal"></div><figcaption>deal</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">82.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">For the days when nothing comes. Deal picks three of the Claude-built devices (by default an instrument and two effects) and two random samples, and shows them on the device and on the Push screen with what each device is. Keep the cards you like with Hold, deal again for the rest, then press Put to drop a sample onto the track as a clip, or straight into a Simpler. It works in Live and on Push 3 standalone, and the hand is saved with the Set.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · v0.1 working (simon, 25 dec 2026); v0.2 adds sample b (simon: &quot;perfect&quot;)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>samples from</dt><dd>Splice Home (Mac) / Splice Organised (Push)</dd></div><div class="fact"><dt>folder</dt><dd>Deal Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">82.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Deal v0.2.amxd</code> on an audio track. Audio passes straight through.</span></li>
+<li><span class="step-n">02</span><span class="step-t">It deals its first hand by itself: three devices and samples <b>A</b> and <b>B</b>.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press <b>Deal</b> (button 2) for a new hand. Turn <b>Hold 1</b>, <b>Hold 2</b>, <b>Hold 3</b>, <b>Hold A</b> or <b>Hold B</b> to keep that card.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Put A</b> or <b>Put B</b> (buttons 3 and 4) to put that sample into the next empty cell of this track.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Load the three devices yourself: Browse &gt; User Library &gt; Presets &gt; Max for Live &gt; _Makers &gt; Claude &gt; 1 Devices.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">82.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">deal</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Deal<span class="rng">button 2</span></dt><dd>Deals a new hand. Held cards stay.</dd></div>
+<div class="ctl-row"><dt>Hold 1, 2, 3<span class="rng">- / Hold</span></dt><dd>Keep that device when you deal again.</dd></div>
+<div class="ctl-row"><dt>Hold A, B<span class="rng">- / Hold</span></dt><dd>Keep that sample when you deal again.</dd></div>
+<div class="ctl-row"><dt>Put A, Put B<span class="rng">buttons 3 and 4</span></dt><dd>On an audio track: a new clip in the first empty cell (adds a scene if all are full). On a MIDI track after a Simpler: loads the sample into it (B into a second Simpler if there is one).</dd></div>
+</dl>
+<h3 class="sub">setup</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Mix<span class="rng">Any 3 / Instr + 2 FX / Instr+FX+MIDI</span></dt><dd>What kinds of device are dealt. Default: an instrument, then two audio effects.</dd></div>
+<div class="ctl-row"><dt>Source<span class="rng">Splice / All Samples</span></dt><dd>Splice = Splice Home on the Mac, Samples/Splice Organised on Push. All Samples = all of Remote Samples plus User Library/Samples on the Mac (about 350,000 files, so the first deal takes a moment), or User Library/Samples on Push.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">82.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">deal</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Deal</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Hold 1</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Hold 2</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Hold 3</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Hold A</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Hold B</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Put A</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Put B</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Deal</span>
+<span class="btn">Put A</span>
+<span class="btn">Put B</span>
+<span class="btn">Screen</span>
+<span class="btn">Hold A</span>
+<span class="btn">Hold B</span>
+</div>
+<p class="bank-note"><b>Deal</b> is button 2, <b>Put A</b> 3, <b>Put B</b> 4, <b>Screen</b> 5, <b>Hold A</b> 6, <b>Hold B</b> 7. The same buttons in both banks.</p>
+</div>
+<div class="bank">
+<div class="bank-head">setup</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Source</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Deal</span>
+<span class="btn">Put A</span>
+<span class="btn">Put B</span>
+<span class="btn">Screen</span>
+<span class="btn">Hold A</span>
+<span class="btn">Hold B</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">82.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">which devices</h3><p>It reads <code>_Makers/Claude/1 Devices</code> each time it loads, so new builds join in by themselves. Only the newest version of each device is dealt, and utilities and test tools are left out (Wi-Fi Drop, Reverse Clip, FX Dice, Preset Scroll, Lucky Dip, the Probes). Each card shows the device type and its category and description from <code>_Categories/What each device is.md</code>.</p>
+<h3 class="sub">which samples</h3><p>WAV and AIFF only (MP3s don&#x27;t load on Push). It skips <code>__PROCESSING</code>, <code>_Last-Updated</code> and .asd files. Sample B is never the same file as A and comes from a different folder whenever it can, so you get, say, Keys and Bass rather than two drum loops.</p>
+<h3 class="sub">into a simpler</h3><p>Mac: drag the new clip onto a Simpler. Push: select the clip and use Convert &gt; Simpler. Or put Deal after a Simpler (or two) on a MIDI track and press Put.</p>
+<h3 class="sub">saved with the set</h3><p>The hand comes back when the Set is reopened. A Set saved with v0.1 keeps its hand and gets a sample B dealt.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">82.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>It can&#x27;t load the devices for you: Max for Live has no access to Live&#x27;s browser.</li><li>Splice Home is mostly drums, so drum samples come up most often.</li><li>If the 1 Devices folder can&#x27;t be read, it deals from a built-in list of the devices there on 25 Dec 2026.</li><li>Loading into an empty Simpler is untested.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">82.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>Five cards under the encoder names: the three devices (type in colour, name, category, description) and samples A and B (name and folder), with HELD on held cards and a status line below.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">82.7</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Live Object Model (Cycling &#x27;74, read 25 Dec 2026): ClipSlot.create_audio_clip, SimplerDevice.replace_sample.</li><li>Simon&#x27;s idea: arbitrary restrictions to get a piece started.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">82.8</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 build_deal.py</code> in the device folder rebuilds the .amxd. <code>python3 tests/test_deal.py</code> (40 checks) and <code>node tests/test_lom.js</code> (15) run offline.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="golden-castle.html"><span>previous</span>golden castle</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-25</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>
