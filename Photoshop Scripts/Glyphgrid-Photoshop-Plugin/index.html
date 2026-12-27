@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    html, body { height: 100%; }
+    body {
+        overflow-y: scroll;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 10px 12px 18px;
+        font-family: "SF Pro Text", "Helvetica Neue", sans-serif;
+        font-size: 12px;
+        color: #d6d6d6;
+    }
+    h1 { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 8px; color: #e8e8e8; }
+    h2 {
+        font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+        color: #9a9a9a; margin: 14px 0 6px; border-bottom: 1px solid #3a3a3a; padding-bottom: 3px;
+        cursor: pointer;
+    }
+    h2 .tw { color: #6f6f6f; margin-right: 4px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin: 4px 0; gap: 6px; }
+    .row label { flex: 1 1 auto; white-space: nowrap; overflow: hidden; }
+    input[type="checkbox"] { margin: 0; }
+    select {
+        width: 175px; background: #262626; color: #e6e6e6; border: 1px solid #444;
+        border-radius: 3px; padding: 3px; font-size: 12px;
+    }
+    select.wide { width: 100%; }
+    input[type="text"], input[type="number"] {
+        width: 150px; background: #262626; color: #e6e6e6; border: 1px solid #444;
+        border-radius: 3px; padding: 3px 5px; font-size: 12px;
+    }
+    input[type="range"] { width: 112px; }
+    textarea {
+        width: 100%; box-sizing: border-box; background: #262626; color: #e6e6e6; border: 1px solid #444;
+        border-radius: 3px; padding: 4px 5px; font-size: 11px; font-family: Menlo, monospace; margin-top: 3px;
+    }
+    .val { width: 38px; text-align: right; color: #9a9a9a; font-variant-numeric: tabular-nums; }
+    .est { color: #b99a5a; font-size: 9px; margin-left: 3px; }
+    .hint { font-size: 10px; color: #7a7a7a; margin: 3px 0 6px; line-height: 1.4; }
+    #note { font-size: 11px; color: #b7b2a6; margin: 6px 0 4px; line-height: 1.45; min-height: 14px; }
+    .buttons { display: flex; gap: 6px; margin-top: 10px; }
+    button {
+        flex: 1; padding: 7px 0; border-radius: 4px; border: 1px solid #555; background: #333;
+        color: #e6e6e6; font-size: 12px; cursor: pointer;
+    }
+    button:hover { background: #3e3e3e; }
+    #renderBtn { background: #2d5b9e; border-color: #3a6cb5; font-weight: 600; }
+    #renderBtn:hover { background: #366bb8; }
+    #status { margin-top: 8px; font-size: 11px; color: #8fae8f; min-height: 14px; white-space: pre-line; }
+    #status.err { color: #c98080; }
+    .modified { color: #d9b36c; }
+    .offtag { color: #c98080; font-weight: 400; letter-spacing: 0.04em; display: none; }
+
+    /* Light and Lightest Photoshop themes (UXP prefers-color-scheme, UXP 4.1+). Dark themes use the rules above. */
+@media (prefers-color-scheme: lightest), (prefers-color-scheme: light) {
+    body { color: #1b1b1b; }
+    h1 { color: #000; }
+    h2 { color: #333; border-bottom-color: #8c8c8c; }
+    h2 .tw { color: #555; }
+    .val, .tag { color: #3a3a3a; }
+    .hint { color: #444; }
+    #note, #effectNote, #pathNote, #deviceNote { color: #4f4430; }
+    .est { color: #7a5a1a; }
+    select, input[type="text"], input[type="number"], textarea { background: #fbfbfb; color: #1b1b1b; border-color: #8c8c8c; }
+    button { background: #e6e6e6; border-color: #8c8c8c; color: #1b1b1b; }
+    button:hover { background: #d4d4d4; }
+    #renderBtn { color: #fff; }
+    #status { color: #2f6b2f; }
+    #status.err { color: #a33030; }
+    .modified, .stg, h2.lit { color: #8a5a00; }
+    .offtag { color: #a33030; }
+}
+</style>
+</head>
+<body>
+    <h1>GLYPHGRID</h1>
+    <div class="hint">Turns the picture into characters set in a font of your choice, as a grid of rows and columns. Light characters on black are ready for VideoLook's phosphor monitor looks.</div>
+
+    <h2>Font</h2>
+    <div class="row"><label>PostScript name</label><input type="text" id="font" value="Menlo-Regular"></div>
+    <div class="buttons" style="margin-top:4px"><button id="loadFonts">Load font list</button></div>
+    <div class="row"><label>Filter families</label><input type="text" id="famFilter" placeholder="type to narrow"></div>
+    <div class="row"><label>Font family</label><select id="fam"><option value="">(load the list first)</option></select></div>
+    <div class="row"><label>Style</label><select id="face"></select></div>
+    <div class="hint">A monospaced font (Menlo, Courier, OCR-A, a terminal font) keeps the columns straight in the editable text. Proportional fonts work for pixel output: each character is centred in its cell.</div>
+
+    <h2>Characters</h2>
+    <select id="set" class="wide"></select>
+    <textarea id="chars" rows="3" spellcheck="false"></textarea>
+    <div class="hint">Use exactly these characters, in any order: Glyphgrid measures how much ink each one has in your font. Include a space for the darkest (or lightest) areas. Characters that look identical in the font are used once.</div>
+
+    <h2>Grid</h2>
+    <div class="row"><label>Columns</label><input type="number" id="cols" value="100" min="4" max="1000"></div>
+    <div class="row"><label>Rows</label><input type="number" id="rows" value="40" min="2" max="1000"></div>
+    <div class="row"><label>Rows from the picture's shape</label><input type="checkbox" id="autoRows" checked></div>
+    <div class="row"><label>Type size (px)</label><input type="number" id="size" value="16" min="6" max="128"></div>
+    <div class="row"><label>Line spacing</label><input type="range" id="lineSp" min="0.8" max="2" step="0.01" value="1.15"><span class="val" id="lineSp_v"></span></div>
+    <div class="row"><label>Border (cells)</label><input type="number" id="border" value="0" min="0" max="20"></div>
+    <div class="hint">With rows from the picture's shape on, Rows is worked out from Columns so the picture isn't stretched (cells are taller than wide).</div>
+
+    <h2>Matching</h2>
+    <div class="row"><label>Shape (0 = tone only)</label><input type="range" id="shape" min="0" max="1" step="0.01" value="0.3"><span class="val" id="shape_v"></span></div>
+    <div class="row"><label>Shape detail</label><select id="detail"><option value="2">Coarse (2 across)</option><option value="3" selected>Medium (3 across)</option><option value="4">Fine (4 across)</option></select></div>
+    <div class="row"><label>Spread characters evenly</label><input type="checkbox" id="even"></div>
+    <div class="row"><label>Error diffusion</label><input type="checkbox" id="dither"></div>
+    <div class="hint">Shape lets a character's form follow edges in the picture (a / along a slope, _ under a line). Spread evenly gives every character an equal share of the tone scale instead of placing them by their measured ink. Error diffusion carries each cell's leftover tone to its neighbours, for smoother gradations.</div>
+
+    <h2>Picture</h2>
+    <div class="row"><label>Read from</label><select id="source"><option value="doc">Whole image</option><option value="layer">Selected layer</option></select></div>
+    <div class="row"><label>Auto levels</label><input type="checkbox" id="auto" checked></div>
+    <div class="row"><label>Contrast</label><input type="range" id="contrast" min="0.3" max="3" step="0.01" value="1"><span class="val" id="contrast_v"></span></div>
+    <div class="row"><label>Brightness</label><input type="range" id="brightness" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="brightness_v"></span></div>
+    <div class="row"><label>Gamma</label><input type="range" id="gamma" min="0.3" max="3" step="0.01" value="1"><span class="val" id="gamma_v"></span></div>
+
+    <h2>Output</h2>
+    <div class="row"><label>Colours</label><select id="scheme"><option value="screen">Light characters on black (screen)</option><option value="paper">Black characters on white (paper)</option><option value="custom">My own colours</option></select></div>
+    <div class="row"><label>Characters (hex)</label><input type="text" id="fg" value="FFFFFF"></div>
+    <div class="row"><label>Background (hex)</label><input type="text" id="bg" value="000000"></div>
+    <div class="row"><label>Make</label><select id="output"><option value="both">New document: text and pixel layers</option><option value="text">New document: editable text layer</option><option value="pixels">New document: pixel layer</option><option value="fit">This document: pixel layer fitted to it</option></select></div>
+    <div class="hint">The new document is 72 ppi, sized exactly to the grid. The pixel layer is drawn from Photoshop's own rendering of each character, so it matches the text layer.</div>
+
+    <div class="buttons"><button id="renderBtn">Make characters</button></div>
+    <div class="buttons"><button id="saveTxt">Save the text…</button><button id="forget">Measure the font again</button></div>
+    <div id="status"></div>
+    <script src="main.js"></script>
+</body>
+</html>

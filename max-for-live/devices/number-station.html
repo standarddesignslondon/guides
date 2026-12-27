@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>number station — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">85</p>
+  <h1>number station</h1>
+  <p class="ch-sub">A shortwave receiver whose stations are your own clips.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/number-station.png" alt="Number Station"></div><figcaption>number station</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/number-station-stations.png" alt="push 3 screen, stations bank"></div><figcaption>push 3 screen, stations bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/number-station-receiver.png" alt="push 3 screen, receiver bank"></div><figcaption>push 3 screen, receiver bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/number-station-ssb.png" alt="push 3 screen, preset donald duck ssb"></div><figcaption>push 3 screen, preset donald duck ssb</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/number-station-face.png" alt="the face in live (offline render, preset late night set)"></div><figcaption>the face in live (offline render, preset late night set)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">85.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Put up to eight audio clips in the Session cells of one track. Number Station turns each clip into a station on the 41 metre broadcast band (7.200 to 7.450 MHz) and you tune across them with the dial: static between stations, carriers whistling against each other, fading, drift, and the magic eye closing when you land on one. Empty cells broadcast an interval signal followed by Morse number groups, like a real numbers station, and two teletype stations and a Morse beacon sit between the music. The track it sits on can carry its own audio too, so it also works as a radio &quot;lens&quot; over anything.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · untested in live and on push (built 27 dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>band</dt><dd>41 m, 7.200 - 7.450 MHz</dd></div><div class="fact"><dt>presets</dt><dd>16</dd></div><div class="fact"><dt>folder</dt><dd>Number Station Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">85.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Make an audio track and put clips in its Session cells 1 to 8. Loops work best. The clips don&#x27;t need to play: stop them.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Put <code>Number Station v0.1.amxd</code> on any audio track (the same track or another one).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Stations bank: set <b>Clip Track</b> to that track and <b>First Cell</b> to 1.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Dial bank: turn <b>Tuning</b>. <b>Scan Down</b> and <b>Scan Up</b> (buttons 2 and 3) glide to the next station.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Clip names and colours appear on the dial. Swap a clip in a cell and the station changes within a second or two.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">85.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">dial</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Tuning<span class="rng">7.200 - 7.450 MHz</span></dt><dd>Where the dial is on the band.</dd></div>
+<div class="ctl-row"><dt>Fine Tune<span class="rng">± 3 kHz</span></dt><dd>Fine offset. In SSB this is the Donald Duck control.</dd></div>
+<div class="ctl-row"><dt>Mode<span class="rng">AM / SSB / BFO</span></dt><dd>AM: envelope detector, so tuning slightly off turns the sound gritty and two stations in the pass band beat as a whistle. SSB: no carrier, a tuning error shifts every frequency by the same number of Hz. BFO: AM plus the beat-frequency oscillator, so every carrier whistles as you tune across it.</dd></div>
+<div class="ctl-row"><dt>Bandwidth<span class="rng">1.5 - 10 kHz</span></dt><dd>Width of the receiver&#x27;s pass band.</dd></div>
+<div class="ctl-row"><dt>Static, Fading, Drift</dt><dd>Band noise; slow swells; the set wandering off tune (more for the first 40 s, like a warming valve set; AFC pulls it back).</dd></div>
+<div class="ctl-row"><dt>Volume</dt><dd>Output level.</dd></div>
+</dl>
+<h3 class="sub">stations</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Clip Track, First Cell</dt><dd>Which track and which eight cells become stations. Presets never change these.</dd></div>
+<div class="ctl-row"><dt>Spread<span class="rng">5 - 30 kHz</span></dt><dd>Station spacing on the band.</dd></div>
+<div class="ctl-row"><dt>Follow<span class="rng">Free / Transport</span></dt><dd>Free: clips loop on their own. Transport: they restart with Live&#x27;s transport.</dd></div>
+<div class="ctl-row"><dt>Live Input<span class="rng">Off / 1 - 8</span></dt><dd>Replaces that station with this track&#x27;s own audio.</dd></div>
+<div class="ctl-row"><dt>Built-in<span class="rng">Off / Interval / Morse / Both</span></dt><dd>What empty cells broadcast.</dd></div>
+<div class="ctl-row"><dt>Utility</dt><dd>Level of the teletype and beacon stations.</dd></div>
+<div class="ctl-row"><dt>Seed</dt><dd>Changes the interval tunes and the number groups.</dd></div>
+</dl>
+<h3 class="sub">receiver</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Crackle, Hum</dt><dd>Crackle, and 50 Hz mains hum.</dd></div>
+<div class="ctl-row"><dt>Phasing</dt><dd>Selective fading through a phaser.</dd></div>
+<div class="ctl-row"><dt>AGC<span class="rng">Off / Slow / Fast</span></dt><dd>Automatic gain control. Slow pumps up the hiss between stations.</dd></div>
+<div class="ctl-row"><dt>Valve</dt><dd>Soft saturation.</dd></div>
+<div class="ctl-row"><dt>Speaker<span class="rng">Pocket / Table / Console</span></dt><dd>The cabinet the set plays through.</dd></div>
+<div class="ctl-row"><dt>Tone, Mix</dt><dd>Brightness; dry/wet against the track&#x27;s own audio.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">85.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">dial</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Tuning</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Fine Tune</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Bandwidth</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Static</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Fading</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Drift</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Scan Down</span>
+<span class="btn">Scan Up</span>
+<span class="btn">AFC</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Scan Down</b> is button 2, <b>Scan Up</b> 3, <b>AFC</b> 4, <b>Screen</b> 8. The same buttons in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">stations</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Clip Track</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">First Cell</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Spread</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Follow</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Live Input</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Built-in</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Utility</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Seed</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Scan Down</span>
+<span class="btn">Scan Up</span>
+<span class="btn">AFC</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">receiver</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Crackle</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Hum</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Phasing</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">AGC</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Valve</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Speaker</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tone</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mix</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Scan Down</span>
+<span class="btn">Scan Up</span>
+<span class="btn">AFC</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Scan Down</span>
+<span class="btn">Scan Up</span>
+<span class="btn">AFC</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">85.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">how the band is laid out</h3><p>Stations sit 5 kHz apart on the band grid (more with Spread), each with a small carrier error so the whistles differ. The two stations nearest the dial are heard at once.</p>
+<h3 class="sub">a radio over your track</h3><p>Set Live Input to a station number to put the track&#x27;s own audio on that station, or use Mix to blend the receiver against the dry track.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">85.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Untested in Max, Live and on Push. The gen~ code is large (about 1,280 lines): check it compiles, and check CPU on Push standalone with eight stations loaded.</li><li>Push may need the device reselected before new clip names show in the Clip Track menu (as with Clip Source Probe).</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">85.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>A dial glass with the gold frequency scale, station flags in their clip colours, a band scope with a coloured peak per station, the red needle and pass band, a green magic eye, S-meter units, and the station you&#x27;re tuned to.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">85.7</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>Late Night Set, Clear Channel, Donald Duck SSB, BFO Whistles, Pocket Tranny, Console Valves, Crowded Band, Lonely Stations, Storm Static, Midnight Morse, Music Box Only, Deep Fading, Wandering Dial, Under The Track, Teletype Dream, Broken Radio.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">85.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>41 m band 7.2 to 7.45 MHz, AM broadcasters on 5 kHz steps: Wikipedia, &quot;Shortwave bands&quot;.</li><li>SSB frequency error shifts all audio by the same amount (Donald Duck voices): Wikipedia, &quot;Single-sideband modulation&quot;.</li><li>Teletype: 45.45 baud at 170 Hz shift (amateur), 75 baud at 850 Hz (NATO): Wikipedia, &quot;Radioteletype&quot;.</li><li>Morse at 15 wpm with PARIS timing: Wikipedia, &quot;Words per minute&quot;. Magic eye: Wikipedia, &quot;Magic eye tube&quot;.</li><li>Clip loading uses the Clip Source Probe method (confirmed on Push standalone 17 Dec 2026). Fading rates, drift, speaker curves, AGC times and the interval tunes are Claude&#x27;s own settings.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">85.9</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 make_engine.py &amp;&amp; python3 build_ns.py</code> in the sources folder (v0.1 sources.tgz). Offline tests: engine 12/12, control script 11/11.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="orrery.html"><span>previous</span>orrery</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="exchange.html"><span>next</span>exchange</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-27</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

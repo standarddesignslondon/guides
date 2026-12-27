@@ -268,5 +268,5 @@ function synth(grid, g, o) {
   if (o.post && o.post.kind && KINDS[o.post.kind]) out = synth(out, g, Object.assign({ aspect: o.aspect }, o.post));
   return out;
 }
-const api = { synth, KINDS, COLOURSETS };
+const api = { synth, KINDS, COLOURSETS, contourSegments, chainSegments, simplify };
 if (typeof module !== "undefined" && module.exports) module.exports = api;

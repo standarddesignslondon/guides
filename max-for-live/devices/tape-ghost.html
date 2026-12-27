@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tape ghost — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">87</p>
+  <h1>tape ghost</h1>
+  <p class="ch-sub">A tape loop that never quite forgets.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/tape-ghost.png" alt="Tape Ghost"></div><figcaption>tape ghost</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/tape-ghost-machine.png" alt="push 3 screen, machine bank (preset cassette dub)"></div><figcaption>push 3 screen, machine bank (preset cassette dub)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/tape-ghost-haunt.png" alt="push 3 screen, haunt bank (preset haunted gaps)"></div><figcaption>push 3 screen, haunt bank (preset haunted gaps)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/tape-ghost-presets.png" alt="push 3 screen, presets bank"></div><figcaption>push 3 screen, presets bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/tape-ghost-face.png" alt="the face in live (offline render, preset last night)"></div><figcaption>the face in live (offline render, preset last night)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">87.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Your track is recorded onto a loop of tape, Length beats long, over and over. Every time round the erase head wipes the old recording before the new one goes on, but never completely. What survives is the <b>ghost</b>: last time&#x27;s music, in the same place in the loop, duller, wobbling a little and sinking further back with each pass. Lows survive the erase head better than highs, so old passes turn into a dark undertow, and <b>print-through</b> adds faint pre- and post-echoes one turn of the reel away. Stop playing and the ghost carries on, fading; <b>Hold</b> freezes the loop and <b>Backwards</b> plays it in reverse.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · untested in live and on push (built 27 dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>loop</dt><dd>1/2 - 32 beats (31.8 s max)</dd></div><div class="fact"><dt>presets</dt><dd>16</dd></div><div class="fact"><dt>folder</dt><dd>Tape Ghost Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">87.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Tape Ghost v0.1.amxd</code> on any track and play. Default: 8 beats, Erase 70 %.</span></li>
+<li><span class="step-n">02</span><span class="step-t">After one Length you hear the ghost under what you play.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Turn <b>Erase</b> down for longer-lasting ghosts (at 0 nothing is erased and it builds up, saturating), or up for a single clean echo of the last pass.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Pick a <b>Mode</b>: Always, Gaps (the ghost only comes up when you stop playing) or Swell (it rises and falls once each time round).</span></li>
+<li><span class="step-n">05</span><span class="step-t">Press <b>Hold</b> (button 2) to freeze the last Length of music, <b>Backwards</b> (3) to play it reversed, <b>Wipe</b> (4) to clear the tape.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">87.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">tape</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Length<span class="rng">1/2, 1, 2, 4, 8, 16, 32 beats</span></dt><dd>Loop length, following the tempo (31.8 s at most).</dd></div>
+<div class="ctl-row"><dt>Erase<span class="rng">0 - 100 %</span></dt><dd>How much of the last pass the erase head removes.</dd></div>
+<div class="ctl-row"><dt>Ghost, Ghost Tone</dt><dd>Ghost level and brightness.</dd></div>
+<div class="ctl-row"><dt>Mode<span class="rng">Always / Gaps / Swell</span></dt><dd>When the ghost is heard.</dd></div>
+<div class="ctl-row"><dt>Gap Sense</dt><dd>How quiet counts as &quot;stopped&quot; in Gaps mode.</dd></div>
+<div class="ctl-row"><dt>Rec Level, Dry</dt><dd>How hard the tape is hit; the dry signal.</dd></div>
+</dl>
+<h3 class="sub">machine</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Machine<span class="rng">Cassette / 3 3/4 ips / 7 1/2 ips / 15 ips</span></dt><dd>Top end, hiss, head bump and the reel-turn time for print-through.</dd></div>
+<div class="ctl-row"><dt>Wow, Flutter, Dropouts, Hiss, Saturation</dt><dd>Tape faults and colour.</dd></div>
+<div class="ctl-row"><dt>Print-Through</dt><dd>Level of the echoes copied from neighbouring layers of the reel.</dd></div>
+<div class="ctl-row"><dt>Age</dt><dd>More print-through, duller passes, deeper dropouts.</dd></div>
+</dl>
+<h3 class="sub">haunt</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Pre-Echo</dt><dd>Balance between the print-through before and after the ghost.</dd></div>
+<div class="ctl-row"><dt>Width</dt><dd>Stereo width of the ghost.</dd></div>
+<div class="ctl-row"><dt>Follow<span class="rng">Free / Transport</span></dt><dd>Transport: the loop starts again when Live starts.</dd></div>
+<div class="ctl-row"><dt>Slip</dt><dd>The ghost drifts slowly early and late.</dd></div>
+<div class="ctl-row"><dt>Low Cut, Seed, Volume</dt><dd>High-pass on the ghost; random variation; output level.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">87.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">tape</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Length</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Erase</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Ghost Level</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Ghost Tone</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Mode</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Gap Sense</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Rec Level</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Dry</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Backwards</span>
+<span class="btn">Wipe</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Hold</b> is button 2, <b>Backwards</b> 3, <b>Wipe</b> 4, <b>Screen</b> 8. The same buttons in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">machine</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Machine</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Wow</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Flutter</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Dropouts</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Hiss</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Saturation</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Print-Through</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Age</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Backwards</span>
+<span class="btn">Wipe</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">haunt</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Pre-Echo</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Follow</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Slip</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Low Cut</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Seed</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Backwards</span>
+<span class="btn">Wipe</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Hold</span>
+<span class="btn">Backwards</span>
+<span class="btn">Wipe</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">87.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">how it works</h3><p>The tape is a 33-second stereo buffer. The ghost head sits 100 ms ahead of the record head (the tape is 100 ms longer than the loop), so it always reads the previous pass and the ghost still comes back exactly one Length later.</p>
+<h3 class="sub">print-through</h3><p>One turn of the reel = 2 pi x radius / speed. With the tape-pack radii used here (1.6 cm cassette; 4.5, 6.5 and 9 cm for 5, 7 and 10 1/2 inch reels) the print-through lands about 1.5 to 3 s away.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">87.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Untested in Max, Live and on Push. The engine is small (about 460 lines), so CPU should be light.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">87.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>The deck: two reels turning (they stop on Hold) and the tape path over the Erase, Record and Play heads (Erase brightens with the Erase amount, Record glows red with your input, Play violet with the ghost). Beside it, the whole loop memory as a violet waveform with the record head (red, blue on Hold) and the ghost head (white). Below: a ghost meter, the mode, DROPOUT when one hits, and the bank&#x27;s settings.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">87.7</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>Last Night, Faint Memory, Never Erased, Haunted Gaps, Slow Swell, Cassette Dub, Studio Fifteen, Print Ghosts, Seasick Loop, Old Dictaphone, Half Beat Loop, Long Corridor, Shedding Tape, Ghost Only, Wide Phantom, Clean Delay Loop.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">87.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Tape speeds and reel sizes: Wikipedia, &quot;Audio tape specifications&quot;.</li><li>Print-through (pre-echo the more noticeable, worse on thin tape, grows with time and temperature): Wikipedia, &quot;Print-through&quot;.</li><li>Tape-pack radii, erase residue, filters per machine, wow and flutter, dropouts and saturation are Claude&#x27;s own settings.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">87.9</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_tg.py</code> in the sources folder (v0.1 sources.tgz). Offline tests: engine 11/11, control script 6/6.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="exchange.html"><span>previous</span>exchange</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="splice-editor.html"><span>next</span>splice editor</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-27</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

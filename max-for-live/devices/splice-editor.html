@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>splice editor — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">88</p>
+  <h1>splice editor</h1>
+  <p class="ch-sub">Razor-blade tape editing, live.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/splice-editor.png" alt="Splice Editor"></div><figcaption>splice editor</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-cutup.png" alt="push 3 screen, splice bank (preset cut-up method)"></div><figcaption>push 3 screen, splice bank (preset cut-up method)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-leader.png" alt="push 3 screen, preset leader holes"></div><figcaption>push 3 screen, preset leader holes</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-diagonals.png" alt="push 3 screen, preset long diagonals"></div><figcaption>push 3 screen, preset long diagonals</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-32.png" alt="push 3 screen, preset thirty-two cuts"></div><figcaption>push 3 screen, preset thirty-two cuts</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-presets.png" alt="push 3 screen, presets bank"></div><figcaption>push 3 screen, presets bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/splice-editor-face.png" alt="the face in live (offline render, preset first edit)"></div><figcaption>the face in live (offline render, preset first edit)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">88.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Your track is recorded onto a reel, 2 beats to 4 bars long. While the next reel records, the last one is laid in the editing block, cut into strips and spliced back together in a new order. Some strips go in backwards, some are <b>flipped</b> (backwards with the two tracks swapped), some are replaced by white <b>leader tape</b> and some are <b>repeated</b>. Every joint is a splice at the angle of the block&#x27;s slot: a 90 degree butt splice is an instant cut with a tick, 60 and 45 degree cuts crossfade for as long as the slant takes to pass the head, right track first. Each new reel gets a fresh cut, or only when you press <b>New Cut</b>.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · untested in live and on push (built 27 dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>reel</dt><dd>2 beats - 4 bars (16.5 s max)</dd></div><div class="fact"><dt>presets</dt><dd>16</dd></div><div class="fact"><dt>folder</dt><dd>Splice Editor Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">88.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Splice Editor v0.1.amxd</code> on a track that&#x27;s playing a loop or a part. Default: Shuffle, 8 strips, 2 bars.</span></li>
+<li><span class="step-n">02</span><span class="step-t">For the first reel you hear the track as it is (nothing has been recorded yet). From then on you hear the previous reel, re-cut, one reel behind.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Change <b>Order</b>: In Order, Shuffle, Reversed, Pairs, Stutter or Cut-Up.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Hold Reel</b> (button 3) to stop recording and keep playing the same reel; with Recut on Every Reel it is re-cut each time round.</span></li>
+<li><span class="step-n">05</span><span class="step-t"><b>New Cut</b> (button 2) cuts again right now. <b>Seed</b> picks a different set of cuts.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">88.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">edit</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Order<span class="rng">In Order / Shuffle / Reversed / Pairs / Stutter / Cut-Up</span></dt><dd>Reversed = last strip first; Pairs swaps each pair; Stutter plays each even strip twice; Cut-Up picks strips at random, some twice, some never.</dd></div>
+<div class="ctl-row"><dt>Strips<span class="rng">4, 8, 16, 32</span></dt><dd>How many strips the reel is cut into.</dd></div>
+<div class="ctl-row"><dt>Length<span class="rng">2 beats, 1 bar, 2 bars, 4 bars</span></dt><dd>Reel length, following the tempo.</dd></div>
+<div class="ctl-row"><dt>Reverse, Flip, Repeat, Leader<span class="rng">0 - 100 %</span></dt><dd>Chance of each strip going in backwards, flipped, repeated or replaced by leader.</dd></div>
+<div class="ctl-row"><dt>Seed</dt><dd>A different set of cuts.</dd></div>
+</dl>
+<h3 class="sub">splice</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Angle<span class="rng">90 / 60 / 45 deg / Long</span></dt><dd>90: instant butt splice (0.3 ms). 60: 9.6 ms. 45: 16.7 ms. Long: an 80 ms diagonal. The right track crosses before the left.</dd></div>
+<div class="ctl-row"><dt>Splice Noise</dt><dd>The tick and bump of each joint.</dd></div>
+<div class="ctl-row"><dt>Recut<span class="rng">Every Reel / Manual</span></dt><dd>Fresh cut on every reel, or only on New Cut.</dd></div>
+<div class="ctl-row"><dt>Tone</dt><dd>Copy-tape dullness.</dd></div>
+<div class="ctl-row"><dt>Leader Hiss</dt><dd>Hiss on leader strips.</dd></div>
+<div class="ctl-row"><dt>Follow<span class="rng">Free / Transport</span></dt><dd>Transport: a fresh reel starts when Live starts.</dd></div>
+<div class="ctl-row"><dt>Mix, Volume</dt><dd>Dry/wet; output level.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">88.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">edit</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Order</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Strips</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Length</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Reverse</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Flip</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Repeat</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Leader</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Seed</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">New Cut</span>
+<span class="btn">Hold Reel</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>New Cut</b> is button 2, <b>Hold Reel</b> 3, <b>Screen</b> 8. The same buttons in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">splice</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Angle</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Splice Noise</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Recut</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Tone</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Leader Hiss</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Follow</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Mix</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">New Cut</span>
+<span class="btn">Hold Reel</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">New Cut</span>
+<span class="btn">Hold Reel</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">88.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">one bar, endless variations</h3><p>Hold Reel with Recut on Every Reel keeps re-cutting the same reel each time round.</p>
+<h3 class="sub">how it works</h3><p>The tape is a 33.5 s stereo buffer holding two reels: one records while the other plays. The edit (source strip, reversed, flipped, leader) is picked up as each strip starts, so a new cut takes over strip by strip with no jump. At a joint the previous strip keeps running past its cut for the length of the crossfade.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">88.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Untested in Max, Live and on Push. The engine is small (about 250 lines).</li><li>It plays one reel behind: what you hear is the previous reel, re-cut.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">88.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>Top: the reel being recorded, in orange, with the record head. Below it, the editing block: the playing reel as tape strips in their new order, each with its own piece of waveform (mirrored if backwards), tinted by where it came from, with chinagraph marks (R reversed, F flipped), white leader strips marked L, the cuts drawn at the block&#x27;s angle, and a red playhead. The face in Live shows the same block.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">88.7</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>First Edit, Clean Shuffle, Backwards Reel, Swapped Pairs, Stutter Edit, Cut-Up Method, Butt Splices, Long Diagonals, Leader Holes, Mirror Stereo, Thirty-Two Cuts, Two Beat Loop, Chaos Reel, Manual Cuts, Dull Copy Tape, Half Dry.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">88.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Editing-block slots of 45, 60 and 90 degrees (45 and 60 for normal editing, 90 for stereo, because a 45 degree splice lets you hear the right channel slightly before the left), chinagraph marking, coloured leader tapes: Paul Gilby, &quot;Tape Editing Techniques&quot;, Home &amp; Studio Recording, April 1984 (muzines.co.uk).</li><li>Tape speed 15 ips = 38.10 cm/s: Wikipedia, &quot;Audio tape specifications&quot;.</li><li>Crossfade times are Claude&#x27;s calculation (slant length = 6.35 mm / tan angle, at 381 mm/s). The crossfade split, splice tick, leader hiss, tone and edit rules are Claude&#x27;s own settings.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">88.9</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_sp.py</code> in the sources folder (v0.1 sources.tgz). Offline tests: engine 13/13, control script 13/13.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="tape-ghost.html"><span>previous</span>tape ghost</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-27</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

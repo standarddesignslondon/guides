@@ -1,0 +1,27 @@
+{
+    "id": "com.simonmorse.glyphgrid",
+    "name": "Glyphgrid",
+    "version": "1.0.0",
+    "main": "index.html",
+    "manifestVersion": 5,
+    "host": {
+        "app": "PS",
+        "minVersion": "24.2.0"
+    },
+    "entrypoints": [
+        {
+            "type": "panel",
+            "id": "glyphgrid.panel",
+            "label": {
+                "default": "Glyphgrid"
+            },
+            "minimumSize": { "width": 280, "height": 300 },
+            "maximumSize": { "width": 700, "height": 2400 },
+            "preferredDockedSize": { "width": 320, "height": 760 },
+            "preferredFloatingSize": { "width": 320, "height": 760 }
+        }
+    ],
+    "requiredPermissions": {
+        "localFileSystem": "request"
+    }
+}

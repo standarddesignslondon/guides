@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exchange — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">86</p>
+  <h1>exchange</h1>
+  <p class="ch-sub">A telephone switchboard for the tracks of your Set.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/exchange.png" alt="Exchange"></div><figcaption>exchange</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/exchange-cords.png" alt="push 3 screen, cords bank (preset party line)"></div><figcaption>push 3 screen, cords bank (preset party line)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/exchange-switching.png" alt="push 3 screen, exchange bank (preset wide exchange)"></div><figcaption>push 3 screen, exchange bank (preset wide exchange)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/exchange-operator.png" alt="push 3 screen, operator bank (preset manual board)"></div><figcaption>push 3 screen, operator bank (preset manual board)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/exchange-presets.png" alt="push 3 screen, presets bank"></div><figcaption>push 3 screen, presets bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/exchange-face.png" alt="the face in live (offline render, preset manual board)"></div><figcaption>the face in live (offline render, preset manual board)</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">86.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Eight <b>lines</b> come in: line 1 is the track Exchange sits on, and lines 2 to 8 are any other tracks you pick from menus. Eight <b>cords</b> go out, and each cord is a different kind of telephone circuit. You patch on an 8 x 8 jack field: on Push the 64 pads become the switchboard (rows are lines, columns are cords), and in Live you click the jacks on the face. Plug a line into a cord and, if Ring is on, the cord rings with the British ringing tone before the call comes through. The <b>Operator</b> can work the board for you, putting calls through and hanging them up in time with Live.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>audio effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · untested in live and on push (built 27 dec 2026)</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>pads</dt><dd>jack field (Patch button)</dd></div><div class="fact"><dt>presets</dt><dd>16, with boards</dd></div><div class="fact"><dt>manual</dt><dd>Exchange v0.1 Manual.pdf (17 pages)</dd></div><div class="fact"><dt>folder</dt><dd>Exchange Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">86.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Exchange v0.1.amxd</code> on a track (say a vocal or a group).</span></li>
+<li><span class="step-n">02</span><span class="step-t">Lines bank: choose tracks for <b>Line 2</b>, <b>Line 3</b> and so on. <b>Tap</b> picks where their signal is taken (Pre FX, Post FX or Post Mixer).</span></li>
+<li><span class="step-n">03</span><span class="step-t">If you don&#x27;t want those tracks heard twice, turn their own volume down or set their output to Sends Only. With Tap on Pre FX or Post FX, Exchange gets their signal whatever their fader says.</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press <b>Patch</b> (button 2). The pads become the jack field: tap a pad to plug that line into that cord, tap again to unplug. Exchange has to be the selected device.</span></li>
+<li><span class="step-n">05</span><span class="step-t">Or press <b>Operator</b> (button 3) and let it run the board.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">86.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">cords</h3>
+<p class="lead">The columns of the jack field, left to right. Each has a level in the Cords bank.</p>
+<dl class="ctl">
+<div class="ctl-row"><dt>Local<span class="rng">column 1</span></dt><dd>The voice band (about 300 to 3400 Hz) with an asymmetric carbon-microphone grit.</dd></div>
+<div class="ctl-row"><dt>Trunk<span class="rng">column 2</span></dt><dd>Narrower, with compander breathing: the hiss pumps with the signal.</dd></div>
+<div class="ctl-row"><dt>Radio<span class="rng">column 3</span></dt><dd>A radio-telephone link that fades in and out and shifts every frequency by a few Hz.</dd></div>
+<div class="ctl-row"><dt>Satellite<span class="rng">column 4</span></dt><dd>The call arrives 240 ms late (one satellite hop) and keeps echoing back.</dd></div>
+<div class="ctl-row"><dt>Crossed<span class="rng">column 5</span></dt><dd>Crossed wires: it hears the other cords and leaks into all of them (Crosstalk sets how much).</dd></div>
+<div class="ctl-row"><dt>Party<span class="rng">column 6</span></dt><dd>A party line: everyone on the exchange is faintly listening in.</dd></div>
+<div class="ctl-row"><dt>Hold<span class="rng">column 7</span></dt><dd>A sound-on-sound loop of the last few beats (Hold Loop sets the length), coming back and fading.</dd></div>
+<div class="ctl-row"><dt>Direct<span class="rng">column 8</span></dt><dd>A clean stereo patch cord.</dd></div>
+</dl>
+<h3 class="sub">exchange</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Era<span class="rng">Manual / Strowger / Crossbar / Electronic</span></dt><dd>The switch noise: plug clunks and cord scratch; a dial-pulse rattle at 10 pulses a second; a double clack; a soft tick, with every phone cord through 8 kHz, 8-bit A-law digital.</dd></div>
+<div class="ctl-row"><dt>Line Noise, Hum, Crosstalk, Clicks</dt><dd>Amounts of each.</dd></div>
+<div class="ctl-row"><dt>Ring<span class="rng">Off / Short / Long</span></dt><dd>Whether a newly plugged cord rings first, and for how long. The line is muted while it rings.</dd></div>
+<div class="ctl-row"><dt>Dead Lines<span class="rng">Silent / Engaged / Dial Tone</span></dt><dd>What a plugged line sounds like when nothing is coming down it (engaged 400 Hz, dial tone 350 + 450 Hz).</dd></div>
+<div class="ctl-row"><dt>Mix</dt><dd>Dry/wet.</dd></div>
+</dl>
+<h3 class="sub">operator</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Op Rate<span class="rng">1/4 beat - 16 beats</span></dt><dd>How often the Operator acts.</dd></div>
+<div class="ctl-row"><dt>Calls, Call Length</dt><dd>Most calls at once; how many beats a call lasts.</dd></div>
+<div class="ctl-row"><dt>Seed</dt><dd>A different sequence of calls.</dd></div>
+<div class="ctl-row"><dt>Width, Hold Loop, Tone, Volume</dt><dd>Stereo spread of the cords; length of the Hold loop; brightness of every phone cord; output level.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">86.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">lines</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Line 2</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Line 3</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Line 4</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Line 5</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Line 6</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Line 7</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Line 8</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Tap</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Patch</span>
+<span class="btn">Operator</span>
+<span class="btn">Clear</span>
+<span class="btn">Ring Now</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Patch</b> is button 2, <b>Operator</b> 3, <b>Clear</b> 4 (empties the board), <b>Ring Now</b> 5 (rings every plugged cord), <b>Screen</b> 8. The same buttons in every bank.</p>
+</div>
+<div class="bank">
+<div class="bank-head">cords</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Local</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Trunk</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Radio</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Satellite</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Crossed</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Party</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Hold</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Direct</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Patch</span>
+<span class="btn">Operator</span>
+<span class="btn">Clear</span>
+<span class="btn">Ring Now</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">exchange</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Era</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Line Noise</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Hum</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Crosstalk</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Clicks</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Ring</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Dead Lines</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Mix</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Patch</span>
+<span class="btn">Operator</span>
+<span class="btn">Clear</span>
+<span class="btn">Ring Now</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">operator</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Op Rate</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Calls</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Call Length</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Seed</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Width</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Hold Loop</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Tone</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Volume</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Patch</span>
+<span class="btn">Operator</span>
+<span class="btn">Clear</span>
+<span class="btn">Ring Now</span>
+<span class="btn">Screen</span>
+</div>
+</div>
+<div class="bank">
+<div class="bank-head">presets</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">-</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Patch</span>
+<span class="btn">Operator</span>
+<span class="btn">Clear</span>
+<span class="btn">Ring Now</span>
+<span class="btn">Screen</span>
+</div>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">86.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">one line, many cords</h3><p>One line in several cords is heard through all of them; several lines in one cord share it. If lines 2 to 8 can&#x27;t be routed, Exchange still works with line 1: patch your own track into several cords at once.</p>
+<h3 class="sub">saved with the set</h3><p>The board is saved with your Set (8 hidden parameters, one per cord). Every preset includes its board but never changes the line menus or Tap. Operator Shift starts empty: press Operator.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">86.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Untested in Max, Live and on Push. Lines 2 to 8 use the device&#x27;s extra audio inputs, routed through the Live Object Model; nothing found says that works on Push standalone. The Max window says &quot;Exchange: routing failed...&quot; if a line can&#x27;t be routed.</li><li>The gen~ code is large (about 2,000 lines): check it compiles and check CPU on Push.</li><li>Pad colours are partly unchecked: orange, green, blue and violet are as on Relais; yellow, cyan, pink and white are read from photos.</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">86.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>A header strip with the bank&#x27;s eight settings, then the cord names in their colours with level meters (RING RING while a cord rings), then the jack field: line lamps light with signal and every plugged jack shows in its cord&#x27;s colour. On the pads, plugged jacks light in the cord colours and a ringing cord flashes.</li></ul></div>
+</section>
+<section class="block" id="presets">
+  <div class="block-label"><span class="bl-num">86.7</span>
+  <h2>presets</h2></div>
+  <div class="block-body"><ul class="plain"><li>Party Line, Long Distance, Satellite Delay, Crossed Wires, Operator Shift, Strowger Rattle, Crossbar Clean, Digital Trunk, On Hold, Radio Patch, Engaged Tones, Dial Tone Drone, Manual Board, Whisper Network, Wide Exchange, Clean Patchbay.</li></ul></div>
+</section>
+<section class="block" id="sources">
+  <div class="block-label"><span class="bl-num">86.8</span>
+  <h2>sources</h2></div>
+  <div class="block-body"><ul class="plain"><li>Voice band 300 to 3400 Hz: Wikipedia, &quot;Voice frequency&quot;. UK ringing, engaged and dial tones: Wikipedia, &quot;Call-progress tone&quot;.</li><li>Pulse dialling, 10 pulses a second, 66 % break: Wikipedia, &quot;Pulse dialing&quot;. G.711 A-law at 8 kHz, A = 87.6: Wikipedia, &quot;G.711&quot;; MathWorks, &quot;A-Law Compressor&quot;.</li><li>Satellite hop about 240 ms: Wikipedia, &quot;Geostationary orbit&quot;.</li><li>Extra audio inputs: Cycling &#x27;74 LOM docs (DeviceIO, MaxDevice), the &quot;Audio Routes&quot; article, h1data ioRouting.js. Filter shapes, compander, fading, echo, crosstalk and click sounds are Claude&#x27;s own settings.</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">86.9</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 make_engine.py &amp;&amp; python3 make_presets.py &amp;&amp; python3 build_ex.py</code> in the sources folder (v0.1 sources.tgz). Offline tests: engine 14/14, control script 21/21. The PDF manual is in the Exchange Device folder.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="number-station.html"><span>previous</span>number station</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="tape-ghost.html"><span>next</span>tape ghost</a></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-27</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

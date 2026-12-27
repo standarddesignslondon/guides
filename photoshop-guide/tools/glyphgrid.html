@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glyphgrid — adobe</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">adobe</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">18</p>
+  <h1>glyphgrid</h1>
+  <p class="ch-sub">ASCII art in a font of your choice: the picture rebuilt from your own set of characters, as a grid of rows and columns, ready for VideoLook&#x27;s green screen.</p>
+</header>
+<figure class="shot"><div class="shot-frame empty"><span>images/glyphgrid.png</span></div><figcaption>picture pending</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">18.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">Glyphgrid sets every character you give it in the font you choose, using Photoshop&#x27;s own type engine, reads back how much ink each one has and what shape it makes, then picks the best character for each cell of the grid. <b>Tone only</b> matches each cell&#x27;s overall lightness; <b>Shape</b> lets characters follow the picture&#x27;s edges as well. You set the columns, and the rows follow from the picture&#x27;s shape (or set both). The result is a new document sized exactly to the grid, with an editable text layer, a pixel layer drawn from Photoshop&#x27;s rendering of the same characters, or both; or a pixel layer fitted to the current document. Light characters on black are the default, so the result can go straight into VideoLook&#x27;s <b>Your picture on a phosphor monitor</b> looks.</p>
+    <dl class="facts"><div class="fact"><dt>app</dt><dd>photoshop</dd></div><div class="fact"><dt>type</dt><dd>uxp panel</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>working</dd></div><div class="fact"><dt>version</dt><dd>1.0.0</dd></div><div class="fact"><dt>requires</dt><dd>Photoshop 24.2+ (built for Photoshop Beta), RGB, 8 or 16-bit</dd></div><div class="fact"><dt>plugin id</dt><dd>com.simonmorse.glyphgrid</dd></div><div class="fact"><dt>folder</dt><dd>Glyphgrid-Photoshop-Plugin</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">18.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Install <code>CCX Installers/Glyphgrid.ccx</code> with the Unified Plugin Installer Agent (full path to the file), then open <b>Plugins › Glyphgrid</b>.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Type a font&#x27;s PostScript name (Menlo-Regular is on every Mac), or press <b>Load font list</b> and pick a family and style.</span></li>
+<li><span class="step-n">03</span><span class="step-t">Choose a character set or type your own, set <b>Columns</b>, and press <b>Make characters</b>.</span></li>
+<li><span class="step-n">04</span><span class="step-t">For a screen look, run VideoLook on the new document with one of the <b>Your picture on a phosphor monitor</b> looks.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">18.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">font and characters</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>PostScript name, Load font list, Font family, Style</dt><dd>The font the characters are set in. A monospaced font keeps the text layer&#x27;s columns straight.</dd></div>
+<div class="ctl-row"><dt>Characters<span class="rng">Short ramp / Long ramp / All printable ASCII / Capitals / Digits / 0 and 1 / Punctuation / Blocks / My own</span></dt><dd>The characters to use, in any order. Each one is measured in your font, so the order doesn&#x27;t matter. Look-alikes are used once.</dd></div>
+</dl>
+<h3 class="sub">grid</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Columns, Rows, Rows from the picture&#x27;s shape<span class="rng">4 – 1000</span></dt><dd>How many characters across and down. With the shape option on, rows follow from columns so the picture isn&#x27;t stretched.</dd></div>
+<div class="ctl-row"><dt>Type size, Line spacing, Border<span class="rng">6 – 128 px; 0.8 – 2; 0 – 20 cells</span></dt><dd>The size of the type in the new document (72 ppi), the line step as a multiple of the size, and an empty margin in cells.</dd></div>
+</dl>
+<h3 class="sub">matching and picture</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Shape<span class="rng">0 – 1</span></dt><dd>0 matches tone only; higher values let characters&#x27; shapes follow edges.</dd></div>
+<div class="ctl-row"><dt>Shape detail<span class="rng">Coarse / Medium / Fine</span></dt><dd>How finely shapes are compared (2, 3 or 4 sub-cells across).</dd></div>
+<div class="ctl-row"><dt>Spread characters evenly, Error diffusion</dt><dd>Even steps along the tone scale instead of measured ink; carrying each cell&#x27;s leftover tone to its neighbours.</dd></div>
+<div class="ctl-row"><dt>Read from, Auto levels, Contrast, Brightness, Gamma</dt><dd>The whole image or the selected layer, and how its tones are prepared first.</dd></div>
+</dl>
+<h3 class="sub">output</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Colours<span class="rng">Light on black / Black on white / My own</span></dt><dd>Light characters on black match a screen and VideoLook&#x27;s phosphor looks.</dd></div>
+<div class="ctl-row"><dt>Make<span class="rng">Text and pixel layers / Text layer / Pixel layer / This document</span></dt><dd>New 72 ppi document sized to the grid, or a pixel layer fitted inside the current document.</dd></div>
+<div class="ctl-row"><dt>Save the text…, Measure the font again<span class="rng">button</span></dt><dd>Saves the characters as a .txt file; forgets the measured font (it is otherwise kept until the font, size or set changes).</dd></div>
+</dl></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">18.3</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>The first run with a font measures every character in a temporary document, which opens and closes; later runs with the same font, size and characters are instant.</li><li>If the font isn&#x27;t installed Photoshop substitutes another, and the status line says which.</li><li>Block and shade characters need a font that has them.</li><li>With a proportional font the text layer&#x27;s columns won&#x27;t line up; use the pixel layer, which centres each character in its cell.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="noisefloor.html"><span>previous</span>noisefloor</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>adobe</span>
+  <span>process guide</span></div>
+  <div class="sf-col"><span>generated 2026-12-27</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>

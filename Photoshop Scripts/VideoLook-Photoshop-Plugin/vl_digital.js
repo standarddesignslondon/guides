@@ -25,12 +25,14 @@ const SY = (typeof require !== "undefined") ? require("./vl_synth.js") : globalT
 const IN = (typeof require !== "undefined") ? require("./vl_instrument.js") : globalThis.VLInstrument;
 const CP = (typeof require !== "undefined") ? require("./vl_capture.js") : globalThis.VLCapture;
 const NET = (typeof require !== "undefined") ? require("./vl_net.js") : globalThis.VLNet;
+const VDU = (typeof require !== "undefined") ? require("./vl_vdu.js") : globalThis.VLVdu;
 
 const hex = h => [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
 // RGBI with the 5153's brown (colour 6: green reduced by about a third) [SEC Wikipedia CGA]
 const RGBI = ["000000", "0000AA", "00AA00", "00AAAA", "AA0000", "AA00AA", "AA5500", "AAAAAA", "555555", "5555FF", "55FF55", "55FFFF", "FF5555", "FF55FF", "FFFF55", "FFFFFF"].map(hex);
 const PALETTES = {
   mono2: { label: "1 bit (on / off)", cols: [[0, 0, 0], [1, 1, 1]] },
+  seac3: { label: "Three greys (two 1-bit scans added, SEAC 1957)", cols: [[0, 0, 0], [0.5, 0.5, 0.5], [1, 1, 1]] }, // composite of two binary scans [SEC Luminous-Lint catalogue]
   grey16: { label: "16 greys, 4 bits (QuickCam, CU-SeeMe)", cols: Array.from({ length: 16 }, (_, k) => [k / 15, k / 15, k / 15]) }, // [SEC Wikipedia QuickCam; Cornell CU-SeeMe paper]
   mda4: { label: "IBM MDA, 4 brightness levels", cols: [[0, 0, 0], [1 / 3, 1 / 3, 1 / 3], [2 / 3, 2 / 3, 2 / 3], [1, 1, 1]] }, // [SEC]; how distinct they look depends on the monitor [SEC]
   cga1hi: { label: "CGA 320 x 200, palette 1 high (cyan, magenta, white)", cols: [RGBI[0], RGBI[11], RGBI[13], RGBI[15]] },
@@ -46,9 +48,9 @@ const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const lum = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
 
 function adjust(planes, o) { // the operator's brightness and contrast before conversion (how such pictures were prepared) [EST]
-  const con = o.contrast === undefined ? 1 : o.contrast, bri = o.brightness || 0, gam = o.gamma || 1;
-  if (con === 1 && !bri && gam === 1) return planes;
-  return planes.map(p => Float32Array.from(p, v => { let x = (v - 0.5) * con + 0.5 + bri; x = x < 0 ? 0 : x > 1 ? 1 : x; return gam === 1 ? x : Math.pow(x, gam); }));
+  const con = o.contrast === undefined ? 1 : o.contrast, bri = o.brightness || 0, gam = o.gamma || 1, inv = !!o.invert; // invert (v1.10): light becomes dark, for pictures printed from film
+  if (con === 1 && !bri && gam === 1 && !inv) return planes;
+  return planes.map(p => Float32Array.from(p, v => { let x = (v - 0.5) * con + 0.5 + bri; x = x < 0 ? 0 : x > 1 ? 1 : x; x = gam === 1 ? x : Math.pow(x, gam); return inv ? 1 - x : x; }));
 }
 // area-average the picture onto a W x H framebuffer
 function toFB(grid, g, W, H) { return grid.map(p => VC.resize(p, g.ns, g.lines, W, H)); }
@@ -105,6 +107,43 @@ function charset(o) {
     // the PC set's shade blocks (176-178) and full block (219) fill the whole cell; their dot patterns [EST]
     list.push({ ch: "░", shade: 0.25 }, { ch: "▒", shade: 0.5 }, { ch: "▓", shade: 0.75 }, { ch: "█", shade: 1 });
   }
+  // v1.10 block-graphic sets. Each entry is a rule giving a cell's dot (x, y in cell dots, w x h cell) on or off.
+  if (o.charset === "trs80") {
+    // TRS-80 "squots": all 64 patterns of a 2 x 3 grid, codes 128-191, bits 5-0 [SEC Wikipedia TRS-80 character set];
+    // each block a half cell wide and a third tall [DERIVED]
+    for (let m = 0; m < 64; m++) list.push({ ch: String.fromCharCode(128 + m), fn: (x, y, w, h) => (m >> (Math.min(1, Math.floor(x * 2 / w)) + 2 * Math.min(2, Math.floor(y * 3 / h)))) & 1 });
+  }
+  if (o.charset === "petscii") {
+    // PET 2001 graphics (1977): 8 x 8 cell blocks, including 2 x 2 quarter-block semigraphics, half blocks, eighths,
+    // a checkerboard and corner triangles [SEC Wikipedia PETSCII, Semigraphics]. Which shapes the ROM held and their
+    // exact dots [EST: a representative subset]
+    for (let m = 1; m < 16; m++) list.push({ ch: "q" + m, fn: (x, y, w, h) => (m >> ((x * 2 >= w ? 1 : 0) + (y * 2 >= h ? 2 : 0))) & 1 });
+    for (let k = 1; k < 8; k++) { list.push({ ch: "lo" + k, fn: (x, y, w, h) => y >= h - k * h / 8 ? 1 : 0 }, { ch: "le" + k, fn: (x, y, w, h) => x < k * w / 8 ? 1 : 0 }); }
+    list.push({ ch: "chk", fn: (x, y) => (x + y) & 1 }, { ch: "chk2", fn: (x, y) => ((x >> 1) + (y >> 1)) & 1 },
+      { ch: "tri1", fn: (x, y, w, h) => x / w + y / h < 1 ? 1 : 0 }, { ch: "tri2", fn: (x, y, w, h) => x / w > y / h ? 1 : 0 },
+      { ch: "tri3", fn: (x, y, w, h) => x / w + y / h >= 1 ? 1 : 0 }, { ch: "tri4", fn: (x, y, w, h) => x / w <= y / h ? 1 : 0 },
+      { ch: "ring", fn: (x, y, w, h) => { const r = Math.hypot((x + 0.5) / w - 0.5, (y + 0.5) / h - 0.5); return r > 0.26 && r < 0.42 ? 1 : 0; } },
+      { ch: "disc", fn: (x, y, w, h) => Math.hypot((x + 0.5) / w - 0.5, (y + 0.5) / h - 0.5) < 0.38 ? 1 : 0 },
+      { ch: "cross", fn: (x, y, w, h) => Math.abs(x - (w - 1) / 2) < 1 || Math.abs(y - (h - 1) / 2) < 1 ? 1 : 0 },
+      { ch: "diag", fn: (x, y, w, h) => Math.abs(x / w - y / h) < 0.13 ? 1 : 0 }, { ch: "diag2", fn: (x, y, w, h) => Math.abs(x / w + y / h - 1) < 0.13 ? 1 : 0 });
+  }
+  if (o.charset === "symbols") {
+    // Knowlton and Harmon (1966) gave each grey level its own small typographic symbol [SEC Wikipedia Leon Harmon]. Their
+    // set isn't documented in the sources read, so these are simple symbols of rising darkness [EST]
+    const R = (x, y, w, h) => Math.hypot((x + 0.5) / w - 0.5, ((y + 0.5) / h - 0.5) * h / w);
+    list.length = 0;
+    list.push({ ch: " ", fn: () => 0 }, { ch: "dot", fn: (x, y, w, h) => R(x, y, w, h) < 0.12 ? 1 : 0 }, { ch: "dot2", fn: (x, y, w, h) => R(x, y, w, h) < 0.2 ? 1 : 0 },
+      { ch: "dash", fn: (x, y, w, h) => Math.abs((y + 0.5) / h - 0.5) < 0.06 && Math.abs((x + 0.5) / w - 0.5) < 0.32 ? 1 : 0 },
+      { ch: "plus", fn: (x, y, w, h) => (Math.abs((y + 0.5) / h - 0.5) < 0.06 && Math.abs((x + 0.5) / w - 0.5) < 0.32) || (Math.abs((x + 0.5) / w - 0.5) < 0.09 && Math.abs((y + 0.5) / h - 0.5) < 0.3) ? 1 : 0 },
+      { ch: "x", fn: (x, y, w, h) => { const u = (x + 0.5) / w - 0.5, v = ((y + 0.5) / h - 0.5) * h / w; return Math.abs(u) < 0.32 && Math.abs(v) < 0.32 && (Math.abs(u - v) < 0.07 || Math.abs(u + v) < 0.07) ? 1 : 0; } },
+      { ch: "ring", fn: (x, y, w, h) => { const r = R(x, y, w, h); return r > 0.2 && r < 0.3 ? 1 : 0; } },
+      { ch: "square", fn: (x, y, w, h) => { const u = Math.abs((x + 0.5) / w - 0.5), v = Math.abs(((y + 0.5) / h - 0.5) * h / w); const m = Math.max(u, v); return m < 0.32 && m > 0.22 ? 1 : 0; } },
+      { ch: "disc", fn: (x, y, w, h) => R(x, y, w, h) < 0.3 ? 1 : 0 },
+      { ch: "hash", fn: (x, y, w, h) => { const u = (x + 0.5) / w, v = (y + 0.5) / h; return (Math.abs(u - 0.35) < 0.07 || Math.abs(u - 0.65) < 0.07 || Math.abs(v - 0.35) < 0.05 || Math.abs(v - 0.65) < 0.05) && u > 0.12 && u < 0.88 && v > 0.12 && v < 0.88 ? 1 : 0; } },
+      { ch: "star", fn: (x, y, w, h) => { const u = (x + 0.5) / w - 0.5, v = ((y + 0.5) / h - 0.5) * h / w; return Math.hypot(u, v) < 0.36 && (Math.abs(u) < 0.07 || Math.abs(v) < 0.07 || Math.abs(u - v) < 0.07 || Math.abs(u + v) < 0.07) ? 1 : 0; } },
+      { ch: "thickring", fn: (x, y, w, h) => { const r = R(x, y, w, h); return r > 0.14 && r < 0.34 ? 1 : 0; } },
+      { ch: "diamond", fn: (x, y, w, h) => Math.abs((x + 0.5) / w - 0.5) + Math.abs(((y + 0.5) / h - 0.5) * h / w) < 0.36 ? 1 : 0 });
+  }
   glyphCache.set(key, list); return list;
 }
 function shadeDot(level, x, y) {
@@ -116,6 +155,7 @@ function shadeDot(level, x, y) {
 function chars(grid, g, o) {
   const cols = o.cols || 80, rows = o.rows || 24, cw = o.cellW || 10, chh = o.cellH || 10, gx0 = o.glyphX !== undefined ? o.glyphX : 2, gy0 = o.glyphY !== undefined ? o.glyphY : 0;
   const DW = cols * cw, DH = rows * chh, set = charset(o), levels = o.levels || [1], reverse = !!o.reverse;
+  const dw = Math.max(1, Math.round(o.dotW || 1)), dh = Math.max(1, Math.round(o.dotH || 1)); // v1.10: each dot of the font drawn dw x dh (larger characters in tall cells)
   const dots = toFB(adjust(grid, o), g, DW, DH).map(p => p);
   const L = new Float32Array(DW * DH); for (let i = 0; i < L.length; i++) L[i] = Math.max(0, Math.min(1, lum(dots[0][i], dots[1][i], dots[2][i])));
   const D = new Float32Array(DW * DH);
@@ -124,7 +164,8 @@ function chars(grid, g, o) {
     for (let y = 0; y < chh; y++) for (let x = 0; x < cw; x++) {
       let on;
       if (ent.shade !== undefined) on = shadeDot(ent.shade, x, y);
-      else { const gx = x - gx0, gy = y - gy0; on = gx >= 0 && gx < 5 && gy >= 0 && gy < 9 ? ent.b[gy * 5 + gx] : 0; }
+      else if (ent.fn) on = ent.fn(x, y, cw, chh);
+      else { const gx = Math.floor((x - gx0) / dw), gy = Math.floor((y - gy0) / dh); on = x >= gx0 && y >= gy0 && gx < 5 && gy < 9 ? ent.b[gy * 5 + gx] : 0; }
       pat[y * cw + x] = rev ? 1 - on : on;
     }
     return pat;
@@ -140,7 +181,7 @@ function chars(grid, g, o) {
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; a[i] = 0.5 * t[i] + 0.25 * (t[y > 0 ? i - w : i] + t[y < h - 1 ? i + w : i]); } }
     return a; };
   const cands = [];
-  for (const ent of set) for (const rv of reverse ? [false, true] : [false]) { if (rv && ent.shade !== undefined) continue; const p0 = Float32Array.from(cellPat(ent, rv)); let m = 0; for (const v of p0) m += v; cands.push({ p: p0, s: soft(Float32Array.from(p0), cw, chh), m: m / p0.length, ent, rv }); }
+  for (const ent of set) for (const rv of reverse ? [false, true] : [false]) { if (rv && (ent.shade !== undefined || ent.fn)) continue; const p0 = Float32Array.from(cellPat(ent, rv)); let m = 0; for (const v of p0) m += v; cands.push({ p: p0, s: soft(Float32Array.from(p0), cw, chh), m: m / p0.length, ent, rv }); }
   const top = Math.max(...levels) * Math.max(...cands.map(cd => cd.m)), tone = o.toneMap === false ? 1 : top;
   const Ls = new Float32Array(L.length); for (let i = 0; i < L.length; i++) Ls[i] = L[i] * tone;
   const cellBuf = new Float32Array(cw * chh);
@@ -226,13 +267,14 @@ function mosaic(grid, g, o) {
 }
 
 /* ---------------- the stage ---------------- */
-const KINDS = Object.assign({ none: "(none: the camera or photo)", chars: "Character picture (terminal)", pixels: "Bitmap with a palette (computer)", mosaic: "Teletext mosaic graphics" }, SY.KINDS, IN.KINDS, CP.KINDS, NET.KINDS);
+const KINDS = Object.assign({ none: "(none: the camera or photo)", chars: "Character picture (terminal)", pixels: "Bitmap with a palette (computer)", mosaic: "Teletext mosaic graphics" }, SY.KINDS, IN.KINDS, CP.KINDS, NET.KINDS, VDU.KINDS);
 function source(grid, g, o) {
   o = o || {};
   if (SY.KINDS[o.kind]) return SY.synth(grid, g, o);
   // instruments keep their options in source.inst so they never meet the other kinds' defaults
   if (IN.KINDS[o.kind]) return IN.instrument(grid, g, Object.assign({ aspect: o.aspect, seed: o.seed }, o.inst || {}, { kind: o.kind }));
   if (NET.KINDS[o.kind]) return NET.net(grid, g, Object.assign({ aspect: o.aspect, seed: o.seed }, o.inst || {}, { kind: o.kind }));
+  if (VDU.KINDS[o.kind]) return VDU.vdu(grid, g, Object.assign({ aspect: o.aspect, seed: o.seed }, o.inst || {}, { kind: o.kind }));
   if (CP.KINDS[o.kind]) return CP.capture(grid, g, Object.assign({ aspect: o.aspect, seed: o.seed }, o.inst || {}, { kind: o.kind }));
   let out;
   if (o.kind === "chars") out = chars(grid, g, o);

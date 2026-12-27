@@ -8,6 +8,7 @@ const E = require("./engine.js");
 const P = require("./presets.js");
 require("./films.js");
 require("./calibration.js");
+const FF = require("./fitlook.js");
 
 function $(id) { return document.getElementById(id); }
 function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
@@ -704,6 +705,172 @@ $("presetDeleteBtn").addEventListener("click", async () => {
     delete presets[name];
     try { await storePresets(); refreshPresetList(); setStatus("Deleted preset “" + name + "”."); }
     catch (e) { setStatus("Could not delete preset: " + (e.message || e), true); }
+});
+
+// ------------------------------------------------------------------ new look from stills
+// Measures a folder of reference frames and fits the look on the panel to
+// them (fitlook.js, the same method as the calibration toolkit), then saves
+// the result as a user preset.
+
+const FIT_EXT = /\.(jpe?g|png|tiff?|psd|webp)$/i;
+let fitPack = null;
+async function loadFitPack() {
+    if (fitPack) return fitPack;
+    const storage = require("uxp").storage;
+    const entry = await (await storage.localFileSystem.getPluginFolder()).getEntry("fitref.bin");
+    fitPack = FF.readTestPack(await entry.read({ format: storage.formats.binary }));
+    return fitPack;
+}
+const pause = () => new Promise((r) => setTimeout(r, 0));   // lets the panel repaint between steps
+
+// open one still in Photoshop, read it as 8-bit sRGB at overlay size, close it
+async function readStill(entry) {
+    let px = null;
+    await core.executeAsModal(async () => {
+        const doc = await app.open(entry);
+        try {
+            const W = Math.round(doc.width);
+            const req = { documentID: doc.id, componentSize: 8, colorSpace: "RGB", colorProfile: "sRGB IEC61966-2.1", applyAlpha: true };
+            if (W > FF.MEASURE_WIDTH) req.targetSize = { width: FF.MEASURE_WIDTH };
+            const got = await imaging.getPixels(req);
+            const img = got.imageData;
+            px = { w: img.width, h: img.height, comps: img.components, data: await img.getData({ chunky: true }) };
+            img.dispose();
+        } finally {
+            await doc.closeWithoutSaving();
+        }
+    }, { commandName: "FilmLook read still" });
+    return px;
+}
+
+// grain is fitted relative to the base film's research setting, as the toolkit does
+function researchGrain() {
+    const f = P.FILMS.find((x) => x.id === current.film);
+    if (!f || modified) return opts.grain;
+    return E.merge(P.assemble(Object.assign({}, f, { cal: null }))).grain;
+}
+
+async function fitFromStills() {
+    const lfs = require("uxp").storage.localFileSystem;
+    const folder = await lfs.getFolder();
+    if (!folder) return null;
+    const entries = (await folder.getEntries()).filter((e) => e.isFile && FIT_EXT.test(e.name) && e.name[0] !== ".")
+        .sort((a, b) => a.name.localeCompare(b.name));
+    if (entries.length < 3) throw new Error("That folder has " + entries.length + " image" + (entries.length === 1 ? "" : "s") + "; it needs at least 3 (10-30 is best).");
+    const report = $("fitReport");
+    report.textContent = "";
+    const baseLabel = current.film ? filmLabel() : "custom settings";
+    const base = applySwitches(deep(opts));
+    const rg = researchGrain();
+    const k = parseFloat($("fitK").value);
+    const which = $("fitFrames").value;
+    const withGrain = $("fitGrain").checked, withAspect = $("fitAspect").checked;
+    const name = $("fitName").value.trim() || folder.name;
+
+    // measure
+    const res = [];
+    let small = 0;
+    for (let i = 0; i < entries.length; i++) {
+        setStatus("Measuring still " + (i + 1) + " of " + entries.length + "…");
+        await pause();
+        try {
+            const px = await readStill(entries[i]);
+            if (px.w < 700) small++;
+            res.push(FF.measure(px.data, px.w, px.h, px.comps, entries[i].name));
+        } catch (e) {
+            res.push({ file: entries[i].name, error: String(e.message || e) });
+        }
+    }
+    const good = res.filter((r) => !r.error);
+    if (good.length < 3) throw new Error("Only " + good.length + " stills could be read.");
+    const cc = FF.classes(res);
+    let cls = null;
+    if (which === "auto") cls = [Object.keys(cc).sort((a, b) => cc[b] - cc[a])[0]];
+    else if (which === "colour") cls = ["colour"];
+    else if (which === "bw") cls = ["mono", "toned"];
+    const used = cls ? good.filter((r) => cls.indexOf(r.cls) >= 0).length : good.length;
+    if (used < 3) throw new Error("Only " + used + " frames of that type (" + cc.colour + " colour, " + cc.mono + " B&W, " + cc.toned + " toned).");
+
+    // fit
+    const test = await loadFitPack();
+    const t0 = Date.now();
+    const fit = await FF.fit(base, res, test, { cls, k, grain: withGrain, aspect: withAspect, researchGrain: rg,
+        colour: cls ? cls.indexOf("colour") >= 0 : cc.colour * 2 > good.length },
+        async (m) => { setStatus(m); await pause(); });
+
+    // apply and save
+    Object.assign(opts, deep(fit.extra));
+    modified = true;
+    syncUI(); saveState();
+    const warn = [];
+    const refColour = fit.ref.sat > 0.05;
+    if (opts.mode === "bw" && refColour) warn.push("The stills are in colour but the base is a B&W stock, so only levels and grain were fitted. Pick a colour stock or film and fit again.");
+    if (opts.mode !== "bw" && !refColour) warn.push("The stills look black-and-white but the base renders colour. For a B&W look, pick a B&W stock or film first and fit again.");
+    if (used < 8) warn.push("Only " + used + " frames were used; 10-30 give a steadier fit.");
+    if (small) warn.push(small + " still" + (small === 1 ? " is" : "s are") + " under 700 px wide, so grain is a rough guess.");
+    if (res.length > good.length) warn.push((res.length - good.length) + " file(s) could not be read: " + res.filter((r) => r.error).map((r) => r.file).join(", "));
+    presets[name] = { opts: deep(opts), current: deep(current), enabled: deep(enabled),
+        fit: { date: new Date().toISOString().slice(0, 10), folder: folder.name, base: baseLabel, frames: used,
+               types: cc, k, settings: fit.extra, stills: FF.fmt(fit.ref), render: FF.fmt(fit.rend) } };
+    await storePresets();
+    refreshPresetList(name);
+    $("presetName").value = name;
+    const ex = fit.extra;
+    report.textContent =
+        "Fitted " + used + " of " + good.length + " frames (" + cc.colour + " colour, " + cc.mono + " B&W, " + cc.toned + " toned) on top of " + baseLabel + ".\n" +
+        "Stills: " + FF.fmt(fit.ref) + "\nRender: " + FF.fmt(fit.rend) + "\n" +
+        "Contrast " + ex.contrast + ", white " + ex.gradeWhite + ", black " + ex.gradeBlack +
+        (fit.colour ? ", separation " + ex.saturation + ", printer lights " + ex.timing.join(" / ") : "") +
+        (ex.grain !== undefined ? ", grain " + ex.grain : "") + (ex.aspect !== undefined ? ", aspect " + ex.aspect : "") + "." +
+        (warn.length ? "\n" + warn.join("\n") : "") +
+        "\nMid-tones are not fitted, since they follow each film's scenes: use Exposure or Keep my brightness for that. Check grain and softness by eye.";
+    return "saved preset “" + name + "” (" + ((Date.now() - t0) / 1000).toFixed(0) + "s fitting)";
+}
+
+// research sites (pulldown + Go), opened in the default browser
+const SITES = [
+    ["American Cinematographer (ASC)", "https://theasc.com/"],
+    ["Timeline of Historical Film Colors", "https://filmcolors.org/"],
+    ["Criterion (restoration notes)", "https://www.criterion.com/"],
+    ["BFI", "https://www.bfi.org.uk/"],
+    ["AFI Catalog", "https://catalog.afi.com/"],
+    ["American WideScreen Museum", "https://www.widescreenmuseum.com/"],
+    ["in70mm.com", "https://www.in70mm.com/"],
+    ["Shot on What?", "https://shotonwhat.com/"],
+    ["IMDb (Technical specs)", "https://www.imdb.com/"],
+    ["ShotDeck", "https://shotdeck.com/"],
+    ["Blu-ray.com reviews", "https://www.blu-ray.com/"],
+    ["High-Def Digest reviews", "https://bluray.highdefdigest.com/"],
+    ["Wikipedia (follow its references)", "https://en.wikipedia.org/"]
+];
+(function () {
+    const sel = $("siteSel");
+    for (const [label, url] of SITES) { const op = document.createElement("option"); op.value = url; op.textContent = label; sel.appendChild(op); }
+    $("siteGo").addEventListener("click", async () => {
+        const url = sel.value;
+        try {
+            const err = await require("uxp").shell.openExternal(url, "FilmLook opens this film research site in your browser.");
+            if (err) setStatus("Could not open " + url + ": " + err, true);
+        } catch (e) { setStatus("Could not open " + url + ": " + (e.message || e), true); }
+    });
+})();
+
+$("fitHead").addEventListener("click", () => {
+    const b = $("fitBody"), open = b.style.display === "none";
+    b.style.display = open ? "block" : "none";
+    $("fitHead").firstChild.textContent = open ? "▾" : "▸";
+});
+$("fitBtn").addEventListener("click", async () => {
+    const btns = ["fitBtn", "renderBtn", "previewBtn", "updateBtn", "fringeBtn"];
+    for (const b of btns) $(b).disabled = true;
+    try {
+        const r = await fitFromStills();
+        if (r) setStatus("Done: " + r + ". Render to see it.");
+    } catch (e) {
+        setStatus("Fit stopped: " + (e.message || e), true);
+    } finally {
+        for (const b of btns) $(b).disabled = false;
+    }
 });
 
 // ------------------------------------------------------------------ wiring

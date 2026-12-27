@@ -121,6 +121,27 @@ const STANDARDS = {
   // raster, so it is drawn here on a dense raster whose lines merge [SEC Wikipedia Tektronix 4010]
   "TEK-4010": { lines: 780, total: 780, progressive: true, tLine: 64e-6, sync: 2e-6, back: 2e-6, active: 58e-6, fs: 2 * 1024 / 58e-6, colour: "MONO",
                 bw: 40e6, lineRate: 15625, fieldLines: 780, modulation: "neg" },
+  /* ---- v1.10: early computer screens and "your own picture" monitors. Sources in _research/R_early_screens_and_computer_art.md ---- */
+  // Point-plotting and vector displays (DEC Type 30, TX-2, IBM 2250): 1024 x 1024 addressable positions [SEC]; not
+  // rasters, so drawn here on a dense raster whose lines merge (as the Tektronix 4010 above)
+  "XY-1024": { lines: 1024, total: 1024, progressive: true, tLine: 64e-6, sync: 2e-6, back: 2e-6, active: 58e-6, fs: 2 * 1024 / 58e-6, colour: "MONO",
+                bw: 40e6, lineRate: 15625, fieldLines: 1024, modulation: "neg" },
+  // Apple II (1977): 192 visible lines, 280 dots at 14.31818 / 2 MHz, 912 master-clock periods a line [SEC Wozniak,
+  // BYTE 1977; Edwards, Apple II FPGA notes]; sync and back porch [EST]; monitor video bandwidth [EST]
+  "A2-192": { lines: 192, total: 262, progressive: true, tLine: 912 / 14.31818e6, sync: 4.7e-6, back: 6.0e-6, active: 280 / 7.15909e6, fs: 2 * 7.15909e6, colour: "MONO",
+                bw: 6e6, lineRate: 14.31818e6 / 912, fieldLines: 262, modulation: "neg" },
+  // TRS-80 Model I (1977): 16 rows of 12 scan lines [SEC oocities; 64 x 16 SEC], 64 characters of 6 dots [DERIVED from the
+  // 128 x 48 block graphics]; the 10.6445 MHz crystal taken as the dot clock [SEC crystal; its use EST]
+  "TRS80-192": { lines: 192, total: 264, progressive: true, tLine: 64e-6, sync: 4.7e-6, back: 6.0e-6, active: 384 / 10.6445e6, fs: 2 * 10.6445e6, colour: "MONO",
+                bw: 6e6, lineRate: 15625, fieldLines: 264, modulation: "neg" },
+  // "Your own picture" monitors: sharp progressive rasters for showing a finished design (an ASCII picture, a layout) on
+  // a monochrome tube; three line counts so the scan lines can be coarse or fine [EST]
+  "MON-480P": { lines: 480, total: 525, progressive: true, tLine: 31.778e-6, sync: 3.8e-6, back: 1.9e-6, active: 25.42e-6, fs: 2 * 640 / 25.42e-6, colour: "MONO",
+                bw: 30e6, lineRate: 31469, fieldLines: 525, modulation: "neg" },
+  "MON-768P": { lines: 768, total: 806, progressive: true, tLine: 20.677e-6, sync: 2.1e-6, back: 2.5e-6, active: 15.75e-6, fs: 2 * 1024 / 15.75e-6, colour: "MONO",
+                bw: 80e6, lineRate: 48363, fieldLines: 806, modulation: "neg" },
+  "MON-1200P": { lines: 1200, total: 1250, progressive: true, tLine: 13.33e-6, sync: 1.2e-6, back: 1.8e-6, active: 9.88e-6, fs: 2 * 1600 / 9.88e-6, colour: "MONO",
+                bw: 160e6, lineRate: 75000, fieldLines: 1250, modulation: "neg" },
   // CCTV camera on coax straight into a monitor: no broadcast filter. High-resolution 1990s B&W cameras were rated 570 TV
   // lines (Sony SSC-M383) [SEC Sony spec tables]: 570 lines per picture height is about 7.3 MHz on 625 lines [DERIVED].
   // 12-inch B&W CCTV monitors were rated about 1000 TV lines at the centre, 800 at the corners (Speco VM-1201B, Vicon

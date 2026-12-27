@@ -241,7 +241,7 @@ function runPicture(doc, s, winDoc) {
     screenPhoto(pic, cwin ? cwin.x1 - cwin.x0 : PW, cwin ? cwin.y1 - cwin.y0 : PH, Object.assign({ seed }, vw), { x0: cwin ? cwin.x0 : 0, y0: cwin ? cwin.y0 : 0, w: PW, h: PH }, picB);
     if (photoFull) pic = crop(pic);
   }
-  stages.push(isPanel ? (PAN.PANELS[s.display.panel] ? PAN.PANELS[s.display.panel].label : "panel") + (photo ? " (screen photo)" : "") : useCRT ? (photo ? "screen photo" + (twoField ? (pe <= 1 ? " (one field)" : " (one field and part of the next)") : "") + (vw.finish === "bw" ? " on a black-and-white print" : "") : "CRT") : "frame-grab");
+  stages.push(isPanel ? (PAN.PANELS[s.display.panel] ? PAN.PANELS[s.display.panel].label : "panel") + (photo ? " (screen photo)" : "") : useCRT ? (photo ? "screen photo" + (twoField ? (pe <= 1 ? " (one field)" : " (one field and part of the next)") : "") + (vw.finish === "bw" ? " on a black-and-white print" : vw.finish === "neg" ? " printed from the negative" : "") : "CRT") : "frame-grab");
   return finish(pic, s, rect, W, H, PW, PH, win, g, stages);
 }
 // Result: planes plus where they go. Native: the picture alone. Otherwise the document area (window or whole doc, matte black).
@@ -310,18 +310,18 @@ function screenPhoto(pic, w, h, p, geo, picB) {
     const fl = p.flare;
     for (let c = 0; c < 3; c++) { const hz = wideBlur(Float32Array.from(lin[c]), w, h, 0.04 * geo.w); let m = 0; for (let i = 0; i < n; i++) m += hz[i]; m /= n; const b = lin[c]; for (let i = 0; i < n; i++) b[i] += fl * (0.22 * hz[i] + 0.03 * m); }
   }
-  const bw = p.finish === "bw";
+  const bw = p.finish === "bw" || p.finish === "neg"; // neg (v1.10): printed straight from the camera film, so the screen's light prints dark (microfilm hard copy) [EST]
   const grainN = p.grain ? (() => { const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = V.gaussRand(rnd); const gs = Math.max(0, 0.0007 * geo.w);
     if (gs > 0.45) { CAM.blur2D(a, w, h, gs, gs); let s2 = 0; for (let i = 0; i < n; i++) s2 += a[i] * a[i]; const kz = 1 / Math.sqrt(s2 / n || 1); for (let i = 0; i < n; i++) a[i] *= kz; } return a; })() : null;
   if (bw) {
     // black-and-white negative printed on paper: an S-shaped curve of print density against log exposure. A thin
     // (under-exposed) negative or a dark print turns the screen's whites grey; paper black is not zero.
     const ev = p.printEv || 0, con = p.printContrast || 1, lift = p.printBlack !== undefined ? p.printBlack : 0.4;
-    const Dmin = 0.04, Dmax = 2.6 - 1.1 * lift, k = 4 * 1.15 * con / (Dmax - Dmin), sa = (Dmax - 0.745) / (Dmax - Dmin), xm = -0.745 - Math.log(sa / (1 - sa)) / k;
+    const Dmin = 0.04, Dmax = 2.6 - 1.1 * lift, k = 4 * 1.15 * con / (Dmax - Dmin), sa = p.finish === "neg" ? (0.745 - Dmin) / (Dmax - Dmin) : (Dmax - 0.745) / (Dmax - Dmin), xm = -0.745 - Math.log(sa / (1 - sa)) / k; // mid-grey screen light prints mid-grey either way
     const ex = Math.pow(2, ev), gk = (p.grain || 0) * 0.05, L0 = lin[0], L1 = lin[1], L2 = lin[2];
     for (let i = 0; i < n; i++) {
       const Y = (0.2126 * L0[i] + 0.7152 * L1[i] + 0.0722 * L2[i]) * ex, x = Math.log10(Y > 1e-5 ? Y : 1e-5);
-      const sg = 1 / (1 + Math.exp(-k * (x - xm))); let D = Dmax - (Dmax - Dmin) * sg; if (grainN) D += gk * grainN[i] * (0.4 + 2.4 * sg * (1 - sg));
+      const sg = 1 / (1 + Math.exp(-k * (x - xm))); let D = p.finish === "neg" ? Dmin + (Dmax - Dmin) * sg : Dmax - (Dmax - Dmin) * sg; if (grainN) D += gk * grainN[i] * (0.4 + 2.4 * sg * (1 - sg));
       L0[i] = L1[i] = L2[i] = Math.pow(10, -(D > 0 ? D : 0));
     }
   } else if (grainN) { const gs = p.grain * 0.06; for (let i = 0; i < n; i++) { const g0 = grainN[i] * gs; for (let c = 0; c < 3; c++) lin[c][i] = Math.max(0, lin[c][i] * (1 + g0) + g0 * 0.02); } }

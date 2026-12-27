@@ -154,6 +154,14 @@ function crt(grid, g, w, h, d, win) {
   // 3. horizontal upsampling of each scan line to output width (x2 for mask/convergence precision)
   const W2 = w;
   const up = lin.map(p => VC.resize(p, ns, nl, W2, nl));
+  // v1.10 monitor video amplifier faults: a long faint tail after bright strokes (poor low-frequency response, "smear"
+  // or "streaking") and a weak echo a little to the right (a reflection on the video cable, "ghosting") [SEC mechanisms,
+  // general CRT monitor repair literature; amounts EST]
+  if (d.smear > 0 || d.ghost > 0) {
+    const a = Math.exp(-1 / Math.max(1, (d.smearLen || 0.03) * W2)), sm = d.smear || 0, gh = d.ghost || 0, gd = Math.max(1, Math.round((d.ghostPx || 0.006) * W2));
+    for (const p of up) for (let j = 0; j < nl; j++) { const o = j * W2, src = p.slice(o, o + W2); let t = 0;
+      for (let x = 0; x < W2; x++) { t = t * a + src[x] * (1 - a); const tail = t - src[x]; p[o + x] = src[x] + (tail > 0 ? sm * 3 * tail : 0) + (x >= gd ? gh * src[x - gd] : 0); } }
+  }
   let upY = new Float32Array(up[0].length); for (let i = 0; i < upY.length; i++) upY[i] = 0.2126 * up[0][i] + 0.7152 * up[1][i] + 0.0722 * up[2][i];
   if (d.svm > 0) { const k = W2 / ns; for (let j = 0; j < nl; j++) { const o = j * W2, sl = up.map(p => p.subarray(o, o + W2)); svmLine(sl, upY.subarray(o, o + W2), d.svm, W2, k); }
     for (let i = 0; i < upY.length; i++) upY[i] = 0.2126 * up[0][i] + 0.7152 * up[1][i] + 0.0722 * up[2][i]; }

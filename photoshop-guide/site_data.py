@@ -1514,12 +1514,12 @@ ITEMS.append({
     "status": "Working",
     "folder": "VideoLook-Photoshop-Plugin",
     "tagline": "Television and video looks from Baird's 30 lines to broken digital streams: 405-line to PAL, NTSC and SECAM, tube cameras, Quad to VHS, teletext and CRT sets, terminals and home computers, CCTV, wired TV, pay-TV scrambling, video synthesisers, LCD, plasma and LED screens, night vision, thermal cameras, videophones and early web video, vector displays, video printers, fax, wirephoto and weather-satellite pictures, lost keyframes and macroblock break-up, and the pictures of other instruments: space-probe cameras, Landsat, radar and sonar screens, ultrasound, CT, MRI, X-ray and gamma cameras, and electron and atomic force microscopes, early digital cameras, scanners and slit-scan, instant film, computer print-out, and pictures sent by cable and radio before television, videotex, slow-scan TV and radiofax, and early web images.",
-    "blurb": "The companion to FilmLook for television. It does not paint a look on: it turns the photo into a real video signal at the standard's own resolution (575 lines of about 922 samples for PAL, sampled at four times the colour subcarrier), passes it through a camera, a transmission channel, a tape machine and any transfer, then decodes it with the chosen receiver, so cross-colour, dot crawl, NTSC hue errors, PAL desaturation, Hanover bars and SECAM streaks come out of the maths as they did in reality. A display stage then rebuilds the picture at document size with scan lines, shadow mask or aperture grille, glow and tube geometry, or as a clean frame-grab, or as a photograph of the screen. The numbers come from the standards themselves (ITU-R BT.470, the UK System I specification, FCC and SMPTE documents) and from BBC engineering sources: the 1964 BBC camera comparisons, the 1967 registration report, BBC training sheets on camera processing, tape and colour-under recording, receivers and the 1967 standards converter. Settings whose defaults are estimates are marked est. on the panel. Version 1.1 adds the receiving set as a stage of its own: a set built for another country's system (French System L comes out as a rolling negative on a UK set), co-channel interference from a second picture, overload, and the set's sync, so pictures tear and roll for real reasons. It also adds Soviet, East German, Japanese, Brazilian and Argentine systems, Hi-Vision, the pre-war systems (Baird 30 and 240 lines, Berlin and NBC 441, Moscow 343), CBS colour-wheel TV, Apollo 11, slow-scan TV, Pixelvision, CCTV, LaserDisc, CED, Canal+ scrambling and teletext. Version 1.2 adds the off-screen photograph as a proper stage: a shutter that catches one field or a whole frame, a black-and-white negative and print, flare, soft dust and the tube surround, together with two faults of older sets that turn dark captions grey (mean-level AGC and no DC restorer). The result goes on a new layer; the photo is untouched. Version 1.3 turns to the sharper, harsher end. A new Picture source stage draws the photo as a terminal, a home computer or a teletext decoder could have drawn it: character pictures on the DEC VT05 and VT100 and the IBM monochrome display, CGA and BBC Micro palettes, teletext mosaics and a Tektronix storage tube, each on its own raster, with monochrome phosphors (P1, P3, P4, P31, P39) whose colours are worked out from their published spectra. High-resolution CCTV gets 570-line cameras on 1000-line monitors, wide-angle lenses and an infrared night mode; Rediffusion's wired television, studio RGB monitors and sets with scan velocity modulation cover the sharp end of home viewing. A Digital stream stage breaks pictures the way MPEG-2 and H.264 decoders do, on real 16 x 16 macroblocks and 8 x 8 DCT blocks: lost keyframes and datamoshing, slice errors that tile, tint and jumble the rows, and H.264 error smear. Version 1.4 widens the field again. Pay-TV scrambling adds Sky's VideoCrypt cut-and-rotate (and what a home-built decoder made of it), the BBC Select line shuffles and Nagravision Syster. The Picture source stage gains the video synthesisers of the early 1970s: a Rutt/Etra-style scan processor that lifts each line by its brightness, Paik/Abe scan modulation and the magnet on the tube, Scanimate and Sandin-style colourisers, and video feedback. A flat-panel display replaces the tube with a Game Boy LCD, pocket LCD televisions, laptop STN screens, orange gas plasma, LED signs or a flip-disc board, and new cameras cover night vision from the wartime infrared converter to Gen 3, and thermal imagers with White Hot, Black Hot, Ironbow, Rainbow, Arctic and Lava palettes. Version 1.5 adds three more areas. The Digital stream stage gains a starved videophone and web codec in the manner of H.261 (1990): QCIF and CIF videophones, the grey QuickCam and CU-SeeMe, RealVideo over a 28.8k modem and 3GP phone clips, with only the most-changed blocks sent so old and new picture break up together. The Picture source stage gains a vector display that traces the picture's contours as beam strokes, in white, colour, oscilloscope green or on a radar tube. A new Screen to paper stage puts the finished picture through a machine that printed it: a dye-sublimation colour video printer, a black-and-white medical video printer, a Group 3 fax with dither and line errors, a 1930s wirephoto, or a NOAA weather satellite's APT line with its sync bars and telemetry wedges. Version 1.6 reaches beyond television to other imaging instruments, all under Picture source: space-probe cameras from TIROS-1 to Voyager (few pixels, few bits, reseau dots, lost telemetry, colour from filtered frames, Mariner 4's picture coloured in crayon on printed numbers) and Lunar Orbiter's film read out in strips; the Landsat multispectral scanner in false colour or single bands, striped in sixes; radar screens with a turning sweep on a P7 tube, weather radar, side-scan sonar and echo sounders; ultrasound, CT (really projected and reconstructed), MRI with its ringing, wrap-around and ghosts, the X-ray image intensifier and the gamma camera; and the scanning electron and atomic force microscopes. In each one the photo stands in for what the instrument saw. Version 1.7 adds the first digital cameras and camera phones (Dycam, QuickTake, QV-10, the Game Boy Camera, Mavica, early camera phones: few pixels, a colour mosaic, JPEG blocks), hand-held and flatbed scanners and slit-scan photo-finish cameras under Picture source; and under Screen to paper, instant film (SX-70, 600, Spectra, peel-apart, Instax, black and white, with manipulation, expiry and roller marks), the line printer and teleprinter (pictures made of overprinted characters), the 9-pin dot-matrix printer, the pen plotter, the thermal receipt printer, and pictures by wire and radio from before television: Bartlane cable pictures, the Fultograph and the Hellschreiber. Version 1.8 adds pictures that came down phone lines and radio: Prestel and Minitel mosaic pages, Telidon and NAPLPS pictures drawn as flat shapes, amateur slow-scan TV (Macdonald's 120 lines, Robot, Martin and Scottie modes, with static, fading, slant and pictures cut short), HF radiofax photos and charts, and the early web: GIFs in the browser-safe 216 colours or their own palettes, interlaced GIFs and progressive JPEGs caught part-way, half-loaded JPEGs, and JPEGs dithered on a 256-colour screen. Version 1.9 adds a Randomise button that builds a new chain at random (camera, picture source, standard, scrambling, tape, stream fault, transfer, tube, view and printer) and moves its picture controls, a Shake up button that keeps the chain and moves the values, a Wildness slider, and Back. Version 1.9.1 adds Export and Import for saved presets, because an update can clear them.",
+    "blurb": "The companion to FilmLook for television. It does not paint a look on: it turns the photo into a real video signal at the standard's own resolution (575 lines of about 922 samples for PAL, sampled at four times the colour subcarrier), passes it through a camera, a transmission channel, a tape machine and any transfer, then decodes it with the chosen receiver, so cross-colour, dot crawl, NTSC hue errors, PAL desaturation, Hanover bars and SECAM streaks come out of the maths as they did in reality. A display stage then rebuilds the picture at document size with scan lines, shadow mask or aperture grille, glow and tube geometry, or as a clean frame-grab, or as a photograph of the screen. The numbers come from the standards themselves (ITU-R BT.470, the UK System I specification, FCC and SMPTE documents) and from BBC engineering sources: the 1964 BBC camera comparisons, the 1967 registration report, BBC training sheets on camera processing, tape and colour-under recording, receivers and the 1967 standards converter. Settings whose defaults are estimates are marked est. on the panel. Version 1.1 adds the receiving set as a stage of its own: a set built for another country's system (French System L comes out as a rolling negative on a UK set), co-channel interference from a second picture, overload, and the set's sync, so pictures tear and roll for real reasons. It also adds Soviet, East German, Japanese, Brazilian and Argentine systems, Hi-Vision, the pre-war systems (Baird 30 and 240 lines, Berlin and NBC 441, Moscow 343), CBS colour-wheel TV, Apollo 11, slow-scan TV, Pixelvision, CCTV, LaserDisc, CED, Canal+ scrambling and teletext. Version 1.2 adds the off-screen photograph as a proper stage: a shutter that catches one field or a whole frame, a black-and-white negative and print, flare, soft dust and the tube surround, together with two faults of older sets that turn dark captions grey (mean-level AGC and no DC restorer). The result goes on a new layer; the photo is untouched. Version 1.3 turns to the sharper, harsher end. A new Picture source stage draws the photo as a terminal, a home computer or a teletext decoder could have drawn it: character pictures on the DEC VT05 and VT100 and the IBM monochrome display, CGA and BBC Micro palettes, teletext mosaics and a Tektronix storage tube, each on its own raster, with monochrome phosphors (P1, P3, P4, P31, P39) whose colours are worked out from their published spectra. High-resolution CCTV gets 570-line cameras on 1000-line monitors, wide-angle lenses and an infrared night mode; Rediffusion's wired television, studio RGB monitors and sets with scan velocity modulation cover the sharp end of home viewing. A Digital stream stage breaks pictures the way MPEG-2 and H.264 decoders do, on real 16 x 16 macroblocks and 8 x 8 DCT blocks: lost keyframes and datamoshing, slice errors that tile, tint and jumble the rows, and H.264 error smear. Version 1.4 widens the field again. Pay-TV scrambling adds Sky's VideoCrypt cut-and-rotate (and what a home-built decoder made of it), the BBC Select line shuffles and Nagravision Syster. The Picture source stage gains the video synthesisers of the early 1970s: a Rutt/Etra-style scan processor that lifts each line by its brightness, Paik/Abe scan modulation and the magnet on the tube, Scanimate and Sandin-style colourisers, and video feedback. A flat-panel display replaces the tube with a Game Boy LCD, pocket LCD televisions, laptop STN screens, orange gas plasma, LED signs or a flip-disc board, and new cameras cover night vision from the wartime infrared converter to Gen 3, and thermal imagers with White Hot, Black Hot, Ironbow, Rainbow, Arctic and Lava palettes. Version 1.5 adds three more areas. The Digital stream stage gains a starved videophone and web codec in the manner of H.261 (1990): QCIF and CIF videophones, the grey QuickCam and CU-SeeMe, RealVideo over a 28.8k modem and 3GP phone clips, with only the most-changed blocks sent so old and new picture break up together. The Picture source stage gains a vector display that traces the picture's contours as beam strokes, in white, colour, oscilloscope green or on a radar tube. A new Screen to paper stage puts the finished picture through a machine that printed it: a dye-sublimation colour video printer, a black-and-white medical video printer, a Group 3 fax with dither and line errors, a 1930s wirephoto, or a NOAA weather satellite's APT line with its sync bars and telemetry wedges. Version 1.6 reaches beyond television to other imaging instruments, all under Picture source: space-probe cameras from TIROS-1 to Voyager (few pixels, few bits, reseau dots, lost telemetry, colour from filtered frames, Mariner 4's picture coloured in crayon on printed numbers) and Lunar Orbiter's film read out in strips; the Landsat multispectral scanner in false colour or single bands, striped in sixes; radar screens with a turning sweep on a P7 tube, weather radar, side-scan sonar and echo sounders; ultrasound, CT (really projected and reconstructed), MRI with its ringing, wrap-around and ghosts, the X-ray image intensifier and the gamma camera; and the scanning electron and atomic force microscopes. In each one the photo stands in for what the instrument saw. Version 1.7 adds the first digital cameras and camera phones (Dycam, QuickTake, QV-10, the Game Boy Camera, Mavica, early camera phones: few pixels, a colour mosaic, JPEG blocks), hand-held and flatbed scanners and slit-scan photo-finish cameras under Picture source; and under Screen to paper, instant film (SX-70, 600, Spectra, peel-apart, Instax, black and white, with manipulation, expiry and roller marks), the line printer and teleprinter (pictures made of overprinted characters), the 9-pin dot-matrix printer, the pen plotter, the thermal receipt printer, and pictures by wire and radio from before television: Bartlane cable pictures, the Fultograph and the Hellschreiber. Version 1.8 adds pictures that came down phone lines and radio: Prestel and Minitel mosaic pages, Telidon and NAPLPS pictures drawn as flat shapes, amateur slow-scan TV (Macdonald's 120 lines, Robot, Martin and Scottie modes, with static, fading, slant and pictures cut short), HF radiofax photos and charts, and the early web: GIFs in the browser-safe 216 colours or their own palettes, interlaced GIFs and progressive JPEGs caught part-way, half-loaded JPEGs, and JPEGs dithered on a 256-colour screen. Version 1.9 adds a Randomise button that builds a new chain at random (camera, picture source, standard, scrambling, tape, stream fault, transfer, tube, view and printer) and moves its picture controls, a Shake up button that keeps the chain and moves the values, a Wildness slider, and Back. Version 1.9.1 adds Export and Import for saved presets, because an update can clear them. Version 1.10 adds three groups: computer screens from 1961 to 1977 (the PDP-1 point display, Sketchpad, the IBM 2250 and 2260, Datapoint 3300, VT52, ADM-3A, Apple II, Commodore PET and TRS-80), your own picture on a green, amber or white phosphor monitor (for finished artwork such as ASCII pictures), and early computer art machines (the 1957 SEAC scan, BEFLIX, symbol pictures on microfilm, Noll-style line compositions, Laposky's oscillons and a pen plotter).",
     "facts": {
-        "version": "1.9.1",
+        "version": "1.10.0",
         "requires": "Photoshop 24.2+, RGB, 8 or 16-bit",
         "plugin id": "com.simonmorse.videolook",
-        "looks": "370 (43 built from specifications alone)"
+        "looks": "408 (43 built from specifications alone)"
     },
     "quickstart": [
         "Open **Plugins › VideoLook** and choose a look. The note under the list says what the chain is and what it rests on.",
@@ -1673,13 +1673,23 @@ ITEMS.append({
             "rows": [
                 [
                     "Picture made by",
-                    "none / Character picture / Bitmap with a palette / Teletext mosaics / Rutt/Etra scan processor / Paik/Abe scan modulation / Colouriser / Video feedback / Vector display / Space-probe camera / Film read out in strips / Multispectral scanner / Radar screen / Side-scan sonar / Echo sounder / Ultrasound / CT / MRI / X-ray image intensifier / Gamma camera / Scanning electron microscope / Scanning probe microscope / Early digital camera / Scanner / Slit-scan camera / Minitel / Telidon / Slow-scan TV / HF radiofax / Early web image",
+                    "none / Character picture / Bitmap with a palette / Teletext mosaics / Rutt/Etra scan processor / Paik/Abe scan modulation / Colouriser / Video feedback / Vector display / Point-plotting display / Line composition / BEFLIX grey cells / Space-probe camera / Film read out in strips / Multispectral scanner / Radar screen / Side-scan sonar / Echo sounder / Ultrasound / CT / MRI / X-ray image intensifier / Gamma camera / Scanning electron microscope / Scanning probe microscope / Early digital camera / Scanner / Slit-scan camera / Minitel / Telidon / Slow-scan TV / HF radiofax / Early web image",
                     "Replaces the photo with what a terminal, a computer or a teletext decoder could actually show, on the standard's own raster. Usually used with Standard & colour switched off, so the picture drives the monitor directly."
                 ],
                 [
                     "Characters",
-                    "ASCII / IBM PC set with shade blocks",
+                    "ASCII / IBM PC set with shade blocks / TRS-80 blocks / PET graphics / geometric symbols",
                     "Each cell gets the character (and bright or normal level) that best matches the photo there, judged on overall tone and shape. VideoLook's dot font stands in for each terminal's character ROM."
+                ],
+                [
+                    "Characters across, Rows of characters",
+                    "16 – 132; 4 – 72",
+                    "How many characters make up the picture. Terminal looks set these to the machine's own screen."
+                ],
+                [
+                    "Light and dark",
+                    "As the picture / Swapped",
+                    "Swaps light and dark before conversion: for pictures exposed on film and printed from the negative."
                 ],
                 [
                     "Reverse video, Dot stretching",
@@ -1735,6 +1745,21 @@ ITEMS.append({
                     "Vector display: detail, contour levels, straighten strokes, colour by level, beam colour, corner dots, beam width",
                     "",
                     "The picture becomes a list of strokes: contour lines of its brightness, straightened, drawn by the beam on black. Fewer levels and more straightening give a few angular strokes; colour by level suits a colour vector monitor."
+                ],
+                [
+                    "Point display controls",
+                    "",
+                    "Point-plotting display (PDP-1 Type 30, Sketchpad): Tones draws a lattice of dots brighter where the picture is light, with dots across, brightness levels and dither; Outlines draws the picture's contours as rows of dots, with detail, levels, dot spacing and a minimum line length. Dot size and brightness for both."
+                ],
+                [
+                    "Line composition controls",
+                    "",
+                    "Short bars placed where the picture is dark, after Noll's 1964 Computer Composition With Lines: cells across, density, bar length and width, a round field, and whether bars follow the picture's edges or fall at random."
+                ],
+                [
+                    "BEFLIX controls",
+                    "",
+                    "Knowlton's BEFLIX cells: cells across and down (252 x 184 as standard, 126 x 92 coarse), grey levels (8), out of focus. Each cell is drawn as a small dot pattern."
                 ],
                 [
                     "Instrument controls",
@@ -2017,6 +2042,11 @@ ITEMS.append({
                     "Mask and scan lines draw only where the image has enough pixels, and fade out rather than making moiré on small images."
                 ],
                 [
+                    "Tired monitor: smear, ghost",
+                    "0 – 0.5; 0 – 0.4",
+                    "A worn monitor: bright strokes trail a smear and a faint echo to the right."
+                ],
+                [
                     "View",
                     "Frame-grab / Screen close-up / Photo of the screen / Magnifying lens / Televisor",
                     "The lens is the KVN-49's water-filled magnifier; the Televisor is Baird's neon lamp and spinning disc."
@@ -2038,8 +2068,8 @@ ITEMS.append({
                 ],
                 [
                     "Photo finish",
-                    "As seen / Black-and-white print",
-                    "Black-and-white print puts the photo through a negative and a print. **Print exposure** (stops) sets how light it is: lower it and the screen's whites turn grey and milky; raise it and they burn out. **Print contrast** is the paper grade; **Print black** is how deep the print's black goes."
+                    "As seen / Black-and-white print / Printed from the negative",
+                    "Black-and-white print puts the photo through a negative and a print. **Print exposure** (stops) sets how light it is: lower it and the screen's whites turn grey and milky; raise it and they burn out. **Print contrast** is the paper grade; **Print black** is how deep the print's black goes. **Printed from the negative** prints the screen's light as dark, as microfilm hard copy was: light characters on the screen become dark marks on white paper."
                 ],
                 [
                     "Photo grain",
@@ -2186,7 +2216,8 @@ ITEMS.append({
         "The photo is treated as sRGB; convert documents in other profiles first.",
         "A still cannot show movement: the 60-field 'video look' of US sitcoms, dot crawl moving and interlace flicker are not there. Implied motion shows what a single frame of movement would look like.",
         "32-bit documents are not supported.",
-        "Hi-Vision has no camera stage (HD cameras aren't modelled) and needs Implied motion with 'Only the selection moves' to show its motion blur."
+        "Hi-Vision has no camera stage (HD cameras aren't modelled) and needs Implied motion with 'Only the selection moves' to show its motion blur.",
+        "The phosphor monitor looks (Your picture on a phosphor monitor) don't redraw the picture: give them light artwork on a dark ground, such as an ASCII picture. The 1200-line version is slow on big documents."
     ],
     "sections": [
         {
@@ -6790,4 +6821,110 @@ ITEMS.append({
         "Randomise and Shake up never change Where or Output, and never pick Fog's depth layer.",
         "User presets live in the plugin's storage, which an update can clear: use **Export presets…** before installing a new version.",
     ],
+})
+
+ITEMS.append({
+    "slug": "glyphgrid",
+    "name": "Glyphgrid",
+    "kind": "UXP panel",
+    "app": "Photoshop",
+    "author": "Claude",
+    "status": "Working",
+    "folder": "Glyphgrid-Photoshop-Plugin",
+    "tagline": "ASCII art in a font of your choice: the picture rebuilt from your own set of characters, as a grid of rows and columns, ready for VideoLook's green screen.",
+    "blurb": "Glyphgrid sets every character you give it in the font you choose, using Photoshop's own type engine, reads back how much ink each one has and what shape it makes, then picks the best character for each cell of the grid. **Tone only** matches each cell's overall lightness; **Shape** lets characters follow the picture's edges as well. You set the columns, and the rows follow from the picture's shape (or set both). The result is a new document sized exactly to the grid, with an editable text layer, a pixel layer drawn from Photoshop's rendering of the same characters, or both; or a pixel layer fitted to the current document. Light characters on black are the default, so the result can go straight into VideoLook's **Your picture on a phosphor monitor** looks.",
+    "facts": {
+        "version": "1.0.0",
+        "requires": "Photoshop 24.2+ (built for Photoshop Beta), RGB, 8 or 16-bit",
+        "plugin id": "com.simonmorse.glyphgrid"
+    },
+    "quickstart": [
+        "Install `CCX Installers/Glyphgrid.ccx` with the Unified Plugin Installer Agent (full path to the file), then open **Plugins › Glyphgrid**.",
+        "Type a font's PostScript name (Menlo-Regular is on every Mac), or press **Load font list** and pick a family and style.",
+        "Choose a character set or type your own, set **Columns**, and press **Make characters**.",
+        "For a screen look, run VideoLook on the new document with one of the **Your picture on a phosphor monitor** looks."
+    ],
+    "controls": [
+        {
+            "title": "Font and characters",
+            "rows": [
+                [
+                    "PostScript name, Load font list, Font family, Style",
+                    "",
+                    "The font the characters are set in. A monospaced font keeps the text layer's columns straight."
+                ],
+                [
+                    "Characters",
+                    "Short ramp / Long ramp / All printable ASCII / Capitals / Digits / 0 and 1 / Punctuation / Blocks / My own",
+                    "The characters to use, in any order. Each one is measured in your font, so the order doesn't matter. Look-alikes are used once."
+                ]
+            ]
+        },
+        {
+            "title": "Grid",
+            "rows": [
+                [
+                    "Columns, Rows, Rows from the picture's shape",
+                    "4 – 1000",
+                    "How many characters across and down. With the shape option on, rows follow from columns so the picture isn't stretched."
+                ],
+                [
+                    "Type size, Line spacing, Border",
+                    "6 – 128 px; 0.8 – 2; 0 – 20 cells",
+                    "The size of the type in the new document (72 ppi), the line step as a multiple of the size, and an empty margin in cells."
+                ]
+            ]
+        },
+        {
+            "title": "Matching and picture",
+            "rows": [
+                [
+                    "Shape",
+                    "0 – 1",
+                    "0 matches tone only; higher values let characters' shapes follow edges."
+                ],
+                [
+                    "Shape detail",
+                    "Coarse / Medium / Fine",
+                    "How finely shapes are compared (2, 3 or 4 sub-cells across)."
+                ],
+                [
+                    "Spread characters evenly, Error diffusion",
+                    "",
+                    "Even steps along the tone scale instead of measured ink; carrying each cell's leftover tone to its neighbours."
+                ],
+                [
+                    "Read from, Auto levels, Contrast, Brightness, Gamma",
+                    "",
+                    "The whole image or the selected layer, and how its tones are prepared first."
+                ]
+            ]
+        },
+        {
+            "title": "Output",
+            "rows": [
+                [
+                    "Colours",
+                    "Light on black / Black on white / My own",
+                    "Light characters on black match a screen and VideoLook's phosphor looks."
+                ],
+                [
+                    "Make",
+                    "Text and pixel layers / Text layer / Pixel layer / This document",
+                    "New 72 ppi document sized to the grid, or a pixel layer fitted inside the current document."
+                ],
+                [
+                    "Save the text…, Measure the font again",
+                    "button",
+                    "Saves the characters as a .txt file; forgets the measured font (it is otherwise kept until the font, size or set changes)."
+                ]
+            ]
+        }
+    ],
+    "gotchas": [
+        "The first run with a font measures every character in a temporary document, which opens and closes; later runs with the same font, size and characters are instant.",
+        "If the font isn't installed Photoshop substitutes another, and the status line says which.",
+        "Block and shade characters need a font that has them.",
+        "With a proportional font the text layer's columns won't line up; use the pixel layer, which centres each character in its cell."
+    ]
 })

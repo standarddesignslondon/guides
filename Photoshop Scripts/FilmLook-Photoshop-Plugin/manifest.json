@@ -1,7 +1,7 @@
 {
     "id": "com.simonmorse.filmlook",
     "name": "FilmLook",
-    "version": "1.8.1",
+    "version": "1.9.1",
     "main": "index.html",
     "manifestVersion": 5,
     "host": {
@@ -12,11 +12,35 @@
         {
             "type": "panel",
             "id": "filmlook.panel",
-            "label": { "default": "FilmLook" },
-            "minimumSize": { "width": 280, "height": 300 },
-            "maximumSize": { "width": 700, "height": 2400 },
-            "preferredDockedSize": { "width": 330, "height": 900 },
-            "preferredFloatingSize": { "width": 330, "height": 900 }
+            "label": {
+                "default": "FilmLook"
+            },
+            "minimumSize": {
+                "width": 280,
+                "height": 300
+            },
+            "maximumSize": {
+                "width": 700,
+                "height": 2400
+            },
+            "preferredDockedSize": {
+                "width": 330,
+                "height": 900
+            },
+            "preferredFloatingSize": {
+                "width": 330,
+                "height": 900
+            }
         }
-    ]
+    ],
+    "requiredPermissions": {
+        "localFileSystem": "request",
+        "launchProcess": {
+            "schemes": [
+                "https",
+                "http"
+            ],
+            "extensions": []
+        }
+    }
 }

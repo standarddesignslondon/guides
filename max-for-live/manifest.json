@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-25",
+ "generated": "2026-12-27",
  "items": [
   {
    "num": "01",
@@ -1003,6 +1003,66 @@
    "image": "images/seam.png",
    "facets": {
     "kind": "MIDI Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "84",
+   "slug": "orrery",
+   "name": "Orrery",
+   "tagline": "Eight Euclidean rings, each up to 100 steps at its own rate, drawn as concentric circles: patterns that take ages to repeat.",
+   "url": "devices/orrery.html",
+   "image": "images/orrery.png",
+   "facets": {
+    "kind": "MIDI Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "85",
+   "slug": "number-station",
+   "name": "Number Station",
+   "tagline": "A shortwave receiver whose stations are your own clips.",
+   "url": "devices/number-station.html",
+   "image": "images/number-station.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "86",
+   "slug": "exchange",
+   "name": "Exchange",
+   "tagline": "A telephone switchboard for the tracks of your Set.",
+   "url": "devices/exchange.html",
+   "image": "images/exchange.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "87",
+   "slug": "tape-ghost",
+   "name": "Tape Ghost",
+   "tagline": "A tape loop that never quite forgets.",
+   "url": "devices/tape-ghost.html",
+   "image": "images/tape-ghost.png",
+   "facets": {
+    "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "88",
+   "slug": "splice-editor",
+   "name": "Splice Editor",
+   "tagline": "Razor-blade tape editing, live.",
+   "url": "devices/splice-editor.html",
+   "image": "images/splice-editor.png",
+   "facets": {
+    "kind": "Audio Effect",
     "author": "Claude"
    }
   }

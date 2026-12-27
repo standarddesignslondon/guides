@@ -70,7 +70,8 @@ const STD_OPTS = [["PAL-I", "625 PAL (UK System I)"], ["PAL-BG", "625 PAL (Europ
     ["405-CBS", "405-line CBS field-sequential colour (1951)"], ["320-APOLLO", "320-line Apollo lunar camera"], ["120-SSTV", "120-line slow-scan (1958)"], ["MUSE", "1125-line Hi-Vision MUSE"],
     ["COMP-625", "Component 625 (studio/digital)"], ["COMP-525", "Component 525 (studio/digital)"],
     ["CCTV-625", "625-line CCTV (B&W, 1000-line monitor)"], ["CCTV-525", "525-line CCTV (B&W, 1000-line monitor)"], ["VT100-80", "DEC VT100 terminal (240 lines)"], ["MDA-350", "IBM Monochrome Display (350 lines)"],
-    ["CGA-200", "IBM CGA / home computer (200 lines)"], ["PAL-288P", "Home computer on a TV (288 lines, progressive)"], ["TEK-4010", "Tektronix 4010 storage tube"],
+    ["CGA-200", "IBM CGA / home computer (200 lines)"], ["PAL-288P", "Home computer on a TV (288 lines, progressive)"], ["TEK-4010", "Tektronix 4010 storage tube"], ["XY-1024", "Point / vector display, 1024 x 1024 (Type 30, IBM 2250)"], ["A2-192", "Apple II (192 lines)"], ["TRS80-192", "TRS-80 Model I (192 lines)"],
+    ["MON-480P", "Monitor, 480 lines (your own picture)"], ["MON-768P", "Monitor, 768 lines (your own picture)"], ["MON-1200P", "Monitor, 1200 lines (your own picture)"],
     ["SIF-288", "Digital 352 x 288 (Video CD, CIF)"], ["SD-576", "Digital 720 x 576 (DVD, DVB)"], ["HD-720", "Digital 1280 x 720"], ["HD-1080", "Digital 1920 x 1080"]];
 const RX_OPTS = [["same", "Same as the broadcast"], ["PAL-I", "UK set (System I PAL)"], ["PAL-BG", "Dutch/German set (B/G PAL)"], ["SECAM-L", "French set (System L SECAM)"], ["SECAM-DK", "Soviet/East set (D/K SECAM)"]];
 const camVal = (key) => () => { const c = CAM.CAMERAS[st.camera.type]; const ov = st.camera.overrides || {}; return ov[key] !== undefined ? ov[key] : (c && c[key] !== undefined ? c[key] : 0); };
@@ -96,7 +97,10 @@ const SECTIONS = [
     ], hint: "Camera types carry figures from the BBC documents where they exist (Plumbicon response, 1964 camera comparisons, the 1980 BBC gamma, BBC-style edge sharpening taken from green). Registration: the BBC's 1967 tolerance was 25 ns for 3-tube cameras, 50 ns for a 4-tube camera's colour tubes. Softness blurs the picture before it is scanned (a caption camera slightly out of focus), so the set's scan lines stay crisp over a soft picture." },
     { key: "source", title: "Picture source", open: false, items: [
         { kind: "select", id: "srcKind", label: "Picture made by", path: "source.kind", options: () => Object.keys(DIG.KINDS).map(k => [k, DIG.KINDS[k]]), onChange: () => { st.source.inst = {}; }, hint: "The instruments (space probes to microscopes) show their own controls below when chosen; picking one starts it from its defaults." },
-        { kind: "select", id: "srcCharset", label: "Characters", path: "source.charset", options: () => [["ascii", "ASCII (terminal ROM)"], ["cp437", "IBM PC set with shade blocks"]] },
+        { kind: "select", id: "srcCharset", label: "Characters", path: "source.charset", options: () => [["ascii", "ASCII (terminal ROM)"], ["cp437", "IBM PC set with shade blocks"], ["trs80", "TRS-80 block graphics (2 x 3)"], ["petscii", "Commodore PET graphics (PETSCII style)"], ["symbols", "Geometric symbols (microfilm mosaics)"]], kinds: ["chars"] },
+        { kind: "slider", id: "srcCols", label: "Characters across", path: "source.cols", min: 16, max: 132, step: 1, def: 80, kinds: ["chars"] },
+        { kind: "slider", id: "srcRows", label: "Rows of characters", path: "source.rows", min: 4, max: 72, step: 1, def: 24, kinds: ["chars"] },
+        { kind: "select", id: "srcInvert", label: "Light and dark", path: "source.invert", bool: true, options: () => [["false", "As the picture"], ["true", "Swapped (for prints made from film)"]], def: false, kinds: ["chars", "pixels", "mosaic"] },
         { kind: "select", id: "srcReverse", label: "Reverse video cells", path: "source.reverse", bool: true, options: () => [["false", "No"], ["true", "Yes"]] },
         { kind: "select", id: "srcPal", label: "Palette", path: "source.palette", options: () => Object.keys(DIG.PALETTES).map(k => [k, DIG.PALETTES[k].label]) },
         { kind: "select", id: "srcDither", label: "Dither", path: "source.dither", options: () => [["none", "None (nearest colour)"], ["bayer", "Ordered (Bayer)"], ["fs", "Error diffusion (Floyd-Steinberg)"]] },
@@ -133,6 +137,30 @@ const SECTIONS = [
         { kind: "select", id: "vecTint", label: "Vector display: beam colour", path: "source.tint", options: () => [["", "White"], ["80FF80", "Green (P1/P31 scope)"], ["FFB040", "Amber"], ["80C0FF", "Blue-white"]] },
         { kind: "slider", id: "vecDwell", label: "Vector display: bright dots at corners", path: "source.dwell", min: 0, max: 6, step: 0.1, est: true },
         { kind: "slider", id: "vecSpot", label: "Vector display: beam width (px)", path: "source.beam", min: 0.4, max: 3, step: 0.05 },
+        // ---- v1.10 early computer screens and art machines (vl_vdu.js); values in source.inst
+        { kind: "select", id: "ptMode", label: "Point display: draws", path: "source.inst.mode", options: () => [["tone", "Tones (a lattice of dots, brighter where light)"], ["edges", "Outlines (dotted contours)"]], kinds: ["points"] },
+        { kind: "slider", id: "ptAcross", label: "Point display: dots across", path: "source.inst.across", min: 32, max: 400, step: 1, def: 200, kinds: ["points"] },
+        { kind: "slider", id: "ptLevels", label: "Point display: brightness levels", path: "source.inst.levels", min: 1, max: 16, step: 1, def: 8, est: true, kinds: ["points"] },
+        { kind: "select", id: "ptDither", label: "Point display: dither", path: "source.inst.dither", options: () => [["", "None"], ["bayer", "Ordered (Bayer)"], ["fs", "Error diffusion"]], kinds: ["points"] },
+        { kind: "slider", id: "ptCells", label: "Point display outlines: detail", path: "source.inst.cells", min: 40, max: 240, step: 1, def: 160, kinds: ["points"] },
+        { kind: "slider", id: "ptCont", label: "Point display outlines: levels", path: "source.inst.contours", min: 1, max: 8, step: 1, def: 3, kinds: ["points"] },
+        { kind: "slider", id: "ptStep", label: "Point display outlines: dot spacing", path: "source.inst.step", min: 0.3, max: 3, step: 0.05, def: 0.6, kinds: ["points"] },
+        { kind: "slider", id: "ptMin", label: "Point display outlines: drop lines shorter than", path: "source.inst.minLen", min: 0, max: 20, step: 1, def: 3, kinds: ["points"] },
+        { kind: "slider", id: "ptDot", label: "Point display: dot size", path: "source.inst.dot", min: 0.1, max: 0.8, step: 0.01, def: 0.45, est: true, kinds: ["points"] },
+        { kind: "slider", id: "ptGain", label: "Point display: brightness", path: "source.inst.gain", min: 0.3, max: 3, step: 0.05, def: { points: 1.2, beflix: 1 }, kinds: ["points", "beflix"] },
+        { kind: "slider", id: "brCells", label: "Line composition: cells across", path: "source.inst.cells", min: 20, max: 200, step: 1, def: 56, kinds: ["bars"] },
+        { kind: "slider", id: "brDens", label: "Line composition: density", path: "source.inst.density", min: 0.1, max: 1.5, step: 0.01, def: 1, kinds: ["bars"] },
+        { kind: "slider", id: "brLen", label: "Line composition: bar length", path: "source.inst.len", min: 1, max: 6, step: 0.05, def: 3, kinds: ["bars"] },
+        { kind: "slider", id: "brWid", label: "Line composition: bar width", path: "source.inst.width", min: 0.05, max: 0.6, step: 0.01, def: 0.22, kinds: ["bars"] },
+        { kind: "select", id: "brCirc", label: "Line composition: field", path: "source.inst.circle", bool: true, options: () => [["false", "Whole picture"], ["true", "Round field (blank outside)"]], def: false, kinds: ["bars"] },
+        { kind: "select", id: "brOrient", label: "Line composition: bars lie", path: "source.inst.orient", options: () => [["", "Along the picture's edges (either way elsewhere)"], ["random", "Either way at random"]], kinds: ["bars"] },
+        { kind: "slider", id: "bfW", label: "BEFLIX: cells across", path: "source.inst.w", min: 60, max: 400, step: 1, def: 252, kinds: ["beflix"] },
+        { kind: "slider", id: "bfH", label: "BEFLIX: cells down", path: "source.inst.h", min: 40, max: 300, step: 1, def: 184, kinds: ["beflix"] },
+        { kind: "slider", id: "bfLev", label: "BEFLIX: grey levels", path: "source.inst.levels", min: 2, max: 8, step: 1, def: 8, kinds: ["beflix"] },
+        { kind: "slider", id: "bfDef", label: "BEFLIX: out of focus", path: "source.inst.defocus", min: 0, max: 2, step: 0.05, def: 0, est: true, kinds: ["beflix"] },
+        { kind: "slider", id: "vdCon", label: "Contrast before conversion", path: "source.inst.contrast", min: 0.3, max: 3, step: 0.01, def: 1, kinds: ["points", "bars", "beflix"] },
+        { kind: "slider", id: "vdBri", label: "Brightness before conversion", path: "source.inst.brightness", min: -0.5, max: 0.5, step: 0.01, def: 0, kinds: ["points", "bars", "beflix"] },
+        { kind: "select", id: "vdInv", label: "Light and dark", path: "source.inst.invert", bool: true, options: () => [["false", "As the picture"], ["true", "Swapped (for prints made from film)"]], def: false, kinds: ["points", "bars", "beflix"] },
         // ---- v1.6 instruments: shown only for their own kinds; values live in source.inst (engine defaults in def)
         { kind: "slider", id: "inPx", label: "Pixels across", path: "source.inst.px", min: 16, max: 1200, step: 1, def: { probe: 200, spm: 256 }, kinds: ["probe", "spm"] },
         { kind: "slider", id: "inBits", label: "Bits a pixel", path: "source.inst.bits", min: 1, max: 10, step: 1, def: 6, kinds: ["probe", "mss"] },
@@ -384,6 +412,8 @@ const SECTIONS = [
         { kind: "slider", id: "spot", label: "Scan-line sharpness", get: () => 1 - st.display.spot, set: (v) => { st.display.spot = 1 - v; }, min: 0.2, max: 0.85, step: 0.01, est: true },
         { kind: "slider", id: "bloom", label: "Blooming", path: "display.bloom", min: 0, max: 2, step: 0.01, est: true },
         { kind: "slider", id: "glow", label: "Glow", path: "display.glow", min: 0, max: 0.3, step: 0.005, est: true },
+        { kind: "slider", id: "smear", label: "Tired monitor: smear to the right", path: "display.smear", min: 0, max: 0.5, step: 0.005, est: true },
+        { kind: "slider", id: "ghost", label: "Tired monitor: ghost to the right", path: "display.ghost", min: 0, max: 0.4, step: 0.005, est: true },
         { kind: "slider", id: "barrel", label: "Curvature", path: "display.barrel", min: 0, max: 0.1, step: 0.001, est: true },
         { kind: "slider", id: "corner", label: "Corner darkening", path: "display.cornerDark", min: 0, max: 0.8, step: 0.01, est: true },
         { kind: "slider", id: "roundScr", label: "Round tube face (0 = off)", path: "display.roundScreen", min: 0, max: 1.2, step: 0.01 }
@@ -398,7 +428,7 @@ const SECTIONS = [
         { kind: "slider", id: "prefl", label: "Room reflection", path: "view.reflection", min: 0, max: 1, step: 0.01 },
         { kind: "slider", id: "pzoom", label: "Pull back (show the tube surround)", path: "view.zoomOut", min: 0, max: 0.3, step: 0.005 },
         { kind: "slider", id: "ptilt", label: "Camera tilt (°)", path: "view.tilt", min: -6, max: 6, step: 0.1 },
-        { kind: "select", id: "pfinish", label: "Photo finish", path: "view.finish", options: () => [["none", "As seen (colour, no print)"], ["bw", "Black-and-white print"]] },
+        { kind: "select", id: "pfinish", label: "Photo finish", path: "view.finish", options: () => [["none", "As seen (colour, no print)"], ["bw", "Black-and-white print"], ["neg", "Printed from the negative (light prints dark)"]] },
         { kind: "slider", id: "pev", label: "Print exposure (stops)", path: "view.printEv", min: -4, max: 3, step: 0.05 },
         { kind: "slider", id: "pcon", label: "Print contrast", path: "view.printContrast", min: 0.5, max: 2.2, step: 0.01 },
         { kind: "slider", id: "pblack", label: "Print black (0 deep, 1 grey)", path: "view.printBlack", min: 0, max: 1, step: 0.01 },
@@ -653,7 +683,7 @@ const RAND_CAP = { trGens: 4, recGen: 4, synIter: 24, inAngles: 360, strFrames: 
 // how often Randomise switches each optional stage on
 const STAGE_ODDS = { camType: 0.45, srcKind: 0.5, recFmt: 0.4, strMode: 0.22, trType: 0.2, papKind: 0.25, scramble: 0.12 };
 // weights for some kinds, so the lens circle and the specialist tubes don't come up as often as the ordinary ones
-const STRUCT_W = { vmode: { grab: 3, closeup: 3, photo: 2.5, lens: 0.8 }, tube: { mono: 1.2, delta: 2, slot: 2, trinitron: 2, wheel: 0.6, p7: 0.6, panel: 1 } };
+const STRUCT_W = { std: { "MON-1200P": 0.25, "MON-768P": 0.5, "XY-1024": 0.5 }, vmode: { grab: 3, closeup: 3, photo: 2.5, lens: 0.8 }, tube: { mono: 1.2, delta: 2, slot: 2, trinitron: 2, wheel: 0.6, p7: 0.6, panel: 1 } };
 // colour standards twice as likely as the black-and-white ones, so colour survives more often
 STRUCT_W.std = {}; for (const [k] of STD_OPTS) STRUCT_W.std[k] = /^(PAL|NTSC|SECAM|405-CBS|MUSE|COMP|SIF|SD|HD)/.test(k) ? 2 : 1;
 function pickW(id, o) { const wt = STRUCT_W[id]; if (!wt) return pick(o); let t = 0; for (const v of o) t += wt[v] || 1; let r = Math.random() * t; for (const v of o) { r -= wt[v] || 1; if (r <= 0) return v; } return o[o.length - 1]; }

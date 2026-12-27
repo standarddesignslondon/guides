@@ -45,6 +45,7 @@
     #renderBtn:hover { background: #366bb8; }
     #status { margin-top: 8px; font-size: 11px; color: #8fae8f; min-height: 14px; white-space: pre-line; }
     #status.err { color: #c98080; }
+    #fitReport { white-space: pre-line; color: #a9a9a9; }
     .modified { color: #d9b36c; }
     .offtag { color: #c98080; font-weight: 400; letter-spacing: 0.04em; display: none; }
 
@@ -64,6 +65,7 @@
     #renderBtn { color: #fff; }
     #status { color: #2f6b2f; }
     #status.err { color: #a33030; }
+    #fitReport { color: #444; }
     .modified, .stg, h2.lit { color: #8a5a00; }
     .offtag { color: #a33030; }
 }
@@ -124,6 +126,35 @@
     <div class="hint">Tick boxes on the section headers switch whole stages on and off, so the panel also works as a multi-effect (just grain, just a matte, just fringing). Choosing a film switches everything back on but keeps your fringing and title settings; Reset to film defaults clears those too. Render puts the look on a new layer at the top; your photo is untouched. Strength is that layer's opacity. Keep my brightness matches the render's mid-tones to your original (useful for images that already have a graded, contrasty look, such as Midjourney stills); the status line shows the Exposure and Contrast it used. Preview selection renders only the marquee area, for fast dialling-in. Re-render last replaces the previous FilmLook layer with the current settings.</div>
 
     <div id="sections"></div>
+
+    <h2 id="fitHead"><span class="tw">▸</span>New look from stills</h2>
+    <div id="fitBody" style="display:none">
+        <div class="hint" style="margin-top:2px">Fits the look on the panel to a folder of reference frames (10-30 stills from one film, no title cards). First pick the nearest film or stock above, then choose the folder. Levels, contrast, colour casts, colour separation, grain and aspect ratio are measured and fitted, and the result is saved to My presets.</div>
+        <div class="row"><label>Research sites</label></div>
+        <div class="row">
+            <select id="siteSel" style="flex:1 1 auto;width:auto"></select>
+            <button id="siteGo" class="small">Go</button>
+        </div>
+        <div class="hint" style="margin-top:0">Where to look up a film's stock, process, lab and aspect ratio before choosing a base. Opens in your default browser. Roughly most to least reliable: IMDb, ShotDeck and shotonwhat are quick but often wrong about stock.</div>
+        <div class="row"><label>Frames to use</label><select id="fitFrames">
+            <option value="auto">Auto (majority type)</option>
+            <option value="all">All frames</option>
+            <option value="colour">Colour frames only</option>
+            <option value="bw">B&amp;W and toned only</option>
+        </select></div>
+        <div class="row"><label>Colour casts are</label><select id="fitK">
+            <option value="0.3">Mostly the scenes (0.3)</option>
+            <option value="0.6" selected>A mix (0.6)</option>
+            <option value="0.8">A deliberate grade (0.8)</option>
+        </select></div>
+        <div class="row"><label>Fit grain</label><input type="checkbox" id="fitGrain" checked></div>
+        <div class="row"><label>Take aspect ratio from stills</label><input type="checkbox" id="fitAspect" checked></div>
+        <div class="row"><label>Preset name</label><input type="text" id="fitName" placeholder="defaults to the folder name"></div>
+        <div class="buttons" style="margin-top:6px">
+            <button id="fitBtn">Choose folder and fit…</button>
+        </div>
+        <div id="fitReport" class="hint"></div>
+    </div>
 
     <h2 id="presetsHead"><span class="tw">▾</span>My presets</h2>
     <div id="presetsBody">
