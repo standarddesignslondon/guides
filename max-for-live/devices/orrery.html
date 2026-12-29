@@ -14,23 +14,24 @@
   <h1>orrery</h1>
   <p class="ch-sub">Eight Euclidean rings, each up to 100 steps at its own rate, drawn as concentric circles: patterns that take ages to repeat.</p>
 </header>
-<figure class="shot"><div class="shot-frame"><img src="../images/orrery.png" alt="Orrery"></div><figcaption>orrery</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-longcycles.png" alt="Push, Ring 2 bank, Long Cycles pattern: lanes for all 8 rings, the rings themselves and how long until they line up"></div><figcaption>push, ring 2 bank, long cycles pattern: lanes for all 8 rings, the rings themselves and how long until they line up</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-primes.png" alt="Push, All Rings bank, Primes pattern (8 rings of 7 to 31 steps)"></div><figcaption>push, all rings bank, primes pattern (8 rings of 7 to 31 steps)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-memories.png" alt="Push, Memories bank"></div><figcaption>push, memories bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-face.png" alt="The Live face: the rings, one row of controls per ring, all-ring buttons and the memory map (layout mock-up)"></div><figcaption>the live face: the rings, one row of controls per ring, all-ring buttons and the memory map (layout mock-up)</figcaption></figure>
+<figure class="shot"><div class="shot-frame"><img src="../images/orrery.png" alt="Orrery"></div><figcaption>orrery</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-longcycles.png" alt="Push, Ring 2 bank, Long Cycles pattern: lanes for all 8 rings, the rings themselves and how long until they line up"></div><figcaption>push, ring 2 bank, long cycles pattern: lanes for all 8 rings, the rings themselves and how long until they line up</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-primes.png" alt="Push, All Rings bank, Primes pattern (8 rings of 7 to 31 steps)"></div><figcaption>push, all rings bank, primes pattern (8 rings of 7 to 31 steps)</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-memories.png" alt="Push, Memories bank"></div><figcaption>push, memories bank</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/orrery-face.png" alt="The Live face: the rings, one row of controls per ring, all-ring buttons, the Print column and the memory map (v0.2 layout mock-up)"></div><figcaption>the live face: the rings, one row of controls per ring, all-ring buttons, the print column and the memory map (v0.2 layout mock-up)</figcaption></figure>
 <section class="block" id="about">
   <div class="block-label"><span class="bl-num">84.0</span><h2>about</h2></div>
   <div class="block-body">
-    <p class="lead">Each ring spreads a number of hits as evenly as possible over its steps (Bjorklund&#x27;s algorithm, the maths behind the tresillo and the bossa nova clave). Give the rings different lengths and rates and they drift against each other, lining up again only after hundreds or thousands of bars. An original device in the spirit of Loss Prevention&#x27;s Chronologies, with everything that does, plus Chance, Transpose, 10 starting patterns, 256 memories and a Push screen.</p>
-    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.1 · new (27 dec 2026); not yet tried on push</dd></div><div class="fact"><dt>based on</dt><dd>Loss Prevention&#x27;s Chronologies (Max for Live, 2026); Bjorklund&#x27;s algorithm as described by Toussaint (2005)</dd></div><div class="fact"><dt>version</dt><dd>0.1</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>rings</dt><dd>8, up to 100 steps each</dd></div><div class="fact"><dt>memories</dt><dd>256 (A1-P16)</dd></div><div class="fact"><dt>folder</dt><dd>Orrery Device</dd></div></dl>
+    <p class="lead">Each ring spreads a number of hits as evenly as possible over its steps (Bjorklund&#x27;s algorithm, the maths behind the tresillo and the bossa nova clave). Give the rings different lengths and rates and they drift against each other, lining up again only after hundreds or thousands of bars. An original device in the spirit of Loss Prevention&#x27;s Chronologies, with everything that does, plus Chance, Transpose, 10 starting patterns, 256 memories, a Push screen and (v0.2) Print to clip, which writes the pattern into the next empty clip slot.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.2 · print to clip added (29 dec 2026); v0.1 works in live and on push (simon, 29 dec); print untested</dd></div><div class="fact"><dt>based on</dt><dd>Loss Prevention&#x27;s Chronologies (Max for Live, 2026); Bjorklund&#x27;s algorithm as described by Toussaint (2005)</dd></div><div class="fact"><dt>version</dt><dd>0.2</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>rings</dt><dd>8, up to 100 steps each</dd></div><div class="fact"><dt>memories</dt><dd>256 (A1-P16)</dd></div><div class="fact"><dt>folder</dt><dd>Orrery Device</dd></div></dl>
   </div>
 </section>
 <section class="block" id="quick-start">
   <div class="block-label"><span class="bl-num">84.1</span>
   <h2>quick start</h2></div>
   <div class="block-body"><ol class="steps">
-<li><span class="step-n">01</span><span class="step-t">Put <code>Orrery v0.1.amxd</code> on a MIDI track in front of a Drum Rack (or a synth) and press Play. Notes coming into the track pass through.</span></li>
+<li><span class="step-n">01</span><span class="step-t">Put <code>Orrery v0.2.amxd</code> on a MIDI track in front of a Drum Rack (or a synth) and press Play. Notes coming into the track pass through.</span></li>
 <li><span class="step-n">02</span><span class="step-t">Rings 1-4 start on: kick, snare, hats and a 13-step rim that drifts against the others. Turn <b>Hits</b> and <b>Steps</b> to change a ring.</span></li>
 <li><span class="step-n">03</span><span class="step-t">Switch rings <b>On</b> and off; they keep time while off, so they come back in step.</span></li>
 <li><span class="step-n">04</span><span class="step-t">Try a <b>Pattern</b>: Long Cycles uses 43, 71 and 13 steps, as in Chronologies&#x27; own example. Primes, Phase and Slow Planets are for a synth.</span></li>
 <li><span class="step-n">05</span><span class="step-t">Store what you like in a <b>memory</b> (Group + Number, then Store).</span></li>
+<li><span class="step-n">06</span><span class="step-t">Press <b>PRINT</b> to write the next bars into the first empty clip slot of the track, as a variation to launch later.</span></li>
 </ol></div>
 </section>
 <section class="block" id="controls">
@@ -56,6 +57,9 @@
 <div class="ctl-row"><dt>Pattern<span class="rng">10 patterns</span></dt><dd>Start Here, Tresillo, Bembe 12/8, Long Cycles, Primes, Phase, Slow Planets, Sparse, Triplet Drift, Empty. Sets every ring. To load the same one again, choose another first.</dd></div>
 <div class="ctl-row"><dt>Transpose<span class="rng">-48 ... +48</span></dt><dd>Shifts every note. Not stored in memories.</dd></div>
 <div class="ctl-row"><dt>Reset All / Reverse All / Rotate All / Invert All<span class="rng">buttons</span></dt><dd>Do it to all 8 rings (Rotate All moves each one step).</dd></div>
+<div class="ctl-row"><dt>Print<span class="rng">button</span></dt><dd>Writes the rings into a new MIDI clip in the first empty slot of this track (adds a scene if the track is full).</dd></div>
+<div class="ctl-row"><dt>Max Bars<span class="rng">1-128</span></dt><dd>Longest clip Print makes (default 8). If the whole pattern repeats sooner, it prints whole cycles instead.</dd></div>
+<div class="ctl-row"><dt>From<span class="rng">Now / Start</span></dt><dd>Now: from the next bar line, as the rings are at that moment. Start: from bar 1.</dd></div>
 <div class="ctl-row"><dt>Screen<span class="rng">Off / On</span></dt><dd>The custom Push screen.</dd></div>
 <div class="ctl-row"><dt>Memories<span class="rng">A1-P16</span></dt><dd>Group, Number, Recall, Store, Undo: the same kit as the synths. A memory holds all 8 rings.</dd></div>
 </dl></div>
@@ -82,18 +86,18 @@
 <span class="btn">Invert</span>
 <span class="btn">Reset</span>
 <span class="btn">Reset All</span>
-<span class="btn">Rotate All</span>
+<span class="btn">Print</span>
 <span class="btn">Screen</span>
 </div>
-<p class="bank-note">One bank per ring, all alike: <b>On</b> is button 2, <b>Reverse</b> 3, <b>Invert</b> 4, <b>Reset</b> 5, <b>Reset All</b> 6, <b>Rotate All</b> 7, <b>Screen</b> 8.</p>
+<p class="bank-note">One bank per ring, all alike: <b>On</b> is button 2, <b>Reverse</b> 3, <b>Invert</b> 4, <b>Reset</b> 5, <b>Reset All</b> 6, <b>Print</b> 7, <b>Screen</b> 8. (v0.1 had Rotate All on 7; it is still in the All Rings bank.)</p>
 </div>
 <div class="bank">
 <div class="bank-head">all rings</div>
 <div class="encoders" style="grid-template-columns:repeat(8,1fr)">
 <div class="enc"><span class="enc-n">1</span><span class="enc-l">Preset</span></div>
 <div class="enc"><span class="enc-n">2</span><span class="enc-l">Transpose</span></div>
-<div class="enc"><span class="enc-n">3</span><span class="enc-l">-</span></div>
-<div class="enc"><span class="enc-n">4</span><span class="enc-l">-</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Print Bars</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Print From</span></div>
 <div class="enc"><span class="enc-n">5</span><span class="enc-l">-</span></div>
 <div class="enc"><span class="enc-n">6</span><span class="enc-l">-</span></div>
 <div class="enc"><span class="enc-n">7</span><span class="enc-l">-</span></div>
@@ -104,11 +108,11 @@
 <span class="btn">Reverse All</span>
 <span class="btn">Rotate All</span>
 <span class="btn">Invert All</span>
-<span class="btn">-</span>
+<span class="btn">Print</span>
 <span class="btn">-</span>
 <span class="btn">Screen</span>
 </div>
-<p class="bank-note"><b>Reset All</b> is button 2, <b>Reverse All</b> 3, <b>Rotate All</b> 4, <b>Invert All</b> 5, <b>Screen</b> 8.</p>
+<p class="bank-note"><b>Reset All</b> is button 2, <b>Reverse All</b> 3, <b>Rotate All</b> 4, <b>Invert All</b> 5, <b>Print</b> 6, <b>Screen</b> 8.</p>
 </div>
 <div class="bank">
 <div class="bank-head">memories</div>
@@ -139,12 +143,13 @@
   <h2>workflow</h2></div>
   <div class="block-body"><h3 class="sub">following the transport</h3><p>Every ring counts from the start of the song, so playing from any bar always gives the same result, and loops repeat exactly. Resets and direction changes made while playing shift a ring from that count; pressing Stop puts them back.</p>
 <h3 class="sub">how long until it repeats</h3><p>Below the buttons (and on the Push screen) Orrery shows how long until every playing ring lines up again. 43, 71 and 13 steps at the same rate realign after 39,689 steps; give them different rates and it can run to millions of bars.</p>
+<h3 class="sub">print to clip (v0.2)</h3><p>Play, tweak until it sounds right, press <b>Print</b>: the next Max Bars bars (from the next bar line, carrying on from any Reverse, Reset or Rotate) go into a new clip in the first empty slot of the track, named e.g. &quot;Orrery 8 bars from bar 17&quot;. If the whole pattern lines up again sooner, it prints whole cycles ending on a bar line so the clip loops seamlessly. Chance is rolled once per print, so printing again gives another variation. It follows the time signature. The status line under the button (and the bottom of the Push screen) says what it did.</p>
 <h3 class="sub">saving</h3><p>Memories live in User Library/Patch Memories/Orrery.json and are shared by every copy of Orrery. Live and Push device presets also save all 8 rings.</p></div>
 </section>
 <section class="block" id="gotchas">
   <div class="block-label"><span class="bl-num">84.5</span>
   <h2>gotchas</h2></div>
-  <div class="block-body"><ul class="gotchas"><li>Pressing Play from bar 1 should sound the first downbeat; this depends on Max&#x27;s tempo-synced clock and is untested.</li><li>Two rings on the same note can cut each other short.</li><li>Picking the Pattern already shown does nothing; choose another first.</li></ul></div>
+  <div class="block-body"><ul class="gotchas"><li>Orrery keeps playing live while a printed clip plays, so you hear both: switch the rings off or the device off, or move the clips to a track without Orrery.</li><li>Print Bars and From are not stored in memories.</li><li>Two rings on the same note can cut each other short.</li><li>Picking the Pattern already shown does nothing; choose another first.</li></ul></div>
 </section>
 <section class="block" id="push-3-screen">
   <div class="block-label"><span class="bl-num">84.6</span>
@@ -164,14 +169,14 @@
 <section class="block" id="rebuilding">
   <div class="block-label"><span class="bl-num">84.9</span>
   <h2>rebuilding</h2></div>
-  <div class="block-body"><ul class="plain"><li><code>python3 build_orrery.py</code> in the sources folder (needs push-screen-kit and patch-memory beside it). Tests: <code>node tests/test_core.js</code> (45) and <code>node tests/test_ctl.js</code> (34).</li></ul></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 build_orrery.py</code> in the sources folder (needs push-screen-kit and patch-memory beside it). Tests: <code>node tests/test_core.js</code> (45), <code>node tests/test_ctl.js</code> (34) and <code>node tests/test_print.js</code> (21, against a fake Live Set).</li></ul></div>
 </section>
 <nav class="chapnav"><a class="cn prev" href="seam.html"><span>previous</span>seam</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><a class="cn next" href="number-station.html"><span>next</span>number station</a></nav>
 </main>
 <footer class="siteftr">
   <div class="sf-col"><span>max for live</span>
   <span>user guide</span></div>
-  <div class="sf-col"><span>generated 2026-12-27</span>
+  <div class="sf-col"><span>generated 2026-12-29</span>
   <span>build_site.py</span></div>
 </footer>
 </body>

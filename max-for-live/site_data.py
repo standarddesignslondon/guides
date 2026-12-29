@@ -9474,26 +9474,27 @@ ITEMS.append({'slug': 'orrery',
  'name': 'Orrery',
  'kind': 'MIDI Effect',
  'author': 'Claude',
- 'status': 'v0.1 · new (27 Dec 2026); not yet tried on Push',
+ 'status': 'v0.2 · Print to clip added (29 Dec 2026); v0.1 works in Live and on Push (Simon, 29 Dec); Print untested',
  'folder': 'Orrery Device',
  'tagline': 'Eight Euclidean rings, each up to 100 steps at its own rate, drawn as concentric circles: patterns that take ages to repeat.',
  'blurb': "Each ring spreads a number of hits as evenly as possible over its steps (Bjorklund's algorithm, the maths behind the tresillo and the "
           'bossa nova clave). Give the rings different lengths and rates and they drift against each other, lining up again only after hundreds or '
           "thousands of bars. An original device in the spirit of Loss Prevention's Chronologies, with everything that does, plus Chance, Transpose, "
-          '10 starting patterns, 256 memories and a Push screen.',
+          '10 starting patterns, 256 memories, a Push screen and (v0.2) Print to clip, which writes the pattern into the next empty clip slot.',
  'facts': {'based on': "Loss Prevention's Chronologies (Max for Live, 2026); Bjorklund's algorithm as described by Toussaint (2005)",
-           'version': '0.1',
+           'version': '0.2',
            'push screen': 'custom (Live 13 / Max 9.2)',
            'rings': '8, up to 100 steps each',
            'memories': '256 (A1-P16)'},
- 'quickstart': ['Put `Orrery v0.1.amxd` on a MIDI track in front of a Drum Rack (or a synth) and press Play. Notes coming into the track pass '
+ 'quickstart': ['Put `Orrery v0.2.amxd` on a MIDI track in front of a Drum Rack (or a synth) and press Play. Notes coming into the track pass '
                 'through.',
                 'Rings 1-4 start on: kick, snare, hats and a 13-step rim that drifts against the others. Turn **Hits** and **Steps** to change a '
                 'ring.',
                 'Switch rings **On** and off; they keep time while off, so they come back in step.',
                 "Try a **Pattern**: Long Cycles uses 43, 71 and 13 steps, as in Chronologies' own example. Primes, Phase and Slow Planets are for a "
                 'synth.',
-                'Store what you like in a **memory** (Group + Number, then Store).'],
+                'Store what you like in a **memory** (Group + Number, then Store).',
+                'Press **PRINT** to write the next bars into the first empty clip slot of the track, as a variation to launch later.'],
  'controls': [{'title': 'each ring (1-8)',
                'rows': [['On', 'Off / On', 'Takes the ring out without losing its settings. It keeps counting while off.'],
                         ['Steps', '1-100', 'Length of the ring.'],
@@ -9514,17 +9515,20 @@ ITEMS.append({'slug': 'orrery',
                          'To load the same one again, choose another first.'],
                         ['Transpose', '-48 ... +48', 'Shifts every note. Not stored in memories.'],
                         ['Reset All / Reverse All / Rotate All / Invert All', 'buttons', 'Do it to all 8 rings (Rotate All moves each one step).'],
+                        ['Print', 'button', 'Writes the rings into a new MIDI clip in the first empty slot of this track (adds a scene if the track is full).'],
+                        ['Max Bars', '1-128', 'Longest clip Print makes (default 8). If the whole pattern repeats sooner, it prints whole cycles instead.'],
+                        ['From', 'Now / Start', 'Now: from the next bar line, as the rings are at that moment. Start: from bar 1.'],
                         ['Screen', 'Off / On', 'The custom Push screen.'],
                         ['Memories', 'A1-P16', 'Group, Number, Recall, Store, Undo: the same kit as the synths. A memory holds all 8 rings.']]}],
  'banks': [{'name': 'Ring 1 ... Ring 8',
             'encoders': ['Steps', 'Hits', 'Rotate', 'Rate', 'Note', 'Velocity', 'Length', 'Chance'],
-            'buttons': ['On', 'Reverse', 'Invert', 'Reset', 'Reset All', 'Rotate All', 'Screen'],
-            'note': 'One bank per ring, all alike: **On** is button 2, **Reverse** 3, **Invert** 4, **Reset** 5, **Reset All** 6, **Rotate All** 7, '
-                    '**Screen** 8.'},
+            'buttons': ['On', 'Reverse', 'Invert', 'Reset', 'Reset All', 'Print', 'Screen'],
+            'note': 'One bank per ring, all alike: **On** is button 2, **Reverse** 3, **Invert** 4, **Reset** 5, **Reset All** 6, **Print** 7, '
+                    '**Screen** 8. (v0.1 had Rotate All on 7; it is still in the All Rings bank.)'},
            {'name': 'All Rings',
-            'encoders': ['Preset', 'Transpose', '-', '-', '-', '-', '-', '-'],
-            'buttons': ['Reset All', 'Reverse All', 'Rotate All', 'Invert All', '-', '-', 'Screen'],
-            'note': '**Reset All** is button 2, **Reverse All** 3, **Rotate All** 4, **Invert All** 5, **Screen** 8.'},
+            'encoders': ['Preset', 'Transpose', 'Print Bars', 'Print From', '-', '-', '-', '-'],
+            'buttons': ['Reset All', 'Reverse All', 'Rotate All', 'Invert All', 'Print', '-', 'Screen'],
+            'note': '**Reset All** is button 2, **Reverse All** 3, **Rotate All** 4, **Invert All** 5, **Print** 6, **Screen** 8.'},
            {'name': 'Memories',
             'encoders': ['Group', 'Number', '-', '-', '-', '-', '-', '-'],
             'buttons': ['Recall', '-', 'Store', '-', 'Undo', '-', 'Screen'],
@@ -9536,10 +9540,17 @@ ITEMS.append({'slug': 'orrery',
               {'title': 'how long until it repeats',
                'text': 'Below the buttons (and on the Push screen) Orrery shows how long until every playing ring lines up again. 43, 71 and 13 '
                        'steps at the same rate realign after 39,689 steps; give them different rates and it can run to millions of bars.'},
+              {'title': 'Print to clip (v0.2)',
+               'text': 'Play, tweak until it sounds right, press **Print**: the next Max Bars bars (from the next bar line, carrying on from any '
+                       'Reverse, Reset or Rotate) go into a new clip in the first empty slot of the track, named e.g. "Orrery 8 bars from bar 17". '
+                       'If the whole pattern lines up again sooner, it prints whole cycles ending on a bar line so the clip loops seamlessly. '
+                       'Chance is rolled once per print, so printing again gives another variation. It follows the time signature. The status '
+                       'line under the button (and the bottom of the Push screen) says what it did.'},
               {'title': 'saving',
                'text': 'Memories live in User Library/Patch Memories/Orrery.json and are shared by every copy of Orrery. Live and Push device '
                        'presets also save all 8 rings.'}],
- 'gotchas': ["Pressing Play from bar 1 should sound the first downbeat; this depends on Max's tempo-synced clock and is untested.",
+ 'gotchas': ['Orrery keeps playing live while a printed clip plays, so you hear both: switch the rings off or the device off, or move the clips to a track without Orrery.',
+             'Print Bars and From are not stored in memories.',
              'Two rings on the same note can cut each other short.',
              'Picking the Pattern already shown does nothing; choose another first.'],
  'extra_images': [{'file': 'orrery-longcycles',
@@ -9547,7 +9558,7 @@ ITEMS.append({'slug': 'orrery',
                   {'file': 'orrery-primes', 'caption': 'Push, All Rings bank, Primes pattern (8 rings of 7 to 31 steps)'},
                   {'file': 'orrery-memories', 'caption': 'Push, Memories bank'},
                   {'file': 'orrery-face',
-                   'caption': 'The Live face: the rings, one row of controls per ring, all-ring buttons and the memory map (layout mock-up)'}],
+                   'caption': 'The Live face: the rings, one row of controls per ring, all-ring buttons, the Print column and the memory map (v0.2 layout mock-up)'}],
  'sections': [{'label': 'push 3 screen',
                'type': 'plain',
                'data': ["Left: one lane per ring, steps across the full width, hits in the ring's colour, the step being played in white, the "
@@ -9566,7 +9577,7 @@ ITEMS.append({'slug': 'orrery',
               {'label': 'rebuilding',
                'type': 'plain',
                'data': ['`python3 build_orrery.py` in the sources folder (needs push-screen-kit and patch-memory beside it). Tests: `node '
-                        'tests/test_core.js` (45) and `node tests/test_ctl.js` (34).']}]})
+                        'tests/test_core.js` (45), `node tests/test_ctl.js` (34) and `node tests/test_print.js` (21, against a fake Live Set).']}]})
 
 # Appended to site_data.py on 27 Dec 2026: Number Station, Exchange, Tape Ghost, Splice Editor v0.1 (devices 85-88).
 # Banks and buttons read from each built device (out/<name>.maxpat) by gen_block.py in /mnt/project-files/guides-2026-12-27/.
