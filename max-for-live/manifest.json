@@ -8,7 +8,7 @@
   "noun_plural": "devices",
   "page_dir": "devices"
  },
- "generated": "2026-12-29",
+ "generated": "2027-01-02",
  "items": [
   {
    "num": "01",
@@ -1063,6 +1063,18 @@
    "image": "images/splice-editor.png",
    "facets": {
     "kind": "Audio Effect",
+    "author": "Claude"
+   }
+  },
+  {
+   "num": "89",
+   "slug": "cue-sheet",
+   "name": "Cue Sheet",
+   "tagline": "A timeline on the Push screen that fires Session clips at set song positions, with cuts, fades, chance and clip start per cue.",
+   "url": "devices/cue-sheet.html",
+   "image": "images/cue-sheet.png",
+   "facets": {
+    "kind": "MIDI Effect",
     "author": "Claude"
    }
   }

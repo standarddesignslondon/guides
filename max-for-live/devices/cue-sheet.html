@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cue sheet — max for live</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="item">
+<header class="topbar"><a class="wordmark" href="../../index.html">guides</a><a class="topbar-mid" href="../index.html">max for live</a><a class="topbar-right" href="../../all.html">everything</a></header>
+<main>
+<header class="chapter">
+  <p class="ch-num">89</p>
+  <h1>cue sheet</h1>
+  <p class="ch-sub">A timeline on the Push screen that fires Session clips at set song positions, with cuts, fades, chance and clip start per cue.</p>
+</header>
+<figure class="shot"><div class="shot-frame"><img src="../images/cue-sheet.png" alt="Cue Sheet"></div><figcaption>cue sheet</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/cue-sheet-fades.png" alt="Push, Fades bank: the selected cue outlined, with its fade shape"></div><figcaption>push, fades bank: the selected cue outlined, with its fade shape</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/cue-sheet-sheet.png" alt="Push, Sheet bank: settings for the whole sheet"></div><figcaption>push, sheet bank: settings for the whole sheet</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/cue-sheet-play.png" alt="Play mode: green playhead, cues still to come dimmed, the playing one bright"></div><figcaption>play mode: green playhead, cues still to come dimmed, the playing one bright</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../images/cue-sheet-zoom.png" alt="Zoomed out to 40 bars with the cursor far along the timeline"></div><figcaption>zoomed out to 40 bars with the cursor far along the timeline</figcaption></figure>
+<section class="block" id="about">
+  <div class="block-label"><span class="bl-num">89.0</span><h2>about</h2></div>
+  <div class="block-body">
+    <p class="lead">One lane per track, in track order, with each cue drawn as a bar. Move the cursor with two encoders, press a pad and that clip lands on its lane at the cursor. When Live plays, each cue fires on the exact grid line it sits on, can be cut short, fades the track&#x27;s volume and pan in and out, starts part-way into the clip and can be left to chance. It&#x27;s made for Push first: everything is on the encoders, buttons, pads and the custom screen.</p>
+    <dl class="facts"><div class="fact"><dt>type</dt><dd>midi effect</dd></div><div class="fact"><dt>built by</dt><dd>claude</dd></div><div class="fact"><dt>state</dt><dd>v0.9b · working in live with push and on push standalone (simon, 2 jan 2027)</dd></div><div class="fact"><dt>version</dt><dd>0.9b</dd></div><div class="fact"><dt>push screen</dt><dd>custom (Live 13 / Max 9.2)</dd></div><div class="fact"><dt>lanes</dt><dd>8 on screen (Lanes button pages through the rest)</dd></div><div class="fact"><dt>timeline</dt><dd>up to bar 999, zoom 1-128 bars or Fit</dd></div><div class="fact"><dt>saved</dt><dd>with the Set</dd></div><div class="fact"><dt>folder</dt><dd>Cue Sheet Device</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="quick-start">
+  <div class="block-label"><span class="bl-num">89.1</span>
+  <h2>quick start</h2></div>
+  <div class="block-body"><ol class="steps">
+<li><span class="step-n">01</span><span class="step-t">Put <code>Cue Sheet v0.9b.amxd</code> on a MIDI track and select it on Push. Mode starts on <b>Edit</b>: the pads show your Session grid, columns = tracks 1-8 (the lanes on screen), rows = cells 1-8.</span></li>
+<li><span class="step-n">02</span><span class="step-t">Turn <b>Bar</b> and <b>Beat</b> (encoders 1 and 2) to move the orange cursor. Hold <b>Shift</b> for fine steps (Beat in 16ths, Bar in 64ths).</span></li>
+<li><span class="step-n">03</span><span class="step-t">Press a pad: that clip lands on its track&#x27;s lane at the cursor and becomes the selected cue (its pad flashes quickly).</span></li>
+<li><span class="step-n">04</span><span class="step-t">Press Play. With <b>Play From = Cursor</b> (the default) playback starts at the cursor, so you can try out one section; <b>Go Start</b> takes the cursor back to bar 1.</span></li>
+</ol></div>
+</section>
+<section class="block" id="controls">
+  <div class="block-label"><span class="bl-num">89.2</span>
+  <h2>controls</h2></div>
+  <div class="block-body"><h3 class="sub">place (the selected cue and the cursor)</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>Bar / Beat<span class="rng">turn</span></dt><dd>Move the cursor. Shift = 64ths / 16ths. Never runs out of travel.</dd></div>
+<div class="ctl-row"><dt>Move Bar / Move Beat<span class="rng">turn</span></dt><dd>Nudge the selected cue. Shift = fine.</dd></div>
+<div class="ctl-row"><dt>Clip Start<span class="rng">0.0.0 ...</span></dt><dd>Where in the clip it starts (moves the real clip start marker before it fires).</dd></div>
+<div class="ctl-row"><dt>Length<span class="rng">beats</span></dt><dd>Length on the timeline: shorter cuts the clip dead, longer lets a looping clip carry on.</dd></div>
+<div class="ctl-row"><dt>Chance<span class="rng">0-100 %</span></dt><dd>Rolled once each pass; a cue that loses is crossed out.</dd></div>
+<div class="ctl-row"><dt>Zoom<span class="rng">1-128 bars, Fit</span></dt><dd>The view always keeps the cursor on screen.</dd></div>
+</dl>
+<h3 class="sub">fades</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>In Time / Out Time<span class="rng">beats</span></dt><dd>Length of the fade in and out.</dd></div>
+<div class="ctl-row"><dt>In Vol / Body Vol / Out Vol<span class="rng">0-127, Track</span></dt><dd>Mixer volume (104 is about 0 dB). Track = leave the mixer alone.</dd></div>
+<div class="ctl-row"><dt>In Pan / Body Pan / Out Pan<span class="rng">50L-50R, Body, Track</span></dt><dd>Body = same as the body of the cue.</dd></div>
+</dl>
+<h3 class="sub">sheet</h3>
+<dl class="ctl">
+<div class="ctl-row"><dt>End<span class="rng">Last Cue / Flag</span></dt><dd>Where the piece ends: the end of the last cue, or the red END flag (Set End drops it at the cursor).</dd></div>
+<div class="ctl-row"><dt>At End<span class="rng">Keep Going / Stop / Loop</span></dt><dd>Loop goes back to where you pressed Play (Play From = Cursor) or to bar 1.</dd></div>
+<div class="ctl-row"><dt>Chase<span class="rng">Off / On</span></dt><dd>Start a cue part-way if playback starts in the middle of it.</dd></div>
+<div class="ctl-row"><dt>Speed<span class="rng">Slow / Medium / Fast</span></dt><dd>How far you turn for one step.</dd></div>
+<div class="ctl-row"><dt>Cells<span class="rng">1-8 ... 57-64</span></dt><dd>Which 8 cells the pads show.</dd></div>
+<div class="ctl-row"><dt>Follow<span class="rng">Off / On</span></dt><dd>In Play mode the screen follows the playhead.</dd></div>
+<div class="ctl-row"><dt>Active<span class="rng">Off / On</span></dt><dd>Off = the sheet does nothing.</dd></div>
+<div class="ctl-row"><dt>Play From<span class="rng">Start / Cursor</span></dt><dd>Cursor keeps Live&#x27;s start position on the cursor while stopped.</dd></div>
+</dl></div>
+</section>
+<section class="block" id="push-3">
+  <div class="block-label"><span class="bl-num">89.3</span>
+  <h2>push 3</h2></div>
+  <div class="block-body"><p class="lead">encoders read left to right. slots marked “–” are intentionally empty.</p>
+<div class="bank">
+<div class="bank-head">place</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">Bar</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">Beat</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Move Bar</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Move Beat</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Clip Start</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Length</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Chance</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Zoom</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Mode</span>
+<span class="btn">Prev Cue</span>
+<span class="btn">Next Cue</span>
+<span class="btn">Delete</span>
+<span class="btn">Copy</span>
+<span class="btn">Lanes</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Mode</b> (Edit / Play) is button 2, <b>Prev Cue</b> 3, <b>Next Cue</b> 4, <b>Delete</b> 5, <b>Copy</b> 6 (a copy straight after the selected cue), <b>Lanes</b> 7, <b>Screen</b> 8.</p>
+</div>
+<div class="bank">
+<div class="bank-head">fades</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">In Time</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">In Vol</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">In Pan</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Body Vol</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Body Pan</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Out Time</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Out Vol</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Out Pan</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Mode</span>
+<span class="btn">Prev Cue</span>
+<span class="btn">Next Cue</span>
+<span class="btn">Delete</span>
+<span class="btn">Copy</span>
+<span class="btn">Lanes</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note">Same buttons as Place.</p>
+</div>
+<div class="bank">
+<div class="bank-head">sheet</div>
+<div class="encoders" style="grid-template-columns:repeat(8,1fr)">
+<div class="enc"><span class="enc-n">1</span><span class="enc-l">End</span></div>
+<div class="enc"><span class="enc-n">2</span><span class="enc-l">At End</span></div>
+<div class="enc"><span class="enc-n">3</span><span class="enc-l">Chase</span></div>
+<div class="enc"><span class="enc-n">4</span><span class="enc-l">Speed</span></div>
+<div class="enc"><span class="enc-n">5</span><span class="enc-l">Cells</span></div>
+<div class="enc"><span class="enc-n">6</span><span class="enc-l">Follow</span></div>
+<div class="enc"><span class="enc-n">7</span><span class="enc-l">Active</span></div>
+<div class="enc"><span class="enc-n">8</span><span class="enc-l">Play From</span></div>
+</div>
+<div class="buttons"><span class="btn-label">buttons</span>
+<span class="btn">Mode</span>
+<span class="btn">Set End</span>
+<span class="btn">Go Start</span>
+<span class="btn">Clear All</span>
+<span class="btn">Fine</span>
+<span class="btn">Lanes</span>
+<span class="btn">Screen</span>
+</div>
+<p class="bank-note"><b>Set End</b> is button 3, <b>Go Start</b> 4, <b>Clear All</b> 5 (press twice), <b>Fine</b> 6 (on = Shift held down for good).</p>
+</div></div>
+</section>
+<section class="block" id="workflow">
+  <div class="block-label"><span class="bl-num">89.4</span>
+  <h2>workflow</h2></div>
+  <div class="block-body"><h3 class="sub">edit and play</h3><p>In <b>Edit</b> mode Cue Sheet takes over the pads to place clips; <b>Shift + pad</b> selects that clip&#x27;s cues one after another. <b>Play</b> mode gives the pads back to Live: the screen shows a green playhead, cues still to come dimmed, playing ones bright.</p>
+<h3 class="sub">how the timing works</h3><p>Just before a cue, the clip&#x27;s launch quantization is set to the grid its start sits on (1/4 to 1/32), the clip is fired and the setting put back, so Live starts it on the exact line. A cue exactly where playback starts is launched at once (the Set&#x27;s global quantization is switched off for that moment, which Push standalone needs). Cuts ask Live to stop the clip early under the global quantization, switching it for a moment if the cut is off that grid.</p>
+<h3 class="sub">stopping and jumping</h3><p>Pressing Stop, or playback jumping, stops every Session clip still playing, so old cues never ring on into the next run. A clip that ends on its own and is not cut is left alone, so its follow actions carry on.</p></div>
+</section>
+<section class="block" id="gotchas">
+  <div class="block-label"><span class="bl-num">89.5</span>
+  <h2>gotchas</h2></div>
+  <div class="block-body"><ul class="gotchas"><li>Clip Start changes the real clip in that cell.</li><li>Fades write the track&#x27;s mixer about 50 times a second and fight any mixer automation on that track.</li><li>The stop on Stop/jump covers the whole Set; turn Active off to launch clips by hand without the sheet touching them.</li><li>The encoder dials show in Live&#x27;s automation lists (they have to be ordinary parameters so the device can re-centre them).</li></ul></div>
+</section>
+<section class="block" id="push-3-screen">
+  <div class="block-label"><span class="bl-num">89.6</span>
+  <h2>push 3 screen</h2></div>
+  <div class="block-body"><ul class="plain"><li>A bar ruler along the top, then 8 lanes, one per track with its name and colour. Each cue is a bar whose sloped ends are its fades; hatched = chance below 100 %, crossed = lost its roll this pass, outlined = selected. The orange cursor shows its position; the green playhead and the END flag appear when relevant. Below: a name strip (mode, selected cue, messages) and the values of the current bank.</li></ul></div>
+</section>
+<section class="block" id="encoders-what-was-fixed">
+  <div class="block-label"><span class="bl-num">89.7</span>
+  <h2>encoders (what was fixed)</h2></div>
+  <div class="block-body"><ul class="plain"><li>Push keeps its own copy of each encoder&#x27;s value, and only follows changes made through Live itself. The relative dials are therefore ordinary parameters that the device puts back to the middle through the Live API, and each turn is read from the last value Push really sent (v0.7, found with a diagnostic log).</li></ul></div>
+</section>
+<section class="block" id="rebuilding">
+  <div class="block-label"><span class="bl-num">89.8</span>
+  <h2>rebuilding</h2></div>
+  <div class="block-body"><ul class="plain"><li><code>python3 build_cue_sheet.py</code> in the sources folder (needs push-screen-kit beside it). Tests: <code>node tests/test_ctl.js</code> (82). Set DEBUG = true in cs_ctl.js to bring back the log file and the on-screen Diag line.</li></ul></div>
+</section>
+<nav class="chapnav"><a class="cn prev" href="splice-editor.html"><span>previous</span>splice editor</a><a class="cn idx" href="../index.html"><span>&nbsp;</span>back to index</a><span class="cn empty"></span></nav>
+</main>
+<footer class="siteftr">
+  <div class="sf-col"><span>max for live</span>
+  <span>user guide</span></div>
+  <div class="sf-col"><span>generated 2027-01-02</span>
+  <span>build_site.py</span></div>
+</footer>
+</body>
+</html>
